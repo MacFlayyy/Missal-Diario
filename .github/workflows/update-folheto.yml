@@ -164,7 +164,7 @@ jobs:
               echo "Arquivos do dia já estavam corretos."
               exit 0
             fi
-            git add data.js status.js index.html sw.js Missal-Diario-Standalone.html
+            git add data.js status.js devocoes.js index.html sw.js Missal-Diario-Standalone.html
             git commit -q -m "Atualiza Missal Diário automaticamente"
             if git pull --rebase origin main && git push origin main; then
               exit 0

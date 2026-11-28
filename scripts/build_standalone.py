@@ -8,12 +8,14 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 DATA = ROOT / "data.js"
 STATUS = ROOT / "status.js"
+DEVOCOES = ROOT / "devocoes.js"
 OUTPUT = ROOT / "Missal-Diario-Standalone.html"
 
 def main():
     html = INDEX.read_text(encoding="utf-8")
     data = DATA.read_text(encoding="utf-8").strip()
     status = STATUS.read_text(encoding="utf-8").strip()
+    devocoes = DEVOCOES.read_text(encoding="utf-8").strip()
 
     # O site online usa um logo PNG externo, armazenável em cache;
     # a versão HTML para abrir no chat incorpora o mesmo PNG para ser autossuficiente.
@@ -29,7 +31,7 @@ def main():
     if found != 1:
         raise RuntimeError("Não foi possível incorporar a logomarca à versão completa")
 
-    for name, contents in (("data.js", data), ("status.js", status)):
+    for name, contents in (("data.js", data), ("status.js", status), ("devocoes.js", devocoes)):
         pattern = r'<script\s+src="' + re.escape(name) + r'(?:\?[^"]*)?"\s*></script>'
         html, replacements = re.subn(
             pattern, lambda _m: "<script>\n" + contents + "\n</script>",
@@ -62,7 +64,7 @@ def main():
         html = html.replace('<title>Missal Diário</title>',
                             '<title>Missal Diário</title>\n  ' + marker)
 
-    if 'src="data.js' in html or 'src="status.js' in html:
+    if 'src="data.js' in html or 'src="status.js' in html or 'src="devocoes.js' in html:
         raise RuntimeError("HTML gerado ainda depende de dados externos")
     if html.count("window.MISSAL_DATA =") != 1 or html.count("window.MISSAL_STATUS =") != 1:
         raise RuntimeError("Dados/status ausentes ou repetidos no HTML")

@@ -1081,6 +1081,30 @@ def check_auto_fix():
     assert rebuilt["quick"] and len(rebuilt["tapes"])==5
     print("PASSOU robô corretor: arruma rótulo, linha do título, cor, fitas, páginas e espaços")
 
+def check_leaflet_pages_accepted_by_publisher():
+    """Toda página de Oração Eucarística que o leitor de folhetos pode gravar
+    precisa ser aceita pelo revisor de publicação (falha real de 28/11/2026:
+    folheto do 1º Domingo do Advento com OE II na p. 537 travou o robô)."""
+    import copy
+    sys.path.insert(0, str(ROOT/"scripts"))
+    import update_folheto as U
+    import validate_daily as V
+    import auto_fix
+    data = read_js_json(DATA, "window.MISSAL_DATA")
+    base = data[sorted(k for k in data if data[k].get("tapes"))[-1]]
+    for page, title in U.OE_BY_PAGE.items():
+        e = copy.deepcopy(base)
+        t4 = next(t for t in e["tapes"] if t["n"] == 4)
+        t4.update(page=page, title=title, verifiedByFolheto=True)
+        e["officialLeafletApplied"] = True
+        V.repair_entry(e)
+    # O robô corretor enxerga tudo o que o revisor recusaria.
+    bad = copy.deepcopy(base)
+    next(t for t in bad["tapes"] if t["n"] == 4)["page"] = "999"
+    probs = auto_fix.remaining_problems({"2099-01-01": bad})
+    assert any("revisor" in m for m in probs.get("2099-01-01", [])), probs
+    print("PASSOU folheto: toda página de Oração Eucarística lida é aceita na publicação")
+
 def main():
     verify_html(INDEX)
     verify_html(STANDALONE,standalone=True)
@@ -1106,6 +1130,7 @@ def main():
     check_design_v3()
     check_diverse_circumstances_leaflet()
     check_auto_fix()
+    check_leaflet_pages_accepted_by_publisher()
     print("TODOS OS TESTES PASSARAM")
 
 if __name__=="__main__":

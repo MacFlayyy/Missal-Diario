@@ -206,7 +206,7 @@ async function run(config){
            samples.push({hour,choice,pressed,shown:!document.getElementById('v3Dec24').hidden,
              title:document.getElementById("v3Title").textContent,
              quick:[...document.querySelectorAll('#v3Quick b')].map(e=>e.textContent).join(" → "),
-             label:document.getElementById("v3Chip").textContent});
+             label:document.getElementById("v3Info").textContent.replace(/\s+/g," ").trim()});
          }
        }
      }finally{brasiliaTodayKey=oldDay;brasiliaClockParts=oldClock;december24Choice=oldChoice;render(previousDate);}
@@ -215,7 +215,7 @@ async function run(config){
    mark(row,'christmas-selections-match-data',christmas.every(x=>
      x.shown&&x.pressed.length===1&&x.pressed[0]===(x.choice||"combined") &&
      (x.choice==="vigil"?x.title.includes("Vigília") && x.label.startsWith("Cor litúrgica do dia: Branca") && x.quick.includes("126"):
-       x.choice==="morning"?x.title.includes("manhã") && x.label.startsWith("Cor litúrgica do dia: Roxa ·") && x.quick.includes("124"):
+       x.choice==="morning"?x.title.includes("manhã") && x.label.startsWith("Cor litúrgica do dia: Roxa ") && x.quick.includes("124"):
        x.title.includes("Féria privilegiada") && x.label.includes("Roxa") && x.quick.includes("124 / 126"))
    ),{samples:christmas});
    mark(row,'christmas-choice-hidden-on-other-days',await page.evaluate(()=>document.getElementById('v3Dec24').hidden));
@@ -311,10 +311,36 @@ async function run(config){
    mark(row,'summary-row-shows-page-label',rowTap.label==='PÁGINA'&&rowTap.labelStyle&&rowTap.labelStyle.display==='block'&&rowTap.labelStyle.size<=13&&rowTap.cols===3,rowTap);
    // Linha do Santo do dia e cor litúrgica escrita no selo.
    const saint=await page.evaluate(()=>{const out={};
-     for(const k of ['2026-11-23','2026-11-27','2026-11-30']){render(k);out[k]={line:document.getElementById('v3Saint').hidden?'':document.getElementById('v3SaintName').textContent,chip:document.getElementById('v3Chip').textContent};}
+     for(const k of ['2026-11-23','2026-11-27','2026-11-30','2026-11-29']){render(k);out[k]={line:document.getElementById('v3Saint').hidden?'':document.getElementById('v3SaintName').textContent,chip:document.getElementById('v3Info').textContent.replace(/\s+/g,' ').trim(),h:document.getElementById('v3Info').getBoundingClientRect().height};}
      const dates=getVisibleDates();render(dates[dates.length-1]);return out;});
-   mark(row,'saint-of-the-day-line',saint['2026-11-23'].line==='São Clemente I; São Columbano'&&saint['2026-11-27'].line==='Sem memória de santo hoje'&&saint['2026-11-30'].line==='',saint);
+   mark(row,'saint-of-the-day-line',saint['2026-11-23'].line==='São Clemente I; São Columbano'&&saint['2026-11-27'].line==='Nossa Senhora das Graças (Medalha Milagrosa)'&&saint['2026-11-30'].line===''&&saint['2026-11-29'].line==='Sem memória de santo hoje',saint);
    mark(row,'liturgical-color-written-in-chip',/^Cor litúrgica do dia: Verde/.test(saint['2026-11-23'].chip)&&/^Cor litúrgica do dia: Vermelh/.test(saint['2026-11-30'].chip),saint);
+   // Linha de informações compacta: no máximo 4 linhas (celular pequeno) e sem "Separação pelo Missal".
+   mark(row,'day-info-compact',Object.values(saint).every(x=>x.h>0&&x.h<=96&&!/Separação|Folheto aplicado/.test(x.chip)),saint);
+   // Aba "Missas votivas" (Mais): todos os grupos, todos os itens com página,
+   // situação clara e as 5 fitas ao abrir.
+   await page.locator('.v3-gt[data-v3-tab="more"]:visible, [data-v3-act="more"]:visible').first().click(); await page.waitForTimeout(400);
+   await page.click('#v3MoreSheet [data-v3-act="votive"]'); await page.waitForSelector('#v3VotList details');
+   const vot=await page.evaluate(()=>{
+     const box=document.getElementById('v3VotList'), ds=[...box.querySelectorAll('details')];
+     const heads=[...box.querySelectorAll('.v3-vg')].map(h=>h.textContent);
+     const okStatus=['Pode celebrar','Só pode se celebrar por necessidade pastoral','Não pode se celebrar'];
+     const bad=[];
+     ds.forEach(d=>{const t=d.textContent, sum=d.querySelector('summary');
+       const page=sum.querySelector('.v3-num, [class*="v3-num"]');
+       const st=d.querySelector('.v3-vwhen');
+       if(/undefined|null|NaN/.test(t)) bad.push(['texto',sum.textContent.slice(0,40)]);
+       if(!page||!/\d/.test(page.textContent)) bad.push(['pagina',sum.textContent.slice(0,40)]);
+       if(st&&!okStatus.includes(st.textContent)) bad.push(['status',st.textContent]);
+       if(st&&st.textContent!=='Pode celebrar'&&!/Motivo: /.test(t)) bad.push(['motivo',sum.textContent.slice(0,40)]);
+       if(d.querySelectorAll('.v3-vls .v3-r').length!==5) bad.push(['fitas',sum.textContent.slice(0,40)]);});
+     const withStatus=ds.filter(d=>d.querySelector('.v3-vwhen')).length;
+     const mons=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+     const keys=[...box.querySelectorAll('.v3-od')].map(o=>String(mons.indexOf(o.querySelector('small').textContent)+1).padStart(2,'0')+'-'+o.querySelector('b').textContent.padStart(2,'0'));
+     const sorted=keys.length>=240&&keys.every((k,i)=>i===0||keys[i-1]<=k);
+     return {n:ds.length,heads,withStatus,sorted,dated:keys.length,bad:bad.slice(0,10),nbad:bad.length};});
+   mark(row,'votive-tab-complete',vot.n>=280&&vot.heads.length===3&&vot.sorted&&vot.withStatus>=260&&vot.nbad===0,vot);
+   await page.keyboard.press('Escape'); await page.waitForTimeout(400);
    const origins=await page.evaluate(()=>{
      const out=[];for(const k of Object.keys(window.MISSAL_DATA)){render(k);const d=getDisplayEntry(k);const t=d.tapes.find(x=>x.n===2);if(!t)continue;
        const label=document.querySelector('#v3List .v3-r[data-tape="2"] em')?.textContent||'';

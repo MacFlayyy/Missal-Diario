@@ -1,13 +1,13 @@
 // Cache limitado aos arquivos-base da aplicação: nenhuma versão query,
 // PDF, resposta de monitoramento ou recurso de terceiros fica no armazenamento.
-const CACHE_NAME = "missal-diario-20261127-a37d89ce02dd";
+const CACHE_NAME = "missal-diario-20261128-526a4d652537";
 const SHELL = [
-  "./", "./index.html", "./data.js", "./status.js",
+  "./", "./index.html", "./data.js", "./status.js", "./devocoes.js",
   "./manifest.webmanifest", "./app-icon.svg",
   "./app-icon-180.png", "./app-icon-192.png", "./app-icon-512.png",
   "./brand-logo.png", "./brand-logo.webp"
 ];
-const FILES = new Set(["index.html","data.js","status.js","manifest.webmanifest","app-icon.svg","app-icon-180.png","app-icon-192.png","app-icon-512.png","brand-logo.png", "brand-logo.webp"]);
+const FILES = new Set(["index.html","data.js","status.js","devocoes.js","manifest.webmanifest","app-icon.svg","app-icon-180.png","app-icon-192.png","app-icon-512.png","brand-logo.png", "brand-logo.webp"]);
 function cacheKey(url) {
   const root=new URL(self.registration.scope).pathname;
   if(!url.pathname.startsWith(root)) return null;

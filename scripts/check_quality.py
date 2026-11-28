@@ -273,6 +273,57 @@ def check_engine_forever() -> None:
             day += timedelta(days=1)
 
 
+def check_devotions_forever() -> None:
+    """Aba "Missas votivas": o robô de devoções e santos precisa funcionar em
+    todo tipo de ano possível (70 tipos = todos os anos futuros). Para cada um,
+    testa todos os dias do ano e confere cada resposta."""
+    from datetime import timedelta
+    import build_devotions as bd
+    import votive_devotions as vd
+    ok = {tuple(x) for x in json.loads(VERIFIED_PAIRS.read_text(encoding="utf-8"))["pares"]}
+    saint_pages = set(json.loads((ROOT / "scripts" / "santos_paginas_missal.json").read_text(encoding="utf-8")).values())
+    total = len(list(bd._items()))
+    reported = set()
+
+    def bad(where, msg):
+        if msg not in reported:
+            reported.add(msg)
+            fail(where, msg)
+
+    def check_status(where, name, x, today):
+        d = date.fromisoformat(x["date"])
+        if not (today <= d <= today + timedelta(days=400)):
+            bad(where, f"{name}: próxima data fora do esperado ({x['date']})")
+        if x["allowed"] not in ("sim", "nao", "pastoral"):
+            bad(where, f"{name}: situação desconhecida ({x['allowed']})")
+        if x["allowed"] != "sim" and not x.get("reason"):
+            bad(where, f"{name}: falta o motivo")
+        if not x.get("season") or not x.get("weekday"):
+            bad(where, f"{name}: falta o Tempo ou o dia da semana")
+
+    for year in forever_years():
+        today = date(year, 1, 1)
+        while today.year == year:
+            where = f"devoções {today.isoformat()}"
+            for key, x in vd.compute(today).items():
+                check_status(where, key, x, today)
+                if not str(x.get("page", "")).isdigit():
+                    bad(where, f"{key}: página inválida ({x.get('page')})")
+            if today.day in (1, 15):
+                saints = bd.compute_saints(today)
+                if len(saints) != total:
+                    bad(where, f"esperava {total} santos, achei {len(saints)}")
+                for x in saints:
+                    check_status(where, x["n"], x, today)
+                    if x["p"] not in saint_pages:
+                        bad(where, f"{x['n']}: página {x['p']} não conferida no Missal")
+                    for t in (x["pf"], x["b"]):
+                        k = (t.get("n"), str(t.get("page")), t.get("title"))
+                        if not t.get("notIndicated") and k not in ok:
+                            bad(where, f"{x['n']}: fita {k[0]} p. {k[1]} '{k[2]}' ainda não conferida no Missal")
+            today += timedelta(days=1)
+
+
 class PageParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -319,6 +370,7 @@ def main() -> int:
     check_calendar(data)
     check_engine_forever()
     check_cycle_400_years()
+    check_devotions_forever()
     check_page()
     if problems:
         print(f"QUALIDADE: {len(problems)} problema(s) encontrado(s):")

@@ -10,12 +10,13 @@
 # e é avisado (aviso no GitHub + issue no repositório).
 set -u
 
-FILES="data.js status.js index.html sw.js Missal-Diario-Standalone.html"
+FILES="data.js status.js devocoes.js index.html sw.js Missal-Diario-Standalone.html"
 SNAP="$(mktemp -d)"
 
 run_checks() {
   # Robô corretor: arruma sozinho o que estiver fora do padrão antes de verificar.
-  python scripts/auto_fix.py \
+  python scripts/build_devotions.py \
+  && python scripts/auto_fix.py \
   && python scripts/validate_daily.py \
   && python scripts/bump_daily_version.py \
   && python scripts/build_standalone.py \

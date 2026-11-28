@@ -140,6 +140,15 @@ def remaining_problems(data: dict) -> dict[str, list[str]]:
         where, _, msg = p.partition(": ")
         found.setdefault(where.split(".")[0].split("[")[0], []).append(msg)
     cq.problems.clear()
+    # O mesmo teste do revisor de publicação (validate_daily): tudo o que ele
+    # recusaria é corrigido aqui antes, para o robô nunca parar.
+    import copy
+    import validate_daily as vdaily
+    for key, entry in data.items():
+        try:
+            vdaily.repair_entry(copy.deepcopy(entry))
+        except Exception as exc:  # noqa: BLE001
+            found.setdefault(key, []).append(f"revisor: {exc}")
     return found
 
 

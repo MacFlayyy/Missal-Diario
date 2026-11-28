@@ -14,7 +14,7 @@ TZ = ZoneInfo("America/Sao_Paulo")
 def main():
     html = INDEX.read_text(encoding="utf-8")
     sw = SW.read_text(encoding="utf-8")
-    clean_html = re.sub(r'((?:data|status)\.js\?v=)[^"]+', r'\1', html)
+    clean_html = re.sub(r'((?:data|status|devocoes)\.js\?v=)[^"]+', r'\1', html)
     clean_html = re.sub(r'(\./sw\.js\?v=)[^"\']+', r'\1', clean_html)
     clean_sw = re.sub(
         r'const CACHE_NAME = "missal-diario-[^"]+";',
@@ -24,6 +24,8 @@ def main():
         ROOT / "data.js"
     ).read_text(encoding="utf-8") + (
         ROOT / "status.js"
+    ).read_text(encoding="utf-8") + (
+        ROOT / "devocoes.js"
     ).read_text(encoding="utf-8")
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
     token = datetime.now(TZ).strftime("%Y%m%d") + "-" + digest
@@ -35,6 +37,10 @@ def main():
     html = re.sub(
         r'<script src="status\.js(?:\?[^"]*)?"></script>',
         f'<script src="status.js?v={token}"></script>', html,
+    )
+    html = re.sub(
+        r'<script src="devocoes\.js(?:\?[^"]*)?"></script>',
+        f'<script src="devocoes.js?v={token}"></script>', html,
     )
     html = re.sub(
         r'\./sw\.js\?v=[^"\']+', f'./sw.js?v={token}', html,
