@@ -338,8 +338,13 @@ async function run(config){
      const mons=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
      const keys=[...box.querySelectorAll('.v3-od')].map(o=>String(mons.indexOf(o.querySelector('small').textContent)+1).padStart(2,'0')+'-'+o.querySelector('b').textContent.padStart(2,'0'));
      const sorted=keys.length>=240&&keys.every((k,i)=>i===0||keys[i-1]<=k);
-     return {n:ds.length,heads,withStatus,sorted,dated:keys.length,bad:bad.slice(0,10),nbad:bad.length};});
-   mark(row,'votive-tab-complete',vot.n>=280&&vot.heads.length===3&&vot.sorted&&vot.withStatus>=260&&vot.nbad===0,vot);
+     // Título e botão de fechar continuam visíveis ao rolar a lista, e a aba
+     // não passa por baixo da barra de status do celular.
+     const sh=document.getElementById('v3VotSheet'); sh.scrollTop=3000;
+     const sr=sh.getBoundingClientRect(), hr=sh.querySelector('.v3-shh').getBoundingClientRect();
+     const header=sh.scrollTop>0&&Math.abs(hr.top-sr.top)<=1&&sr.top>=0; sh.scrollTop=0;
+     return {n:ds.length,heads,withStatus,sorted,header,dated:keys.length,bad:bad.slice(0,10),nbad:bad.length};});
+   mark(row,'votive-tab-complete',vot.n>=280&&vot.heads.length===3&&vot.sorted&&vot.header&&vot.withStatus>=260&&vot.nbad===0,vot);
    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
    const origins=await page.evaluate(()=>{
      const out=[];for(const k of Object.keys(window.MISSAL_DATA)){render(k);const d=getDisplayEntry(k);const t=d.tapes.find(x=>x.n===2);if(!t)continue;

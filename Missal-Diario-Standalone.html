@@ -4299,7 +4299,9 @@ html.theme-dark #v3 .v3-vtt small.v3-vwhen.pa{color:#f0c36a!important}
 #v3 .v3-vhoje button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 4px;font-size:17px;font-weight:600;color:var(--v-ink);text-align:left}
 #v3 .v3-vhoje button+button{border-top:1px solid var(--v-line)}
 #v3 .v3-vhoje svg{width:18px;height:18px;color:var(--v-faint)}
-#v3 .v3-vt{scroll-margin-top:8px}
+#v3 .v3-vt{scroll-margin-top:84px}
+/* Aba Missas votivas: título e botão de fechar sempre visíveis ao rolar a lista */
+#v3VotSheet .v3-shh{position:sticky;top:-10px;z-index:2;background:var(--v-card);margin:0 -16px 8px;padding:12px 16px 10px;border-bottom:1px solid var(--v-line)}
 @keyframes v3vflash{0%,35%{box-shadow:0 0 0 3px var(--v-num)}100%{box-shadow:0 0 0 0 transparent}}
 #v3 .v3-vt.v3-flash{animation:v3vflash 1.8s ease-out}
 /* ---------- lista de fitas sem toque (página inicial) ---------- */
@@ -4381,7 +4383,7 @@ body.v3-cel #v3 .v3-title{font-size:30px;margin:10px 56px 4px 0}
 .v3-dim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;opacity:0;pointer-events:none;transition:opacity .28s ease}
 .v3-dim.open{opacity:1;pointer-events:auto}
 .v3-sheet{position:fixed;left:0;right:0;bottom:0;background:var(--v-card);color:var(--v-ink);border-radius:28px 28px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));z-index:160;
-  transform:translateY(105%);transition:transform .36s var(--v-ease);pointer-events:none;max-height:92vh;overflow:auto}
+  transform:translateY(105%);transition:transform .36s var(--v-ease);pointer-events:none;max-height:92vh;max-height:calc(100dvh - env(safe-area-inset-top) - 24px);overflow:auto}
 .v3-sheet.open{transform:none;pointer-events:auto}
 .v3-sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--v-line);margin:0 auto 12px}
 .v3-shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
@@ -4444,6 +4446,7 @@ html.theme-dark .v3-cal i{box-shadow:0 0 0 1px rgba(255,255,255,.25)}
   .v3-cred{margin:14px 0 0}
   .v3-glass{display:none}
   .v3-sheet{left:50%;right:auto;bottom:auto;top:50%;width:440px;border-radius:28px;padding:18px 20px 22px;transform:translate(-50%,-46%);opacity:0;transition:transform .28s var(--v-ease),opacity .22s ease}
+  #v3VotSheet .v3-shh{top:-18px;margin:0 -20px 8px;padding:12px 20px 10px}
   .v3-sheet.open{transform:translate(-50%,-50%);opacity:1}
   .v3-sheet::before{display:none}
   .v3-toast{bottom:32px}
@@ -16515,7 +16518,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261128-526a4d652537",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261128-ba3dc60eb2d7",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{
