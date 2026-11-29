@@ -282,7 +282,7 @@ def check_devotions_forever() -> None:
     import votive_devotions as vd
     ok = {tuple(x) for x in json.loads(VERIFIED_PAIRS.read_text(encoding="utf-8"))["pares"]}
     saint_pages = set(json.loads((ROOT / "scripts" / "santos_paginas_missal.json").read_text(encoding="utf-8")).values())
-    total = len(list(bd._items()))
+    total = len(list(bd._items())) + 1   # + Santa Maria, Mãe de Deus (1º/1)
     reported = set()
 
     def bad(where, msg):
@@ -302,6 +302,9 @@ def check_devotions_forever() -> None:
             bad(where, f"{name}: falta o Tempo ou o dia da semana")
 
     for year in forever_years():
+        # A lista que o robô monta para este ano (já com o corretor automático).
+        tab = [x["n"] for x in bd.compute_saints(date(year, 1, 1))] + ["Santa Maria no Sábado"]
+        tab_names = set(tab) | {lc.short_name(n) for n in tab}
         today = date(year, 1, 1)
         while today.year == year:
             where = f"devoções {today.isoformat()}"
@@ -309,13 +312,21 @@ def check_devotions_forever() -> None:
                 check_status(where, key, x, today)
                 if not str(x.get("page", "")).isdigit():
                     bad(where, f"{key}: página inválida ({x.get('page')})")
+            # Todo santo/celebração que a tela inicial mostra precisa estar na aba.
+            for n in bd.shown_names(lc.liturgical_day(today)):
+                if n not in tab_names and lc.short_name(n) not in tab_names:
+                    bad(where, f"'{n}' aparece na tela inicial mas não está na aba Missas votivas")
             if today.day in (1, 15):
+                sat = bd.compute_saturday(today)
+                check_status(where, "Santa Maria no Sábado", sat, today)
+                if date.fromisoformat(sat["date"]).weekday() != 5:
+                    bad(where, "Santa Maria no Sábado: a próxima data não é um sábado")
                 saints = bd.compute_saints(today)
-                if len(saints) != total:
-                    bad(where, f"esperava {total} santos, achei {len(saints)}")
+                if len(saints) < total:
+                    bad(where, f"esperava ao menos {total} santos, achei {len(saints)}")
                 for x in saints:
                     check_status(where, x["n"], x, today)
-                    if x["p"] not in saint_pages:
+                    if not x.get("auto") and x["p"] not in saint_pages:
                         bad(where, f"{x['n']}: página {x['p']} não conferida no Missal")
                     for t in (x["pf"], x["b"]):
                         k = (t.get("n"), str(t.get("page")), t.get("title"))

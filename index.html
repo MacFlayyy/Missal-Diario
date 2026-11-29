@@ -4822,9 +4822,9 @@ body.v3:not(.v3-ready) #v3 .v3-lay{visibility:hidden}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261129-1e768cc4a03d"></script>
-<script src="status.js?v=20261129-1e768cc4a03d"></script>
-<script src="devocoes.js?v=20261129-1e768cc4a03d"></script>
+<script src="data.js?v=20261129-d880e3969eff"></script>
+<script src="status.js?v=20261129-d880e3969eff"></script>
+<script src="devocoes.js?v=20261129-d880e3969eff"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -7013,7 +7013,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261129-1e768cc4a03d",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261129-d880e3969eff",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{
@@ -7522,6 +7522,15 @@ document.addEventListener("visibilitychange",async()=>{
       var v=saintVotive(sx,i); dated.push({v:v,line:v.line,key:v.key,date:v.date,md:v.md});
     });
     dated.sort(function(x,y){return x.md<y.md?-1:x.md>y.md?1:0;});
+    // Santa Maria no Sábado (memória facultativa dos sábados do Tempo Comum):
+    // o robô (devocoes.js) informa o próximo sábado em que pode ser celebrada.
+    var sat=(window.MISSAL_DEVOCOES||{}).saturday, base=VOTIVE.filter(function(x){return x.id==="gracas";})[0];
+    if(sat && base){
+      var v=JSON.parse(JSON.stringify(base));
+      v.t="Santa Maria no Sábado"; v.f="Memória facultativa · sábados do Tempo Comum"; v.d=""; v.gradeLabel="Memória facultativa";
+      v.tapes[1].title="Santa Maria no Sábado — Comum de Nossa Senhora — Tempo Comum";
+      free.unshift({v:v,line:devotionLine(null,sat),key:"sabado-maria",num:"•",date:sat.date});
+    }
     return {votive:votive,dated:dated,free:free};
   }
   function votiveCard(it){
@@ -7537,13 +7546,13 @@ document.addEventListener("visibilitychange",async()=>{
   function buildVotive(){
     var box=$("v3VotList"); if(!box) return;
     var L=votiveItems(), today=brasiliaTodayKey();
-    var todays=L.dated.filter(function(it){return it.date===today;});
+    var todays=L.dated.concat(L.free).filter(function(it){return it.date===today;});
     var hoje=todays.length?'<div class="v3-vhoje"><small>Hoje</small>'+todays.map(function(it){
       return '<button type="button" data-vot-go="vot-'+esc(it.key)+'"><span>'+esc(it.v.t)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';}).join("")+"</div>":"";
     box.innerHTML=hoje+
       '<div class="v3-vg">Missas votivas do Missal</div>'+L.votive.map(votiveCard).join("")+
       '<div class="v3-vg">Santos e devoções por data</div>'+L.dated.map(votiveCard).join("")+
-      '<div class="v3-vg">Devoções sem data fixa</div>'+L.free.map(votiveCard).join("");
+      '<div class="v3-vg">Sem data fixa</div>'+L.free.map(votiveCard).join("");
   }
   document.addEventListener("click",function(e){
     var b=e.target.closest && e.target.closest("[data-vot-go]"); if(!b) return;

@@ -12,6 +12,7 @@ As devoções que não estão no Missal vêm de votive_devotions.py.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -31,16 +32,25 @@ GRADE = {"S": "Solenidade", "F": "Festa", "M": "Memória", "O": "Memória facult
 STRONG = ("Advento", "Natal", "Quaresma", "Páscoa", "Tríduo Pascal")
 
 
-def _items():
-    """Todos os santos e celebrações do Próprio dos Santos, em ordem de data."""
+MOVABLE_SAINTS = (("mae-da-igreja", "segunda-feira depois de Pentecostes"),
+                  ("imaculado-coracao", "sábado depois do Sagrado Coração"))
+
+
+def _calendar():
+    """Todos os santos e celebrações do Próprio dos Santos (fonte: o mesmo
+    calendário que monta a tela inicial)."""
     for key in sorted(lc.SANCTORAL):
         if key in ("01-01", "12-25"):
             continue                     # tratados no Próprio do Tempo
         for item in lc.SANCTORAL[key]:
             yield key, dict(item, key=key)
-    for mkey, label in (("mae-da-igreja", "segunda-feira depois de Pentecostes"),
-                        ("imaculado-coracao", "sábado depois do Sagrado Coração")):
+    for mkey, label in MOVABLE_SAINTS:
         yield mkey, dict(lc.MOVABLE[mkey], rank="M", key=mkey, movable=label)
+
+
+def _items():
+    """Lista base da aba, em ordem de data."""
+    yield from _calendar()
 
 
 def _next_day(item, today: date) -> date:
@@ -95,30 +105,128 @@ def _markings(item, day, t):
 
 
 def compute_saints(today: date) -> list[dict]:
-    out = []
-    for key, item in _items():
-        day = _next_day(item, today)
-        t = lc.temporal(day)
+    out = [_saint_row(key, item, today) for key, item in _items()]
+    out.append(_mother_of_god(today))
+    out.extend(_auto_complete(today, out))
+    out.sort(key=lambda x: x["k"] if x["k"][:2].isdigit() else x["date"][5:])
+    return out
+
+
+def _saint_row(key: str, item: dict, today: date) -> dict:
+    """Uma linha da aba: próxima data, situação e marcações do Missal."""
+    day = _next_day(item, today)
+    t = lc.temporal(day)
+    li = lc.liturgical_day(day)
+    allowed, reason = _status(item, day, li, t)
+    info, pref, solemn, bless = _markings(item, day, t)
+    if allowed == "sim" and li.get("sanct") and li["sanct"].get("name") == item["name"]:
+        # Celebrado de fato: usa exatamente as marcações do próprio dia.
+        entry = lc.build_entry(day)
+        pref, bless = entry["tapes"][2], entry["tapes"][4]
+        solemn = entry["tapes"][3]["page"] == "545"
+    return _row(key, item, day, t, allowed, reason, info, pref, solemn, bless)
+
+
+def _calendar_item(name: str):
+    """Acha no calendário do Missal o santo que a tela inicial mostra (pelo
+    nome completo ou pelo nome curto)."""
+    for key, item in _calendar():
+        if name in (item["name"], lc.short_name(item["name"])):
+            return key, item
+    return None
+
+
+SKIP_NAMES = {"Oitava do Natal do Senhor", "Santa Maria no Sábado"}
+
+
+def shown_names(li: dict) -> list[str]:
+    """Santos/celebrações que a tela inicial mostra para um dia."""
+    names = [] if li.get("source") == "tempo" else [str(li.get("celebration", ""))]
+    names += [re.sub(r"\s+—.*$", "", n).strip() for n in str(li.get("saint", "")).split(";")]
+    return [n for n in names if n and n != "—" and n not in SKIP_NAMES]
+
+
+def _auto_complete(today: date, have: list[dict]) -> list[dict]:
+    """Robô corretor da aba: qualquer santo que a tela inicial vá mostrar no
+    próximo ano e que ainda não esteja na lista entra sozinho, com as
+    marcações daquele dia. Assim a aba nunca fica incompleta."""
+    known = {x["n"] for x in have} | {lc.short_name(x["n"]) for x in have}
+    extra, day = {}, today
+    # 1) Todo santo do calendário do Missal precisa estar na aba.
+    for key, item in _calendar():
+        if item["name"] not in known:
+            row = dict(_saint_row(key, item, today), auto=True)
+            extra[row["n"]] = row
+            known |= {row["n"], lc.short_name(row["n"])}
+            print(f"Aba Missas votivas: '{row['n']}' acrescentado automaticamente ({row['date']}).")
+    # 2) E tudo o que a tela inicial for mostrar no próximo ano também.
+    for _ in range(366):
         li = lc.liturgical_day(day)
-        allowed, reason = _status(item, day, li, t)
-        info, pref, solemn, bless = _markings(item, day, t)
-        if allowed == "sim" and li.get("sanct") and li["sanct"].get("name") == item["name"]:
-            # Celebrado de fato: usa exatamente as marcações do próprio dia.
+        for n in shown_names(li):
+            if n in known or lc.short_name(n) in known or n in extra:
+                continue
+            found = _calendar_item(n)
+            if found:
+                # Santo do calendário: mesmas regras e marcações dos outros
+                # (data certa, situação e sugestões do Missal).
+                row = dict(_saint_row(found[0], found[1], today), auto=True)
+                extra[n] = row
+                known |= {row["n"], lc.short_name(row["n"])}
+                print(f"Aba Missas votivas: '{row['n']}' acrescentado automaticamente ({row['date']}).")
+                continue
             entry = lc.build_entry(day)
-            pref, bless = entry["tapes"][2], entry["tapes"][4]
-            solemn = entry["tapes"][3]["page"] == "545"
-        out.append({
+            t = lc.temporal(day)
+            extra[n] = {"k": day.strftime("%m-%d"), "n": n, "g": str(li.get("grade", "Memória")),
+                        "dm": day.strftime("%d/%m"), "date": day.isoformat(),
+                        "weekday": vd.WEEKDAYS[day.weekday()], "season": t["season"],
+                        "allowed": "sim", "reason": "", "c": entry["color"],
+                        "p": entry["tapes"][1]["page"], "pf": entry["tapes"][2],
+                        "oe": entry["tapes"][3]["page"] == "545", "b": entry["tapes"][4], "auto": True}
+            print(f"Aba Missas votivas: '{n}' acrescentado automaticamente ({day:%d/%m/%Y}).")
+        day += timedelta(days=1)
+    return list(extra.values())
+
+
+def _mother_of_god(today: date) -> dict:
+    """1º de janeiro, Santa Maria, Mãe de Deus: está no Próprio do Tempo
+    (Oitava do Natal), mas é solenidade de Nossa Senhora e entra na aba."""
+    day = date(today.year + (0 if (today.month, today.day) == (1, 1) else 1), 1, 1)
+    entry = lc.build_entry(day)
+    t = lc.temporal(day)
+    return {"k": "01-01", "n": "Santa Maria, Mãe de Deus", "g": "Solenidade", "dm": "01/01",
+            "date": day.isoformat(), "weekday": vd.WEEKDAYS[day.weekday()], "season": t["season"],
+            "allowed": "sim", "reason": "celebra-se neste dia (solenidade)",
+            "c": entry["color"], "p": entry["tapes"][1]["page"], "pf": entry["tapes"][2],
+            "oe": entry["tapes"][3]["page"] == "545", "b": entry["tapes"][4]}
+
+
+def _row(key, item, day, t, allowed, reason, info, pref, solemn, bless) -> dict:
+    return {
             "k": key, "n": item["name"], "g": GRADE[item["rank"]],
             "dm": item.get("movable") or f"{key[3:]}/{key[:2]}",
             "date": day.isoformat(), "weekday": vd.WEEKDAYS[day.weekday()],
             "season": t["season"], "allowed": allowed, "reason": reason,
             "c": info["color"], "p": info["page"], "pf": pref, "oe": solemn, "b": bless,
-        })
-    return out
+    }
+
+
+def compute_saturday(today: date) -> dict:
+    """Santa Maria no Sábado: memória facultativa nos sábados do Tempo Comum
+    sem outra memória obrigatória (mesma regra da tela inicial). O robô acha
+    o próximo sábado em que ela pode ser celebrada."""
+    day = today
+    for _ in range(400):
+        if day.weekday() == 5 and "Santa Maria no Sábado" in str(lc.liturgical_day(day).get("saint", "")):
+            t = lc.temporal(day)
+            return {"date": day.isoformat(), "weekday": vd.WEEKDAYS[day.weekday()],
+                    "season": t["season"], "allowed": "sim", "reason": ""}
+        day += timedelta(days=1)
+    raise RuntimeError("Santa Maria no Sábado: nenhum sábado encontrado em 400 dias")
 
 
 def build(today: date) -> dict:
-    return {"generated": today.isoformat(), "devotions": vd.compute(today), "saints": compute_saints(today)}
+    return {"generated": today.isoformat(), "devotions": vd.compute(today),
+            "saints": compute_saints(today), "saturday": compute_saturday(today)}
 
 
 def main() -> int:

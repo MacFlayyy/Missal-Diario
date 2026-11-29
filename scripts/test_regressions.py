@@ -1105,6 +1105,32 @@ def check_leaflet_pages_accepted_by_publisher():
     assert any("revisor" in m for m in probs.get("2099-01-01", [])), probs
     print("PASSOU folheto: toda página de Oração Eucarística lida é aceita na publicação")
 
+def check_votive_tab_autocomplete():
+    """Aba Missas votivas: se um santo que a tela inicial vai mostrar faltar
+    na lista, o robô acrescenta sozinho (corrige e publica, não trava)."""
+    sys.path.insert(0, str(ROOT/"scripts"))
+    from datetime import date
+    import build_devotions as bd
+    orig = bd._items
+    today = date(2026, 11, 1)
+    full = {x["n"]: x for x in bd.compute_saints(today)}
+    fields = ("k", "dm", "date", "season", "g", "c", "p", "pf", "oe", "b", "allowed", "reason")
+    # Tira um santo por vez (inclusive os de data móvel) e confere se o robô
+    # repõe com a mesma data, página, situação e sugestões do Missal.
+    for key in ("11-30", "03-04", "09-12", "mae-da-igreja", "imaculado-coracao"):
+        try:
+            bd._items = lambda: ((k, i) for k, i in orig() if k != key)
+            rows = {x["n"]: x for x in bd.compute_saints(today)}
+        finally:
+            bd._items = orig
+        for name, row in full.items():
+            if row["k"] == key:
+                again = rows.get(name)
+                assert again and again.get("auto"), name
+                diff = [f for f in fields if again[f] != row[f]]
+                assert not diff, (name, diff)
+    print("PASSOU aba Missas votivas: santo que faltar volta sozinho, com data e sugestões do Missal certas")
+
 def main():
     verify_html(INDEX)
     verify_html(STANDALONE,standalone=True)
@@ -1131,6 +1157,7 @@ def main():
     check_diverse_circumstances_leaflet()
     check_auto_fix()
     check_leaflet_pages_accepted_by_publisher()
+    check_votive_tab_autocomplete()
     print("TODOS OS TESTES PASSARAM")
 
 if __name__=="__main__":
