@@ -6093,7 +6093,11 @@ window.MISSAL_DATA = {
       }
     ],
     "quick": "430 → 99 → 451 → 536 → 578",
-    "cycle": "—"
+    "cycle": "—",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2026-12-03": {
     "label": "Quinta-feira • 03/12/2026",
@@ -9687,5 +9691,94 @@ window.MISSAL_DATA = {
     ],
     "generated": "calendario-perpetuo",
     "quick": "430 → 156 → 458 → 536 → 579"
+  },
+  "2027-01-10": {
+    "label": "Domingo • 10/01/2027",
+    "celebration": "Batismo do Senhor",
+    "subtitle": "Ano B • Natal",
+    "saint": "—",
+    "grade": "Festa",
+    "season": "Natal",
+    "color": "Branca",
+    "colorHex": "#f7f1df",
+    "note": "Batismo do Senhor.",
+    "liturgicalNote": "Batismo do Senhor.",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano B",
+    "tapes": [
+      {
+        "n": 1,
+        "page": "430",
+        "title": "Ritos Iniciais",
+        "details": [
+          [
+            "Saudação A • sugestão",
+            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+          ],
+          [
+            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 2,
+        "page": "158",
+        "title": "Batismo do Senhor",
+        "details": [
+          [
+            "Formulário",
+            "Missa do dia"
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "page": "159",
+        "title": "Prefácio próprio — O Batismo do Senhor",
+        "details": [
+          [
+            "Uso",
+            "No próprio formulário da celebração"
+          ]
+        ],
+        "fromMissal": true
+      },
+      {
+        "n": 4,
+        "page": "545",
+        "title": "Oração Eucarística III",
+        "suggestion": true,
+        "details": [
+          [
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+          ],
+          [
+            "Uso",
+            "Sugestão enquanto não houver indicação do folheto"
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "page": "579",
+        "title": "Bênção Solene — Natal",
+        "details": [
+          [
+            "Uso",
+            "Sugestão adequada ao tempo ou à celebração"
+          ]
+        ],
+        "suggestion": true
+      }
+    ],
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 158 → 159 → 545 → 579"
   }
 };
