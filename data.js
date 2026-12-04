@@ -6381,7 +6381,11 @@ window.MISSAL_DATA = {
       }
     ],
     "quick": "430 → 102 → 451 → 536 → 578",
-    "cycle": "—"
+    "cycle": "—",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2026-12-06": {
     "label": "Domingo • 06/12/2026",
