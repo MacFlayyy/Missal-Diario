@@ -9,11 +9,11 @@ window.MISSAL_STATUS = {
     "unverifiedMissalPages": []
   },
   "sundayPreview": "2026-12-06",
-  "calendarDataThrough": "2027-01-12",
+  "calendarDataThrough": "2027-01-13",
   "sundayLeafletDate": "2026-12-06",
   "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/11/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Prova-Final.pdf",
   "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Versao-celular.pdf",
   "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Versao-celular.pdf",
-  "contentVersion": "7ab32d3377111a1da4ed",
-  "lastSuccessfulUpdateAt": "2026-12-04T00:00:08.402208-03:00"
+  "contentVersion": "35ba48cb9a7b1c617869",
+  "lastSuccessfulUpdateAt": "2026-12-04T00:19:08.671286-03:00"
 };
