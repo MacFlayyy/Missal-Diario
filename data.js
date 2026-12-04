@@ -6481,7 +6481,8 @@ window.MISSAL_DATA = {
     ],
     "officialLeafletApplied": true,
     "ritesPendingOfficial": false,
-    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/11/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Prova-Final.pdf"
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/11/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Prova-Final.pdf",
+    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Versao-celular.pdf"
   },
   "2026-12-07": {
     "label": "Segunda-feira • 07/12/2026",
@@ -7050,9 +7051,9 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa (ou rósea)",
     "colorHex": "#7a5b85",
-    "note": "Santa Luzia — memória omitida por coincidir com domingo",
+    "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
     "liturgicalNote": "Santa Luzia — memória omitida por coincidir com domingo",
-    "source": "Pré-separação pelo Missal • revisar com o folheto O Povo de Deus quando publicado",
+    "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "tapes": [
       {
         "n": 1,
@@ -7060,15 +7061,15 @@ window.MISSAL_DATA = {
         "title": "Ritos Iniciais",
         "details": [
           [
-            "Saudação A • sugestão",
-            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+            "Saudação G",
+            "A graça e a paz daquele que é, que era e que vem, estejam convosco."
           ],
           [
-            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
-            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+            "Ato Penitencial — Terceira fórmula, 2ª opção",
+            "Em Jesus Cristo, o justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento, para sermos menos indignos de nos aproximar da mesa do Senhor."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 2,
@@ -7077,9 +7078,10 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Missa do dia"
+            "Página da Missa indicada e conferida no folheto oficial."
           ]
-        ]
+        ],
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
@@ -7087,35 +7089,31 @@ window.MISSAL_DATA = {
         "title": "Prefácio do Advento I",
         "details": [
           [
-            "Título",
-            "As duas vindas de Cristo"
+            "Indicação",
+            "Prefácio indicado no folheto oficial"
           ],
           [
-            "Uso",
-            "Sugestão"
+            "Atenção",
+            "O folheto indica p. 453; no Missal Romano 2023 este prefácio está na p. 451."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 4,
-        "page": "545",
-        "title": "Oração Eucarística III",
+        "page": "536",
+        "title": "Oração Eucarística II",
         "details": [
           [
             "Aclamação",
-            "Mistério da fé! • sugestão"
+            "Mistério da fé!"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
-          ],
-          [
-            "Uso",
-            "Sugestão enquanto não houver indicação do folheto"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 5,
@@ -7123,15 +7121,26 @@ window.MISSAL_DATA = {
         "title": "Bênção Solene — Advento",
         "details": [
           [
-            "Uso",
-            "Sugestão adequada ao tempo ou à celebração"
+            "Indicação",
+            "Bênção Solene indicada no folheto oficial."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 110 → 451 → 545 → 578",
-    "cycle": "Ano B"
+    "quick": "430 → 110 → 451 → 536 → 578",
+    "cycle": "Ano B",
+    "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf",
+    "officialVerifiedParts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "officialLeafletApplied": true,
+    "ritesPendingOfficial": false,
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf"
   },
   "2026-12-14": {
     "label": "Segunda-feira • 14/12/2026",
