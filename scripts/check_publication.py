@@ -65,7 +65,11 @@ def main():
     if f'"{expected_date}"' not in expected_data:
         raise SystemExit(f"data.js local não contém a data de publicação {expected_date}")
 
-    for attempt in range(1, 7):
+    # O GitHub Pages às vezes leva alguns minutos para trocar a versão no ar
+    # (falhas de 06/12/2026: o deploy deu certo, mas a conferência só esperou
+    # 1 minuto). Agora espera até ~6 minutos antes de acusar erro.
+    ATTEMPTS = 18
+    for attempt in range(1, ATTEMPTS + 1):
         try:
             remote_status = status_obj(fetch("status.js", attempt))
             remote_date = remote_status.get("availableThrough")
@@ -115,8 +119,8 @@ def main():
         except Exception as exc:
             print(f"Tentativa {attempt}: {exc}")
 
-        if attempt < 6:
-            time.sleep(10)
+        if attempt < ATTEMPTS:
+            time.sleep(20)
 
     raise SystemExit(
         f"GitHub Pages não confirmou a data {expected_date} "
