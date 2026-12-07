@@ -1158,7 +1158,27 @@ def check_leaflet_preface_names():
     for text, page in leaflets.items():
         pref, _ = U.leaflet_oe_prefacio(text)
         assert pref and pref[1] == page, (text, pref)
-    print("PASSOU folheto: prefácios com nomes parecidos (Advento I/IA/II) lidos certo")
+    # Todos os prefácios conferidos no Missal, em vários jeitos de escrever
+    # (com e sem subtítulo, "Prefácio:", erros de OCR nos números romanos e
+    # página errada no folheto quando o subtítulo confirma o nome).
+    import re as _re
+    def ocr(t):
+        return _re.sub(r"\bIII\b", "Ill", _re.sub(r"\bII\b", "Il", _re.sub(r"\bIV\b", "lV", t)))
+    verified = U._verified_prefaces()
+    assert len(verified) >= 70, len(verified)
+    for title, info in verified.items():
+        page, sub = str(info["page"]), info.get("subtitle", "")
+        name = title.replace("Prefácio ", "", 1)
+        forms = [f"Prefácio {name} - MR., p.{page}", f"Prefácio: {name} - M.R., p.{page}",
+                 ocr(f"Prefácio {name} - MR., p.{page}")]
+        if sub:
+            forms += [f"Prefácio {name} — {sub} - MR., p.{page}",
+                      ocr(f"Prefácio {name} — {sub} - MR., p.{page}"),
+                      f"Prefácio {name} — {sub} - MR., p.{int(page) + 1}"]
+        for text in forms:
+            pref, _ = U.leaflet_oe_prefacio(text + " Oração Eucarística II - MR., p.536")
+            assert pref and str(pref[1]) == page, (text, pref)
+    print(f"PASSOU folheto: os {len(verified)} prefácios do Missal lidos certo em todos os formatos")
 
 def main():
     verify_html(INDEX)

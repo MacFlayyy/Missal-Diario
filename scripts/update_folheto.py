@@ -896,6 +896,9 @@ def _match_preface(folheto_title):
     vindas" não vira "Advento IA", nem "Defuntos I" vira "Defuntos IV"), e o
     subtítulo escrito no folheto vale mais que o nome."""
     name, _, rest = folheto_title.partition(" — ")
+    # Algarismos romanos lidos errado pelo OCR: "Il"/"ll" = II, "Ill" = III, "lV" = IV
+    name = re.sub(r"\b[Il1]{1,3}[Vv]?\b", lambda m: m.group(0).replace("l", "I").replace("1", "I").replace("v", "V")
+                  if re.fullmatch(r"[Il1]{1,3}[Vv]?", m.group(0)) and m.group(0) not in ("l",) else m.group(0), name)
     # "Advento I A" / "Advento I-A" = "Advento IA" (só dentro do nome)
     name = re.sub(r"\b([IVX]+)[\s-]+A\b", r"\1A", name)
     want_words = _words(name.replace("Fiéis", "").replace("fiéis", ""))
