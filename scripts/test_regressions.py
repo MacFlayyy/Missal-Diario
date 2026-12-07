@@ -1131,6 +1131,35 @@ def check_votive_tab_autocomplete():
                 assert not diff, (name, diff)
     print("PASSOU aba Missas votivas: santo que faltar volta sozinho, com data e sugestões do Missal certas")
 
+def check_leaflet_preface_names():
+    """Folheto: nomes de prefácio parecidos não podem ser trocados (falha real
+    de 06/12/2026: "Advento IA", p. 452, saiu como "Advento I", p. 451; e em
+    13/12 "Advento II", p. 453, também saiu como "Advento I")."""
+    sys.path.insert(0, str(ROOT/"scripts"))
+    import update_folheto as U
+    cases = {
+        "Prefácio do Advento I — As duas vindas de Cristo": "451",
+        "Prefácio do Advento IA — Cristo, Senhor e Juiz da História": "452",
+        "Prefácio do Advento I A — Cristo, Senhor e Juiz da história": "452",
+        "Prefácio do Advento II — A dupla espera de Cristo": "453",
+        "Prefácio do Advento IIA — Maria, a nova Eva": "454",
+        "Prefácio dos Fiéis Defuntos I": "518",
+        "Prefácio dos Fiéis Defuntos IV": "521",
+    }
+    for title, page in cases.items():
+        got = U._match_preface(title)
+        assert got and got[1] == page, (title, got)
+    leaflets = {
+        "Prefácio do Advento IA — Cristo, Se-\nnhor e Juiz da História - MR., p.452 Oração Eucarística III - MR, p.545": "452",
+        "Oração Eucarística II - MR., p.536 — Prefácio do Advento Il - A\ndupla espera de Cristo - MR., p.453": "453",
+        "Prefácio dos Fiéis De-\nfuntos IV - Da vida terrena à glória\ndo céu - MR,., p.518": "521",
+        "Prefácio do Advento I - M.R., p.452": "452",
+    }
+    for text, page in leaflets.items():
+        pref, _ = U.leaflet_oe_prefacio(text)
+        assert pref and pref[1] == page, (text, pref)
+    print("PASSOU folheto: prefácios com nomes parecidos (Advento I/IA/II) lidos certo")
+
 def main():
     verify_html(INDEX)
     verify_html(STANDALONE,standalone=True)
@@ -1158,6 +1187,7 @@ def main():
     check_auto_fix()
     check_leaflet_pages_accepted_by_publisher()
     check_votive_tab_autocomplete()
+    check_leaflet_preface_names()
     print("TODOS OS TESTES PASSARAM")
 
 if __name__=="__main__":

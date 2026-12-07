@@ -6430,16 +6430,12 @@ window.MISSAL_DATA = {
       },
       {
         "n": 3,
-        "page": "451",
-        "title": "Prefácio do Advento I",
+        "page": "452",
+        "title": "Prefácio do Advento IA — Cristo, Senhor e Juiz da história",
         "details": [
           [
             "Indicação",
             "Prefácio indicado no folheto oficial"
-          ],
-          [
-            "Atenção",
-            "O folheto indica p. 452; no Missal Romano 2023 este prefácio está na p. 451."
           ]
         ],
         "verifiedByFolheto": true
@@ -6473,7 +6469,7 @@ window.MISSAL_DATA = {
         "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 103 → 451 → 545 → 578",
+    "quick": "430 → 103 → 452 → 545 → 578",
     "cycle": "Ano B",
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/11/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Prova-Final.pdf",
     "officialVerifiedParts": [
@@ -7101,16 +7097,12 @@ window.MISSAL_DATA = {
       },
       {
         "n": 3,
-        "page": "451",
-        "title": "Prefácio do Advento I",
+        "page": "453",
+        "title": "Prefácio do Advento II — A dupla espera de Cristo",
         "details": [
           [
             "Indicação",
             "Prefácio indicado no folheto oficial"
-          ],
-          [
-            "Atenção",
-            "O folheto indica p. 453; no Missal Romano 2023 este prefácio está na p. 451."
           ]
         ],
         "verifiedByFolheto": true
@@ -7144,7 +7136,7 @@ window.MISSAL_DATA = {
         "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 110 → 451 → 536 → 578",
+    "quick": "430 → 110 → 453 → 536 → 578",
     "cycle": "Ano B",
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf",
     "officialVerifiedParts": [

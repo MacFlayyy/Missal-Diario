@@ -884,22 +884,35 @@ def _verified_prefaces():
         return {}
 
 
+def _words(value):
+    return [w for w in re.split(r"[^a-z0-9]+", norm(value)) if w and w != "prefacio"]
+
+
 def _match_preface(folheto_title):
     """Encontra o prefácio do Missal pelo nome/subtítulo escrito no folheto.
-    Retorna (título, página, subtítulo) do Missal ou None."""
-    want = leaflet_compact(folheto_title).replace("fieis", "").replace("prefacio", "")
-    if not want:
+    Retorna (título, página, subtítulo) do Missal ou None.
+
+    O nome é comparado palavra por palavra (assim "Advento I — As duas
+    vindas" não vira "Advento IA", nem "Defuntos I" vira "Defuntos IV"), e o
+    subtítulo escrito no folheto vale mais que o nome."""
+    name, _, rest = folheto_title.partition(" — ")
+    # "Advento I A" / "Advento I-A" = "Advento IA" (só dentro do nome)
+    name = re.sub(r"\b([IVX]+)[\s-]+A\b", r"\1A", name)
+    want_words = _words(name.replace("Fiéis", "").replace("fiéis", ""))
+    want_all = leaflet_compact(folheto_title)
+    if not want_words:
         return None
-    best = None
+    best, best_score = None, None
     for title, info in _verified_prefaces().items():
-        key = leaflet_compact(title).replace("prefacio", "")
+        key_words = _words(title)
         sub = leaflet_compact(info.get("subtitle", ""))
-        exact_name = key and want.startswith(key) and (
-            len(want) == len(key) or want[len(key)] not in "ivx")
-        if (sub and len(sub) >= 12 and sub in want) or exact_name:
-            # Prefere o nome mais longo (evita "Defuntos I" casar com "Defuntos IV").
-            if best is None or len(key) > len(leaflet_compact(best[0])):
-                best = (title, info.get("page"), info.get("subtitle", ""))
+        name_ok = key_words and want_words[:len(key_words)] == key_words
+        sub_ok = bool(sub) and len(sub) >= 12 and sub in want_all
+        if not (name_ok or sub_ok):
+            continue
+        score = (2 if sub_ok else 0) + (1 if name_ok else 0), len(key_words)
+        if best_score is None or score > best_score:
+            best, best_score = (title, info.get("page"), info.get("subtitle", "")), score
     return best
 
 
@@ -931,6 +944,16 @@ def leaflet_oe_prefacio(text):
         folheto_title = re.sub(r"\s*[-–—]+\s*", " — ", flat[pm.start(1):pm.end(1)]).strip(" .,-—")
         folheto_page = pm.group(2)
         matched = _match_preface("Prefácio " + folheto_title) or _preface_by_page(folheto_page)
+        by_page = _preface_by_page(folheto_page)
+        sub_confirmed = bool(matched and matched[2]) and \
+            leaflet_compact(matched[2]) in leaflet_compact(folheto_title)
+        if matched and by_page and matched[1] != folheto_page and not sub_confirmed \
+                and _words(matched[0])[:-1] == _words(by_page[0])[:-1]:
+            # Mesmo grupo de prefácios (ex.: Advento I x Advento IA) e o folheto
+            # não traz o subtítulo: a página escrita no folheto decide qual é.
+            # (Se o subtítulo confirma o nome, vale o nome: ex. 02/11, folheto
+            # com "Defuntos IV — Da vida terrena…" e página errada.)
+            matched = by_page
         if matched:
             title, page, subtitle = matched
             pref = (title + (" — " + subtitle if subtitle else ""), page)
@@ -1098,7 +1121,23 @@ def update_entry_verified(entry, text, url):
                 url, "anteriores=", sorted(previously_verified),
                 "reconhecidas=", sorted(candidate_verified)
             )
-            return fill_folheto_gaps(entry)
+            # Mas o que foi lido com segurança nesta leitura corrige o que estava
+            # salvo (ex.: prefácio lido errado antes por falha no leitor).
+            t3 = tapes_by_n.get(3)
+            fixed = False
+            if candidate_pref and t3 and str(t3.get("page")) != str(candidate_pref[1]):
+                fixed = True
+                print("[folheto] Prefácio corrigido:", t3.get("title"), t3.get("page"), "->",
+                      candidate_pref[0], candidate_pref[1])
+                t3["title"], t3["page"] = candidate_pref[0], candidate_pref[1]
+                t3["details"] = [["Indicação", "Prefácio indicado no folheto oficial"]]
+                if len(candidate_pref) > 2 and candidate_pref[2]:
+                    t3["details"].append(["Atenção", candidate_pref[2]])
+                t3["verifiedByFolheto"] = True
+                t3.pop("notIndicated", None)
+                t3.pop("suggestion", None)
+                entry["quick"] = quick_from_tapes(entry["tapes"])
+            return fill_folheto_gaps(entry) or fixed
 
     saud, ato = leaflet_initial_choices(text)
     pref, oe = leaflet_oe_prefacio(text)
