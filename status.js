@@ -1,5 +1,5 @@
 window.MISSAL_STATUS = {
-  "availableThrough": "2026-12-07",
+  "availableThrough": "2026-12-08",
   "timezone": "America/Sao_Paulo",
   "validation": "technical-checks-passed",
   "validationDetails": {
@@ -8,11 +8,12 @@ window.MISSAL_STATUS = {
     "dailyOfficialLeafletApplied": false,
     "unverifiedMissalPages": []
   },
-  "calendarDataThrough": "2027-01-15",
-  "sundayLeafletDate": "2026-12-06",
-  "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/11/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Prova-Final.pdf",
-  "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Versao-celular.pdf",
-  "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/02-Povo-Deus-62-06_12_2o-Domingo-ADVENTO-Versao-celular.pdf",
-  "contentVersion": "9cafbfb4c4f7a10e60a5",
-  "lastSuccessfulUpdateAt": "2026-12-06T05:41:39.411084-03:00"
+  "sundayPreview": "2026-12-13",
+  "calendarDataThrough": "2027-01-16",
+  "sundayLeafletDate": "2026-12-13",
+  "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf",
+  "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf",
+  "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf",
+  "contentVersion": "c3e1ba28c8e8c003e73b",
+  "lastSuccessfulUpdateAt": "2026-12-07T01:02:04.067547-03:00"
 };
