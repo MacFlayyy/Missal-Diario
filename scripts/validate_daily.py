@@ -440,10 +440,19 @@ def main():
         fill_folheto_gaps(data[key])
         # Linha abaixo do título: sempre o mesmo padrão do calendário perpétuo
         # (domingo: Ano A/B/C; semana do Tempo Comum: Ano I/II; demais: só o tempo).
-        padrao = build_entry(datetime.fromisoformat(key).date())["subtitle"]
+        motor = build_entry(datetime.fromisoformat(key).date())
+        padrao = motor["subtitle"]
         if data[key].get("subtitle") != padrao:
             all_fixes.append(f"{key}: linha do título passa a ser '{padrao}'.")
             data[key]["subtitle"] = padrao
+        # Prefácio sugerido pelo site (não pelo folheto): mantém as mesmas
+        # informações do calendário (ex.: "Outra opção" Advento IA / IIA).
+        t3 = next((t for t in data[key].get("tapes", []) if t.get("n") == 3), None)
+        m3 = next((t for t in motor["tapes"] if t.get("n") == 3), None)
+        if t3 and m3 and not t3.get("verifiedByFolheto") and not data[key].get("officialLeafletApplied") \
+                and str(t3.get("page")) == str(m3.get("page")) and t3.get("details") != m3.get("details"):
+            t3["details"] = [list(r) for r in m3["details"]]
+            all_fixes.append(f"{key}: informações do prefácio atualizadas.")
         all_fixes += [f"{key}: {item}" for item in repair_entry(data[key])]
 
     save_data(data)

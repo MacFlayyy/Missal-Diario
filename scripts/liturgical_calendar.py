@@ -667,6 +667,11 @@ def _tape_preface(pref):
            else "Indicado pelo Missal para este ano litúrgico" if pref.get("by_year")
            else "Indicado pela rubrica do Missal para estes dias" if pref.get("by_rubric") else "Sugestão")
     details = ([["Título", pref["subtitle"]]] if pref.get("subtitle") else []) + [["Uso", use]] + extra
+    # Advento: o Missal permite o I ou o IA (até 16/12) e o II ou o IIA (17 a 24/12).
+    advent_alt = {"451": "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452",
+                  "453": "Prefácio do Advento IIA — Maria, a nova Eva — pág. 454"}
+    if str(pref["page"]) in advent_alt and not pref.get("prescribed"):
+        details.append(["Outra opção", advent_alt[str(pref["page"])]])
     tape = {"n": 3, "page": pref["page"], "title": pref["title"], "details": details}
     # Só é "indicado" quando o formulário manda um prefácio sem alternativa;
     # rubricas com "ou" continuam sendo escolha (sugestão).

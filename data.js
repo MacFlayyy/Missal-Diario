@@ -6733,6 +6733,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true
@@ -6829,6 +6833,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true

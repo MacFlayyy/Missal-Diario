@@ -1180,6 +1180,19 @@ def check_leaflet_preface_names():
             assert pref and str(pref[1]) == page, (text, pref)
     print(f"PASSOU folheto: os {len(verified)} prefácios do Missal lidos certo em todos os formatos")
 
+def check_advent_preface_option():
+    """Advento: a sugestão de prefácio mostra também a outra opção do Missal
+    (I ou IA até 16/12; II ou IIA de 17 a 24/12)."""
+    sys.path.insert(0, str(ROOT/"scripts"))
+    from datetime import date
+    import liturgical_calendar as lc
+    for d, alt in ((date(2026, 12, 9), "pág. 452"), (date(2026, 12, 18), "pág. 454"), (date(2031, 12, 3), "pág. 452")):
+        t3 = next(t for t in lc.build_entry(d)["tapes"] if t["n"] == 3)
+        assert any(r[0] == "Outra opção" and alt in r[1] for r in t3["details"]), (d, t3)
+    t3 = next(t for t in lc.build_entry(date(2026, 11, 25))["tapes"] if t["n"] == 3)
+    assert not any(r[0] == "Outra opção" for r in t3["details"]), t3
+    print("PASSOU Advento: prefácio sugerido mostra a outra opção (IA / IIA)")
+
 def main():
     verify_html(INDEX)
     verify_html(STANDALONE,standalone=True)
@@ -1208,6 +1221,7 @@ def main():
     check_leaflet_pages_accepted_by_publisher()
     check_votive_tab_autocomplete()
     check_leaflet_preface_names()
+    check_advent_preface_option()
     print("TODOS OS TESTES PASSARAM")
 
 if __name__=="__main__":
