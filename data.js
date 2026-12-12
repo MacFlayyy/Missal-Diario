@@ -7176,7 +7176,11 @@ window.MISSAL_DATA = {
     ],
     "officialLeafletApplied": true,
     "ritesPendingOfficial": false,
-    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf"
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2026-12-14": {
     "label": "Segunda-feira • 14/12/2026",
@@ -10763,5 +10767,98 @@ window.MISSAL_DATA = {
     ],
     "generated": "calendario-perpetuo",
     "quick": "430 → 384 → 509 → 536 → 585"
+  },
+  "2027-01-21": {
+    "label": "Quinta-feira • 21/01/2027",
+    "celebration": "Santa Inês, virgem e mártir",
+    "subtitle": "Ano I • Tempo Comum",
+    "saint": "Santa Inês",
+    "grade": "Memória",
+    "season": "Tempo Comum",
+    "color": "Vermelha",
+    "colorHex": "#9f2d2d",
+    "note": "Memória celebrada neste dia.",
+    "liturgicalNote": "Memória celebrada neste dia.",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano I",
+    "tapes": [
+      {
+        "n": 1,
+        "page": "430",
+        "title": "Ritos Iniciais",
+        "details": [
+          [
+            "Saudação A • sugestão",
+            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+          ],
+          [
+            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 2,
+        "page": "664",
+        "title": "Santa Inês, virgem e mártir",
+        "details": [
+          [
+            "Formulário",
+            "Missa do dia"
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "page": "502",
+        "title": "Prefácio dos Santos Mártires I",
+        "details": [
+          [
+            "Título",
+            "O testemunho do martírio"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 4,
+        "page": "536",
+        "title": "Oração Eucarística II",
+        "suggestion": true,
+        "details": [
+          [
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "page": "587",
+        "title": "Bênção Solene — Na festa de um Santo",
+        "details": [
+          [
+            "Uso",
+            "Sugestão adequada ao tempo ou à celebração"
+          ]
+        ],
+        "suggestion": true
+      }
+    ],
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 664 → 502 → 536 → 587"
   }
 };
