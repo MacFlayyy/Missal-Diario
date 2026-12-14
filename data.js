@@ -7334,6 +7334,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true
@@ -7372,7 +7376,11 @@ window.MISSAL_DATA = {
       }
     ],
     "quick": "430 → 112 → 451 → 536 → 578",
-    "cycle": "—"
+    "cycle": "—",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2026-12-16": {
     "label": "Quarta-feira • 16/12/2026",
@@ -10880,6 +10888,99 @@ window.MISSAL_DATA = {
     "colorHex": "#3b6f50",
     "note": "São Vicente — memória facultativa",
     "liturgicalNote": "São Vicente — memória facultativa",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano I",
+    "tapes": [
+      {
+        "n": 1,
+        "page": "430",
+        "title": "Ritos Iniciais",
+        "details": [
+          [
+            "Saudação A • sugestão",
+            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+          ],
+          [
+            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 2,
+        "page": "384",
+        "title": "2ª Semana do Tempo Comum",
+        "details": [
+          [
+            "Formulário",
+            "Missa do dia"
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "page": "509",
+        "title": "Prefácio Comum I",
+        "details": [
+          [
+            "Título",
+            "A restauração universal em Cristo"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 4,
+        "page": "536",
+        "title": "Oração Eucarística II",
+        "suggestion": true,
+        "details": [
+          [
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "page": "585",
+        "title": "Bênção Solene — Tempo Comum VI",
+        "details": [
+          [
+            "Uso",
+            "Sugestão adequada ao tempo ou à celebração"
+          ]
+        ],
+        "suggestion": true
+      }
+    ],
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 384 → 509 → 536 → 585"
+  },
+  "2027-01-23": {
+    "label": "Sábado • 23/01/2027",
+    "celebration": "2ª Semana do Tempo Comum",
+    "subtitle": "Ano I • Tempo Comum",
+    "saint": "Santa Maria no Sábado",
+    "grade": "Memória facultativa",
+    "season": "Tempo Comum",
+    "color": "Verde",
+    "colorHex": "#3b6f50",
+    "note": "Santa Maria no Sábado — memória facultativa",
+    "liturgicalNote": "Santa Maria no Sábado — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
     "cycle": "Ano I",
     "tapes": [
