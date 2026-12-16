@@ -7534,6 +7534,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IIA — Maria, a nova Eva — pág. 454"
           ]
         ],
         "suggestion": true
@@ -7572,7 +7576,11 @@ window.MISSAL_DATA = {
       }
     ],
     "quick": "430 → 117 → 453 → 536 → 578",
-    "cycle": "—"
+    "cycle": "—",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2026-12-18": {
     "label": "Sexta-feira • 18/12/2026",
@@ -11163,5 +11171,99 @@ window.MISSAL_DATA = {
     ],
     "generated": "calendario-perpetuo",
     "quick": "430 → 385 → 477 → 545 → 585"
+  },
+  "2027-01-25": {
+    "label": "Segunda-feira • 25/01/2027",
+    "celebration": "Conversão de São Paulo, Apóstolo",
+    "subtitle": "Tempo Comum",
+    "saint": "Conversão de São Paulo, Apóstolo",
+    "grade": "Festa",
+    "season": "Tempo Comum",
+    "color": "Branca",
+    "colorHex": "#f7f1df",
+    "note": "Festa celebrada neste dia.",
+    "liturgicalNote": "Festa celebrada neste dia.",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
+    "tapes": [
+      {
+        "n": 1,
+        "page": "430",
+        "title": "Ritos Iniciais",
+        "details": [
+          [
+            "Saudação A • sugestão",
+            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+          ],
+          [
+            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 2,
+        "page": "666",
+        "title": "Conversão de São Paulo, Apóstolo",
+        "details": [
+          [
+            "Formulário",
+            "Missa do dia"
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "page": "498",
+        "title": "Prefácio dos Apóstolos I",
+        "details": [
+          [
+            "Título",
+            "Os Apóstolos, pastores do povo de Deus"
+          ],
+          [
+            "Uso",
+            "Indicado no próprio formulário da Missa"
+          ]
+        ],
+        "fromMissal": true
+      },
+      {
+        "n": 4,
+        "page": "545",
+        "title": "Oração Eucarística III",
+        "suggestion": true,
+        "details": [
+          [
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "page": "586",
+        "title": "Bênção Solene — Santos Apóstolos",
+        "details": [
+          [
+            "Uso",
+            "Indicada no próprio formulário do Missal (facultativa)"
+          ]
+        ],
+        "suggestion": true,
+        "fromMissal": true
+      }
+    ],
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 666 → 498 → 545 → 586"
   }
 };
