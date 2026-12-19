@@ -7834,6 +7834,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IIA — Maria, a nova Eva — pág. 454"
           ]
         ],
         "suggestion": true
@@ -7872,7 +7876,11 @@ window.MISSAL_DATA = {
       }
     ],
     "quick": "430 → 116 → 453 → 545 → 578",
-    "cycle": "Ano B"
+    "cycle": "Ano B",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2026-12-21": {
     "label": "Segunda-feira • 21/12/2026",
@@ -11467,5 +11475,98 @@ window.MISSAL_DATA = {
     ],
     "generated": "calendario-perpetuo",
     "quick": "430 → 385 → 509 → 536 → 585"
+  },
+  "2027-01-28": {
+    "label": "Quinta-feira • 28/01/2027",
+    "celebration": "Santo Tomás de Aquino, presbítero e doutor da Igreja",
+    "subtitle": "Ano I • Tempo Comum",
+    "saint": "Santo Tomás de Aquino",
+    "grade": "Memória",
+    "season": "Tempo Comum",
+    "color": "Branca",
+    "colorHex": "#f7f1df",
+    "note": "Memória celebrada neste dia.",
+    "liturgicalNote": "Memória celebrada neste dia.",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano I",
+    "tapes": [
+      {
+        "n": 1,
+        "page": "430",
+        "title": "Ritos Iniciais",
+        "details": [
+          [
+            "Saudação A • sugestão",
+            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+          ],
+          [
+            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 2,
+        "page": "669",
+        "title": "Santo Tomás de Aquino, presbítero e doutor da Igreja",
+        "details": [
+          [
+            "Formulário",
+            "Missa do dia"
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "page": "506",
+        "title": "Prefácio dos Santos Doutores da Igreja I",
+        "details": [
+          [
+            "Título",
+            "Os Doutores da Igreja, reflexo da sabedoria"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 4,
+        "page": "536",
+        "title": "Oração Eucarística II",
+        "suggestion": true,
+        "details": [
+          [
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "page": "587",
+        "title": "Bênção Solene — Na festa de um Santo",
+        "details": [
+          [
+            "Uso",
+            "Sugestão adequada ao tempo ou à celebração"
+          ]
+        ],
+        "suggestion": true
+      }
+    ],
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 669 → 506 → 536 → 587"
   }
 };
