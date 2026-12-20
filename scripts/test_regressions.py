@@ -248,8 +248,14 @@ def check_liturgical_integrity():
         if date.weekday()==6:
             assert entry.get("cycle") in {"Ano A","Ano B","Ano C"},f"{key}: ciclo dominical não definido"
 
+    # Sem folheto, o Natal mostra as opções do Missal (prefácio e bênção com "/").
+    # Depois que o folheto oficial é aplicado, vale a escolha única indicada nele.
     christmas=data["2026-12-24"]
-    assert "/" in christmas["tapes"][2]["page"] and "/" in christmas["tapes"][4]["page"]
+    christmas_leaflet=any(christmas.get(k) for k in ("folhetoDesktopUrl","folhetoUrl","folhetoMobileUrl"))
+    if not christmas_leaflet:
+        assert "/" in christmas["tapes"][2]["page"] and "/" in christmas["tapes"][4]["page"]
+    else:
+        assert christmas["tapes"][2]["page"] and christmas["tapes"][4]["page"]
     assert data["2026-12-27"]["cycle"]=="Ano B"
 
     spec=importlib.util.spec_from_file_location("validate_daily",ROOT/"scripts"/"validate_daily.py")
@@ -811,6 +817,9 @@ def check_on_demand_calendar():
         compared += 1
     assert compared >= 80, compared
     for key in ("2026-12-24", "2026-12-25"):
+        # Com folheto aplicado, valem as escolhas dele, não as opções do calendário.
+        if any(data[key].get(k) for k in ("folhetoDesktopUrl", "folhetoUrl", "folhetoMobileUrl")):
+            continue
         new = lc.build_entry(date.fromisoformat(key))
         assert [t["page"] for t in new["tapes"]] == [t["page"] for t in data[key]["tapes"]], key
 
