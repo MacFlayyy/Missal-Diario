@@ -422,7 +422,6 @@ console.log("PASSOU 24/12: geral, manhã, vigília e horário");
 
 
 def check_rites_texts():
-    from datetime import date
     data=read_js_json(DATA,"window.MISSAL_DATA")
     assert len(data)>90
     for key,entry in data.items():
@@ -648,7 +647,6 @@ def check_folheto_gap_fallbacks():
     # Uma aclamação já marcada como verificada não deve ser substituída.
     partial=copy.deepcopy(data["2026-10-11"])
     partial["tapes"][3]["details"]=[["Aclamação","Não identificada no folheto; conferir antes da celebração"]]
-    before_partial=copy.deepcopy(partial)
     before_acclamation=copy.deepcopy(partial["tapes"][3]["details"])
     fill_folheto_gaps(partial)
     assert partial["tapes"][3]["details"]==before_acclamation, (

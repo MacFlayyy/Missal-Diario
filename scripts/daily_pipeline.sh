@@ -51,11 +51,23 @@ if ! run_checks; then
 fi
 
 if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "fallback=1" >> "$GITHUB_OUTPUT"; fi
+# Folhetos que o robô encontrou e leu antes de a verificação falhar. Assim a
+# conferência do domingo sabe que o folheto JÁ saiu (e não diz "não publicado").
+grep -oE "^\[folheto\] [0-9]{4}-[0-9]{2}-[0-9]{2} \([a-z]+\): https?://[^ ]+" "$LOG" \
+  | sed -E 's/^\[folheto\] ([0-9-]+) \([a-z]+\): (.*)$/\1 \2/' > /tmp/folhetos-encontrados.txt || true
 {
   echo "## ⚠️ Folheto não aplicado nesta execução"
-  echo "O dia foi publicado normalmente pelo Missal. Trecho do erro:"
+  echo "O dia foi publicado normalmente pelo Missal, sem as mudanças dos folhetos."
+  echo
+  echo "Folhetos lidos nesta execução:"
   echo '```'
-  grep -E "AssertionError|Error|FALHA|falh" "$LOG" | tail -15
+  cat /tmp/folhetos-encontrados.txt 2>/dev/null
+  echo '```'
+  echo "Verificação que falhou:"
+  echo '```'
+  # Mostra o erro completo (arquivo, linha e teste), não só "AssertionError".
+  awk '/^Traceback/{buf=""; on=1} on{buf=buf $0 "\n"} on && /^[A-Za-z_.]*(Error|Exception)/{last=buf; on=0} END{printf "%s", last}' "$LOG"
+  grep -E "^(FALHA|FAIL|ERRO)" "$LOG" | tail -10
   echo '```'
 } > /tmp/folheto-falha.md
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then cat /tmp/folheto-falha.md >> "$GITHUB_STEP_SUMMARY"; fi

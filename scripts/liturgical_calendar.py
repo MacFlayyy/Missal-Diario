@@ -13,7 +13,6 @@ from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 import json
-import re
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]

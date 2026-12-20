@@ -61,7 +61,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url || steps.deployment3.outputs.page_url }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
 
@@ -200,6 +200,18 @@ jobs:
       - name: Publicar de novo (2ª tentativa)
         id: deployment2
         if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # Entre 10 e 20/12 as duas tentativas falharam 6 vezes com
+      # "No artifacts named github-pages"; uma espera maior resolve.
+      - name: Aguardar mais antes da última tentativa
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        run: sleep 120
+
+      - name: Publicar de novo (3ª tentativa)
+        id: deployment3
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Confirmar publicação pública

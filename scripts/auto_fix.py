@@ -20,7 +20,6 @@ Imprime tudo o que foi corrigido; sai com código 0 mesmo sem correções.
 """
 from __future__ import annotations
 
-import json
 import re
 import sys
 from datetime import date, datetime

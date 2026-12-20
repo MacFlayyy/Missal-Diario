@@ -16,7 +16,7 @@ Regras da Missa votiva (Instrução Geral do Missal Romano, n. 375–376):
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 
 import liturgical_calendar as lc
 
