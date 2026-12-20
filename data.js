@@ -7180,7 +7180,8 @@ window.MISSAL_DATA = {
     "autoReview": {
       "reviewed": true,
       "corrections": []
-    }
+    },
+    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Versao-celular-1.pdf"
   },
   "2026-12-14": {
     "label": "Segunda-feira • 14/12/2026",
@@ -7791,9 +7792,9 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "4º Domingo do Advento",
+    "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
     "liturgicalNote": "4º Domingo do Advento",
-    "source": "Pré-separação pelo Missal • revisar com o folheto O Povo de Deus quando publicado",
+    "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "tapes": [
       {
         "n": 1,
@@ -7801,15 +7802,15 @@ window.MISSAL_DATA = {
         "title": "Ritos Iniciais",
         "details": [
           [
-            "Saudação A • sugestão",
-            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+            "Saudação C",
+            "O Senhor, que encaminha os nossos corações para o amor de Deus e a constância de Cristo, esteja convosco."
           ],
           [
-            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "Ato Penitencial — Segunda fórmula, 2ª opção",
             "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 2,
@@ -7818,29 +7819,22 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Missa do dia"
+            "Página da Missa indicada e conferida no folheto oficial."
           ]
-        ]
+        ],
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
-        "page": "453",
-        "title": "Prefácio do Advento II",
+        "page": "454",
+        "title": "Prefácio do Advento IIA — Maria, a nova Eva",
         "details": [
           [
-            "Título",
-            "A dupla espera de Cristo"
-          ],
-          [
-            "Uso",
-            "Sugestão"
-          ],
-          [
-            "Outra opção",
-            "Prefácio do Advento IIA — Maria, a nova Eva — pág. 454"
+            "Indicação",
+            "Prefácio indicado no folheto oficial"
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 4,
@@ -7849,18 +7843,14 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Aclamação",
-            "Mistério da fé! • sugestão"
+            "Mistério da fé para a salvação do mundo!"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
-          ],
-          [
-            "Uso",
-            "Sugestão enquanto não houver indicação do folheto"
+            "Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 5,
@@ -7868,19 +7858,31 @@ window.MISSAL_DATA = {
         "title": "Bênção Solene — Advento",
         "details": [
           [
-            "Uso",
-            "Sugestão adequada ao tempo ou à celebração"
+            "Indicação",
+            "Bênção Solene indicada no folheto oficial."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 116 → 453 → 545 → 578",
+    "quick": "430 → 116 → 454 → 545 → 578",
     "cycle": "Ano B",
     "autoReview": {
       "reviewed": true,
       "corrections": []
-    }
+    },
+    "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Prova-Final.pdf",
+    "officialVerifiedParts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "officialLeafletApplied": true,
+    "ritesPendingOfficial": false,
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Prova-Final.pdf",
+    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Versao-celular.pdf"
   },
   "2026-12-21": {
     "label": "Segunda-feira • 21/12/2026",
@@ -8175,9 +8177,9 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa de manhã / Branca à tarde",
     "colorHex": "#6b4f7b",
-    "note": "Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+    "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
     "liturgicalNote": "Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
-    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "tapes": [
       {
         "n": 1,
@@ -8185,15 +8187,15 @@ window.MISSAL_DATA = {
         "title": "Ritos Iniciais",
         "details": [
           [
-            "Saudação A • sugestão",
+            "Saudação A",
             "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
           ],
           [
-            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
-            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+            "Ato Penitencial — Terceira fórmula, 1ª opção",
+            "Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 2,
@@ -8201,74 +8203,70 @@ window.MISSAL_DATA = {
         "title": "24 de dezembro — manhã / Vigília do Natal",
         "details": [
           [
-            "Manhã",
-            "Missa do dia 24 de dezembro — pág. 124"
-          ],
-          [
-            "Tarde/noite",
-            "Missa da Vigília do Natal — pág. 126"
+            "Referência do Missal",
+            "Página 124 / 126 confirmada no índice do Missal Romano CNBB 2023 (o folheto não imprime o número desta página)."
           ]
-        ]
+        ],
+        "folhetoPageNotSpecified": true
       },
       {
         "n": 3,
-        "page": "453 / 455",
-        "title": "Prefácio do Advento II / Prefácio do Natal do Senhor I",
+        "page": "455",
+        "title": "Prefácio do Natal do Senhor I — Cristo luz",
         "details": [
           [
-            "Manhã",
-            "Prefácio do Advento II — pág. 453"
-          ],
-          [
-            "Vigília do Natal",
-            "Prefácio do Natal do Senhor I — pág. 455"
-          ],
-          [
-            "Uso",
-            "Escolher conforme a Missa celebrada."
+            "Indicação",
+            "Prefácio indicado no folheto oficial"
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 4,
-        "page": "545",
-        "title": "Oração Eucarística III",
+        "page": "523",
+        "title": "Oração Eucarística I",
         "details": [
           [
             "Aclamação",
-            "Mistério da fé! • sugestão"
+            "Mistério da fé!"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
-          ],
-          [
-            "Uso",
-            "Sugestão"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 5,
-        "page": "578 / 579",
-        "title": "Bênção Solene — Advento / Natal",
+        "page": "578",
+        "title": "Bênção Solene — conforme o folheto",
         "details": [
           [
-            "Manhã",
-            "Bênção do Advento — pág. 578 (sugestão)"
+            "Indicação",
+            "O folheto indica a bênção solene."
           ],
           [
-            "Vigília",
-            "Bênção do Natal — pág. 579 (sugestão)"
+            "Página",
+            "Sugestão de página: número não identificado no folheto."
           ]
         ],
-        "suggestion": true
+        "pageSuggestion": true,
+        "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 124 / 126 → 453 / 455 → 545 → 578 / 579",
-    "cycle": "—"
+    "quick": "430 → 124 / 126 → 455 → 523 → 578",
+    "cycle": "—",
+    "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf",
+    "officialVerifiedParts": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "officialLeafletApplied": true,
+    "ritesPendingOfficial": false,
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf"
   },
   "2026-12-25": {
     "label": "Sexta-feira • 25/12/2026",
@@ -8279,9 +8277,9 @@ window.MISSAL_DATA = {
     "season": "Natal",
     "color": "Branca",
     "colorHex": "#f7f1df",
-    "note": "Solenidade celebrada neste dia.",
+    "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
     "liturgicalNote": "Solenidade celebrada neste dia.",
-    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "tapes": [
       {
         "n": 1,
@@ -8289,15 +8287,15 @@ window.MISSAL_DATA = {
         "title": "Ritos Iniciais",
         "details": [
           [
-            "Saudação A • sugestão",
-            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+            "Saudação G",
+            "A graça e a paz daquele que é, que era e que vem, estejam convosco."
           ],
           [
-            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "Ato Penitencial — Segunda fórmula, 2ª opção",
             "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 2,
@@ -8305,70 +8303,70 @@ window.MISSAL_DATA = {
         "title": "Natal do Senhor",
         "details": [
           [
-            "Missas de 25/12",
-            "Missa da Noite — p. 128; Missa da Aurora — p. 130; Missa do Dia — p. 132."
-          ],
-          [
-            "Vigília de 24/12",
-            "A Missa da Vigília (p. 126) deve ser selecionada no dia 24/12."
-          ],
-          [
-            "Escolha",
-            "Usar o formulário correspondente à hora e ao tipo de celebração."
+            "Referência do Missal",
+            "Página 128 / 130 / 132 confirmada no índice do Missal Romano CNBB 2023 (o folheto não imprime o número desta página)."
           ]
-        ]
+        ],
+        "folhetoPageNotSpecified": true
       },
       {
         "n": 3,
-        "page": "455",
-        "title": "Prefácio do Natal do Senhor I",
+        "page": "457",
+        "title": "Prefácio do Natal do Senhor III — Intercâmbio no mistério da encarnação do Verbo",
         "details": [
           [
-            "Título",
-            "Cristo luz"
-          ],
-          [
-            "Uso",
-            "Sugestão"
+            "Indicação",
+            "Prefácio indicado no folheto oficial"
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 4,
-        "page": "545",
-        "title": "Oração Eucarística III",
+        "page": "523",
+        "title": "Oração Eucarística I",
         "details": [
           [
             "Aclamação",
-            "Mistério da fé! • sugestão"
+            "Mistério da fé e do amor!"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
-          ],
-          [
-            "Uso",
-            "Sugestão"
+            "Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!"
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 5,
         "page": "579",
-        "title": "Bênção Solene — Natal",
+        "title": "Bênção Solene — conforme o folheto",
         "details": [
           [
-            "Uso",
-            "Sugestão adequada ao tempo ou à celebração"
+            "Indicação",
+            "O folheto indica a bênção solene."
+          ],
+          [
+            "Página",
+            "Sugestão de página: número não identificado no folheto."
           ]
         ],
-        "suggestion": true
+        "pageSuggestion": true,
+        "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 128 / 130 / 132 → 455 → 545 → 579",
-    "cycle": "—"
+    "quick": "430 → 128 / 130 / 132 → 457 → 523 → 579",
+    "cycle": "—",
+    "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf",
+    "officialVerifiedParts": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "officialLeafletApplied": true,
+    "ritesPendingOfficial": false,
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf"
   },
   "2026-12-26": {
     "label": "Sábado • 26/12/2026",
