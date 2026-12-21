@@ -8274,7 +8274,8 @@ window.MISSAL_DATA = {
     ],
     "officialLeafletApplied": true,
     "ritesPendingOfficial": false,
-    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf"
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf",
+    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Versao-celular.pdf"
   },
   "2026-12-25": {
     "label": "Sexta-feira • 25/12/2026",
@@ -8374,7 +8375,8 @@ window.MISSAL_DATA = {
     ],
     "officialLeafletApplied": true,
     "ritesPendingOfficial": false,
-    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf"
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf",
+    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Versao-celular.pdf"
   },
   "2026-12-26": {
     "label": "Sábado • 26/12/2026",
@@ -8477,9 +8479,9 @@ window.MISSAL_DATA = {
     "season": "Natal",
     "color": "Branca",
     "colorHex": "#f7f1df",
-    "note": "São João, Apóstolo e Evangelista — festa omitida neste ano pelo domingo da Sagrada Família",
+    "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
     "liturgicalNote": "São João, Apóstolo e Evangelista — festa omitida neste ano pelo domingo da Sagrada Família",
-    "source": "Pré-separação pelo Missal • revisar com o folheto O Povo de Deus quando publicado",
+    "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "tapes": [
       {
         "n": 1,
@@ -8487,15 +8489,15 @@ window.MISSAL_DATA = {
         "title": "Ritos Iniciais",
         "details": [
           [
-            "Saudação A • sugestão",
-            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+            "Saudação D",
+            "O Deus da esperança, que nos cumula de toda alegria e paz em nossa fé, pela ação do Espírito Santo, esteja convosco."
           ],
           [
-            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
-            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+            "Ato Penitencial — Terceira fórmula, 1ª opção",
+            "Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 2,
@@ -8504,25 +8506,22 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Missa do dia"
+            "Página da Missa indicada e conferida no folheto oficial."
           ]
-        ]
+        ],
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
-        "page": "455",
-        "title": "Prefácio do Natal do Senhor I",
+        "page": "456",
+        "title": "Prefácio do Natal do Senhor II — A restauração universal na encarnação",
         "details": [
           [
-            "Título",
-            "Cristo luz"
-          ],
-          [
-            "Uso",
-            "Sugestão"
+            "Indicação",
+            "Prefácio indicado no folheto oficial"
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 4,
@@ -8531,18 +8530,14 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Aclamação",
-            "Mistério da fé! • sugestão"
+            "Mistério da fé para a salvação do mundo!"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
-          ],
-          [
-            "Uso",
-            "Sugestão enquanto não houver indicação do folheto"
+            "Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 5,
@@ -8550,15 +8545,26 @@ window.MISSAL_DATA = {
         "title": "Bênção Solene — Natal",
         "details": [
           [
-            "Uso",
-            "Sugestão adequada ao tempo ou à celebração"
+            "Indicação",
+            "Bênção Solene indicada no folheto oficial."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 134 → 455 → 545 → 579",
-    "cycle": "Ano B"
+    "quick": "430 → 134 → 456 → 545 → 579",
+    "cycle": "Ano B",
+    "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
+    "officialVerifiedParts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "officialLeafletApplied": true,
+    "ritesPendingOfficial": false,
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf"
   },
   "2026-12-28": {
     "label": "Segunda-feira • 28/12/2026",
