@@ -24,6 +24,15 @@
   <link rel="icon" href="favicon.ico?v=2" sizes="48x48" />
   <link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png?v=2" />
   <style>
+    /* Fontes de reserva com as medidas da Cormorant Garamond e da Crimson Pro.
+       Enquanto as fontes do Google carregam, o texto usa a Times ajustada para
+       ocupar o mesmo espaço; assim a página não "pula" quando elas chegam. */
+    @font-face{font-family:"Cormorant Fallback";font-weight:100 500;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");size-adjust:95.9%;ascent-override:96.4%;descent-override:29.9%;line-gap-override:0%}
+    @font-face{font-family:"Cormorant Fallback";font-weight:600 900;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold");size-adjust:91.3%;ascent-override:101.2%;descent-override:31.4%;line-gap-override:0%}
+    @font-face{font-family:"Crimson Fallback";font-weight:100 500;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");size-adjust:97%;ascent-override:92.4%;descent-override:22.2%;line-gap-override:0%}
+    @font-face{font-family:"Crimson Fallback";font-weight:600 900;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold");size-adjust:95.6%;ascent-override:93.7%;descent-override:22.5%;line-gap-override:0%}
+  </style>
+  <style>
     :root{
       --bg:#f6f1e8;
       --paper:#fffdf8;
@@ -3856,7 +3865,7 @@ body.leaflet-reader-open .mobile-nav{z-index:145!important}
 #celebration,
 .celebration-context h2,
 .section-title h3{
-  font-family:"Cormorant Garamond","Libre Caslon Text",Georgia,"Times New Roman",serif!important;
+  font-family:"Cormorant Garamond","Cormorant Fallback","Libre Caslon Text",Georgia,"Times New Roman",serif!important;
   font-weight:700!important;
   letter-spacing:-.01em!important;
 }
@@ -3948,11 +3957,11 @@ body.leaflet-reader-open .mobile-nav{z-index:145!important}
 /* Fonte clássica em todo o site: Crimson Pro (inspirada na Minion Pro do Missal)
    nos textos e Cormorant Garamond nos títulos. Números sempre alinhados. */
 body,button,input,select,textarea{
-  font-family:"Crimson Pro","Minion Pro","Iowan Old Style",Georgia,"Times New Roman",serif!important;
+  font-family:"Crimson Pro","Crimson Fallback","Minion Pro","Iowan Old Style",Georgia,"Times New Roman",serif!important;
 }
 body,body *{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
 .tape .tape-heading h4,.topbar h1{
-  font-family:"Cormorant Garamond","Crimson Pro",Georgia,serif!important;font-weight:700!important;
+  font-family:"Cormorant Garamond","Cormorant Fallback","Crimson Pro","Crimson Fallback",Georgia,serif!important;font-weight:700!important;
 }
 .tape .tape-heading h4{font-size:21px!important;line-height:1.2!important}
 .topbar h1{font-size:24px!important;letter-spacing:0!important}
@@ -4188,7 +4197,7 @@ body.v3{--v-bg:#f3efe9;--v-card:#fff;--v-ink:#241c1a;--v-soft:#5f5550;--v-faint:
   --gl-ind:rgba(255,255,255,.42);--gl-indl:rgba(255,255,255,.85);--gl-ink:#3d3532;--gl-on:#7a1824;--gl-hole:#fff;--gl-ts:rgba(255,255,255,.5);
   --v-ease:cubic-bezier(.22,.8,.24,1);
   background:var(--v-bg)!important;color:var(--v-ink)!important;margin:0!important;padding:0!important;min-height:100vh;
-  font:400 17px/1.5 "Crimson Pro",Georgia,serif!important;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+  font:400 17px/1.5 "Crimson Pro","Crimson Fallback",Georgia,serif!important;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
 html.theme-dark body.v3{--v-bg:#000;--v-card:#1c1c1e;--v-ink:#fff;--v-soft:#b8b8bf;--v-faint:#98989f;--v-line:#38383a;--v-num:#fff;
   --v-tint:#2c2c2e;--v-ok:#8fd19a;--v-okbg:#1f3323;--v-tag:#2c2c2e;--v-sh:none;
   --gl-sat:180%;--gl-t:rgba(60,60,64,.42);--gl-b:rgba(30,30,32,.38);--gl-br:.92;--gl-line:rgba(255,255,255,.22);--gl-hi:rgba(255,255,255,.28);
@@ -4210,7 +4219,7 @@ body.v3::before,body.v3::after{display:none!important}
 #v3 svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #v3 :focus-visible{outline:2px solid #fff;outline-offset:1px;box-shadow:0 0 0 4px #7a1824;border-radius:12px}
 #v3 h1,#v3 h2,#v3 h3,#v3 p{margin:0;padding:0}
-#v3 h1,#v3 h2,#v3 h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:inherit}
+#v3 h1,#v3 h2,#v3 h3{font-family:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;font-weight:700;color:inherit}
 
 /* ---------- cabeçalho ---------- */
 .v3-hero{background:linear-gradient(160deg,#5e121c,#8f2030 60%,#a8323c);color:#fff;border-radius:0 0 32px 32px;
@@ -4222,7 +4231,7 @@ body.v3::before,body.v3::after{display:none!important}
 .v3-rib.light::after{border-color:rgba(122,24,36,.35)}
 .v3-tb{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-right:56px}
 .v3-tb img{width:36px;height:36px;border-radius:10px;display:block}
-#v3 .v3-tb .v3-brand{font:700 23px/1.1 "Cormorant Garamond",Georgia,serif;margin:0;color:#fff}
+#v3 .v3-tb .v3-brand{font:700 23px/1.1 "Cormorant Garamond","Cormorant Fallback",Georgia,serif;margin:0;color:#fff}
 .v3-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
 #v3 .v3-mon{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:0 10px 0 14px;min-height:36px;margin-bottom:10px;position:relative}
 #v3 .v3-mon::after{content:"";position:absolute;inset:-5px 0}
@@ -4245,7 +4254,7 @@ body.v3::before,body.v3::after{display:none!important}
 #v3 .v3-ii[hidden]{display:none}
 #v3 .v3-ii svg{width:16px;height:16px;opacity:.85}
 #v3 .v3-ii-cor i{width:11px;height:11px;margin:0 2.5px;border-radius:50%;box-shadow:0 0 0 2px #fff;flex:none;background:#d92c3a}
-#v3 .v3-kick{display:none;font:700 13px/1.4 "Crimson Pro",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;opacity:.95;padding-right:56px}
+#v3 .v3-kick{display:none;font:700 13px/1.4 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;opacity:.95;padding-right:56px}
 #v3 .v3-title{font-size:34px;line-height:1.05;margin:14px 0 8px;-webkit-text-stroke:1.2px currentColor;letter-spacing:.5px;color:#fff;overflow-wrap:anywhere}
 body.v3-cel #v3 .v3-ii-cor,body.v3-cel #v3 .v3-ii-grau,body.v3-cel #v3 .v3-saint{display:none!important}
 .v3-dec24{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -4258,7 +4267,7 @@ body.v3-cel #v3 .v3-ii-cor,body.v3-cel #v3 .v3-ii-grau,body.v3-cel #v3 .v3-saint
 .v3-q{margin:-44px 12px 0;background:var(--v-card);border-radius:24px;padding:14px;box-shadow:0 12px 30px rgba(60,30,20,.12);display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:relative}
 html.theme-dark .v3-q{box-shadow:0 12px 30px rgba(0,0,0,.4)}
 #v3 .v3-q button{background:var(--v-tint);border-radius:14px;text-align:center;padding:10px 2px 8px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
-.v3-q b{display:block;font:700 26px/1.1 "Crimson Pro",Georgia,serif;color:var(--v-num);white-space:nowrap}
+.v3-q b{display:block;font:700 26px/1.1 "Crimson Pro","Crimson Fallback",Georgia,serif;color:var(--v-num);white-space:nowrap}
 .v3-q b.sm{font-size:17px;white-space:normal;line-height:1.05}
 .v3-q small{font-size:12px;font-weight:600;color:var(--v-soft);display:block;line-height:1.3}
 .v3-q .v3-empty{grid-column:1/-1;color:var(--v-soft);padding:8px 6px;font-size:16.5px;text-align:center}
@@ -4269,7 +4278,7 @@ html.theme-dark .v3-q b,html.theme-dark .v3-num{font-weight:800!important;letter
 .v3-pill i{width:10px;height:10px;border-radius:50%;background:#2e9b57;flex:none}
 
 /* ---------- Missas votivas ---------- */
-#v3 .v3-vg{font:700 12px/1.4 "Crimson Pro",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-faint);margin:14px 4px 8px}
+#v3 .v3-vg{font:700 12px/1.4 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-faint);margin:14px 4px 8px}
 #v3 .v3-vg:first-child{margin-top:2px}
 #v3 .v3-vls{background:var(--v-card);margin:0 8px 8px;border-radius:14px;overflow:hidden}
 #v3 .v3-vls .v3-r{padding:12px}
@@ -4287,14 +4296,14 @@ html.theme-dark #v3 .v3-vtt small.v3-vwhen.pa{color:#f0c36a!important}
 #v3 .v3-vtt small{display:block;font-size:14px;color:var(--v-faint);margin-top:2px}
 #v3 .v3-vtt small i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 #v3 .v3-vt .v3-num{font-size:26px}
-#v3 .v3-vt .v3-num small{display:block;margin-bottom:3px;font:700 10px/1 "Crimson Pro",Georgia,serif;letter-spacing:1px;color:var(--v-faint);text-align:right}
+#v3 .v3-vt .v3-num small{display:block;margin-bottom:3px;font:700 10px/1 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1px;color:var(--v-faint);text-align:right}
 #v3 .v3-vt[open] summary{border-bottom:1px solid var(--v-line)}
 #v3 .v3-vnote{margin:0;padding:8px 14px 12px;font-size:14px;color:var(--v-soft)}
 #v3 .v3-vt .v3-od{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;width:42px;height:42px;line-height:1}
-#v3 .v3-od b{font:800 17px/1 "Crimson Pro",Georgia,serif;color:var(--v-num)}
-#v3 .v3-od small{font:700 9px/1 "Crimson Pro",Georgia,serif;letter-spacing:.8px;color:var(--v-faint)}
+#v3 .v3-od b{font:800 17px/1 "Crimson Pro","Crimson Fallback",Georgia,serif;color:var(--v-num)}
+#v3 .v3-od small{font:700 9px/1 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:.8px;color:var(--v-faint)}
 #v3 .v3-vhoje{background:var(--v-card);box-shadow:var(--v-sh);border-radius:18px;padding:10px 12px;margin:2px 0 6px}
-#v3 .v3-vhoje small{display:block;font:700 12px/1.4 "Crimson Pro",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-faint);margin:0 2px 4px}
+#v3 .v3-vhoje small{display:block;font:700 12px/1.4 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-faint);margin:0 2px 4px}
 #v3 .v3-vhoje button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 4px;font-size:17px;font-weight:600;color:var(--v-ink);text-align:left}
 #v3 .v3-vhoje button+button{border-top:1px solid var(--v-line)}
 #v3 .v3-vhoje svg{width:18px;height:18px;color:var(--v-faint)}
@@ -4305,18 +4314,18 @@ html.theme-dark #v3 .v3-vtt small.v3-vwhen.pa{color:#f0c36a!important}
 #v3 .v3-vt.v3-flash{animation:v3vflash 1.8s ease-out}
 /* ---------- lista de fitas sem toque (página inicial) ---------- */
 #v3 .v3-r.v3-r-static{grid-template-columns:auto 1fr auto;cursor:default}
-#v3 .v3-r .v3-num small{display:block;margin-bottom:4px;font:700 11px/1 "Crimson Pro",Georgia,serif;letter-spacing:1px;color:var(--v-faint);text-align:right}
+#v3 .v3-r .v3-num small{display:block;margin-bottom:4px;font:700 11px/1 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1px;color:var(--v-faint);text-align:right}
 @keyframes v3flash{0%{background:var(--v-tint)}100%{background:transparent}}
 #v3 .v3-flash{animation:v3flash 1.6s ease-out}
 /* ---------- lista resumida (início) ---------- */
-.v3-sec{font:700 13px/1.4 "Crimson Pro",Georgia,serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--v-faint);margin:22px 20px 10px}
+.v3-sec{font:700 13px/1.4 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--v-faint);margin:22px 20px 10px}
 .v3-ls{margin:0 12px;background:var(--v-card);border-radius:24px;overflow:hidden;box-shadow:var(--v-sh)}
 #v3 .v3-r{contain:layout paint;display:grid;grid-template-columns:36px 1fr auto 16px;gap:12px;align-items:center;padding:14px 16px;width:100%;text-align:left}
 #v3 .v3-r+.v3-r{border-top:1px solid var(--v-line)}
-.v3-o{width:36px;height:36px;border-radius:50%;background:var(--v-tint);color:var(--v-num);display:grid;place-items:center;font:800 17px/1 "Crimson Pro",Georgia,serif}
+.v3-o{width:36px;height:36px;border-radius:50%;background:var(--v-tint);color:var(--v-num);display:grid;place-items:center;font:800 17px/1 "Crimson Pro","Crimson Fallback",Georgia,serif}
 #v3 .v3-r h3{font-size:20px;line-height:1.15}
 #v3 .v3-r p{color:var(--v-soft);font-size:15.5px;line-height:1.3}
-.v3-num{font:700 30px/1 "Crimson Pro",Georgia,serif;color:var(--v-num);white-space:nowrap;text-align:right}
+.v3-num{font:700 30px/1 "Crimson Pro","Crimson Fallback",Georgia,serif;color:var(--v-num);white-space:nowrap;text-align:right}
 .v3-num.sm{font-size:16px;white-space:normal;max-width:92px;line-height:1.15}
 #v3 .v3-r>svg{color:var(--v-faint);width:16px;height:16px}
 .v3-r em,.v3-tg{font-style:normal;font-size:12.5px;font-weight:700;color:var(--v-faint)}
@@ -4329,7 +4338,7 @@ html.theme-dark #v3 .v3-vtt small.v3-vwhen.pa{color:#f0c36a!important}
 #v3Cel[hidden],#v3Home[hidden]{display:none}
 .v3-f{contain:layout paint;margin:0 12px 12px;background:var(--v-card);border-radius:24px;padding:16px 18px;box-shadow:var(--v-sh);scroll-margin-top:16px}
 .v3-fh{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center}
-.v3-fh small{display:block;font:700 12px/1.4 "Crimson Pro",Georgia,serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--v-num)}
+.v3-fh small{display:block;font:700 12px/1.4 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--v-num)}
 html.theme-dark .v3-fh small{color:#d1d1d6}
 #v3 .v3-fh h3{font-size:21px;line-height:1.15}
 .v3-fh .v3-num{font-size:34px}
@@ -4387,7 +4396,7 @@ body.v3-cel #v3 .v3-title{font-size:30px;margin:10px 56px 4px 0}
 .v3-sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--v-line);margin:0 auto 12px}
 .v3-shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 #v3 .v3-shh h2{font-size:26px;line-height:1.1}
-.v3-shh small{display:block;font:700 12px/1.4 "Crimson Pro",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-num)}
+.v3-shh small{display:block;font:700 12px/1.4 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-num)}
 html.theme-dark .v3-shh small{color:#d1d1d6}
 .v3-mnav{display:flex;align-items:center;gap:6px}
 #v3 .v3-xb{width:44px;height:44px;border-radius:50%;background:var(--v-tint);display:grid;place-items:center;color:var(--v-ink)}
@@ -4407,7 +4416,7 @@ html.theme-dark .v3-cal i{box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .v3-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #v3 .v3-acts button{min-height:84px;border-radius:18px;background:var(--v-tint);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:15px;color:var(--v-ink);padding:6px}
 #v3 .v3-acts svg{color:var(--v-num);width:24px;height:24px}
-.v3-lab{font:700 12px/1.4 "Crimson Pro",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-faint);margin-top:16px}
+.v3-lab{font:700 12px/1.4 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-faint);margin-top:16px}
 .v3-seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--v-tint);border-radius:14px;padding:4px;margin-top:8px}
 #v3 .v3-seg button{min-height:44px;border-radius:11px;font-weight:700;font-size:16px;color:var(--v-soft)}
 #v3 .v3-seg button[aria-pressed="true"]{background:var(--v-card);color:var(--v-ink);box-shadow:0 2px 6px rgba(0,0,0,.12)}
@@ -7630,7 +7639,7 @@ document.addEventListener("visibilitychange",async()=>{
     var key=window.currentDateKey, d=getDisplayEntry(key); if(!d) return null;
     await loadFonts();
     var logo=null; try{logo=await loadImage("brand-logo.png");}catch(_e){}
-    var W=1080, P=56, serif='"Cormorant Garamond",Georgia,serif', text='"Crimson Pro",Georgia,serif';
+    var W=1080, P=56, serif='"Cormorant Garamond","Cormorant Fallback",Georgia,serif', text='"Crimson Pro","Crimson Fallback",Georgia,serif';
     var wine="#7a1824", ink="#241c1a", soft="#5f5550", faint="#756a63", tint="#f7eaea", ok="#2f6a37";
     var m=document.createElement("canvas").getContext("2d");
     var titleSize=84, titleLines;
