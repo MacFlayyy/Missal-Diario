@@ -3,11 +3,10 @@
 #
 # 1ª tentativa: gera o dia, aplica os folhetos, passa o robô corretor e roda
 # TODAS as verificações.
-# Se algo falhar por causa de um folheto (leitura ruim do PDF escaneado, regra
-# nova etc.), o site NÃO fica sem o dia: as mudanças do folheto são desfeitas,
-# o dia é gerado de novo pelo Missal e TODAS as verificações rodam outra vez.
-# Nada é publicado sem passar nos testes; só o folheto problemático fica de fora
-# e é avisado (aviso no GitHub + issue no repositório).
+# Se algo falhar, as mudanças são desfeitas e os folhetos são aplicados UM POR
+# VEZ, cada um com TODAS as verificações. Os aprovados vão ao ar; só o folheto
+# problemático fica de fora e é avisado (aviso no GitHub + issue).
+# Nada é publicado sem passar nos testes.
 set -u
 
 FILES="data.js status.js devocoes.js index.html sw.js Missal-Diario-Standalone.html"
@@ -42,33 +41,66 @@ if { python scripts/update_folheto.py && run_checks; } 2>&1 | tee "$LOG"; [ "${P
   exit 0
 fi
 
-echo "::warning title=Folheto não aplicado::A leitura de algum folheto falhou nas verificações. Publicando o dia pelo Missal, sem as mudanças do folheto."
+echo "Alguma verificação falhou com todos os folhetos juntos. Tentando um folheto por vez."
 for f in $FILES; do cp "$SNAP/$f" "$f"; done
 
-if ! run_checks; then
+if ! run_checks > /dev/null 2>&1; then
   echo "::error::As verificações falharam também sem os folhetos. Nada foi publicado."
+  run_checks
   exit 1
 fi
 
+# Datas dos folhetos lidos nesta execução, da mais próxima para a mais distante.
+DATES="$( { grep -oE '^\[folheto\] [0-9]{4}-[0-9]{2}-[0-9]{2} ' "$LOG"; \
+            grep -oE '^\[folheto-diagnostico\] [0-9]{4}-[0-9]{2}-[0-9]{2} ' "$LOG"; } \
+          | awk '{print $2}' | sort -u )"
+
+OK_DATES=""
+FAILED_DATES=""
+ONE="$(mktemp -d)"
+for d in $DATES; do
+  for f in $FILES; do cp "$f" "$ONE/$f"; done
+  DLOG="$(mktemp)"
+  if { FOLHETO_ONLY="$d" python scripts/update_folheto.py && run_checks; } > "$DLOG" 2>&1; then
+    echo "Folheto de $d aplicado e aprovado em todas as verificações."
+    OK_DATES="$OK_DATES $d"
+  else
+    echo "::warning title=Folheto de $d não aplicado::Falhou nas verificações; os demais folhetos seguem normalmente."
+    for f in $FILES; do cp "$ONE/$f" "$f"; done
+    FAILED_DATES="$FAILED_DATES $d"
+    { echo "### Folheto de $d"; echo '```'
+      awk '/^Traceback/{buf=""; on=1} on{buf=buf $0 "\n"} on && /^[A-Za-z_.]*(Error|Exception)/{last=buf; on=0} END{printf "%s", last}' "$DLOG"
+      grep -E "^(FALHA|FAIL|ERRO)" "$DLOG" | tail -10
+      echo '```'; } >> /tmp/folheto-falha-detalhe.md
+  fi
+done
+
+# Garantia final: o conjunto que vai ao ar passa em todas as verificações.
+if ! run_checks; then
+  echo "::warning::O conjunto final falhou; publicando sem nenhum folheto novo."
+  for f in $FILES; do cp "$SNAP/$f" "$f"; done
+  run_checks || exit 1
+  FAILED_DATES="$DATES"; OK_DATES=""
+fi
+
+echo "Folhetos aplicados:${OK_DATES:- nenhum}"
+[ -z "$FAILED_DATES" ] && { echo "Pipeline completo com folhetos (aplicados um a um): OK"; exit 0; }
+
 if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "fallback=1" >> "$GITHUB_OUTPUT"; fi
-# Folhetos que o robô encontrou e leu antes de a verificação falhar. Assim a
-# conferência do domingo sabe que o folheto JÁ saiu (e não diz "não publicado").
-grep -oE "^\[folheto\] [0-9]{4}-[0-9]{2}-[0-9]{2} \([a-z]+\): https?://[^ ]+" "$LOG" \
-  | sed -E 's/^\[folheto\] ([0-9-]+) \([a-z]+\): (.*)$/\1 \2/' > /tmp/folhetos-encontrados.txt || true
+# Folhetos que saíram mas ficaram de fora. A conferência do domingo usa esta
+# lista para dar ERRO (e não dizer que o folheto "não foi publicado").
+: > /tmp/folhetos-encontrados.txt
+for d in $FAILED_DATES; do
+  grep -oE "^\[folheto\] $d \([a-z]+\): https?://[^ ]+" "$LOG" | head -1 \
+    | sed -E 's/^\[folheto\] ([0-9-]+) \([a-z]+\): (.*)$/\1 \2/' >> /tmp/folhetos-encontrados.txt || true
+done
 {
   echo "## ⚠️ Folheto não aplicado nesta execução"
-  echo "O dia foi publicado normalmente pelo Missal, sem as mudanças dos folhetos."
+  echo "Folhetos aplicados normalmente:${OK_DATES:- nenhum}"
   echo
-  echo "Folhetos lidos nesta execução:"
-  echo '```'
-  cat /tmp/folhetos-encontrados.txt 2>/dev/null
-  echo '```'
-  echo "Verificação que falhou:"
-  echo '```'
-  # Mostra o erro completo (arquivo, linha e teste), não só "AssertionError".
-  awk '/^Traceback/{buf=""; on=1} on{buf=buf $0 "\n"} on && /^[A-Za-z_.]*(Error|Exception)/{last=buf; on=0} END{printf "%s", last}' "$LOG"
-  grep -E "^(FALHA|FAIL|ERRO)" "$LOG" | tail -10
-  echo '```'
+  echo "Ficaram de fora (o site mostra esses dias pelo Missal):$FAILED_DATES"
+  echo
+  cat /tmp/folheto-falha-detalhe.md 2>/dev/null
 } > /tmp/folheto-falha.md
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then cat /tmp/folheto-falha.md >> "$GITHUB_STEP_SUMMARY"; fi
 exit 0

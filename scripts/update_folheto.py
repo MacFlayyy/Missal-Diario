@@ -20,7 +20,7 @@ from datetime import date, timedelta, datetime
 from zoneinfo import ZoneInfo
 from io import BytesIO
 from urllib.parse import urljoin
-import json, re, unicodedata
+import json, os, re, unicodedata
 import subprocess, tempfile, shutil
 
 import requests
@@ -1341,7 +1341,16 @@ def update_entry_verified(entry, text, url):
 update_entry = update_entry_verified
 
 
+def only_dates():
+    """FOLHETO_ONLY=2026-12-20,2026-12-24 limita a rodada a essas datas.
+
+    Usado pela rede de segurança do pipeline para aplicar os folhetos um a um:
+    se um deles falhar nas verificações, só ele fica de fora."""
+    return {d.strip() for d in os.environ.get("FOLHETO_ONLY", "").split(",") if d.strip()}
+
+
 def main():
+    only = only_dates()
     data = load_data()
     pdfs = []
     for y,m in candidate_months():
@@ -1357,6 +1366,8 @@ def main():
     seen = set()
 
     for key, entry in data.items():
+        if only and key not in only:
+            continue
         if apply_rite_suggestions(entry):
             changed_any = True
         # Reaplica sugestões nas lacunas mesmo em folhetos já cadastrados.
@@ -1391,6 +1402,8 @@ def main():
         seen.add(url)
         filename_key = leaflet_date_from_filename(url)
         if not filename_key or filename_key not in data:
+            continue
+        if only and filename_key not in only:
             continue
         # Folheto especial de 12/10: usar o modelo das paróquias, não o da Esplanada.
         if filename_key == "2026-10-12" and "esplanada" in norm(url):
