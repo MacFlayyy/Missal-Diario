@@ -1,5 +1,5 @@
 window.MISSAL_STATUS = {
-  "availableThrough": "2026-12-21",
+  "availableThrough": "2026-12-22",
   "timezone": "America/Sao_Paulo",
   "validation": "technical-checks-passed",
   "validationDetails": {
@@ -12,11 +12,11 @@ window.MISSAL_STATUS = {
     "2026-12-24",
     "2026-12-25"
   ],
-  "calendarDataThrough": "2027-01-29",
+  "calendarDataThrough": "2027-01-30",
   "sundayLeafletDate": "2026-12-20",
   "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Prova-Final.pdf",
   "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Versao-celular.pdf",
   "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Versao-celular.pdf",
-  "contentVersion": "ad3c9c974a79b12c2c77",
-  "lastSuccessfulUpdateAt": "2026-12-20T14:10:30.511011-03:00"
+  "contentVersion": "3ec30eed32ca6f111f15",
+  "lastSuccessfulUpdateAt": "2026-12-21T02:11:24.667128-03:00"
 };
