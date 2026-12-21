@@ -346,7 +346,8 @@ def pdf_text(url, allow_ocr=False):
 
 def parse_date(text):
     t = norm(text[:5000])
-    m = re.search(r"brasilia,?\s*(\d{1,2})\s+de\s+([a-z]+)\s+de\s+(20\d{2})", t)
+    # Aceita também o ordinal do dia 1: "1º", "1.º", "1o" (ex.: 1º de janeiro).
+    m = re.search(r"brasilia,?\s*(\d{1,2})\s*(?:\.?\s*[ºo°])?\s+de\s+([a-z]+)\s+de\s+(20\d{2})", t)
     if not m:
         return None
     day, month_name, year = m.groups()
@@ -1418,10 +1419,16 @@ def main():
             entry = data[filename_key]
             already_verified = bool(entry.get("tapes", [{}])[0].get("ritesOfficialUrl"))
             text = pdf_text(url, allow_ocr=not already_verified)
-            key = parse_date(text) or filename_key
-            if key != filename_key:
-                print(f"[aviso] Data do folheto não coincide com o nome do PDF: {url}")
-                continue
+            text_key = parse_date(text)
+            key = filename_key
+            if text_key and text_key != filename_key:
+                # O OCR às vezes lê o dia errado ("1º" vira "12"). Se o mês e o
+                # ano batem, vale a data do nome do arquivo; se não batem, é
+                # outro folheto e ele é ignorado.
+                if text_key[:7] != filename_key[:7]:
+                    print(f"[aviso] Data do folheto ({text_key}) não coincide com o nome do PDF: {url}")
+                    continue
+                print(f"[aviso] Dia lido no PDF ({text_key}) difere do nome do arquivo; usando {filename_key}: {url}")
 
             dt = date.fromisoformat(key)
             variant = leaflet_variant(url)

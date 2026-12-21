@@ -1200,6 +1200,35 @@ def check_advent_preface_option():
     assert not any(r[0] == "Outra opção" for r in t3["details"]), t3
     print("PASSOU Advento: prefácio sugerido mostra a outra opção (IA / IIA)")
 
+def check_year_turn_leaflets():
+    """Virada do ano: folhetos de janeiro enviados em dezembro e data "1º de janeiro"."""
+    import ast
+    from datetime import date, datetime
+    from zoneinfo import ZoneInfo
+    source=(ROOT/"scripts"/"update_folheto.py").read_text(encoding="utf-8")
+    body=ast.parse(source).body
+    pick=lambda name: next(n for n in body if isinstance(n,ast.FunctionDef) and n.name==name)
+    class Fake(datetime):
+        @classmethod
+        def now(cls,tz=None): return datetime(2026,12,28,9,0,tzinfo=tz)
+    ns={"re":re,"date":date,"datetime":Fake,"ZoneInfo":ZoneInfo,"unicodedata":__import__("unicodedata")}
+    months=next(n for n in body if isinstance(n,ast.Assign) and any(getattr(t,"id","")=="MONTHS" for t in n.targets))
+    exec(compile(ast.Module(body=[months,pick("norm"),pick("parse_date"),pick("leaflet_date_from_filename")],type_ignores=[]),"<virada>","exec"),ns)
+    up="https://arqbrasilia.com.br/wp-content/uploads/"
+    cases={"2026/12/08-Povo-Deus-63-01_01_SANTA-MARIA-MAE-DE-DEUS-Prova-Final.pdf":"2027-01-01",
+           "2026/12/09-Povo-Deus-63-03_01_EPIFANIA-Prova-Final.pdf":"2027-01-03",
+           "2027/01/10-Povo-Deus-63-10_01_BATISMO-Prova-Final.pdf":"2027-01-10",
+           "2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf":"2026-12-27"}
+    for name,want in cases.items():
+        got=ns["leaflet_date_from_filename"](up+name)
+        assert got==want,(name,got)
+    for text,want in {"Brasília, 1º de janeiro de 2027":"2027-01-01","BRASÍLIA, 1o de janeiro de 2027":"2027-01-01",
+                      "Brasília, 03 de janeiro de 2027":"2027-01-03"}.items():
+        got=ns["parse_date"](text)
+        assert got==want,(text,got)
+    print("PASSOU virada do ano: folhetos de janeiro enviados em dezembro e \"1º de janeiro\"")
+
+
 def main():
     verify_html(INDEX)
     verify_html(STANDALONE,standalone=True)
@@ -1229,6 +1258,7 @@ def main():
     check_votive_tab_autocomplete()
     check_leaflet_preface_names()
     check_advent_preface_option()
+    check_year_turn_leaflets()
     print("TODOS OS TESTES PASSARAM")
 
 if __name__=="__main__":

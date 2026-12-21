@@ -7,6 +7,8 @@
    4. Offline: a página abre com o dia certo.
    5. Virada da meia-noite: às 23:59 mostra o dia anterior; à 00h libera o dia;
       no sábado à 00h libera o domingo; aberta na véspera, avança à meia-noite.
+   6. Robô atrasado: sem o dia de hoje liberado, abre na última data conferida
+      e mostra o aviso.
    Sai com código 1 se qualquer verificação falhar. */
 const {chromium, webkit} = require('playwright');
 const ORIGIN = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:8765/';
@@ -231,6 +233,37 @@ async function backButton() {
   await b2.close();
 }
 
+async function lateRobot() {
+  // Robô atrasado (hoje ainda não liberado): a página abre na última data já
+  // conferida até hoje — nunca numa prévia futura — e avisa que hoje falta.
+  const b = await chromium.launch();
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block'});
+  await blockBeacon(ctx);
+  const probe = await ctx.newPage();
+  await probe.goto(URL, {waitUntil: 'load'});
+  const keys = await probe.evaluate(() => Object.keys(window.MISSAL_DATA).sort());
+  // Datas de semana com folheto conferido (podem aparecer antes como prévia).
+  const ready = await probe.evaluate(() => Object.keys(window.MISSAL_DATA).filter(k =>
+    new Date(k + 'T12:00:00Z').getUTCDay() !== 0 && sundayLeafletReady(window.MISSAL_DATA[k])));
+  await probe.close();
+  const addDays = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  // Um dia de semana com o dia anterior e dois dias seguintes cadastrados.
+  // De preferência, dois dias antes de uma data com folheto (o caso do Natal).
+  const okDay = k => { const wd = new Date(k + 'T12:00:00Z').getUTCDay(); return wd >= 1 && wd <= 6 && keys.includes(addDays(k, -1)) && keys.includes(addDays(k, 2)); };
+  const day = ready.map(k => addDays(k, -2)).find(okDay) || keys.find(okDay);
+  if (!day) { ok('robô atrasado: data de teste encontrada', false); await b.close(); return; }
+  await ctx.route('**/status.js*', r => r.fulfill({status: 200, contentType: 'application/javascript',
+    body: 'window.MISSAL_STATUS = ' + JSON.stringify({availableThrough: addDays(day, -1), timezone: 'America/Sao_Paulo', leafletPreviews: ready}) + ';'}));
+  const page = await ctx.newPage();
+  await page.clock.install({time: new Date(day + 'T09:00:00-03:00')});
+  await page.goto(URL, {waitUntil: 'load'}); await page.clock.runFor(1500);
+  const r = await page.evaluate(() => { const el = document.getElementById('v3TodayPending');
+    return {current: window.currentDateKey, box: !!el && !el.hidden, text: el ? el.innerText : ''}; });
+  ok('robô atrasado: abre na última data conferida (não numa data futura)', r.current && r.current <= day, JSON.stringify(r));
+  ok('robô atrasado: avisa que a Missa de hoje ainda não foi conferida', r.box && /ainda não foi conferida/.test(r.text), JSON.stringify(r));
+  await b.close();
+}
+
 (async () => {
   const engines = onlyChromium ? [[chromium, 'Chromium']] : [[chromium, 'Chromium'], [webkit, 'WebKit']];
   for (const [type, label] of engines) {
@@ -244,6 +277,7 @@ async function backButton() {
   await copiedText();
   await backButton();
   await release();
+  await lateRobot();
   console.log(`COMPORTAMENTO_FIM ${JSON.stringify({total, failures})}`);
   process.exit(failures ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

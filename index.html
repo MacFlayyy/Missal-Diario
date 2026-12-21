@@ -4276,6 +4276,8 @@ html.theme-dark .v3-q b,html.theme-dark .v3-num{font-weight:800!important;letter
 .v3-pill[hidden]{display:none}
 #v3 .v3-pill button{width:100%;min-height:46px;border-radius:16px;background:var(--v-card);box-shadow:var(--v-sh);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--v-ink);padding:6px 14px}
 .v3-pill i{width:10px;height:10px;border-radius:50%;background:#2e9b57;flex:none}
+#v3 .v3-pending p{width:100%;margin:0;border-radius:16px;padding:10px 14px;background:#fff3dc;border:1px solid #d9a441;color:#5a3d06;font-size:15px;line-height:1.4;text-align:center}
+html.theme-dark #v3 .v3-pending p{background:#3a2c12;border-color:#a77a24;color:#f6e2b8}
 
 /* ---------- Missas votivas ---------- */
 #v3 .v3-vg{font:700 12px/1.4 "Crimson Pro","Crimson Fallback",Georgia,serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--v-faint);margin:14px 4px 8px}
@@ -4547,6 +4549,7 @@ body.v3:not(.v3-ready) #v3 .v3-lay{visibility:hidden}
       <main class="v3-main" id="v3Main">
         <div class="v3-q" id="v3Quick" role="group" aria-label="Páginas das fitas, na ordem da Missa"></div>
         <div class="v3-pill" id="v3SundayNote" hidden><button type="button" id="v3SundayBtn"><i aria-hidden="true"></i>Domingo disponível — Missa dominical já preparada</button></div>
+        <div class="v3-pill v3-pending" id="v3TodayPending" role="status" hidden><p></p></div>
         <div id="v3Home">
           <div class="v3-sec">Marcações do Missal</div>
           <div class="v3-ls" id="v3List"></div>
@@ -6372,9 +6375,11 @@ document.getElementById("nextBtn").addEventListener("click",()=>moveDay(1));
 // o domingo passa a ser a data principal.
 const visibleDates = getVisibleDates();
 const todayKey = brasiliaTodayKey();
+// Se hoje ainda não foi liberado (robô atrasado), abre na última data já
+// conferida até hoje, nunca numa prévia futura (ex.: o Natal no dia 23).
 const initialKey = visibleDates.includes(todayKey)
   ? todayKey
-  : (visibleDates.slice(-1)[0] || todayKey);
+  : (visibleDates.filter(k => k <= todayKey).slice(-1)[0] || visibleDates[0] || todayKey);
 
 render(initialKey);
 
@@ -6934,7 +6939,24 @@ render=function(dateKey){
   originalRender(dateKey);
   updateTodayButton();
   updateSundayPreviewNote();
+  updateTodayPending();
 };
+
+// Aviso quando a Missa de hoje ainda não foi liberada pelo robô (atraso de
+// mais de um dia). Evita que alguém use a data anterior achando que é a de hoje.
+function updateTodayPending(){
+  const box=document.getElementById("v3TodayPending");
+  if(!box) return;
+  const today=brasiliaTodayKey();
+  const pending=getVisibleDates().indexOf(today)<0;
+  box.hidden=!pending;
+  if(!pending) return;
+  const current=window.currentDateKey;
+  const [,m,d]=today.split("-");
+  box.querySelector("p").textContent="A Missa de hoje ("+d+"/"+m+") ainda não foi conferida pelo robô."+
+    (current && current!==today ? " Você está vendo "+formatSelectedDate(current)+"." : "")+
+    " Atualize a página mais tarde.";
+}
 
 function updateMobileHeader(){
   document.body.classList.toggle("mobile-scrolled",window.scrollY>90);
@@ -7006,6 +7028,7 @@ setInterval(refreshIfDailyStatusAdvanced,60000);
 
 updateTodayButton();
 updateSundayPreviewNote();
+updateTodayPending();
 formatLastUpdate();
 setupInstallButton();
 
