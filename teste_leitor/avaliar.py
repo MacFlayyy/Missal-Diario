@@ -28,15 +28,20 @@ for f in sorted(Path("textos").glob("*.txt")):
     ok = leaflet_complete(e)
     print("### %s %s | %s | tipo=%s | completo=%s partes=%s" % (day, name[8:][:70], e["celebration"][:34], kind, ok, e["officialVerifiedParts"]))
     print("    ritos:", " + ".join(str(r[0]) for r in T[1]["details"])[:170])
-    print("    lido: saud/ato=%s pagina=%s bencao=%s" % (U.leaflet_initial_choices(text), U.detect_missal_page(text), U.read_blessing(text)))
+    printed = U.leaflet_mass_pages(text)
+    print("    lido: saud/ato=%s cabecalho=%s bencao=%s narrativa=%s numeral=%s acl=%s" % (U.leaflet_initial_choices(text), printed, U.read_blessing(text), U._oe_by_text(text), U._oe_by_numeral(U._plain(U._flat_leaflet_text(text))), U.detect_acclamation(text)))
+    print("    2: p.%s | %s" % (T[2]["page"], " || ".join(str(r[0]) + ": " + str(r[1]) for r in T[2]["details"])[:230]))
     for n in (3, 4, 5):
         print("    %d: p.%s %s | %s" % (n, T[n]["page"], T[n]["title"][:80], str(T[n]["details"][0][1])[:60]))
     print("    quick:", e["quick"])
-    lines = [re.sub(r"\s+", " ", l).strip() for l in text.splitlines()]
+    lines = [re.sub(r"\s+", " ", l).strip() for l in text.splitlines() if l.strip()]
+    for word in ("inicial", "penitencial"):
+        at = next((i for i, l in enumerate(lines) if word in U.norm(l) and len(l) < 40), None)
+        if at is not None: print("      [%s] " % word + " ¶ ".join(l[:46] for l in lines[at+1:at+8]))
     shown = 0
     for i, l in enumerate(lines):
         k = U.norm(l)
         if any(w in k for w in WORDS[:9]) or re.search(r"\bp\.? ?\d{3}\b", k):
             nxt = lines[i+1] if i + 1 < len(lines) else ""
             print("      · " + (l + " / " + nxt)[:120]); shown += 1
-            if shown >= 16: break
+            if shown >= 14: break

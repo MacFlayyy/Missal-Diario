@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import liturgical_calendar as lc  # noqa: E402
+from ritos_texts import has_leaflet, leaflet_verified_parts  # noqa: E402
 
 WEEKDAYS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira",
             "Sexta-feira", "Sábado", "Domingo"]
@@ -105,8 +106,8 @@ def check_data(data: dict, status: dict) -> None:
                 m = re.search(r"Formulário: p\. (\d+)", str(row[1]) if isinstance(row, list) and len(row) == 2 else "")
                 if m and m.group(1) != mass_page:
                     fail(key, f"fita {t.get('n')} cita formulário na p. {m.group(1)}, mas a Missa está na p. {mass_page}")
-        # Folheto só existe para o domingo: dia de semana não pode prometer "indicação do folheto".
-        if day.weekday() != 6 and not d.get("officialLeafletApplied"):
+        # Dia de semana sem folheto próprio não pode prometer "indicação do folheto".
+        if day.weekday() != 6 and not has_leaflet(d):
             for t in tapes:
                 for row in t.get("details", []):
                     if isinstance(row, list) and "folheto" in " ".join(map(str, row)).lower():
@@ -135,7 +136,7 @@ def check_calendar(data: dict) -> None:
         if key < today or key in KNOWN_DIFFERENCES:
             continue
         e = lc.build_entry(date.fromisoformat(key))
-        verified = set(d.get("officialVerifiedParts") or []) if d.get("officialLeafletApplied") else set()
+        verified = leaflet_verified_parts(d)
         if d.get("subtitle") != e.get("subtitle"):
             fail(key, f"linha do título '{d.get('subtitle')}' ≠ padrão '{e.get('subtitle')}'")
         for field in ("color", "season", "cycle"):
@@ -143,7 +144,7 @@ def check_calendar(data: dict) -> None:
                 fail(key, f"{field} '{d.get(field)}' ≠ calendário '{e.get(field)}'")
         for i, part in ((1, 2), (2, 3)):
             got, want = str(d["tapes"][i]["page"]), str(e["tapes"][i]["page"])
-            if got != want and part not in verified and i + 1 not in verified:
+            if got != want and part not in verified:
                 fail(key, f"fita {i + 1} p. {got} ≠ calendário p. {want} (sem folheto que justifique)")
 
 

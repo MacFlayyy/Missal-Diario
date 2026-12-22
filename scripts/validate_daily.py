@@ -21,7 +21,7 @@ from pathlib import Path
 from datetime import datetime
 import hashlib
 from zoneinfo import ZoneInfo
-from ritos_texts import apply_rite_suggestions, fill_folheto_gaps
+from ritos_texts import apply_rite_suggestions, fill_folheto_gaps, leaflet_complete
 from generate_daily import ensure_dates
 from liturgical_calendar import build_entry
 import json
@@ -32,6 +32,12 @@ DATA_FILE = ROOT / "data.js"
 STATUS_FILE = ROOT / "status.js"
 SEED_FILE = ROOT / "calendar_seed.json"
 TZ = ZoneInfo("America/Sao_Paulo")
+
+# Páginas em que começam as Orações Eucarísticas do Missal: I (523), II (536/537),
+# III (545), IV (554), V (564), Reconciliação I e II (602, 608), Diversas
+# Circunstâncias I a IV (614, 620, 626, 632) e Crianças I a III (639, 645, 651).
+OE_PAGES = {"523", "536", "537", "545", "554", "564", "602", "608", "614",
+            "620", "626", "632", "639", "645", "651"}
 
 VALID_COLORS = {
     "Verde", "Branca", "Vermelha", "Roxa",
@@ -104,8 +110,7 @@ def save_status(key, data):
     elif now.weekday() <= 4:
         coming = now.date() + timedelta(days=6 - now.weekday())
         item = data.get(coming.isoformat())
-        if (isinstance(item, dict) and item.get("officialLeafletApplied")
-                and {1, 3, 4} <= set(item.get("officialVerifiedParts") or [])):
+        if isinstance(item, dict) and leaflet_complete(item):
             saturday = coming - timedelta(days=1)
     if saturday is not None:
         sunday_key = (saturday + timedelta(days=1)).isoformat()
@@ -156,9 +161,7 @@ def save_status(key, data):
     for offset in range(0, 8):
         k = (now.date() + _td(days=offset)).isoformat()
         item = data.get(k)
-        if (isinstance(item, dict) and date_is_weekday(k)
-                and item.get("officialLeafletApplied")
-                and {1, 3, 4} <= set(item.get("officialVerifiedParts") or [])
+        if (isinstance(item, dict) and date_is_weekday(k) and leaflet_complete(item)
                 and len(item.get("tapes", [])) >= 5):
             early.append(k)
     if early:
@@ -348,7 +351,11 @@ def repair_entry(entry):
         str(ato_row[0]),
         re.I
     )):
-        if not (ato_row and "Invocações alternativas para os diversos tempos" in str(ato_row[0])):
+        # Sem fórmula só quando o próprio Missal troca o Ato Penitencial por outro
+        # rito (cinzas, p. 163; aspersão da água, p. 1224; ramos, p. 223).
+        accepted = ("Invocações alternativas para os diversos tempos", "omitido neste dia",
+                    "aspersão da água", "bênção dos ramos")
+        if not (ato_row and any(x in str(ato_row[0]) for x in accepted)):
             raise RuntimeError("Ato Penitencial não identificado: conferir fórmula ou invocações.")
 
     # Preserva outros detalhes e fórmulas oficiais existentes.
@@ -372,7 +379,7 @@ def repair_entry(entry):
 
     # Fita 4
     f4 = by_n[4]
-    if not (str(f4.get("page","")) in {"523","536","537","545","554","564","614","620","626","632"} or (f4.get("notIndicated") and f4.get("page") == "—")) or "oração eucarística" not in str(f4.get("title","")).lower():
+    if not (str(f4.get("page","")) in OE_PAGES or (f4.get("notIndicated") and f4.get("page") == "—")) or "oração eucarística" not in str(f4.get("title","")).lower():
         raise RuntimeError("Oração Eucarística ausente/inválida: conferir o folheto.")
     if not entry.get("officialLeafletApplied") and not f4.get("notIndicated"):
         ensure_detail(f4, "Aclamação", "Mistério da fé! • sugestão")

@@ -58,6 +58,18 @@ def leaflet_required_parts(entry):
     return {1, 3, 4} - {t.get("n") for t in entry.get("tapes", []) if absent_part(t)}
 
 
+def has_leaflet(entry):
+    return any(entry.get(k) for k in ("folhetoDesktopUrl", "folhetoUrl", "folhetoMobileUrl"))
+
+
+def leaflet_verified_parts(entry):
+    """Partes conferidas no folheto (valem mesmo se outra parte não foi lida)."""
+    if not has_leaflet(entry):
+        return set()
+    marked = {t.get("n") for t in entry.get("tapes", []) if t.get("verifiedByFolheto")}
+    return marked & set(entry.get("officialVerifiedParts") or [])
+
+
 def leaflet_complete(entry):
     return bool(entry.get("officialLeafletApplied")) and \
         leaflet_required_parts(entry) <= set(entry.get("officialVerifiedParts") or [])

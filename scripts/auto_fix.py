@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import liturgical_calendar as lc  # noqa: E402
-from ritos_texts import apply_rite_suggestions, fill_folheto_gaps, quick_from_tapes  # noqa: E402
+from ritos_texts import (apply_rite_suggestions, fill_folheto_gaps, has_leaflet,  # noqa: E402
+                         leaflet_verified_parts, quick_from_tapes)
 from validate_daily import load_js_object, save_data  # noqa: E402
 
 DATA_FILE = ROOT / "data.js"
@@ -79,7 +80,7 @@ def fix_entry(key: str, d: dict) -> list[str]:
     e = lc.build_entry(day)
     fixes: list[str] = []
     leaflet = bool(d.get("officialLeafletApplied"))
-    verified = set(d.get("officialVerifiedParts") or []) if leaflet else set()
+    verified = leaflet_verified_parts(d)
 
     label = f"{WEEKDAYS[day.weekday()]} • {day:%d/%m/%Y}"
     if d.get("label") != label:
@@ -162,8 +163,16 @@ def main() -> int:
     for key, msgs in sorted(remaining_problems(data).items()):
         if key < today or key not in data:
             continue
+        old, why = data[key], "; ".join(msgs)[:300]
         data[key] = fresh_entry(date.fromisoformat(key))
-        fixes.append(f"{key}: refeito pelo Missal por causa de: {'; '.join(msgs)[:200]}")
+        if has_leaflet(old):
+            # O dia sai pelo Missal, mas o link do folheto continua, e o motivo
+            # aparece no GitHub: descartar em silêncio já escondeu o de 1º/1/2027.
+            for field in ("folhetoDesktopUrl", "folhetoMobileUrl"):
+                if old.get(field):
+                    data[key][field] = old[field]
+            print(f"::warning title=Folheto de {key} descartado::O dia foi refeito pelo Missal porque: {why}")
+        fixes.append(f"{key}: refeito pelo Missal por causa de: {why}")
 
     if fixes:
         save_data(data)
