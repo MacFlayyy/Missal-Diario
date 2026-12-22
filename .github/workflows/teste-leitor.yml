@@ -7,7 +7,14 @@ permissions:
 jobs:
   ler:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      PARTE: ${{ matrix.parte }}
+      OMP_THREAD_LIMIT: 1
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -18,12 +25,14 @@ jobs:
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils
       - run: python teste_leitor/baixar.py
-      - run: |
+      - if: always()
+        run: |
           tar -cJf textos.tar.xz textos
           openssl cms -encrypt -binary -aes256 -in textos.tar.xz -outform DER -out textos.cms teste_leitor/cert.pem
           ls -la textos.cms
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: textos
+          name: textos-${{ matrix.parte }}
           path: textos.cms
           retention-days: 1

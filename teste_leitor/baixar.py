@@ -21,7 +21,8 @@ rows = sorted(set(rows))
 pick = [u for u, d in rows if d >= "2025-11-15" and "povo" in U.norm(u)]
 mobile = [u for u in pick if U.leaflet_variant(u) == "mobile"]
 desk = [u for u in pick if U.leaflet_variant(u) != "mobile"]
-todo = desk + mobile[::4]
+import os
+todo = (desk + mobile[::4])[int(os.environ['PARTE'])::8]
 print("folhetos:", len(rows), "ler:", len(todo), "desktop", len(desk))
 def one(u):
     buf = io.StringIO()
