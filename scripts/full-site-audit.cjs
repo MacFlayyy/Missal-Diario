@@ -412,6 +412,22 @@ async function run(config){
    await page.waitForTimeout(400);
    const live=await page.evaluate(()=>({title:document.title,date:window.currentDateKey,status:window.MISSAL_STATUS?.availableThrough,token:document.querySelector('script[src^="data.js"]')?.getAttribute('src'),ready:!!window.MISSAL_DATA}));
    mark(check,'live-data-and-status',live.ready&&/\d{4}-\d{2}-\d{2}/.test(live.status)&&/\d{4}-\d{2}-\d{2}/.test(live.date),live);
+   // O dia de hoje precisa estar liberado no site público. Se o robô ficou
+   // parado (GitHub ou Arquidiocese fora do ar), a auditoria fica vermelha
+   // e o GitHub avisa por e-mail.
+   const todayBR=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+   mark(check,'live-today-released',String(live.status||'')>=todayBR,{today:todayBR,availableThrough:live.status});
+   // Certificado HTTPS: avisa com folga, antes de vencer.
+   try{
+     const host=new URL(publicUrl).hostname;
+     const cert=await new Promise((resolve,reject)=>{
+       const sock=require('tls').connect({host,port:443,servername:host,timeout:15000},()=>{const c=sock.getPeerCertificate();sock.end();resolve(c);});
+       sock.on('error',reject);sock.on('timeout',()=>{sock.destroy();reject(new Error('timeout'));});
+     });
+     const days=Math.floor((new Date(cert.valid_to)-Date.now())/86400000);
+     console.log('INFO CERTIFICADO '+JSON.stringify({host,validTo:cert.valid_to,days}));
+     mark(check,'https-certificate-valid-14-days',days>=14,{host,validTo:cert.valid_to,days});
+   }catch(e){mark(check,'https-certificate-valid-14-days',false,{error:String(e.message).slice(0,200)});}
    const pdf=await page.evaluate(()=>getDominicalLeafletUrl());
    mark(check,'folheto-opens-direct-pdf',/^https:\/\/[^?#]+\.pdf(?:[?#]|$)/i.test(pdf),{url:pdf});
    try{
