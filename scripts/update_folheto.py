@@ -1251,7 +1251,9 @@ def update_entry_verified(entry, text, url):
             response = response_for_acclamation(acl)
             t4["details"] = [["Aclamação", acl]] + ([["Resposta", response.strip("“”")]] if response else [])
         elif not (keep(4) and any(str(r[0]) == "Aclamação" for r in t4.get("details", []))):
-            t4["details"] = [["Aclamação", "Não identificada no folheto; conferir antes da celebração."]]
+            # O folheto traz a Oração, mas não a aclamação: só ela fica como sugestão.
+            t4["details"] = [["Aclamação", "Mistério da fé! • sugestão"],
+                             ["Resposta", response_for_acclamation("Mistério da fé!").strip("“”")]]
         t4["details"] = [r for r in t4["details"] if str(r[0]) != "Atenção"]
         if len(oe) > 2 and oe[2]:
             t4["details"].append(["Atenção", oe[2]])

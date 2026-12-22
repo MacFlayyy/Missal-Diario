@@ -4598,7 +4598,7 @@ body.v3:not(.v3-ready) #v3 .v3-lay{visibility:hidden}
         </div>
       </div>
       <div class="v3-cal" id="v3CalGrid"></div>
-      <div class="v3-leg" aria-hidden="true"><span><i style="background:#2e9b57"></i>Verde</span><span><i style="background:#d92c3a"></i>Vermelho</span><span><i style="background:#f4f1ea"></i>Branco</span><span><i style="background:#7b3fb0"></i>Roxo</span><span><i style="background:#e58fb0"></i>Rosa</span></div>
+      <div class="v3-leg" aria-hidden="true"><span><i style="background:#2e9b57"></i>Verde</span><span><i style="background:#d92c3a"></i>Vermelho</span><span><i style="background:#f4f1ea"></i>Branco</span><span><i style="background:#7b3fb0"></i>Roxo</span><span><i style="background:#e58fb0"></i>Rosa</span><span><i style="background:#3a3536"></i>Preto</span></div>
       <button class="v3-done" type="button" id="v3CalToday">Ir para hoje</button>
     </section>
     <section class="v3-sheet" id="v3MoreSheet" role="dialog" aria-modal="true" aria-labelledby="v3MoreTitle" inert>
@@ -7263,7 +7263,9 @@ document.addEventListener("visibilitychange",async()=>{
     if(t.n===3) return cap(String(t.title||"").replace(/^Prefácio\s+(d[aeo]s?\s+)?/i,""));
     if(t.n===4){var a=det.filter(function(r){return /^Aclamação/i.test(r[0]);})[0],
       m=String(t.title||"").split("—")[0].match(/\s+para\s+(.+)$/i),
-      ps=[m?cap(m[1].trim()):"",a?clean(a[1]):""].filter(Boolean);return ps.join(" · ");}
+      // Folheto com a Oração, mas sem a aclamação: só ela é sugestão, e isso aparece.
+      acl=a?clean(a[1])+(t.verifiedByFolheto && /•\s*sugestão\s*$/i.test(String(a[1]))?" (sugestão)":""):"",
+      ps=[m?cap(m[1].trim()):"",acl].filter(Boolean);return ps.join(" · ");}
     if(t.n===5){var parts=String(t.title||"").split("—");return parts.length>1?parts.slice(1).join("—").trim():"";}
     return "";
   }
@@ -7825,6 +7827,9 @@ document.addEventListener("visibilitychange",async()=>{
   }
   window.v3FitHero=fitHero;
   window.addEventListener("resize",function(){syncTab();fitHero();},{passive:true});
+  // Rodapé: "© 2026" vira "© 2026–2027" sozinho na virada do ano.
+  var copyLine=root.querySelector(".v3-copy"), thisYear=brasiliaTodayKey().slice(0,4);
+  if(copyLine && thisYear>"2026") copyLine.textContent=copyLine.textContent.replace("© 2026","© 2026–"+thisYear);
   window.v3Render(window.currentDateKey);
   syncTab();
 })();

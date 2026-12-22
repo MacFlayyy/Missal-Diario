@@ -164,6 +164,12 @@ def check_leaflet_reading():
         assert oe in vd.OE_PAGES and oe in uf.OE_BY_PAGE, oe
     assert set(uf.OE_BY_PAGE) == vd.OE_PAGES, "leitor e revisor conhecem as mesmas Orações Eucarísticas"
     assert "Toda vez que comemos deste Pão" in uf.response_for_acclamation("Tudo isto é mistério da fé!")
+    # O prefácio tem o mesmo nome no calendário e no folheto (o da p. 474 saía "povo de oeus").
+    names = {str(i["page"]): (title, i["subtitle"]) for title, i in uf._verified_prefaces().items()}
+    assert set(names) == {str(n) for n in range(451, 523)} and all(sub.strip() for _, sub in names.values())
+    assert names["474"][1] == "O mistério pascal e o povo de Deus"
+    different = [(page, tuple(n), names[page]) for page, n in lc.PREFACE_NAMES.items() if tuple(n) != names[page]]
+    assert not different, different
     # Página da Missa no cabeçalho.
     for text, want in (("Cor litúrgica: roxo — Formulário de Missa — Missal Romano, p.170-171", (170, 171)),
                        ("Cor litúrgica: verde — Formulário de Missa — Missal Romano, p.408", (408, 408)),
@@ -221,6 +227,10 @@ def check_leaflet_on_special_days():
     t = tapes_of(partial)
     assert t[4]["page"] == "554" and t[4].get("verifiedByFolheto") and not partial["officialLeafletApplied"]
     assert t[1].get("suggestion") and t[2]["page"] == "392" and not problems_of("2027-06-06", partial), partial["quick"]
+    # Oração sem a aclamação impressa: a Oração é oficial; só a aclamação é sugestão.
+    silent = apply(date(2027, 6, 6), leaflet("Formulário de Missa — Missal Romano, p.392", body="ORAÇÃO EUCARÍSTICA III - MR., p.545 - Prefácio Comum I - MR., p.509"))
+    assert rt.leaflet_complete(silent) and tapes_of(silent)[4]["details"][0] == ["Aclamação", "Mistério da fé! • sugestão"]
+    assert not problems_of("2027-06-06", silent)
     # Folheto e calendário com páginas diferentes: mostra o aviso, não troca em silêncio.
     wrong = apply(date(2027, 6, 6), leaflet("Formulário de Missa — Missal Romano, p.170"))
     assert tapes_of(wrong)[2]["page"] == "392" and tapes_of(wrong)[2]["folhetoPageMismatch"] == "170"

@@ -47,6 +47,10 @@ for f in sorted(Path("textos").glob("*.txt")):
     for word in ("inicial", "penitencial"):
         at = next((i for i, l in enumerate(lines) if word in U.norm(l) and len(l) < 40), None)
         if at is not None: print("      [%s] " % word + " ¶ ".join(l[:46] for l in lines[at+1:at+8]))
+    if day.isoformat() in ("2026-12-24", "2025-12-24"):       # onde está o Ato Penitencial na Noite de Natal
+        for i, l in enumerate(lines):
+            if any(w in U.norm(l) for w in ("reconhecamos os", "tende piedade", "ato penitencial", "tende compaixao", "confesso a deus")):
+                print("      PERTO %d: %s" % (i, l[:60]))
     shown = 0
     for i, l in enumerate(lines):
         k = U.norm(l)
