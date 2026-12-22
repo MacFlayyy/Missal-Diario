@@ -7,7 +7,8 @@ janeiro, Cinzas, Tríduo Pascal, Corpus Christi…), de hoje em diante. Há erro
 (e o workflow abre um aviso no GitHub) quando:
   - o folheto foi encontrado nesta execução, mas o dia ficou sem ele, ou
   - faltou reconhecer uma parte que o dia tem: Ritos Iniciais (1), Prefácio (3)
-    ou Oração Eucarística (4).
+    ou Oração Eucarística (4), ou
+  - a página da Missa impressa no folheto é diferente da do calendário do site.
 
 Folheto do domingo ainda não publicado pela arquidiocese: só avisa (código 2).
 Nada disso bloqueia a publicação: o dia continua no ar com as sugestões do
@@ -53,6 +54,10 @@ def problem(key: str, entry: dict | None, found: dict[str, str]) -> str | None:
         missing = leaflet_required_parts(entry) - set(entry.get("officialVerifiedParts") or [])
         what = ", ".join(NAMES[m] for m in sorted(missing)) or "a página da Missa"
         return f"{key}: folheto não foi totalmente aplicado. Faltou: {what}.\n  Folheto: {url}"
+    mass = next((t for t in entry.get("tapes", []) if t.get("n") == 2), {})
+    if mass.get("folhetoPageMismatch"):
+        return (f"{key}: o folheto imprime a pág. {mass['folhetoPageMismatch']} para a Missa e o site mostra a "
+                f"pág. {mass.get('page')}. Conferir qual está certa.\n  Folheto: {url}")
     return None
 
 

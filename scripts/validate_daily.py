@@ -242,54 +242,6 @@ def ensure_detail(tape, label, value):
             return
     details.append([label, value])
 
-def infer_preface(entry):
-    season = str(entry.get("season",""))
-    celebration = str(entry.get("celebration","")).lower()
-    grade = str(entry.get("grade","")).lower()
-    subtitle = str(entry.get("subtitle","")).lower()
-
-    if "advento" in season.lower():
-        if any(x in celebration for x in ["4º domingo", "17 de dezembro", "18 de dezembro",
-                                           "19 de dezembro", "20 de dezembro", "21 de dezembro",
-                                           "22 de dezembro", "23 de dezembro", "24 de dezembro"]):
-            return "453", "Prefácio do Advento II", "A dupla espera de Cristo"
-        return "451", "Prefácio do Advento I", "As duas vindas de Cristo"
-
-    if "natal" in season.lower():
-        return "455", "Prefácio do Natal do Senhor I", "Cristo luz"
-
-    if "domingo" in grade or "domingo" in celebration or "ano a" in subtitle or "ano b" in subtitle:
-        return "477", "Prefácio dos Domingos do Tempo Comum IV", "A história da salvação"
-
-    if "mártir" in celebration or "martir" in celebration:
-        return "502", "Prefácio dos Santos Mártires I", "O testemunho do martírio"
-
-    if "doutor" in celebration:
-        return "506", "Prefácio dos Santos Doutores da Igreja I", "Os Doutores da Igreja, reflexo da sabedoria"
-
-    if "religios" in celebration or "virgem" in celebration:
-        return "508", "Prefácio das Santas Virgens e Religiosos", "O sinal da vida consagrada a Deus"
-
-    if "apóstol" in celebration or "apostol" in celebration or "evangelista" in celebration:
-        return "498", "Prefácio dos Apóstolos I", "Os Apóstolos, pastores do povo de Deus"
-
-    if "bispo" in celebration or "papa" in celebration or "presbítero" in celebration or "presbitero" in celebration:
-        return "504", "Prefácio dos Santos Pastores I", "A presença dos Santos Pastores na Igreja"
-
-    return "509", "Prefácio Comum I", "A restauração universal em Cristo"
-
-def infer_blessing(entry):
-    season = str(entry.get("season","")).lower()
-    grade = str(entry.get("grade","")).lower()
-
-    if "advento" in season:
-        return "578", "Bênção Solene — Advento"
-    if "natal" in season:
-        return "579", "Bênção Solene — Natal"
-    if any(x in grade for x in ["memória", "festa", "solenidade"]):
-        return "587", "Bênção Solene — Na festa de um Santo"
-    return "585", "Bênção Solene — Tempo Comum VI"
-
 def repair_entry(entry):
     fixes = []
 

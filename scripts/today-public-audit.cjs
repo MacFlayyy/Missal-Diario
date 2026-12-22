@@ -50,7 +50,7 @@ try{
  const expectedSelection=await page.evaluate(()=>{
    const available=getVisibleDates();
    const current=brasiliaTodayKey();
-   return available.includes(current)?current:(available.at(-1)||current);
+   return available.includes(current)?current:(available.filter(k=>k<=current).at(-1)||available[0]||current);
  });
  test(c.name,'live-date-matches-brasilia-release',s.selected===expectedSelection,{selected:s.selected,expected:expectedSelection,today,status:s.status});
  // O site troca de dia à meia-noite: o dia de hoje precisa estar liberado e aberto.

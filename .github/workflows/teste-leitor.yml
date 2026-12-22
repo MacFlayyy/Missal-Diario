@@ -32,3 +32,28 @@ jobs:
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils
           python teste_leitor/baixar.py
       - run: python teste_leitor/avaliar.py
+  # Ensaio do robô inteiro com os folhetos reais: só leitura, nada é salvo nem publicado.
+  robo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils >/dev/null
+      - run: python scripts/build_app_icons.py && python scripts/build_brand_logo.py
+      - name: Ensaio do robô
+        run: bash scripts/daily_pipeline.sh
+      - name: Folhetos completos
+        run: python scripts/check_folheto_completo.py || echo "código $?"
+      - name: Segunda passada (não pode mudar nada)
+        run: |
+          cp data.js /tmp/data1.js; cp status.js /tmp/status1.js
+          bash scripts/daily_pipeline.sh > /tmp/segunda.log 2>&1 || { tail -40 /tmp/segunda.log; exit 1; }
+          cmp data.js /tmp/data1.js && cmp status.js /tmp/status1.js && echo "IDEMPOTENTE: nada mudou na segunda passada"
+      - name: Mostrar os próximos dias
+        run: git diff --stat; python teste_leitor/mostrar.py

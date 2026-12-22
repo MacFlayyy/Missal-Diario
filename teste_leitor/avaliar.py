@@ -5,6 +5,8 @@ from pathlib import Path
 sys.path.insert(0, "scripts")
 import update_folheto as U, liturgical_calendar as lc
 from ritos_texts import quick_from_tapes, leaflet_complete, leaflet_required_parts
+import auto_fix
+from test_special_days import problems_of
 WORDS = ("saudac", "penitencial", "asper", "prefacio", "eucaristica", "bencao", "sobre o povo", "misterio da fe", "misterio de fe", "mr", "p.")
 def when(name):
     y, m = int(name[:4]), int(name[5:7])
@@ -34,6 +36,13 @@ for f in sorted(Path("textos").glob("*.txt")):
     for n in (3, 4, 5):
         print("    %d: p.%s %s | %s" % (n, T[n]["page"], T[n]["title"][:80], str(T[n]["details"][0][1])[:60]))
     print("    quick:", e["quick"])
+    e["quick"] = quick_from_tapes(e["tapes"])
+    try:
+        import copy
+        probs = problems_of(day.isoformat(), e) + auto_fix.fix_entry(day.isoformat(), copy.deepcopy(e))
+    except Exception as x:
+        probs = [repr(x)]
+    print("    verificações da publicação:", "OK" if not probs else "PROBLEMA " + "; ".join(probs)[:400])
     lines = [re.sub(r"\s+", " ", l).strip() for l in text.splitlines() if l.strip()]
     for word in ("inicial", "penitencial"):
         at = next((i for i, l in enumerate(lines) if word in U.norm(l) and len(l) < 40), None)

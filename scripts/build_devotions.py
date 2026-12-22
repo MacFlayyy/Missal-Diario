@@ -73,6 +73,8 @@ def _status(item, day, li, t):
     grade = str(li.get("grade", ""))
     if grade in ("Solenidade", "Festa"):
         return "nao", f"é {grade.lower()} ({li['celebration']})"
+    if grade == "Comemoração":
+        return "nao", f"é a {li['celebration']}"
     if grade in ("Semana Santa", "Tríduo Pascal", "Oitava da Páscoa", "Quarta-feira de Cinzas"):
         return "nao", f"cai na {grade}" if grade != "Tríduo Pascal" else "cai no Tríduo Pascal"
     if item["rank"] in ("O", "M") and grade == "Memória facultativa" and t["season"] == "Tempo Comum":

@@ -6,11 +6,14 @@ publicação, corrige sozinho o que estiver fora do padrão nos dias de hoje em
 diante, sempre pelo calendário litúrgico perpétuo e pelas páginas já
 conferidas no Missal:
 
-1. Correções pontuais: rótulo (dia da semana e data), linha abaixo do título,
-   ciclo, tempo litúrgico, cor e código da cor, ordem das fitas, páginas de
-   Missa e Prefácio sem folheto que as justifique, resumo rápido, espaços
-   duplos ou nas pontas dos textos e campos vazios.
-2. Se depois disso um dia ainda tiver qualquer problema nas verificações de
+1. Dia sem folheto: é sempre igual ao que o calendário do Missal monta hoje.
+   Os dias são gerados com 40 dias de antecedência; assim, uma correção no
+   calendário vale também para os que já estavam prontos.
+2. Dia com folheto, correções pontuais: rótulo (dia da semana e data), linha
+   abaixo do título, ciclo, tempo litúrgico, cor e código da cor, ordem das
+   fitas, páginas de Missa e Prefácio sem folheto que as justifique, resumo
+   rápido, espaços duplos ou nas pontas dos textos e campos vazios.
+3. Se depois disso um dia ainda tiver qualquer problema nas verificações de
    qualidade, o dia inteiro é refeito do zero pelo Missal (sem o folheto) e
    verificado de novo.
 
@@ -73,6 +76,18 @@ def tidy_text(value, fixes, where, key=""):
             fixes.append(f"{where}: espaço sobrando corrigido em “{new[:50]}”")
             return new
     return value
+
+
+def refresh_day(key: str, old: dict) -> tuple[dict, list[str]]:
+    """Dia sem folheto: (dia como o calendário monta agora, o que mudou)."""
+    new = fresh_entry(date.fromisoformat(key))
+    if "autoReview" in old:
+        new["autoReview"] = old["autoReview"]
+    changed = [k for k in sorted(set(old) | set(new)) if k != "tapes" and old.get(k) != new.get(k)]
+    changed += [f"fita {n}" for n, t in enumerate(new["tapes"], 1) if (old.get("tapes") or [None] * 5)[n - 1:n] != [t]]
+    if not changed:
+        return old, []
+    return new, [f"{key}: dia sem folheto igualado ao calendário do Missal ({', '.join(changed)})"]
 
 
 def fix_entry(key: str, d: dict) -> list[str]:
@@ -158,6 +173,9 @@ def main() -> int:
     fixes: list[str] = []
 
     for key in sorted(k for k in data if k >= today):
+        if not has_leaflet(data[key]):
+            data[key], changed = refresh_day(key, data[key])
+            fixes += changed
         fixes += fix_entry(key, data[key])
 
     for key, msgs in sorted(remaining_problems(data).items()):

@@ -34,7 +34,9 @@ BY_TAPE = {
 }
 # Algumas páginas do Próprio são prefácios próprios; outras são só formulário.
 OWN_PREFACES = {818, 828, 843, 852, 873}
-SPECIAL_PREFACES = {426, 554, 614, 620, 626, 632}
+# 426 = Cristo Rei; as demais são Orações Eucarísticas que têm prefácio próprio
+# (IV, V, Reconciliação I e II, Diversas Circunstâncias I a IV, Crianças I a III).
+SPECIAL_PREFACES = {426, 554, 564, 602, 608, 614, 620, 626, 632, 639, 645, 651}
 
 
 def load_js(path, prefix):
@@ -61,7 +63,7 @@ def _allowed_pages():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import liturgical_calendar as lc
     prefaces = set(lc.PREFACE_BY_PAGE)
-    blessings = {str(p) for p in range(578, 590)}
+    blessings = {str(p) for p in range(578, 594)}   # Bênçãos Solenes e Orações sobre o povo
     for entry in list(lc.TEMPORAL.values()) + list(lc.MOVABLE.values()) + \
             [e for items in lc.SANCTORAL.values() for e in items]:
         if entry.get("preface"):
@@ -146,6 +148,14 @@ def check_index_and_data():
     }
     errors, suggestions, total = [], [], 0
     unmatched_dates = []
+    # Páginas conferidas no Missal que o índice acima não lista: prefácios e
+    # bênçãos impressos no próprio formulário (ex.: Natal, p. 133) e todas as
+    # Orações Eucarísticas. Um folheto pode indicar qualquer uma delas.
+    _, own_prefaces, own_blessings = _allowed_pages()
+    from validate_daily import OE_PAGES
+    eucharistic = {int(p) for p in OE_PAGES}
+    known_pages = {3: {int(p) for p in own_prefaces} | (eucharistic & SPECIAL_PREFACES),
+                   4: eucharistic, 5: {int(p) for p in own_blessings}}
     perpetual = 0
     for key,day in data.items():
         if day.get("generated") == "calendario-perpetuo":
@@ -176,7 +186,10 @@ def check_index_and_data():
         if expected:
             actual_page = str(tapes[1].get("page","")).strip() if len(tapes) > 1 else ""
             registered_page = str(expected.get("missal_formulary_page","")).strip()
-            if actual_page != registered_page:
+            # 24/12: com o folheto da Missa da Noite, a segunda opção é a pág. 128.
+            night = (key.endswith("-12-24") and actual_page == "124 / 128" and len(tapes) > 1
+                     and tapes[1].get("verifiedByFolheto"))
+            if actual_page != registered_page and not night:
                 errors.append(
                     f"{key}: página da Missa {actual_page!r} diverge do PDF "
                     f"verificado para a celebração ({registered_page!r})"
@@ -234,6 +247,8 @@ def check_index_and_data():
                 total += 1
                 if page < 1 or page > idx["source_pdf_pages"]:
                     errors.append(f"{key}, fita {n}: página {page} inexistente no PDF")
+                    continue
+                if page in known_pages.get(n, ()):
                     continue
                 if page not in registered:
                     if not tape.get("pageUnverified"):

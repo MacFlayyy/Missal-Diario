@@ -801,7 +801,8 @@ def build_entry(day):
         tape4 = _tape_oe(True, day.weekday() == 6)
         tape5 = {"n": 5, "page": "578 / 579", "title": "Bênção Solene — Advento / Natal",
                  "details": [["Manhã", "Bênção do Advento — pág. 578 (sugestão)"],
-                             ["Vigília", "Bênção do Natal — pág. 579 (sugestão)"]], "suggestion": True}
+                             ["Vigília", "Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127"]],
+                 "suggestion": True}
         subtitle = (f"{cycle} • " if sunday else "") + "Advento • véspera do Natal"
         note = (("Manhã: Missa do 4º Domingo do Advento" if sunday else "Manhã: Missa do dia 24, Advento")
                 + ", cor roxa. Tarde/noite: Vigília de Natal, cor branca. "
@@ -812,7 +813,9 @@ def build_entry(day):
                              ["Vigília de 24/12", "A Missa da Vigília (p. 126) deve ser selecionada no dia 24/12."],
                              ["Escolha", "Usar o formulário correspondente à hora e ao tipo de celebração."]]}
         tape5 = {"n": 5, "page": "579", "title": "Bênção Solene — Natal",
-                 "details": [["Uso", "Sugestão adequada ao tempo ou à celebração"]], "suggestion": True}
+                 "details": [["Uso", "Indicada no próprio formulário do Missal (facultativa)"],
+                             ["No formulário", "A mesma bênção está no fim de cada Missa: pág. 129 (Noite), 131 (Aurora) e 133 (Dia)."]],
+                 "suggestion": True, "fromMissal": True}
         note = "Solenidade celebrada neste dia."
     elif special == "ceia":
         tape2["details"] = [["Formulário", "Missa vespertina da Ceia do Senhor"],
@@ -855,6 +858,8 @@ def build_entry(day):
     elif not special and info["source"] == "tempo" and info["temporal_key"] == "ramos":
         tape1["details"].append(["Com procissão ou entrada solene", RITOS_RAMOS])
         tape2["details"] = [["Bênção dos ramos e procissão", "pág. 216 a 224"], ["Missa (Coleta)", "pág. 225"]]
+    elif info["source"] == "santos" and info["sanct"]["key"] == "11-02":
+        tape2["details"] = [["Três Missas, à escolha", "1ª — pág. 846; 2ª — pág. 847; 3ª — pág. 848"]]
     elif info["source"] == "santos" and info["sanct"]["key"] == "02-02":
         tape1["details"].append(["Com a bênção das velas", RITOS_VELAS])
         tape2["details"] = [["Bênção e procissão das velas", "pág. 671 a 673"], ["Missa", "pág. 673"]]

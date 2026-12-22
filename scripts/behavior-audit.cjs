@@ -8,8 +8,9 @@
    5. Virada da meia-noite: às 23:59 mostra o dia anterior; à 00h libera o dia;
       no sábado à 00h libera o domingo; aberta na véspera, avança à meia-noite.
    7. Sinal fraco: com o site salvo, abre em poucos segundos sem esperar a rede.
-   6. Robô atrasado: sem o dia de hoje liberado, abre na última data conferida
-      e mostra o aviso.
+   6. Robô atrasado: o dia de hoje, já preparado com antecedência, aparece assim
+      mesmo, com o aviso; se nem os dados do dia existem, abre na última data
+      conferida e avisa.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -237,8 +238,9 @@ async function backButton() {
 }
 
 async function lateRobot() {
-  // Robô atrasado (hoje ainda não liberado): a página abre na última data já
-  // conferida até hoje — nunca numa prévia futura — e avisa que hoje falta.
+  // Robô atrasado (ou GitHub fora do ar): o dia já está preparado em data.js com
+  // até 40 dias de antecedência, então a página abre nele e avisa. Sem os dados
+  // do dia, abre na última data conferida — nunca numa prévia futura.
   const b = await chromium.launch();
   const ctx = await b.newContext({viewport: {width: 390, height: 844}, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block'});
   await blockBeacon(ctx);
@@ -257,13 +259,27 @@ async function lateRobot() {
   if (!day) { ok('robô atrasado: data de teste encontrada', false); await b.close(); return; }
   await ctx.route('**/status.js*', r => r.fulfill({status: 200, contentType: 'application/javascript',
     body: 'window.MISSAL_STATUS = ' + JSON.stringify({availableThrough: addDays(day, -1), timezone: 'America/Sao_Paulo', leafletPreviews: ready}) + ';'}));
-  const page = await ctx.newPage();
-  await page.clock.install({time: new Date(day + 'T09:00:00-03:00')});
-  await page.goto(URL, {waitUntil: 'load'}); await page.clock.runFor(1500);
-  const r = await page.evaluate(() => { const el = document.getElementById('v3TodayPending');
-    return {current: window.currentDateKey, box: !!el && !el.hidden, text: el ? el.innerText : ''}; });
-  ok('robô atrasado: abre na última data conferida (não numa data futura)', r.current && r.current <= day, JSON.stringify(r));
-  ok('robô atrasado: avisa que a Missa de hoje ainda não foi conferida', r.box && /ainda não foi conferida/.test(r.text), JSON.stringify(r));
+  const visit = async () => {
+    const page = await ctx.newPage();
+    await page.clock.install({time: new Date(day + 'T09:00:00-03:00')});
+    await page.goto(URL, {waitUntil: 'load'}); await page.clock.runFor(1500);
+    const r = await page.evaluate(() => { const el = document.getElementById('v3TodayPending');
+      return {current: window.currentDateKey, box: !!el && !el.hidden, text: el ? el.innerText : '', future: getVisibleDates().filter(k => k > brasiliaTodayKey())}; });
+    await page.close();
+    return r;
+  };
+  const late = await visit();
+  ok('robô atrasado: o dia de hoje aparece assim mesmo', late.current === day, JSON.stringify(late));
+  ok('robô atrasado: avisa que a atualização de hoje não chegou', late.box && /já estava preparada pelo Missal/.test(late.text), JSON.stringify(late));
+  // Sem os dados de hoje (robô parado há mais de 40 dias).
+  await ctx.route('**/data.js*', async r => {
+    const res = await r.fetch(); const src = await res.text();
+    const data = JSON.parse(src.slice(src.indexOf('{'), src.lastIndexOf('}') + 1)); delete data[day];
+    r.fulfill({status: 200, contentType: 'application/javascript', body: 'window.MISSAL_DATA = ' + JSON.stringify(data) + ';'});
+  });
+  const none = await visit();
+  ok('sem os dados de hoje: abre na última data conferida (não numa data futura)', none.current === addDays(day, -1), JSON.stringify(none));
+  ok('sem os dados de hoje: avisa que a Missa de hoje ainda não foi conferida', none.box && /ainda não foi conferida/.test(none.text), JSON.stringify(none));
   await b.close();
 }
 

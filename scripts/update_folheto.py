@@ -891,7 +891,7 @@ def leaflet_oe_prefacio(text, own=None):
         # da própria Oração ou, na falta dele, o número romano do título.
         special = "diversas circ" in plain or "sobre a reconcilia" in plain
         page = (None if special else _oe_by_text(text)) or _oe_by_numeral(plain)
-        if page and re.search(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica", plain):
+        if page:
             printed = re.search(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica\s*[ivl|1!]{0,4}\s*[-–—]*\s*" + _MR
                                 + r"[\s.,;:]*p(?:ag)?\.?\s*(\d{3})\b", plain, re.I)
             oe = (OE_BY_PAGE[page], page) + ((
@@ -1285,6 +1285,8 @@ def update_entry_verified(entry, text, url):
                    "details": [["Indicação", what + " indicada no folheto oficial."]]})
         for flag in ("pageSuggestion", "suggestion", "notIndicated", "fromMissal"):
             t5.pop(flag, None)
+        if page == "133":                 # Natal: cada Missa traz a mesma bênção no fim do seu formulário
+            t5["details"].append(["Missas da Noite e da Aurora", "A mesma bênção está nas págs. 129 e 131."])
         if not blessing["page"]:
             t5["details"].append(["Página", "O folheto não imprime o número; esta é a página do Missal para esta bênção."
                                   if by_text or own.get("fromMissal") else
@@ -1318,47 +1320,61 @@ def christmas_eve_merge(entry, url):
     """24/12: o dia tem a Missa da manhã (Advento) e, à tarde/noite, a do Natal.
 
     O folheto traz só uma delas: quase sempre a Missa da Noite de Natal
-    ("NATAL Noite"); quando 24/12 cai no domingo, a do 4º Domingo do Advento.
-    Sem este ajuste, o prefácio e a bênção do folheto apagavam os da outra Missa.
-    Aqui o dia continua mostrando as duas opções lado a lado."""
+    ("NATAL Noite", pág. 128, e não a da Vigília, pág. 126); quando 24/12 cai no
+    domingo, a do 4º Domingo do Advento. Sem este ajuste, o prefácio e a bênção
+    do folheto apagavam os da outra Missa. Aqui o dia continua mostrando as duas
+    lado a lado, e a que tem folheto segue o folheto."""
     day = entry_day(entry)
     if not day or (day.month, day.day) != (12, 24):
         return False
     name = norm(unquote(url).rsplit("/", 1)[-1])
-    night, vigil = "natal" in name, "vigilia" in name
-    if not night and day.weekday() != 6:
+    natal, vigil = "natal" in name, "vigilia" in name
+    if not natal and day.weekday() != 6:
         return False
+    night = natal and not vigil
     tapes = {t.get("n"): t for t in entry.get("tapes", [])}
     t2, t3, t4, t5 = tapes[2], tapes[3], tapes[4], tapes[5]
     before = json.dumps(entry, ensure_ascii=False, sort_keys=True)
-    when = "Vigília do Natal" if vigil or not night else "Noite de Natal"
+    when = "Noite de Natal" if night else "Vigília do Natal"
 
     def has(tape, label):
         return any(isinstance(r, list) and r and str(r[0]) == label for r in tape.get("details", []))
 
-    if night and not vigil and not has(t2, when):
-        t2.setdefault("details", []).append(
-            [when, "O folheto deste dia é o da Missa da Noite — pág. 128 (também no dia 25/12)."])
+    if night:
+        morning = str(t2.get("page", "")).split("/")[0].strip()
+        t2.update({"page": f"{morning} / 128", "title": "24 de dezembro — manhã / Noite de Natal",
+                   "verifiedByFolheto": True, "details": [
+                       ["Manhã", f"Missa do dia 24 de dezembro — pág. {morning}"],
+                       [when, "Missa da Noite — pág. 128 (a do folheto deste dia)"],
+                       ["Vigília do Natal", "Se à tarde for celebrada a Missa da Vigília: pág. 126"]]})
+        for flag in ("folhetoPageNotSpecified", "folhetoPageMismatch", "pageUnverified", "suggestion"):
+            t2.pop(flag, None)
+        entry["officialVerifiedParts"] = sorted({2, *(entry.get("officialVerifiedParts") or [])})
     if "/" not in str(t3.get("page", "")):
         read = [str(t3.get("title", "")).strip(), str(t3.get("page", "")).strip()]
-        morning = ["Prefácio do Advento II", "453"] if night else read
-        evening = read if night else ["Prefácio do Natal do Senhor I", "455"]
+        morning = ["Prefácio do Advento II", "453"] if natal else read
+        evening = read if natal else ["Prefácio do Natal do Senhor I", "455"]
         mark = " (indicado no folheto)" if t3.get("verifiedByFolheto") else " (sugestão)"
         t3["page"] = f"{morning[1]} / {evening[1]}"
         t3["title"] = f"{morning[0]} / {evening[0]}"
-        t3["details"] = [["Manhã", f"{morning[0]} — pág. {morning[1]}" + ("" if night else mark)],
-                         [when, f"{evening[0]} — pág. {evening[1]}" + (mark if night else "")],
+        t3["details"] = [["Manhã", f"{morning[0]} — pág. {morning[1]}" + ("" if natal else mark)],
+                         [when, f"{evening[0]} — pág. {evening[1]}" + (mark if natal else "")],
                          ["Uso", "Escolher conforme a Missa celebrada."]]
-    if str(t5.get("page", "")).strip() != "578 / 579" or not has(t5, when):
+    # Bênção: a da Missa da Noite está no fim do próprio formulário (pág. 129); é
+    # a mesma da pág. 579, que serve para a Vigília.
+    pages = "578 / 129" if night else "578 / 579"
+    if str(t5.get("page", "")).strip() != pages or not has(t5, when):
         read = t5.get("verifiedByFolheto")
-        t5.update({"page": "578 / 579", "title": "Bênção Solene — Advento / Natal", "details": [
-            ["Manhã", "Bênção do Advento — pág. 578 " + ("(o folheto indica a bênção solene)" if read and not night else "(sugestão)")],
-            [when, "Bênção solene do Natal — pág. 579 " + ("(o folheto indica a bênção solene)" if read and night else "(sugestão)")]]})
+        said = "(o folheto indica a bênção solene)"
+        t5.update({"page": pages, "title": "Bênção Solene — Advento / Natal", "details": [
+            ["Manhã", "Bênção do Advento — pág. 578 " + (said if read and not natal else "(sugestão)")],
+            [when, "Bênção solene do Natal — pág. " + ("129, no fim da Missa da Noite; a mesma da pág. 579 " if night else "579 ")
+             + (said if read and natal else "(sugestão)")]]})
         t5.pop("pageSuggestion", None)
-    other = "Manhã" if night else when
+    other = "Manhã" if natal else when
     if t4.get("verifiedByFolheto") and not has(t4, other):
         t4.setdefault("details", []).append(
-            [other, ("Na Missa da manhã" if night else "Na Missa da Vigília do Natal")
+            [other, ("Na Missa da manhã" if natal else "Na Missa da Vigília do Natal")
              + ", a Oração Eucarística é de livre escolha (sugestão: III, pág. 545)."])
     if json.dumps(entry, ensure_ascii=False, sort_keys=True) == before:
         return False
