@@ -7,9 +7,12 @@
    4. Offline: a página abre com o dia certo.
    5. Virada da meia-noite: às 23:59 mostra o dia anterior; à 00h libera o dia;
       no sábado à 00h libera o domingo; aberta na véspera, avança à meia-noite.
+   7. Sinal fraco: com o site salvo, abre em poucos segundos sem esperar a rede.
    6. Robô atrasado: sem o dia de hoje liberado, abre na última data conferida
       e mostra o aviso.
    Sai com código 1 se qualquer verificação falhar. */
+// Permite simular rede lenta também nas buscas feitas pelo Service Worker.
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
 const {chromium, webkit} = require('playwright');
 const ORIGIN = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:8765/';
 const URL = ORIGIN + 'index.html';
@@ -264,6 +267,28 @@ async function lateRobot() {
   await b.close();
 }
 
+async function weakSignal() {
+  // Sinal fraco (ex.: dentro da igreja): com o site já salvo no aparelho, a
+  // página abre com a cópia salva em poucos segundos, sem esperar a rede.
+  const b = await chromium.launch();
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, timezoneId: 'America/Sao_Paulo'});
+  await blockBeacon(ctx);
+  await ctx.route('**/fonts.g*/**', r => r.abort());
+  let slow = false;
+  await ctx.route(ORIGIN + '**', async r => { if (slow) await new Promise(s => setTimeout(s, 20000)); r.continue().catch(() => {}); });
+  const page = await ctx.newPage();
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(2500);
+  await page.reload({waitUntil: 'load'}); await page.waitForTimeout(1000);
+  slow = true; const t0 = Date.now(); let secs = 99;
+  try {
+    await page.reload({waitUntil: 'domcontentloaded', timeout: 60000});
+    await page.waitForFunction(() => { const t = document.getElementById('v3Title'); return t && t.innerText.length > 3; }, {timeout: 60000});
+    secs = (Date.now() - t0) / 1000;
+  } catch (e) {}
+  ok('sinal fraco: abre com a cópia salva em até 15 s (rede levando 20 s)', secs <= 15, secs.toFixed(1) + ' s');
+  await b.close();
+}
+
 (async () => {
   const engines = onlyChromium ? [[chromium, 'Chromium']] : [[chromium, 'Chromium'], [webkit, 'WebKit']];
   for (const [type, label] of engines) {
@@ -278,6 +303,7 @@ async function lateRobot() {
   await backButton();
   await release();
   await lateRobot();
+  await weakSignal();
   console.log(`COMPORTAMENTO_FIM ${JSON.stringify({total, failures})}`);
   process.exit(failures ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

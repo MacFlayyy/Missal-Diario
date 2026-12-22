@@ -35,14 +35,24 @@ self.addEventListener("fetch",event=>{
   if(url.origin!==self.location.origin) return;
   const key=cacheKey(url);
   if(!key) return;
+  // Rede primeiro, mas sem deixar a pessoa esperando com sinal fraco (ex.:
+  // dentro da igreja): se a rede não responde em 4 s e há cópia salva, usa a
+  // cópia; a resposta da rede, quando chegar, atualiza a cópia para a próxima vez.
+  const network=fetch(req,{cache:"no-store"}).then(async res=>{
+    if(res.ok){
+      const store=await caches.open(CACHE_NAME);
+      await store.put(key,res.clone());
+    }
+    return res;
+  });
+  event.waitUntil(network.catch(()=>{}));
   event.respondWith((async()=>{
     try{
-      const res=await fetch(req,{cache:"no-store"});
-      if(res.ok){
-        const store=await caches.open(CACHE_NAME);
-        await store.put(key,res.clone());
-      }
-      return res;
+      const cachedNow=await caches.match(key);
+      if(!cachedNow) return await network;
+      const slow=new Promise(resolve=>setTimeout(()=>resolve(null),4000));
+      const res=await Promise.race([network,slow]);
+      return res || cachedNow;
     }catch(error){
       const cached=await caches.match(key);
       if(cached)return cached;
