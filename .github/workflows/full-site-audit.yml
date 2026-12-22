@@ -42,17 +42,14 @@ jobs:
         with:
           path: |
             ~/.cache/ms-playwright
-            ~/pw-debs
-          key: playwright-1.56.1-${{ runner.os }}-ubuntu-24.04-v1
+          key: playwright-1.56.1-${{ runner.os }}-ubuntu-24.04-v2
       - name: Preparar Chromium e WebKit
         timeout-minutes: 32
         run: |
           npm install --no-save playwright@1.56.1
-          mkdir -p ~/pw-debs
-          sudo cp -n ~/pw-debs/*.deb /var/cache/apt/archives/ 2>/dev/null || true
           # DPkg::Lock::Timeout: se uma tentativa anterior deixou o apt rodando,
           # a próxima espera o apt terminar em vez de falhar (falha de 08/12/2026).
-          echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; APT::Keep-Downloaded-Packages "true"; DPkg::Lock::Timeout "600";' | sudo tee /etc/apt/apt.conf.d/80-missal >/dev/null
+          echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; DPkg::Lock::Timeout "600";' | sudo tee /etc/apt/apt.conf.d/80-missal >/dev/null
           for attempt in 1 2 3; do
             if timeout 600 npx playwright install --with-deps chromium webkit; then break; fi
             echo "Tentativa $attempt de instalar os navegadores falhou ou demorou demais; tentando de novo..."
@@ -60,6 +57,10 @@ jobs:
             sudo pkill -f apt-get || true
             sleep 10
             sudo dpkg --configure -a || true
+            # 22/12/2026: o Ubuntu publicou o gcc-14 novo no meio da instalação e
+            # os pacotes ficaram com versões misturadas; atualizar e consertar resolve.
+            sudo apt-get update -qq || true
+            sudo apt-get -y -f install || true
           done
           npx playwright install chromium webkit
           # Confere de verdade que Chromium e WebKit abrem; se faltar alguma
@@ -67,10 +68,11 @@ jobs:
           check='const pw=require("playwright");(async()=>{for(const n of ["chromium","webkit"]){const b=await pw[n].launch();await b.close();}console.log("navegadores ok")})().catch(e=>{console.error(e.message);process.exit(1)})'
           if ! node -e "$check"; then
             sudo dpkg --configure -a || true
+            sudo apt-get update -qq || true
+            sudo apt-get -y -f install || true
             npx playwright install-deps chromium webkit
             node -e "$check"
           fi
-          cp -n /var/cache/apt/archives/*.deb ~/pw-debs/ 2>/dev/null || true
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
