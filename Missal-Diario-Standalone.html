@@ -18952,7 +18952,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-d2fd26582df9",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-242239247f08",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{
