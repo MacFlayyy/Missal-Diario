@@ -7118,7 +7118,7 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Página da Missa indicada e conferida no folheto oficial."
+            "Página da Missa indicada e conferida no folheto oficial (pág. 110)."
           ]
         ],
         "verifiedByFolheto": true
@@ -7819,7 +7819,7 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Página da Missa indicada e conferida no folheto oficial."
+            "Página da Missa indicada e conferida no folheto oficial (pág. 116)."
           ]
         ],
         "verifiedByFolheto": true
@@ -7993,9 +7993,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "22 de dezembro — Féria privilegiada do Advento.",
+    "liturgicalNote": "22 de dezembro — Féria privilegiada do Advento.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -8048,6 +8049,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -8061,8 +8063,7 @@ window.MISSAL_DATA = {
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -8077,8 +8078,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
+    "generated": "calendario-perpetuo",
     "quick": "430 → 122 → 453 → 536 → 578",
-    "cycle": "—",
     "autoReview": {
       "reviewed": true,
       "corrections": []
@@ -8096,6 +8097,7 @@ window.MISSAL_DATA = {
     "note": "São João Câncio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
     "liturgicalNote": "São João Câncio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -8148,6 +8150,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -8161,8 +8164,7 @@ window.MISSAL_DATA = {
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -8177,8 +8179,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
+    "generated": "calendario-perpetuo",
     "quick": "430 → 123 → 453 → 536 → 578",
-    "cycle": "—",
     "autoReview": {
       "reviewed": true,
       "corrections": []
@@ -8186,7 +8188,7 @@ window.MISSAL_DATA = {
   },
   "2026-12-24": {
     "label": "Quinta-feira • 24/12/2026",
-    "celebration": "24 de dezembro — Féria privilegiada do Advento / Vigília do Natal",
+    "celebration": "24 de dezembro — Féria privilegiada do Advento / Noite de Natal",
     "subtitle": "Advento • véspera do Natal",
     "saint": "—",
     "grade": "Féria privilegiada do Advento",
@@ -8194,7 +8196,7 @@ window.MISSAL_DATA = {
     "color": "Roxa de manhã / Branca à tarde",
     "colorHex": "#6b4f7b",
     "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
-    "liturgicalNote": "Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+    "liturgicalNote": "Manhã: Missa do dia 24, Advento, cor roxa. Noite: Missa da Noite de Natal, a do folheto, cor branca. Se à tarde for celebrada a Missa da Vigília: pág. 126. Escolher o prefácio e a bênção adequados à celebração.",
     "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "tapes": [
       {
@@ -8215,19 +8217,23 @@ window.MISSAL_DATA = {
       },
       {
         "n": 2,
-        "page": "124 / 126",
-        "title": "24 de dezembro — manhã / Vigília do Natal",
+        "page": "124 / 128",
+        "title": "24 de dezembro — manhã / Noite de Natal",
         "details": [
           [
-            "Referência do Missal",
-            "Página 124 / 126 confirmada no índice do Missal Romano CNBB 2023 (o folheto não imprime o número desta página)."
+            "Manhã",
+            "Missa do dia 24 de dezembro — pág. 124"
           ],
           [
             "Noite de Natal",
-            "O folheto deste dia é o da Missa da Noite — pág. 128 (também no dia 25/12)."
+            "Missa da Noite — pág. 128 (a do folheto deste dia)"
+          ],
+          [
+            "Vigília do Natal",
+            "Se à tarde for celebrada a Missa da Vigília: pág. 126"
           ]
         ],
-        "folhetoPageNotSpecified": true
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
@@ -8271,7 +8277,7 @@ window.MISSAL_DATA = {
       },
       {
         "n": 5,
-        "page": "578 / 579",
+        "page": "578 / 129",
         "title": "Bênção Solene — Advento / Natal",
         "details": [
           [
@@ -8280,17 +8286,18 @@ window.MISSAL_DATA = {
           ],
           [
             "Noite de Natal",
-            "Bênção solene do Natal — pág. 579 (o folheto indica a bênção solene)"
+            "Bênção solene do Natal — pág. 129, no fim da Missa da Noite; a mesma da pág. 579 (o folheto indica a bênção solene)"
           ]
         ],
         "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 124 / 126 → 453 / 455 → 523 → 578 / 579",
+    "quick": "430 → 124 / 128 → 453 / 455 → 523 → 578 / 129",
     "cycle": "—",
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf",
     "officialVerifiedParts": [
       1,
+      2,
       3,
       4,
       5
@@ -8335,16 +8342,28 @@ window.MISSAL_DATA = {
         "title": "Natal do Senhor",
         "details": [
           [
-            "Referência do Missal",
-            "Página 128 / 130 / 132 confirmada no índice do Missal Romano CNBB 2023 (o folheto não imprime o número desta página)."
+            "Missas de 25/12",
+            "Missa da Noite — p. 128; Missa da Aurora — p. 130; Missa do Dia — p. 132."
+          ],
+          [
+            "Vigília de 24/12",
+            "A Missa da Vigília (p. 126) deve ser selecionada no dia 24/12."
+          ],
+          [
+            "Escolha",
+            "Usar o formulário correspondente à hora e ao tipo de celebração."
+          ],
+          [
+            "Formulário",
+            "Página da Missa indicada e conferida no folheto oficial (pág. 132 a 133)."
           ]
         ],
-        "folhetoPageNotSpecified": true
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
         "page": "457",
-        "title": "Prefácio do Natal do Senhor III — Intercâmbio no mistério da encarnação do Verbo",
+        "title": "Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo",
         "details": [
           [
             "Indicação",
@@ -8371,27 +8390,27 @@ window.MISSAL_DATA = {
       },
       {
         "n": 5,
-        "page": "579",
-        "title": "Bênção Solene — conforme o folheto",
+        "page": "133",
+        "title": "Bênção Solene — própria desta celebração",
         "details": [
           [
             "Indicação",
-            "O folheto indica a bênção solene."
+            "Bênção Solene indicada no folheto oficial."
           ],
           [
-            "Página",
-            "Sugestão de página: número não identificado no folheto."
+            "Missas da Noite e da Aurora",
+            "A mesma bênção está nas págs. 129 e 131."
           ]
         ],
-        "pageSuggestion": true,
         "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 128 / 130 / 132 → 457 → 523 → 579",
+    "quick": "430 → 128 / 130 / 132 → 457 → 523 → 133",
     "cycle": "—",
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf",
     "officialVerifiedParts": [
       1,
+      2,
       3,
       4,
       5
@@ -8405,7 +8424,7 @@ window.MISSAL_DATA = {
     "label": "Sábado • 26/12/2026",
     "celebration": "Santo Estêvão, Protomártir",
     "subtitle": "Natal",
-    "saint": "Santo Estêvão",
+    "saint": "Santo Estêvão, Protomártir",
     "grade": "Festa",
     "season": "Natal",
     "color": "Vermelha",
@@ -8413,6 +8432,7 @@ window.MISSAL_DATA = {
     "note": "Festa celebrada neste dia.",
     "liturgicalNote": "Festa celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -8461,6 +8481,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "545",
         "title": "Oração Eucarística III",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -8474,8 +8495,7 @@ window.MISSAL_DATA = {
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -8484,14 +8504,15 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Uso",
-            "Sugestão adequada ao tempo ou à celebração"
+            "Indicada no próprio formulário do Missal (facultativa)"
           ]
         ],
-        "suggestion": true
+        "suggestion": true,
+        "fromMissal": true
       }
     ],
-    "quick": "430 → 879 → 455 → 545 → 579",
-    "cycle": "—"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 879 → 455 → 545 → 579"
   },
   "2026-12-27": {
     "label": "Domingo • 27/12/2026",
@@ -8529,7 +8550,7 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Página da Missa indicada e conferida no folheto oficial."
+            "Página da Missa indicada e conferida no folheto oficial (pág. 134)."
           ]
         ],
         "verifiedByFolheto": true
@@ -8537,7 +8558,7 @@ window.MISSAL_DATA = {
       {
         "n": 3,
         "page": "456",
-        "title": "Prefácio do Natal do Senhor II — A restauração universal na encarnação",
+        "title": "Prefácio do Natal do Senhor II — A restauração universal na Encarnação",
         "details": [
           [
             "Indicação",
@@ -8593,7 +8614,7 @@ window.MISSAL_DATA = {
     "label": "Segunda-feira • 28/12/2026",
     "celebration": "Os Santos Inocentes, Mártires",
     "subtitle": "Natal",
-    "saint": "Santos Inocentes",
+    "saint": "Os Santos Inocentes, Mártires",
     "grade": "Festa",
     "season": "Natal",
     "color": "Vermelha",
@@ -8601,6 +8622,7 @@ window.MISSAL_DATA = {
     "note": "Festa celebrada neste dia.",
     "liturgicalNote": "Festa celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -8649,6 +8671,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "545",
         "title": "Oração Eucarística III",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -8662,8 +8685,7 @@ window.MISSAL_DATA = {
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -8672,14 +8694,15 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Uso",
-            "Sugestão adequada ao tempo ou à celebração"
+            "Indicada no próprio formulário do Missal (facultativa)"
           ]
         ],
-        "suggestion": true
+        "suggestion": true,
+        "fromMissal": true
       }
     ],
-    "quick": "430 → 882 → 455 → 545 → 579",
-    "cycle": "—"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 882 → 455 → 545 → 579"
   },
   "2026-12-29": {
     "label": "Terça-feira • 29/12/2026",
@@ -8693,6 +8716,7 @@ window.MISSAL_DATA = {
     "note": "São Tomás Becket — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
     "liturgicalNote": "São Tomás Becket — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -8741,6 +8765,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -8754,8 +8779,7 @@ window.MISSAL_DATA = {
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -8770,8 +8794,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 135 → 455 → 536 → 579",
-    "cycle": "—"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 135 → 455 → 536 → 579"
   },
   "2026-12-30": {
     "label": "Quarta-feira • 30/12/2026",
@@ -8785,6 +8809,7 @@ window.MISSAL_DATA = {
     "note": "Sexto dia na Oitava do Natal.",
     "liturgicalNote": "Sexto dia na Oitava do Natal.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -8833,6 +8858,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -8846,8 +8872,7 @@ window.MISSAL_DATA = {
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -8862,8 +8887,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 136 → 455 → 536 → 579",
-    "cycle": "—"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 136 → 455 → 536 → 579"
   },
   "2026-12-31": {
     "label": "Quinta-feira • 31/12/2026",
@@ -8877,6 +8902,7 @@ window.MISSAL_DATA = {
     "note": "São Silvestre I — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
     "liturgicalNote": "São Silvestre I — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -8925,6 +8951,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -8938,8 +8965,7 @@ window.MISSAL_DATA = {
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -8954,8 +8980,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 137 → 455 → 536 → 579",
-    "cycle": "—"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 137 → 455 → 536 → 579"
   },
   "2027-01-01": {
     "label": "Sexta-feira • 01/01/2027",
@@ -8966,9 +8992,9 @@ window.MISSAL_DATA = {
     "season": "Natal",
     "color": "Branca",
     "colorHex": "#f7f1df",
-    "note": "Santa Maria, Mãe de Deus.",
+    "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
     "liturgicalNote": "Santa Maria, Mãe de Deus.",
-    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "cycle": "—",
     "tapes": [
       {
@@ -8977,15 +9003,15 @@ window.MISSAL_DATA = {
         "title": "Ritos Iniciais",
         "details": [
           [
-            "Saudação A • sugestão",
-            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+            "Saudação F",
+            "Irmãos eleitos segundo a presciência de Deus Pai, pela santificação do Espírito para obedecer a Jesus Cristo e participar da bênção da aspersão do seu sangue, graça e paz vos sejam concedidas abundantemente."
           ],
           [
-            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
-            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+            "Ato Penitencial — Primeira fórmula, 2ª opção",
+            "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 2,
@@ -8994,45 +9020,38 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Missa do dia"
+            "Página da Missa indicada e conferida no folheto oficial (pág. 138 a 139)."
           ]
-        ]
+        ],
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
         "page": "493",
-        "title": "Prefácio da Bem-aventurada Virgem Maria I",
+        "title": "Prefácio da Bem-aventurada Virgem Maria I — A maternidade da Bem-aventurada Virgem Maria",
         "details": [
           [
-            "Título",
-            "A maternidade da Bem-aventurada Virgem Maria"
-          ],
-          [
-            "Uso",
-            "Indicado no próprio formulário da Missa"
+            "Indicação",
+            "Prefácio indicado no folheto oficial"
           ]
         ],
-        "fromMissal": true
+        "verifiedByFolheto": true
       },
       {
         "n": 4,
-        "page": "545",
-        "title": "Oração Eucarística III",
-        "suggestion": true,
+        "page": "523",
+        "title": "Oração Eucarística I",
         "details": [
           [
             "Aclamação",
-            "Mistério da fé! • sugestão"
+            "Mistério da fé e do amor!"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
-          ],
-          [
-            "Uso",
-            "Sugestão"
+            "Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!"
           ]
-        ]
+        ],
+        "verifiedByFolheto": true
       },
       {
         "n": 5,
@@ -9040,16 +9059,26 @@ window.MISSAL_DATA = {
         "title": "Bênção Solene — própria desta celebração",
         "details": [
           [
-            "Uso",
-            "Indicada no próprio formulário do Missal (facultativa)"
+            "Indicação",
+            "Bênção Solene indicada no folheto oficial."
           ]
         ],
-        "suggestion": true,
-        "fromMissal": true
+        "verifiedByFolheto": true
       }
     ],
     "generated": "calendario-perpetuo",
-    "quick": "430 → 138 → 493 → 545 → 139"
+    "quick": "430 → 138 → 493 → 523 → 139",
+    "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/08-Povo-Deus-62-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf",
+    "officialVerifiedParts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "officialLeafletApplied": true,
+    "ritesPendingOfficial": false,
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/08-Povo-Deus-62-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf"
   },
   "2027-01-02": {
     "label": "Sábado • 02/01/2027",
