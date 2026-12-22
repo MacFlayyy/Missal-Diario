@@ -244,4 +244,5 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
 - **Sexta-feira Santa:** a fita 2 aparece como "Celebração do dia" / "Paixão" (nesse dia não há Missa).
 - **Telas pequenas e zoom do celular:** com zoom de 150% ou 200% (tela de 260 ou 195 px) nada passa da borda; `behavior-audit.cjs` confere isso em toda publicação. Nas Missas votivas, "846 / 847 / 848" passava da borda em celulares de até 359 px.
 - **Impressão:** sai sempre com as cores do tema claro, sem fita partida entre duas folhas e sem página em branco no fim.
+- **Folheto que não saiu:** na véspera (a partir das 8h) de um domingo ou de um dia que sempre tem folheto (24 e 25/12, 1º/1, Cinzas, Tríduo, Corpus Christi, 12/10, 2/11), se ele não foi encontrado, abre um aviso no GitHub. Serve também para descobrir logo se a arquidiocese mudar o endereço ou o nome dos arquivos.
 - **Domínio:** `check_domain.py` consulta a validade no Registro.br e abre um aviso no GitHub 45 dias antes de vencer. É a única parte que só o dono do site pode fazer (renovar).

@@ -333,11 +333,24 @@ def check_leaflet_alert():
         data["2027-01-03"] = apply(date(2027, 1, 3), leaflet("Formulário de Missa — Missal Romano, p.158"))
         code, out = run()
         assert code == 1 and "158" in out, out                 # página da Missa diferente da do calendário
+        # Véspera do domingo sem folheto: aviso a partir das 8h do sábado; antes, não.
+        data["2027-01-03"] = new_entry(date(2027, 1, 3))
+        for when, expected in (((2027, 1, 2, 7), 2), ((2027, 1, 2, 8), 3), ((2027, 1, 3, 0), 3)):
+            class Eve(cfc.datetime):
+                @classmethod
+                def now(cls, tz=None, when=when):
+                    return cls(*when, 5, tzinfo=tz)
+            cfc.datetime = Eve
+            code, out = run()
+            assert code == expected and (code != 3 or "03/01/2027" in out), (when, code, out)
+            cfc.datetime = Clock
     finally:
         cfc.datetime, cfc.load = real, load
         os.environ.pop("FOLHETOS_ENCONTRADOS", None)
         os.unlink(found.name)
-    print("PASSOU aviso de folheto: dia de semana, domingo, leitura parcial e página divergente")
+    always = [d for d in (date(2027, 1, 1) + timedelta(n) for n in range(365)) if cfc.always_has_leaflet(d) and d.weekday() != 6]
+    assert [f"{d:%d/%m}" for d in always] == ["01/01", "10/02", "25/03", "26/03", "27/03", "27/05", "12/10", "02/11", "24/12", "25/12"], always
+    print("PASSOU aviso de folheto: dia de semana, domingo, leitura parcial, página divergente e folheto que não saiu")
 
 
 def check_votive_rules():
