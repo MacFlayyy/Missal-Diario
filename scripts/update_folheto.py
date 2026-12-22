@@ -1083,6 +1083,11 @@ def update_entry_verified(entry, text, url):
             t5.pop("suggestion", None)
         else:
             proposed_page, _ = suggested_blessing(entry)
+            # Folheto do Natal (ex.: Missa da Noite, publicada com a data de
+            # 24/12, dia que ainda é do Advento): a bênção é a do Natal, p. 579,
+            # e não a do Advento.
+            if proposed_page == "578" and "natal" in norm(url):
+                proposed_page = "579"
             t5.update({
                 "page": proposed_page, "title": "Bênção Solene — conforme o folheto",
                 "details": [["Indicação", "O folheto indica a bênção solene."],
@@ -1138,9 +1143,52 @@ def update_entry_verified(entry, text, url):
     fill_folheto_gaps(entry)
     return json.dumps(entry, ensure_ascii=False, sort_keys=True) != snapshot
 
-# Aplicação segura, incluindo quando o PDF não traz todas as indicações.
-# (A versão antiga, sem verificação, foi removida em 22/12/2026: não era usada.)
-update_entry = update_entry_verified
+def christmas_eve_merge(entry, url):
+    """24/12 com o folheto da Missa da Noite de Natal.
+
+    O folheto "NATAL Noite" sai com a data de 24/12, mas o dia 24 tem também a
+    Missa da manhã (Advento). Sem este ajuste, o prefácio e a bênção do Natal
+    substituíam as opções da manhã e a bênção ficava com a página do Advento.
+    Aqui o dia volta a mostrar as duas opções: manhã (Advento) e noite (folheto).
+    """
+    if "24 de dezembro" not in str(entry.get("celebration", "")) or "natal" not in norm(url):
+        return False
+    tapes = {t.get("n"): t for t in entry.get("tapes", [])}
+    t2, t3, t4, t5 = tapes.get(2), tapes.get(3), tapes.get(4), tapes.get(5)
+    before = json.dumps(entry, ensure_ascii=False, sort_keys=True)
+    if t2 and not any(str(r[0]) == "Noite de Natal" for r in t2.get("details", []) if isinstance(r, list) and r):
+        t2.setdefault("details", []).append(
+            ["Noite de Natal", "O folheto deste dia é o da Missa da Noite — pág. 128 (também no dia 25/12)."])
+    if t3 and "453" not in str(t3.get("page", "")):
+        night_page = str(t3.get("page", "")).strip()
+        night_title = str(t3.get("title", "")).strip()
+        t3["page"] = "453 / " + night_page
+        t3["title"] = "Prefácio do Advento II / " + night_title
+        t3["details"] = [["Manhã", "Prefácio do Advento II — pág. 453"],
+                         ["Noite de Natal", f"{night_title} — pág. {night_page} (indicado no folheto)"],
+                         ["Uso", "Escolher conforme a Missa celebrada."]]
+    if t5 and str(t5.get("page", "")).strip() != "578 / 579":
+        t5.update({"page": "578 / 579", "title": "Bênção Solene — Advento / Natal",
+                   "details": [["Manhã", "Bênção do Advento — pág. 578 (sugestão)"],
+                               ["Noite de Natal", "Bênção solene do Natal — pág. 579 (o folheto indica a bênção solene)"]]})
+        t5.pop("pageSuggestion", None)
+    if t4 and not any(str(r[0]) == "Manhã" for r in t4.get("details", []) if isinstance(r, list) and r):
+        t4.setdefault("details", []).append(
+            ["Manhã", "Na Missa da manhã, a Oração Eucarística é de livre escolha (sugestão: III, pág. 545)."])
+    if json.dumps(entry, ensure_ascii=False, sort_keys=True) == before:
+        return False
+    entry["quick"] = quick_from_tapes(entry["tapes"])
+    return True
+
+
+def update_entry(entry, text, url):
+    """Aplicação segura, incluindo quando o PDF não traz todas as indicações.
+
+    (A versão antiga, sem verificação, foi removida em 22/12/2026: não era usada.)"""
+    changed = update_entry_verified(entry, text, url)
+    if christmas_eve_merge(entry, url):
+        changed = True
+    return changed
 
 
 def only_dates():

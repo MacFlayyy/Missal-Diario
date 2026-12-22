@@ -8221,18 +8221,30 @@ window.MISSAL_DATA = {
           [
             "Referência do Missal",
             "Página 124 / 126 confirmada no índice do Missal Romano CNBB 2023 (o folheto não imprime o número desta página)."
+          ],
+          [
+            "Noite de Natal",
+            "O folheto deste dia é o da Missa da Noite — pág. 128 (também no dia 25/12)."
           ]
         ],
         "folhetoPageNotSpecified": true
       },
       {
         "n": 3,
-        "page": "455",
-        "title": "Prefácio do Natal do Senhor I — Cristo luz",
+        "page": "453 / 455",
+        "title": "Prefácio do Advento II / Prefácio do Natal do Senhor I — Cristo luz",
         "details": [
           [
-            "Indicação",
-            "Prefácio indicado no folheto oficial"
+            "Manhã",
+            "Prefácio do Advento II — pág. 453"
+          ],
+          [
+            "Noite de Natal",
+            "Prefácio do Natal do Senhor I — Cristo luz — pág. 455 (indicado no folheto)"
+          ],
+          [
+            "Uso",
+            "Escolher conforme a Missa celebrada."
           ]
         ],
         "verifiedByFolheto": true
@@ -8249,29 +8261,32 @@ window.MISSAL_DATA = {
           [
             "Resposta",
             "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Manhã",
+            "Na Missa da manhã, a Oração Eucarística é de livre escolha (sugestão: III, pág. 545)."
           ]
         ],
         "verifiedByFolheto": true
       },
       {
         "n": 5,
-        "page": "578",
-        "title": "Bênção Solene — conforme o folheto",
+        "page": "578 / 579",
+        "title": "Bênção Solene — Advento / Natal",
         "details": [
           [
-            "Indicação",
-            "O folheto indica a bênção solene."
+            "Manhã",
+            "Bênção do Advento — pág. 578 (sugestão)"
           ],
           [
-            "Página",
-            "Sugestão de página: número não identificado no folheto."
+            "Noite de Natal",
+            "Bênção solene do Natal — pág. 579 (o folheto indica a bênção solene)"
           ]
         ],
-        "pageSuggestion": true,
         "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 124 / 126 → 455 → 523 → 578",
+    "quick": "430 → 124 / 126 → 453 / 455 → 523 → 578 / 579",
     "cycle": "—",
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf",
     "officialVerifiedParts": [
@@ -8417,7 +8432,7 @@ window.MISSAL_DATA = {
       },
       {
         "n": 2,
-        "page": "880",
+        "page": "879",
         "title": "Santo Estêvão, Protomártir",
         "details": [
           [
@@ -8475,7 +8490,7 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 880 → 455 → 545 → 579",
+    "quick": "430 → 879 → 455 → 545 → 579",
     "cycle": "—"
   },
   "2026-12-27": {
@@ -11536,7 +11551,7 @@ window.MISSAL_DATA = {
       },
       {
         "n": 2,
-        "page": "669",
+        "page": "668",
         "title": "Santo Tomás de Aquino, presbítero e doutor da Igreja",
         "details": [
           [
@@ -11595,7 +11610,7 @@ window.MISSAL_DATA = {
       }
     ],
     "generated": "calendario-perpetuo",
-    "quick": "430 → 669 → 506 → 536 → 587"
+    "quick": "430 → 668 → 506 → 536 → 587"
   },
   "2027-01-29": {
     "label": "Sexta-feira • 29/01/2027",

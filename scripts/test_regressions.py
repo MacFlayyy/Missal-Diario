@@ -767,6 +767,8 @@ def check_on_demand_calendar():
         "2026-10-02", "2026-10-05", "2026-10-06",   # cadastro antigo divergia do Calendário do Missal
         "2026-10-12",                               # folheto indicou a página do título
         "2026-12-24", "2026-12-25",                 # formato com várias Missas (tratado à parte)
+        "2026-11-01", "2026-12-08", "2026-12-12",   # já passados; desde 22/12/2026 os santos seguem a
+                                                    # página do título no índice impresso do Missal
     }
     compared = 0
     for key, old in data.items():
@@ -800,25 +802,25 @@ def check_on_demand_calendar():
         (2027, 3, 25): ("Quinta-feira da Ceia do Senhor", "Tríduo Pascal", "246"),
         (2027, 3, 26): ("Sexta-feira da Paixão do Senhor", "Tríduo Pascal", "257"),
         (2027, 3, 28): ("Domingo da Páscoa na Ressurreição do Senhor", "Solenidade", "313"),
-        (2027, 4, 5): ("Anunciação do Senhor", "Solenidade", "693"),     # transferida da Semana Santa
-        (2035, 3, 17): ("São José, Esposo da Bem-aventurada Virgem Maria", "Solenidade", "689"),
-        (2028, 3, 20): ("São José, Esposo da Bem-aventurada Virgem Maria", "Solenidade", "689"),
+        (2027, 4, 5): ("Anunciação do Senhor", "Solenidade", "692"),     # transferida da Semana Santa
+        (2035, 3, 17): ("São José, Esposo da Bem-aventurada Virgem Maria", "Solenidade", "688"),
+        (2028, 3, 20): ("São José, Esposo da Bem-aventurada Virgem Maria", "Solenidade", "688"),
         (2027, 5, 9): ("Ascensão do Senhor", "Solenidade", "358"),
         (2027, 5, 16): ("Domingo de Pentecostes", "Solenidade", "378"),
         (2027, 5, 17): ("Bem-aventurada Virgem Maria, Mãe da Igreja", "Memória", "720"),
         (2027, 5, 23): ("Santíssima Trindade", "Solenidade", "417"),
         (2027, 5, 27): ("Santíssimo Corpo e Sangue de Cristo", "Solenidade", "420"),
         (2027, 6, 4): ("Sagrado Coração de Jesus", "Solenidade", "422"),
-        (2022, 6, 23): ("Natividade de São João Batista", "Solenidade", "734"),  # coincidiu com o Sagrado Coração
+        (2022, 6, 23): ("Natividade de São João Batista", "Solenidade", "733"),  # coincidiu com o Sagrado Coração
         (2027, 7, 4): ("Santos Pedro e Paulo, Apóstolos", "Solenidade", "740"),
         (2027, 8, 15): ("Assunção da Bem-aventurada Virgem Maria", "Solenidade", "780"),
         (2028, 8, 20): ("Assunção da Bem-aventurada Virgem Maria", "Solenidade", "780"),
-        (2027, 11, 7): ("Todos os Santos", "Solenidade", "842"),
-        (2031, 11, 1): ("Todos os Santos", "Solenidade", "842"),         # 2/11 no domingo → sábado
+        (2027, 11, 7): ("Todos os Santos", "Solenidade", "841"),
+        (2031, 11, 1): ("Todos os Santos", "Solenidade", "841"),         # 2/11 no domingo → sábado
         (2031, 11, 2): ("Comemoração de Todos os Fiéis Defuntos", "Comemoração", "846 / 847 / 848"),
         (2027, 11, 21): ("Nosso Senhor Jesus Cristo, Rei do Universo", "Solenidade", "425"),
         (2027, 11, 28): ("1º Domingo do Advento", "Domingo do Advento", "96"),
-        (2030, 12, 9): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "872"),
+        (2030, 12, 9): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "871"),
         (2033, 12, 30): ("Sagrada Família de Jesus, Maria e José", "Festa", "134"),
         (2027, 2, 7): ("5º Domingo do Tempo Comum", "Domingo do Tempo Comum", "387"),
         (2027, 5, 30): ("9º Domingo do Tempo Comum", "Domingo do Tempo Comum", "391"),
@@ -1194,6 +1196,27 @@ def check_year_turn_leaflets():
     print("PASSOU virada do ano: folhetos de janeiro enviados em dezembro e \"1º de janeiro\"")
 
 
+def check_christmas_eve_leaflet():
+    """24/12 com o folheto da Missa da Noite: manhã (Advento) e noite (Natal) lado a lado."""
+    import copy, importlib
+    sys.path.insert(0, str(ROOT / "scripts"))
+    uf = importlib.import_module("update_folheto")
+    data = read_js_json(DATA, "window.MISSAL_DATA")
+    e = copy.deepcopy(data["2026-12-24"])
+    tapes = {t["n"]: t for t in e["tapes"]}
+    # Como o folheto da noite deixava o dia: só o Natal e a bênção do Advento.
+    tapes[3].update({"page": "455", "title": "Prefácio do Natal do Senhor I — Cristo luz", "details": [["Indicação", "Prefácio indicado no folheto oficial"]]})
+    tapes[5].update({"page": "578", "title": "Bênção Solene — conforme o folheto", "details": [["Indicação", "O folheto indica a bênção solene."]]})
+    url = "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf"
+    assert uf.christmas_eve_merge(e, url) is True
+    assert tapes[3]["page"] == "453 / 455", tapes[3]["page"]
+    assert tapes[5]["page"] == "578 / 579", tapes[5]["page"]
+    assert uf.christmas_eve_merge(e, url) is False, "deve ser idempotente"
+    other = copy.deepcopy(data["2026-12-22"])
+    assert uf.christmas_eve_merge(other, url) is False, "só vale para 24/12"
+    print("PASSOU 24/12: folheto da Missa da Noite mantém as opções da manhã (Advento) e da noite (Natal)")
+
+
 def main():
     verify_html(INDEX)
     verify_html(STANDALONE,standalone=True)
@@ -1223,6 +1246,7 @@ def main():
     check_leaflet_preface_names()
     check_advent_preface_option()
     check_year_turn_leaflets()
+    check_christmas_eve_leaflet()
     print("TODOS OS TESTES PASSARAM")
 
 if __name__=="__main__":
