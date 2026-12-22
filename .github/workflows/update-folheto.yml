@@ -80,7 +80,14 @@ jobs:
           cache: "pip"
 
       - name: Instalar dependências
-        run: pip install -r requirements.txt
+        # Até 3 tentativas: uma queda rápida do servidor de pacotes não pode
+        # impedir a atualização do dia.
+        run: |
+          for i in 1 2 3; do
+            pip install -r requirements.txt && exit 0
+            echo "Tentativa $i falhou; tentando de novo em 20 s."; sleep 20
+          done
+          exit 1
 
       - name: Preparar Node para análise do código
         uses: actions/setup-node@v5
@@ -89,9 +96,15 @@ jobs:
 
       - name: Analisar código (JavaScript, CSS e Python)
         run: |
-          python -m pip install pyflakes==3.4.0
-          npm ci --prefix scripts/lint --no-audit --no-fund
-          python scripts/lint/lint_code.py
+          for i in 1 2 3; do python -m pip install pyflakes==3.4.0 && break; sleep 20; done
+          for i in 1 2 3; do npm ci --prefix scripts/lint --no-audit --no-fund && break; sleep 20; done
+          if [ -x scripts/lint/node_modules/.bin/eslint ] && python -c "import pyflakes" 2>/dev/null; then
+            python scripts/lint/lint_code.py
+          else
+            # Esta etapa só muda os dados do dia; o código é analisado com rigor
+            # no "Publicar site no GitHub Pages" a cada mudança de código.
+            echo "::warning title=Análise do código pulada::Não foi possível instalar as ferramentas de análise (servidor de pacotes fora do ar). A atualização do dia segue normalmente."
+          fi
           rm -rf scripts/lint/node_modules   # não publicar dependências no site
 
       # Cópia guardada dos pacotes do leitor de folhetos (OCR): se os servidores
