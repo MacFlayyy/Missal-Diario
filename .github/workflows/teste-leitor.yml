@@ -20,19 +20,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: |
-          pip install -q -r requirements.txt
+      - uses: actions/cache@v5
+        id: textos
+        with:
+          path: textos
+          key: textos-leitor-v2-${{ matrix.parte }}
+      - run: pip install -q -r requirements.txt
+      - if: steps.textos.outputs.cache-hit != 'true'
+        run: |
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils
-      - run: python teste_leitor/baixar.py
-      - if: always()
-        run: |
-          tar -cJf textos.tar.xz textos
-          openssl cms -encrypt -binary -aes256 -in textos.tar.xz -outform DER -out textos.cms teste_leitor/cert.pem
-          ls -la textos.cms
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: textos-${{ matrix.parte }}
-          path: textos.cms
-          retention-days: 1
+          python teste_leitor/baixar.py
+      - run: python teste_leitor/avaliar.py

@@ -42,37 +42,25 @@ def apply_rite_suggestions(entry):
             entry["ritesPendingOfficial"] = True
     return changed
 
-# Regra para os dias com folheto: quando uma parte não é indicada,
-# sugerir uma alternativa liturgicamente adequada, identificada como tal.
-def suggested_blessing(entry):
-    celebration = str(entry.get("celebration", "")).lower()
-    saint = str(entry.get("saint", "")).lower()
-    season = str(entry.get("season", "")).lower()
-    grade = str(entry.get("grade", "")).lower()
-    if any(word in celebration + " " + saint for word in (
-        "maria", "nossa senhora", "aparecida", "imaculada", "assunção"
-    )):
-        return "585", "Bênção Solene — Bem-aventurada Virgem Maria"
-    if "advento" in season:
-        return "578", "Bênção Solene — Advento"
-    if "natal" in season:
-        return "579", "Bênção Solene — Natal"
-    if "tempo comum" in season and "domingo" in (celebration+" "+grade):
-        return "585", "Bênção Solene — Tempo Comum VI"
-    if any(word in grade for word in ("memória", "festa", "solenidade")):
-        return "587", "Bênção Solene — Na festa de um Santo"
-    return "585", "Bênção Solene — Tempo Comum VI"
+# Partes que NÃO existem em alguns dias (Quinta-feira Santa: bênção; Sexta-feira
+# Santa: ritos, prefácio, Oração Eucarística e bênção; Vigília Pascal: ritos).
+# O calendário as marca com "não há neste dia"; nenhum folheto entra nelas.
+ABSENT_MARK = "não há neste dia"
 
-def suggested_preface(entry):
-    season = str(entry.get("season", "")).lower()
-    sunday = "domingo" in (str(entry.get("celebration", "")) + " " + str(entry.get("grade", ""))).lower()
-    if "advento" in season:
-        return "451", "Prefácio do Advento I"
-    if "natal" in season:
-        return "455", "Prefácio do Natal do Senhor I"
-    if "tempo comum" in season and sunday:
-        return "477", "Prefácio dos Domingos do Tempo Comum IV"
-    return "509", "Prefácio Comum I"
+
+def absent_part(tape):
+    return bool(tape.get("notIndicated")) and ABSENT_MARK in str(tape.get("title", ""))
+
+
+def leaflet_required_parts(entry):
+    """Partes que o folheto precisa confirmar para o dia estar completo:
+    Ritos Iniciais, Prefácio e Oração Eucarística — menos as que o dia não tem."""
+    return {1, 3, 4} - {t.get("n") for t in entry.get("tapes", []) if absent_part(t)}
+
+
+def leaflet_complete(entry):
+    return bool(entry.get("officialLeafletApplied")) and \
+        leaflet_required_parts(entry) <= set(entry.get("officialVerifiedParts") or [])
 
 def fill_folheto_gaps(entry):
     """Não preencher lacunas de um folheto oficial com escolhas genéricas.
@@ -104,7 +92,7 @@ def fill_folheto_gaps(entry):
          "Indicação de bênção solene ainda não confirmada na leitura do folheto."),
     ):
         tape = tapes.get(number)
-        if not tape:
+        if not tape or absent_part(tape):
             continue
 
         # Uma bênção conferida diretamente no índice do Missal Romano é
