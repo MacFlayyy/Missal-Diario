@@ -1,0 +1,29 @@
+name: Teste do leitor de folhetos (temporário)
+on:
+  push:
+    branches: ["teste-leitor-folhetos"]
+permissions:
+  contents: read
+jobs:
+  ler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q -r requirements.txt
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils
+      - run: python teste_leitor/baixar.py
+      - run: |
+          tar -cJf textos.tar.xz textos
+          openssl cms -encrypt -binary -aes256 -in textos.tar.xz -outform DER -out textos.cms teste_leitor/cert.pem
+          ls -la textos.cms
+      - uses: actions/upload-artifact@v4
+        with:
+          name: textos
+          path: textos.cms
+          retention-days: 1
