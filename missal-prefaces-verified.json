@@ -3,7 +3,7 @@
  "prefaces": {
   "Prefácio do Advento I": {
    "page": "451",
-   "subtitle": ""
+   "subtitle": "As duas vindas de Cristo"
   },
   "Prefácio do Advento IA": {
    "page": "452",
@@ -23,11 +23,11 @@
   },
   "Prefácio do Natal do Senhor II": {
    "page": "456",
-   "subtitle": "A restauração universal na encarnação"
+   "subtitle": "A restauração universal na Encarnação"
   },
   "Prefácio do Natal do Senhor III": {
    "page": "457",
-   "subtitle": "Intercâmbio no mistério da encarnação do Verbo"
+   "subtitle": "Intercâmbio no mistério da Encarnação do Verbo"
   },
   "Prefácio da Epifania do Senhor": {
    "page": "458",
@@ -35,7 +35,7 @@
   },
   "Prefácio da Quaresma I": {
    "page": "459",
-   "subtitle": "O sentido espiritual da quaresma"
+   "subtitle": "O sentido espiritual da Quaresma"
   },
   "Prefácio da Quaresma II": {
    "page": "460",
@@ -59,7 +59,7 @@
   },
   "Prefácio da Paixão do Senhor II": {
    "page": "465",
-   "subtitle": "A vitória da paixão"
+   "subtitle": "A vitória da Paixão"
   },
   "Prefácio da Páscoa I": {
    "page": "466",
@@ -83,19 +83,19 @@
   },
   "Prefácio da Ascensão do Senhor I": {
    "page": "471",
-   "subtitle": "O mistério da ascensão"
+   "subtitle": "O mistério da Ascensão"
   },
   "Prefácio da Ascensão do Senhor II": {
    "page": "472",
-   "subtitle": "O mistério da ascensão"
+   "subtitle": "O mistério da Ascensão"
   },
-  "Prefácio Depois da Ascensão do Senhor": {
+  "Prefácio depois da Ascensão do Senhor": {
    "page": "473",
    "subtitle": "Na espera da vinda do Espírito"
   },
   "Prefácio dos Domingos do Tempo Comum I": {
    "page": "474",
-   "subtitle": "O mistério pascal e o povo de oeus"
+   "subtitle": "O mistério pascal e o povo de Deus"
   },
   "Prefácio dos Domingos do Tempo Comum II": {
    "page": "475",
@@ -115,7 +115,7 @@
   },
   "Prefácio dos Domingos do Tempo Comum VI": {
    "page": "479",
-   "subtitle": "O penhor da páscoa eterna"
+   "subtitle": "O penhor da Páscoa eterna"
   },
   "Prefácio dos Domingos do Tempo Comum VII": {
    "page": "480",
@@ -123,11 +123,11 @@
   },
   "Prefácio dos Domingos do Tempo Comum VIII": {
    "page": "481",
-   "subtitle": "A Igreja reunida na unidade da santíssima Trindade"
+   "subtitle": "A Igreja reunida na unidade da Santíssima Trindade"
   },
   "Prefácio dos Domingos do Tempo Comum IX": {
    "page": "482",
-   "subtitle": "Dia do Senhor"
+   "subtitle": "O dia do Senhor"
   },
   "Prefácio dos Domingos do Tempo Comum X": {
    "page": "483",
@@ -147,7 +147,7 @@
   },
   "Prefácio da Santíssima Eucaristia II": {
    "page": "487",
-   "subtitle": "Os frutos da santíssima eucaristia"
+   "subtitle": "Os frutos da Santíssima Eucaristia"
   },
   "Prefácio da Santíssima Eucaristia III": {
    "page": "488",
@@ -169,41 +169,41 @@
    "page": "492",
    "subtitle": "A dignidade da aliança matrimonial"
   },
-  "Prefácio da Bem-Aventurada Virgem Maria I": {
+  "Prefácio da Bem-aventurada Virgem Maria I": {
    "page": "493",
-   "subtitle": "A maternidade da bem-aventurada virgem Maria"
+   "subtitle": "A maternidade da Bem-aventurada Virgem Maria"
   },
-  "Prefácio da Bem-Aventurada Virgem Maria II": {
+  "Prefácio da Bem-aventurada Virgem Maria II": {
    "page": "494",
    "subtitle": "A Igreja louva a Deus com as palavras de Maria"
   },
-  "Prefácio da Bem-Aventurada Virgem Maria III": {
+  "Prefácio da Bem-aventurada Virgem Maria III": {
    "page": "495",
-   "subtitle": "Maria, imagem e mãe da Igreja"
+   "subtitle": "Maria, imagem e Mãe da Igreja"
   },
-  "Prefácio da Bem-Aventurada Virgem Maria IV": {
+  "Prefácio da Bem-aventurada Virgem Maria IV": {
    "page": "496",
    "subtitle": "Maria, sinal de consolação e esperança"
   },
-  "Prefácio da Bem-Aventurada Virgem Maria V": {
+  "Prefácio da Bem-aventurada Virgem Maria V": {
    "page": "497",
    "subtitle": "Maria, imagem da nova humanidade"
   },
   "Prefácio dos Apóstolos I": {
    "page": "498",
-   "subtitle": "Os apóstolos, pastores do povo de Deus"
+   "subtitle": "Os Apóstolos, pastores do povo de Deus"
   },
   "Prefácio dos Apóstolos II": {
    "page": "499",
-   "subtitle": "A Igreja fundada sobre os apóstolos e o seu testemunho"
+   "subtitle": "A Igreja fundada sobre os Apóstolos e o seu testemunho"
   },
   "Prefácio dos Santos I": {
    "page": "500",
-   "subtitle": "A glória dos santos"
+   "subtitle": "A glória dos Santos"
   },
   "Prefácio dos Santos II": {
    "page": "501",
-   "subtitle": "O exemplo e a intercessão dos santos"
+   "subtitle": "O exemplo e a intercessão dos Santos"
   },
   "Prefácio dos Santos Mártires I": {
    "page": "502",
@@ -211,11 +211,11 @@
   },
   "Prefácio dos Santos Mártires II": {
    "page": "503",
-   "subtitle": ""
+   "subtitle": "As maravilhas de Deus na vitória dos mártires"
   },
   "Prefácio dos Santos Pastores I": {
    "page": "504",
-   "subtitle": "A presença dos santos pastores na Igreja"
+   "subtitle": "A presença dos Santos Pastores na Igreja"
   },
   "Prefácio dos Santos Pastores II": {
    "page": "505",
@@ -223,15 +223,15 @@
   },
   "Prefácio dos Santos Doutores da Igreja I": {
    "page": "506",
-   "subtitle": "Os doutores da Igreja, reflexo da sabedoria"
+   "subtitle": "Os Doutores da Igreja, reflexo da sabedoria"
   },
   "Prefácio dos Santos Doutores da Igreja II": {
    "page": "507",
-   "subtitle": "Os doutores da Igreja, profetas da sublime beleza de Deus"
+   "subtitle": "Os Doutores da Igreja, profetas da sublime beleza de Deus"
   },
   "Prefácio das Santas Virgens e Religiosos": {
    "page": "508",
-   "subtitle": ""
+   "subtitle": "O sinal da vida consagrada a Deus"
   },
   "Prefácio Comum I": {
    "page": "509",
@@ -263,7 +263,7 @@
   },
   "Prefácio Comum VIII": {
    "page": "516",
-   "subtitle": "Jesus, o bom samaritano"
+   "subtitle": "Jesus, o Bom Samaritano"
   },
   "Prefácio Comum IX": {
    "page": "517",

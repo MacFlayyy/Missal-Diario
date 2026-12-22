@@ -35,13 +35,22 @@ if [ "${SKIP_FOLHETO:-0}" = "1" ]; then
   exit 0
 fi
 
+# Folhetos da Missa do dia lidos nesta execução ("2027-01-01 https://…"). A
+# conferência final usa a lista para achar folheto que saiu e não foi aplicado.
+list_found() {
+  grep -oE '^\[folheto\] [0-9]{4}-[0-9]{2}-[0-9]{2} \([a-z]+\): https?://[^ ]+' "$LOG" \
+    | sed -E 's/^\[folheto\] ([0-9-]+) \([a-z]+\): (.*)$/\1 \2/' | sort -u -k1,1 > /tmp/folhetos-encontrados.txt || true
+}
+
 LOG="$(mktemp)"
 if { python scripts/update_folheto.py && run_checks; } 2>&1 | tee "$LOG"; [ "${PIPESTATUS[0]}" -eq 0 ]; then
+  list_found
   echo "Pipeline completo com folhetos: OK"
   exit 0
 fi
 
 echo "Alguma verificação falhou com todos os folhetos juntos. Tentando um folheto por vez."
+list_found
 for f in $FILES; do cp "$SNAP/$f" "$f"; done
 
 if ! run_checks > /dev/null 2>&1; then
@@ -87,13 +96,6 @@ echo "Folhetos aplicados:${OK_DATES:- nenhum}"
 [ -z "$FAILED_DATES" ] && { echo "Pipeline completo com folhetos (aplicados um a um): OK"; exit 0; }
 
 if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "fallback=1" >> "$GITHUB_OUTPUT"; fi
-# Folhetos que saíram mas ficaram de fora. A conferência do domingo usa esta
-# lista para dar ERRO (e não dizer que o folheto "não foi publicado").
-: > /tmp/folhetos-encontrados.txt
-for d in $FAILED_DATES; do
-  grep -oE "^\[folheto\] $d \([a-z]+\): https?://[^ ]+" "$LOG" | head -1 \
-    | sed -E 's/^\[folheto\] ([0-9-]+) \([a-z]+\): (.*)$/\1 \2/' >> /tmp/folhetos-encontrados.txt || true
-done
 {
   echo "## ⚠️ Folheto não aplicado nesta execução"
   echo "Folhetos aplicados normalmente:${OK_DATES:- nenhum}"

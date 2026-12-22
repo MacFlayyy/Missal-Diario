@@ -30,6 +30,8 @@ def main():
     )
     if found != 1:
         raise RuntimeError("Não foi possível incorporar a logomarca à versão completa")
+    # As demais logos ficam na tela antiga, que não aparece: não buscar arquivo externo.
+    html = html.replace('src="brand-logo.png"', 'src="data:image/gif;base64,R0lGODlhAQABAAAAACw="')
 
     for name, contents in (("data.js", data), ("status.js", status), ("devocoes.js", devocoes)):
         pattern = r'<script\s+src="' + re.escape(name) + r'(?:\?[^"]*)?"\s*></script>'

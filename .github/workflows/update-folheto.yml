@@ -230,17 +230,46 @@ jobs:
       - name: Confirmar publicação pública
         run: python scripts/check_publication.py --expected-from-local
 
-      - name: Conferir se o domingo liberado está 100% conforme o folheto
+      - name: Conferir se todo folheto publicado entrou por completo
         env:
           GH_TOKEN: ${{ github.token }}
+          FOLHETO_DE_FORA: ${{ steps.pipeline.outputs.fallback }}
         run: |
+          # Fecha sozinho os avisos (issues) de um problema que já não existe.
+          fechar() {
+            gh issue list --state open --limit 50 --json number,title \
+              -q ".[] | select(.title | startswith(\"$1 — \")) | .number" 2>/dev/null \
+              | while read -r n; do gh issue close "$n" -c "Resolvido: nesta atualização todos os folhetos publicados entraram por completo." || true; done
+          }
+          if [ "$FOLHETO_DE_FORA" != "1" ] && [ "${SKIP_FOLHETO:-0}" != "1" ]; then fechar "Folheto não aplicado"; fi
           out="$(python scripts/check_folheto_completo.py)" && code=0 || code=$?
           echo "$out"
+          if [ $code -eq 0 ] || [ $code -eq 2 ]; then fechar "Folheto incompleto"; fi
           if [ $code -eq 0 ]; then exit 0; fi
           if [ $code -eq 2 ]; then echo "::warning title=Folheto ainda não publicado::$out"; exit 0; fi
-          echo "::error title=Folheto incompleto::$out"
-          title="Folheto do domingo incompleto — $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          # O site está no ar e certo pelo Missal: um aviso por dia basta (antes cada
+          # uma das 20 e poucas execuções do dia ficava vermelha e mandava e-mail).
+          echo "::warning title=Folheto incompleto::$(echo "$out" | tr '\n' ' ')"
+          title="Folheto incompleto — $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
           if ! gh issue list --state open --search "$title in:title" --json number -q '.[0].number' | grep -q .; then
             printf '%s\n\nO site continua no ar com as sugestões do Missal (marcadas como "Sugestão").\n' "$out" | gh issue create --title "$title" --body-file - || true
           fi
-          exit 1
+
+      # O domínio é registrado por prazo e só o dono pode renovar. Se vencer, o site
+      # sai do ar com todos os robôs funcionando: avisa uma vez, 45 dias antes, e
+      # fecha o aviso sozinho depois da renovação.
+      - name: Conferir a validade do domínio no Registro.br
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Renovar o domínio do site no registro.br"
+          open="$(gh issue list --state open --limit 50 --json number,title -q ".[] | select(.title == \"$title\") | .number" 2>/dev/null || true)"
+          out="$(python scripts/check_domain.py)" && code=0 || code=$?
+          echo "$out"
+          if [ $code -eq 1 ]; then
+            echo "::warning title=$title::$(echo "$out" | tail -1)"
+            [ -n "$open" ] || echo "$out" | tail -1 | gh issue create --title "$title" --body-file - || true
+          elif echo "$out" | grep -q "em dia até"; then
+            for n in $open; do gh issue close "$n" -c "$(echo "$out" | tail -1)" || true; done
+          fi

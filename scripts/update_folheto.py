@@ -19,14 +19,16 @@ from pathlib import Path
 from datetime import date, timedelta, datetime
 from zoneinfo import ZoneInfo
 from io import BytesIO
-from urllib.parse import urljoin
-import json, os, re, unicodedata
+from urllib.parse import unquote, urljoin
+import copy, json, os, re, unicodedata
 import subprocess, tempfile, shutil
 
 import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
-from ritos_texts import apply_rite_suggestions, fill_folheto_gaps, suggested_blessing, quick_from_tapes
+import liturgical_calendar as lc
+from ritos_texts import (absent_part, apply_rite_suggestions, fill_folheto_gaps, leaflet_complete,
+                         leaflet_required_parts, quick_from_tapes)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data.js"
@@ -139,6 +141,53 @@ def leaflet_variant(url):
     if any(x in name for x in ["prova-final", "prova final", "final"]):
         return "desktop"
     return "generic"
+
+def leaflet_kind(url, day):
+    """Para que Missa é o folheto, pelo nome do arquivo.
+
+    Alguns dias têm mais de um folheto com a mesma data (Pentecostes e a sua
+    Vigília, Corpus Christi das paróquias e da Esplanada, a Missa do Crisma na
+    Quinta-feira Santa). O dia do site segue só o folheto da Missa do dia:
+    "dia" é aplicado; os outros são ignorados."""
+    name = norm(unquote(url).rsplit("/", 1)[-1])
+    if "esplanada" in name:
+        return "esplanada"
+    if "crisma" in name or "santos-oleos" in name or "santos oleos" in name:
+        return "crisma"
+    if (day.month, day.day) == (12, 24) and "natal" in name:
+        return "natal"
+    if "vigilia" in name and "pascal" not in name and lc.temporal(day)["key"] != "vigilia-pascal":
+        return "vigilia"
+    return "dia"
+
+
+def leaflet_version(url):
+    """Ordem de envio do arquivo: (ano, mês da pasta, número da cópia).
+
+    Quando a Arquidiocese corrige um folheto e reenvia o arquivo com o mesmo
+    nome, o site dela acrescenta -1, -2, -3… Ex.: 14/06/2026 teve "Prova-Final",
+    "Prova-Final-2" e "Prova-Final-3". Vale sempre o mais novo."""
+    folder = re.search(r"/(20\d{2})/(\d{2})/", url)
+    copy_number = re.search(r"-(\d{1,2})\.pdf$", url, re.I)
+    return (int(folder.group(1)) if folder else 0, int(folder.group(2)) if folder else 0,
+            int(copy_number.group(1)) if copy_number else 0)
+
+
+def newest_leaflets(pdfs):
+    """Um arquivo por data, tipo e formato (PDF de impressão ou de celular):
+    o mais novo. Devolve na ordem: impressão antes da versão de celular."""
+    best = {}
+    for url in dict.fromkeys(pdfs):
+        key = leaflet_date_from_filename(url)
+        if not key:
+            continue
+        kind = leaflet_kind(url, date.fromisoformat(key))
+        slot = (key, kind, leaflet_variant(url))
+        if slot not in best or leaflet_version(url) > leaflet_version(best[slot]):
+            best[slot] = url
+    rank = {"desktop": 0, "generic": 1, "mobile": 2}
+    return [best[slot] for slot in sorted(best, key=lambda x: (x[0], x[1], rank[x[2]]))]
+
 
 def target_sunday(today=None):
     today = today or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
@@ -272,8 +321,11 @@ def leaflet_date_from_filename(url):
     year_match = re.search(r"/(20\d{2})/(\d{2})/", url)
     year = int(year_match.group(1)) if year_match else datetime.now(ZoneInfo("America/Sao_Paulo")).year
     upload_month = int(year_match.group(2)) if year_match else None
-    for match in re.finditer(r"(?<!\d)([0-3]?\d)[_-]([01]?\d)(?!\d)", filename):
-        day, month = (int(x) for x in match.groups())
+    # A data vem como "24_05"; o começo do nome é o número do folheto ("33-1-Povo-Deus").
+    pairs = re.findall(r"(?<!\d)([0-3]?\d)_([01]?\d)(?!\d)", filename)
+    pairs += re.findall(r"(?<!\d)([0-3]?\d)-([01]?\d)(?!\d)", re.sub(r"^\d+([_-]\d+)?[_-]+(?=[a-z])", "", filename))
+    for pair in pairs:
+        day, month = (int(x) for x in pair)
         # Folheto de janeiro/fevereiro enviado em novembro/dezembro pertence ao ano seguinte
         # (e o contrário: folheto de dezembro enviado em janeiro é do ano anterior).
         file_year = year
@@ -452,6 +504,9 @@ def detect_acclamation(text):
 
 def response_for_acclamation(label):
     n = norm(label or "")
+    if "tudo isto e misterio da fe" in n:       # só na Oração Eucarística V (Missal, p. 566)
+        return ("“Toda vez que comemos deste Pão, toda vez que bebemos deste Vinho, "
+                "recordamos a paixão de Jesus Cristo e ficamos esperando sua vinda.”")
     if "misterio da fe para a salvacao do mundo" in n:
         return "“Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição.”"
     if "misterio da fe e do amor" in n:
@@ -459,6 +514,18 @@ def response_for_acclamation(label):
     if "misterio da fe" in n:
         return "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
     return None
+
+def leaflet_mass_pages(text):
+    """(primeira, última) página da Missa impressa no cabeçalho do folheto:
+    "Cor litúrgica: roxo — Formulário de Missa — Missal Romano, p.170-171"."""
+    m = re.search(r"formul[a-z]{2,7}\s+d[aeo]\s+missa\s*[-–—]*\s*(?:missal\s+romano|m\.?\s?r\.?)[\s.,;:]*"
+                  r"p(?:ag)?\.?\s*(\d{2,4})(?:\s*[-–—]\s*(\d{2,4}))?", _plain(_flat_leaflet_text(text)))
+    if not m:
+        return None
+    first = int(m.group(1))
+    last = int(m.group(2) or first)
+    return (first, last) if first <= last <= first + 80 else (first, first)
+
 
 def detect_missal_page(text):
     n = norm(text[:6000])
@@ -574,20 +641,32 @@ LEAFLET_ATO_OPENINGS = {
 OE_BY_PAGE = {
     "523": "Oração Eucarística I", "536": "Oração Eucarística II",
     "537": "Oração Eucarística II", "545": "Oração Eucarística III",
-    "554": "Oração Eucarística IV",
+    "554": "Oração Eucarística IV", "564": "Oração Eucarística V",
+    "602": "Oração Eucarística sobre a Reconciliação I",
+    "608": "Oração Eucarística sobre a Reconciliação II",
+    "639": "Oração Eucarística para Missas com Crianças I",
+    "645": "Oração Eucarística para Missas com Crianças II",
+    "651": "Oração Eucarística para Missas com Crianças III",
     "614": "Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade",
     "620": "Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação",
     "626": "Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai",
     "632": "Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem",
 }
-# Estas Orações têm prefácio próprio, que não pode ser trocado.
-OE_OWN_PREFACE = {"554", "614", "620", "626", "632"}
-BLESSING_TITLES = {
-    "578": "Bênção Solene — Advento", "579": "Bênção Solene — Natal",
-    "585": "Bênção Solene — Tempo Comum VI", "586": "Bênção Solene — Tempo Comum",
-    "587": "Bênção Solene — Na festa de um Santo",
-    "588": "Bênção Solene — Celebração pelos Fiéis Defuntos",
-}
+# Estas Orações têm prefácio próprio: se o folheto não indicar outro, vale o dela.
+# (Nas da Reconciliação ele pode ser trocado por um da Quaresma — Missal, p. 601.)
+OE_OWN_PREFACE = {"554", "564", "602", "608", "614", "620", "626", "632", "639", "645", "651"}
+
+
+def entry_day(entry):
+    """Data do registro, tirada do rótulo ("Sexta-feira • 25/12/2026")."""
+    m = re.search(r"(\d{2})/(\d{2})/(20\d{2})", str(entry.get("label", "")))
+    return date(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+
+
+def calendar_tapes(entry):
+    """As cinco fitas do dia montadas só pelo Missal, sem folheto: {número: fita}."""
+    day = entry_day(entry)
+    return {t["n"]: copy.deepcopy(t) for t in lc.build_entry(day)["tapes"]} if day else {}
 
 def leaflet_compact(value):
     return re.sub(r"[^a-z0-9]", "", norm(value))
@@ -644,15 +723,18 @@ def leaflet_initial_choices(text):
     return greeting, penitential
 
 
-# Bênçãos Solenes ocupam as páginas 578–588 do Missal Romano 2023.
-VALID_BLESSING_PAGES = {str(n) for n in range(578, 589)}
+# Bênçãos Solenes e Orações sobre o povo ocupam as páginas 578–593 do Missal
+# Romano 2023; várias celebrações trazem a sua no próprio formulário.
+VALID_BLESSING_PAGES = {str(n) for n in range(578, 594)} | {
+    str(ref["page"]) for item in lc.TEMPORAL.values()
+    for ref in (item.get("blessing"), item.get("povo")) if ref}
 
 
 def _valid_blessing_page(excerpt):
     """Página da bênção no folheto, aceitando só páginas da seção de Bênçãos.
     Em uma faixa "587-588" usa a primeira; se o OCR trocar um dígito do início
     (ex.: "567-588"), usa a página anterior ao fim da faixa."""
-    m = re.search(r"\bp(?:ag)?\.\s*(\d{3})(?:\s*[-–]\s*(\d{3}))?", excerpt)
+    m = re.search(r"\bp(?:ag)?\.?\s*(\d{3})(?:\s*[-–]\s*(\d{3}))?", excerpt)
     if not m:
         return None
     first, last = m.group(1), m.group(2)
@@ -664,8 +746,10 @@ def _valid_blessing_page(excerpt):
     return None
 
 def _flat_leaflet_text(text):
-    # Junta hifenização de fim de linha ("De-\nfuntos") e normaliza espaços.
-    flat = re.sub(r"-\s*\n\s*", "", text)
+    # Junta a hifenização de fim de linha ("De-\nfuntos") e normaliza espaços. O
+    # travessão que separa as indicações ("A tentação do Senhor -\nMR., p.171")
+    # vem depois de um espaço e precisa continuar no texto.
+    flat = re.sub(r"(?<=[^\W\d_])-[ \t]*\n\s*", "", text)
     return re.sub(r"\s+", " ", flat)
 
 
@@ -731,7 +815,67 @@ def _plain(s):
     return s.translate(_ACCENT_MAP).lower()
 
 
-def leaflet_oe_prefacio(text):
+# Começo da narrativa da instituição em cada Oração Eucarística (conferido no
+# Missal): identifica a Oração quando o folheto não imprime a página.
+OE_NARRATIVE = (
+    ("554", "chegou a hora em que por vos"),
+    ("536", "estando para ser entregue"),
+    ("564", "na noite em que ia ser entregue, ceando com seus apostolos"),
+    ("545", "na noite em que ia ser entregue"),
+    ("523", "na vespera de sua paixao"),
+)
+
+
+def _oe_by_text(text):
+    """(página da Oração, ou None) pela narrativa impressa no folheto."""
+    compact = leaflet_compact(_flat_leaflet_text(text))
+    if "nanoitedaultimaceia" in compact:
+        return None                       # Diversas Circunstâncias: só pelo título ou página
+    return next((page for page, words in OE_NARRATIVE if leaflet_compact(words) in compact), None)
+
+
+def _oe_by_numeral(plain):
+    """Página pelo número do título ("ORAÇÃO EUCARÍSTICA |" = I, "Ill" = III)."""
+    for kind, pages in (
+        (r"\s*(?:para\s+)?(?:as\s+)?diversas\s+circ[a-z]{4,12}\s*", ("614", "620", "626", "632")),
+        (r"\s*sobre\s+a\s+reconcilia[a-z]{2,6}\s*", ("602", "608")),
+        (r"\s*", ("523", "536", "545", "554", "564")),
+    ):
+        m = re.search(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica" + kind + r"([ivl|1!]{1,4})(?![a-z0-9])", plain)
+        if m:
+            roman = re.sub(r"[l|1!]", "i", m.group(1))
+            return dict(zip(("i", "ii", "iii", "iv", "v"), pages)).get(roman)
+    return None
+
+
+def _preface_without_page(flat, plain, own=None):
+    """Prefácio citado logo depois do título da Oração Eucarística, sem a página."""
+    title = re.search(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica", plain)
+    if not title:
+        return None
+    m = re.search(r"pref[a-z]{0,2}cio\s*:?\s*", plain[title.start():title.start() + 260])
+    if not m:
+        return None
+    start = title.start() + m.end()
+    name = flat[start:start + 95].replace("|", "I")
+    name = re.split(r"\.\s|\s[-–—]\s*(?=M\.?\s?R)", name)[0]
+    name = re.sub(r"\s*(?:[-–—]+|:)\s*", " — ", name).strip(" .,-—")
+    matched = _match_preface("Prefácio " + name)
+    if matched:
+        return matched[0] + (" — " + matched[2] if matched[2] else ""), matched[1]
+    if own:
+        # Prefácio próprio do dia escrito de outro jeito ("A Glória de Maria").
+        small = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "na", "no", "proprio"}
+        said, real = set(_words(name)) - small, set(_words(own[0])) - small
+        if len(said & real) >= min(2, len(real)):
+            return own
+    return None
+
+
+def leaflet_oe_prefacio(text, own=None):
+    """((prefácio, página[, aviso]) ou None, (Oração Eucarística, página[, aviso]) ou None).
+
+    ``own``: (título, página) do prefácio próprio do dia, se o Missal tiver um."""
     flat = _flat_leaflet_text(text)
     plain = _plain(flat)
     oe = None
@@ -742,6 +886,17 @@ def leaflet_oe_prefacio(text):
         if m.group(1) in OE_BY_PAGE:
             oe = (OE_BY_PAGE[m.group(1)], m.group(1))
             break
+    if not oe:
+        # Página ausente ou com erro de impressão ("II - MR., p.535"): vale o texto
+        # da própria Oração ou, na falta dele, o número romano do título.
+        special = "diversas circ" in plain or "sobre a reconcilia" in plain
+        page = (None if special else _oe_by_text(text)) or _oe_by_numeral(plain)
+        if page:
+            printed = re.search(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica\s*[ivl|1!]{0,4}\s*[-–—]*\s*" + _MR
+                                + r"[\s.,;:]*p(?:ag)?\.?\s*(\d{3})\b", plain, re.I)
+            oe = (OE_BY_PAGE[page], page) + ((
+                "O folheto indica p. " + printed.group(1) + "; no Missal Romano 2023 esta Oração está na p. " + page + ".",)
+                if printed else ())
     pref = None
     pm = re.search(r"pref[a-z]{0,2}cio\s*:?\s*(.{3,140}?)\s*[-–—]+\s*" + _MR + r"[\s.,;:]*p(?:ag)?\.?\s*(\d{3})\b", plain, re.I)
     if pm:
@@ -763,6 +918,8 @@ def leaflet_oe_prefacio(text):
             pref = (title + (" — " + subtitle if subtitle else ""), page)
             if page != folheto_page:
                 pref = pref + ("O folheto indica p. " + folheto_page + "; no Missal Romano 2023 este prefácio está na p. " + page + ".",)
+        elif folheto_page in lc.PROPER_PREFACE_NAMES:
+            pref = ("Prefácio próprio — " + lc.PROPER_PREFACE_NAMES[folheto_page], folheto_page)
         else:
             nice = folheto_title[:1].upper() + folheto_title[1:]
             try:
@@ -774,6 +931,8 @@ def leaflet_oe_prefacio(text):
                 pref = (anchor + " — " + nice, folheto_page)
             else:
                 pref = ("Prefácio — " + nice, folheto_page)
+    if not pref:
+        pref = _preface_without_page(flat, plain, own)
     if oe and not pref and oe[1] in OE_OWN_PREFACE:
         if " — " in oe[0]:
             # Diversas Circunstâncias: o prefácio leva o nome da própria Oração.
@@ -837,6 +996,13 @@ def formulary_page_confirmed_in_missal(entry, page):
     except (ValueError, OSError):
         return False
     celebration = str(entry.get("celebration") or "").strip()
+    # O calendário do site (índice de páginas tirado do próprio Missal) vale para
+    # qualquer ano; o cadastro abaixo só tem as datas de 2026.
+    day = entry_day(entry)
+    if day:
+        motor = lc.build_entry(day)
+        if motor["celebration"] == celebration and str(motor["tapes"][1]["page"]) == str(page).strip():
+            return True
     return any(
         str(reference.get("celebration", "")).strip() == celebration
         and str(reference.get("missal_formulary_page", "")).strip() == str(page)
@@ -870,311 +1036,359 @@ def _keep_as_suggestion(tape):
     return True
 
 
+# Primeiras palavras de cada Bênção Solene do Missal (p. 578–588): identificam a
+# bênção quando o folheto traz o texto sem dizer o número da página.
+BLESSING_OPENINGS = (
+    ("578", "Advento", "deus onipotente e misericordioso vos santifique"),
+    ("579", "Natal", "de infinita bondade, que, pela encarnacao"),
+    ("579", "Início do ano", "deus, fonte e origem de toda bencao"),
+    ("580", "Epifania do Senhor", "que vos chamou das trevas"),
+    ("580", "Paixão do Senhor", "pai de misericordia, que vos deu um exemplo"),
+    ("581", "Tempo Pascal", "pela ressurreicao do seu filho unico, vos deu"),
+    ("581", "Ascensão do Senhor", "filho unigenito hoje subiu"),
+    ("582", "Espírito Santo", "deus, o pai das luzes"),
+    ("583", "Tempo Comum I", "ele vos mostre a sua face e se compadeca"),
+    ("583", "Tempo Comum II", "a paz de deus, que supera todo entendimento"),
+    ("583", "Tempo Comum III", "deus todo-poderoso vos abencoe na sua bondade"),
+    ("584", "Tempo Comum IV", "deus de toda consolacao disponha"),
+    ("584", "Tempo Comum V", "vos livre sempre de toda adversidade"),
+    ("585", "Tempo Comum VI", "vos abencoe com toda bencao celeste"),
+    ("585", "Bem-aventurada Virgem Maria", "pelo filho da virgem maria, quis salvar"),
+    ("586", "Santos Pedro e Paulo", "que vos deu por fundamento aquela fe"),
+    ("586", "Santos Apóstolos", "que vos firmou na fe apostolica"),
+    ("587", "Na festa de um Santo", "hoje nos reuniu para celebrar a festa"),
+    ("587", "Todos os Santos", "deus, gloria e exultacao dos santos"),
+    ("588", "Dedicação de Igreja", "hoje vos reuniu para a dedicacao"),
+    ("588", "Celebração pelos Fiéis Defuntos", "na ressurreicao do seu filho deu aos que creem"),
+)
+
+
+def read_blessing(text):
+    """Bênção indicada no folheto: None ou {"page": impressa, "text": (página, nome)}.
+
+    Vale para a Bênção Solene e para a Oração sobre o povo (Quaresma). "Bênção
+    final" sem página nem convite ("Inclinai-vos para receber a bênção") é a
+    bênção simples: não conta."""
+    joined = re.sub(r"(?<=[^\W\d_])-[ \t]*\n\s*", "", text)      # "BÊN-\nÇÃO FINAL"
+    lines = [norm(line) for line in joined.splitlines() if line.strip()]
+    for idx, line in enumerate(lines):
+        named = "bencao solene" in line or "oracao sobre o povo" in line
+        final = bool(re.search(r"\bbencao final\b", line))
+        if not (named or final) or len(line) > 160:
+            continue
+        excerpt = " ".join(lines[idx:idx+3])
+        numbered = re.search(r"\bp(?:ag)?\.?\s*\d{3}\b", excerpt)
+        spoken = leaflet_compact(" ".join(lines[idx:idx+14]))
+        by_text = next(((page, name) for page, name, words in BLESSING_OPENINGS
+                        if leaflet_compact(words) in spoken), None)
+        if not (named or numbered or by_text or "inclinaivospararecebera" in spoken):
+            continue
+        return {"page": _valid_blessing_page(excerpt) if numbered else None, "text": by_text}
+    return None
+
+
+def ato_replacement(text, cal):
+    """Linha da Fita 1 quando a Missa não tem Ato Penitencial, ou None.
+
+    - Quarta-feira de Cinzas: o Missal o omite (p. 163).
+    - Domingo de Ramos com a bênção dos ramos: omitem-se os Ritos Iniciais (p. 223).
+    - Folheto que traz o Rito da Aspersão no lugar dele (ex.: Páscoa de 2026)."""
+    rows = [str(r[0]) for r in (cal.get(1) or {}).get("details", [])]
+    if lc.ATO_OMITIDO_CINZAS in rows:
+        return next(r for r in cal[1]["details"] if str(r[0]) == lc.ATO_OMITIDO_CINZAS)
+    n = norm(_flat_leaflet_text(text))
+    if "Com procissão ou entrada solene" in rows and re.search(r"bencao dos ramos", n):
+        return ["Ato Penitencial — substituído pela bênção dos ramos",
+                "Com a procissão ou a entrada solene não se faz: depois dela, reza-se logo a Coleta (pág. 223 a 225)."]
+    if re.search(r"rito d[aeo] (?:bencao e )?aspersao d[ae] agua|bencao e aspersao da agua", n):
+        return ["Ato Penitencial — substituído pela aspersão da água",
+                "Rito da Aspersão da água, no lugar do Ato Penitencial (pág. 1224 a 1227)."]
+    return None
+
+
+def _other_rows(tape, *prefixes):
+    """Linhas da fita que continuam valendo com o folheto (ex.: páginas de
+    cada Missa do Natal), menos as que começam com os rótulos dados."""
+    return [list(r) for r in (tape or {}).get("details", [])
+            if isinstance(r, list) and len(r) >= 2 and not str(r[0]).startswith(prefixes)]
+
+
 def update_entry_verified(entry, text, url):
-    """Aplicar somente o que é verificável no folheto e não inventar fitas."""
+    """Aplica ao dia o que foi lido no folheto, parte por parte.
+
+    - Parte lida com segurança: entra como oficial.
+    - Parte que esta leitura não reconheceu: fica como estava, se já tinha sido
+      conferida antes; senão, continua a sugestão do Missal, marcada como tal.
+    - Parte que o dia não tem (Tríduo Pascal): segue o Missal, nunca o folheto."""
     snapshot = json.dumps(entry, ensure_ascii=False, sort_keys=True)
-    # Mantém uma transcrição conferida se o mesmo PDF já foi aplicado.
-    saved_url = entry.get("folhetoDesktopUrl") or entry.get("folhetoUrl")
-    if (entry.get("officialLeafletApplied")
-            and entry.get("officialVerifiedParts") == [1, 2, 3, 4]
-            and saved_url == url):
-        # Mesmo com o folheto já aplicado, a aclamação do "Mistério da fé"
-        # precisa seguir o folheto (ex.: 11/10/2026 tinha ficado como sugestão).
-        acl = detect_acclamation(text)
-        t4 = next((t for t in entry.get("tapes", []) if t.get("n") == 4), None)
-        if acl and t4 is not None:
-            rows = [r for r in t4.get("details", []) if isinstance(r, list) and len(r) >= 2]
-            current = next((r for r in rows if str(r[0]).startswith("Aclamação")), None)
-            if current is None or current[1] != acl or "sugestão" in (str(current[0]) + str(current[1])).lower():
-                response = response_for_acclamation(acl)
-                others = [r for r in rows if not str(r[0]).startswith(("Aclamação", "Resposta", "Uso"))]
-                t4["details"] = [["Aclamação", acl]] + ([["Resposta", response.strip("“”")]] if response else []) + others
-        return fill_folheto_gaps(entry)
-    # Um PDF alternativo não pode apagar partes já verificadas só porque
-    # sua extração está incompleta. Isso vale também quando a página da Missa
-    # está confirmada no índice, mas ainda não no folheto.
-    previously_verified = {
-        n for n in entry.get("officialVerifiedParts", []) if isinstance(n, int)
-    }
-    # Vale também para o MESMO PDF: uma releitura com OCR pior não pode
-    # apagar Saudação/Ato/páginas que já foram conferidas antes.
-    if previously_verified:
-        candidate_saud, candidate_ato = leaflet_initial_choices(text)
-        candidate_pref, candidate_oe = leaflet_oe_prefacio(text)
-        candidate_page = detect_missal_page(text)
-        tapes_by_n = {t.get("n"): t for t in entry.get("tapes", [])}
-        current_page = str(tapes_by_n.get(2, {}).get("page", "")).strip()
-        candidate_verified = set()
-        if (candidate_saud and candidate_ato
-                and candidate_saud in LEAFLET_OPENINGS
-                and candidate_ato in LEAFLET_ATO_OPENINGS):
-            candidate_verified.add(1)
-        if (candidate_page and current_page.isdigit()
-                and candidate_page == current_page):
-            candidate_verified.add(2)
-        if candidate_pref:
-            candidate_verified.add(3)
-        if candidate_oe:
-            candidate_verified.add(4)
-        if any("bencao solene" in norm(line) and len(norm(line)) <= 160
-               for line in text.splitlines()):
-            candidate_verified.add(5)
-        if not previously_verified.issubset(candidate_verified):
-            print(
-                "[folheto] Variante incompleta; preservando partes verificadas:",
-                url, "anteriores=", sorted(previously_verified),
-                "reconhecidas=", sorted(candidate_verified)
-            )
-            # Mas o que foi lido com segurança nesta leitura corrige o que estava
-            # salvo (ex.: prefácio lido errado antes por falha no leitor).
-            t3 = tapes_by_n.get(3)
-            fixed = False
-            if candidate_pref and t3 and str(t3.get("page")) != str(candidate_pref[1]):
-                fixed = True
-                print("[folheto] Prefácio corrigido:", t3.get("title"), t3.get("page"), "->",
-                      candidate_pref[0], candidate_pref[1])
-                t3["title"], t3["page"] = candidate_pref[0], candidate_pref[1]
-                t3["details"] = [["Indicação", "Prefácio indicado no folheto oficial"]]
-                if len(candidate_pref) > 2 and candidate_pref[2]:
-                    t3["details"].append(["Atenção", candidate_pref[2]])
-                t3["verifiedByFolheto"] = True
-                t3.pop("notIndicated", None)
-                t3.pop("suggestion", None)
-                entry["quick"] = quick_from_tapes(entry["tapes"])
-            return fill_folheto_gaps(entry) or fixed
+    cal = calendar_tapes(entry)
+    tapes = {t["n"]: t for t in entry["tapes"]}
+    for n, tape in cal.items():
+        if absent_part(tape) and tapes[n] != tape:
+            tapes[n].clear()
+            tapes[n].update(tape)
+    absent = {n for n, t in tapes.items() if absent_part(t)}
 
     saud, ato = leaflet_initial_choices(text)
-    pref, oe = leaflet_oe_prefacio(text)
+    own_preface = (cal[3]["title"], cal[3]["page"]) if str((cal.get(3) or {}).get("title", "")).startswith("Prefácio próprio") else None
+    pref, oe = leaflet_oe_prefacio(text, own_preface)
     acl = detect_acclamation(text)
-    tapes = {t["n"]: t for t in entry["tapes"]}
+    printed = leaflet_mass_pages(text)
+    blessing = read_blessing(text)
+    replaced_ato = None if ato else ato_replacement(text, cal)
 
+    before = {n for n in entry.get("officialVerifiedParts") or [] if isinstance(n, int)}
+    read = {n for n, ok in ((1, saud and (ato or replaced_ato)), (3, pref), (4, oe)) if ok} - absent
+    if before - absent and not read:
+        print("[folheto] Leitura sem partes reconhecidas; mantendo o que já estava conferido:", url)
+        return fill_folheto_gaps(entry)
+
+    def keep(n):
+        return n in before and tapes[n].get("verifiedByFolheto")
+
+    # Fita 1 — Ritos Iniciais
     t1 = tapes[1]
-    if saud and ato and saud in LEAFLET_OPENINGS and ato in LEAFLET_ATO_OPENINGS:
-        ato_row = ["Ato Penitencial — " + ato, LEAFLET_ATO_OPENINGS[ato]]
-        formula = ato.split(",")[0]
-        for row in t1.get("details", []):
-            if (isinstance(row, list) and len(row) >= 2
-                    and str(row[0]).startswith("Ato Penitencial — " + formula)
-                    and leaflet_compact(str(row[1])).startswith(leaflet_compact(LEAFLET_ATO_OPENINGS[ato])[:40])
-                    and " • sugestão" not in str(row[0])):
-                ato_row = [str(row[0]), str(row[1])]
-                break
-        t1["details"] = [
-            ["Saudação " + saud, LEAFLET_OPENINGS[saud]],
-            ato_row,
-        ]
+    if 1 in absent:
+        pass
+    elif 1 in read:
+        if replaced_ato:
+            ato_row = list(replaced_ato)
+        else:
+            ato_row = ["Ato Penitencial — " + ato, LEAFLET_ATO_OPENINGS[ato]]
+            for row in t1.get("details", []):
+                # Mantém a transcrição já conferida da mesma fórmula.
+                if (isinstance(row, list) and len(row) >= 2
+                        and str(row[0]).startswith("Ato Penitencial — " + ato.split(",")[0])
+                        and leaflet_compact(str(row[1])).startswith(leaflet_compact(LEAFLET_ATO_OPENINGS[ato])[:40])
+                        and " • sugestão" not in str(row[0])):
+                    ato_row = [str(row[0]), str(row[1])]
+                    break
+        t1["details"] = [["Saudação " + saud, LEAFLET_OPENINGS[saud]], ato_row] \
+            + _other_rows(cal.get(1), "Saudação", "Ato Penitencial")
+        if ato and re.search(r"(substituido\s+pelo|ser\s+feito\s+o)\s+rito\s+d[ae]\s+aspersao", norm(_flat_leaflet_text(text))):
+            t1["details"].append(["Se houver aspersão", "O folheto permite trocar o Ato Penitencial pelo Rito da "
+                                  "Aspersão da água — pág. 1224 a 1227."])
         t1["verifiedByFolheto"] = True
         t1.pop("notIndicated", None)
-    elif not _keep_as_suggestion(t1):
+        t1.pop("suggestion", None)
+    elif not keep(1) and not _keep_as_suggestion(t1):
         t1["details"] = [
             ["Saudação — a conferir", "Não identificada com segurança na leitura do folheto."],
             ["Ato Penitencial — a conferir", "Não identificado com segurança na leitura do folheto."],
         ]
         t1.pop("verifiedByFolheto", None)
-    if t1.get("verifiedByFolheto"):
-        t1.pop("suggestion", None)
 
+    # Fita 2 — Missa do dia. O cabeçalho do folheto traz as páginas do formulário
+    # ("Missal Romano, p.170-171"): elas precisam incluir a página do calendário.
     t2 = tapes[2]
-    # Um folheto pode mencionar várias páginas do Missal, inclusive as da
-    # Oração Eucarística. Jamais marcar a página da Missa como confirmada
-    # apenas porque o PDF foi localizado.
-    found_page = detect_missal_page(text)
     registered_page = str(t2.get("page", "")).strip()
-    if (found_page and found_page == registered_page
-            and registered_page.isdigit()):
-        t2["details"] = [["Formulário", "Página da Missa indicada e conferida no folheto oficial."]]
+    options = [int(x) for x in re.findall(r"\d{2,4}", registered_page)]
+    same_as_calendar = str((cal.get(2) or {}).get("page")) == registered_page
+    masses = _other_rows(cal.get(2), "Formulário") if same_as_calendar else []
+    # (alguns folhetos contam a partir da página seguinte à do título: 827 em vez de 826)
+    hit = next((x for x in options if printed and printed[0] - 1 <= x <= printed[1]), None)
+    if hit is None and options and detect_missal_page(text) == registered_page:
+        hit = options[0]
+    span = "" if not printed else str(printed[0]) if printed[0] == printed[1] else f"{printed[0]} a {printed[1]}"
+    t2.pop("folhetoPageMismatch", None)
+    if hit is not None:
+        t2["details"] = masses + [["Formulário", "Página da Missa indicada e conferida no folheto oficial"
+                                   + (f" (pág. {span})." if span else ".")]]
         t2["verifiedByFolheto"] = True
-        t2.pop("suggestion", None)
-        t2.pop("pageUnverified", None)
-        t2.pop("folhetoPageNotSpecified", None)
+        for flag in ("suggestion", "pageUnverified", "folhetoPageNotSpecified"):
+            t2.pop(flag, None)
+    elif keep(2):
+        pass
+    elif formulary_page_confirmed_in_missal(entry, registered_page):
+        # A página vem do índice do Missal, mesmo que o folheto não a imprima.
+        t2["details"] = masses + [["Referência do Missal", (
+            "Página" + ("s " if "/" in registered_page else " ") + registered_page
+            + (" confirmadas" if "/" in registered_page else " confirmada") + " no índice do Missal Romano CNBB 2023.")]]
+        if printed and not (entry_day(entry) and (entry_day(entry).month, entry_day(entry).day) == (12, 24)):
+            # Folheto e calendário discordam: mostra os dois e avisa no GitHub.
+            t2["details"].append(["Atenção", f"O folheto imprime a pág. {span} para esta Missa. Conferir antes da celebração."])
+            t2["folhetoPageMismatch"] = span
+        for flag in ("verifiedByFolheto", "pageUnverified", "suggestion"):
+            t2.pop(flag, None)
+        t2["folhetoPageNotSpecified"] = True
     else:
+        t2["details"] = [["Página", "A página da Missa ainda não foi confirmada nem no "
+                          "índice do Missal nem na leitura do folheto. Conferir."]]
         t2.pop("verifiedByFolheto", None)
-        if formulary_page_confirmed_in_missal(entry, registered_page):
-            # A página 411 do 29º Domingo, por exemplo, já está conferida no
-            # índice do Missal, mesmo que a leitura do folheto não a mencione.
-            t2["details"] = [[
-                "Referência do Missal",
-                "Página " + registered_page + " confirmada no índice do Missal "
-                "Romano CNBB 2023 (o folheto não imprime o número desta página)."
-            ]]
-            t2.pop("pageUnverified", None)
-            t2.pop("suggestion", None)
-            t2["folhetoPageNotSpecified"] = True
-        else:
-            t2["details"] = [[
-                "Página", "A página da Missa ainda não foi confirmada nem no "
-                "índice do Missal nem na leitura do folheto. Conferir."
-            ]]
-            t2.pop("folhetoPageNotSpecified", None)
-            t2["pageUnverified"] = True
-            t2["suggestion"] = True
+        t2.pop("folhetoPageNotSpecified", None)
+        t2["pageUnverified"] = True
+        t2["suggestion"] = True
 
+    # Fita 3 — Prefácio
     t3 = tapes[3]
-    if pref:
+    if 3 in absent:
+        pass
+    elif pref:
         t3["title"], t3["page"] = pref[0], pref[1]
         t3["details"] = [["Indicação", "Prefácio indicado no folheto oficial"]]
         if len(pref) > 2 and pref[2]:
             t3["details"].append(["Atenção", pref[2]])
         t3["verifiedByFolheto"] = True
-        t3.pop("notIndicated", None)
-    elif not _keep_as_suggestion(t3):
+        for flag in ("notIndicated", "suggestion", "fromMissal"):
+            t3.pop(flag, None)
+    elif not keep(3) and not _keep_as_suggestion(t3):
         t3.update({
             "title": "Prefácio — não identificado no folheto", "page": "—",
             "notIndicated": True,
             "details": [["Indicação", "Prefácio não identificado com segurança no PDF."]],
         })
         t3.pop("verifiedByFolheto", None)
-    if t3.get("verifiedByFolheto"):
-        t3.pop("suggestion", None)
 
+    # Fita 4 — Oração Eucarística e aclamação
     t4 = tapes[4]
-    if oe:
-        t4["title"], t4["page"] = oe
-        rows = []
+    if 4 in absent:
+        pass
+    elif oe:
+        t4["title"], t4["page"] = oe[0], oe[1]
+        if oe[1] == "564":
+            acl = "Tudo isto é mistério da fé!"      # a única da Oração Eucarística V (p. 566)
         if acl:
-            rows.append(["Aclamação", acl])
             response = response_for_acclamation(acl)
-            if response:
-                rows.append(["Resposta", response.strip("“”")])
-        else:
-            rows.append(["Aclamação", "Não identificada no folheto; conferir antes da celebração."])
-        t4["details"] = rows
+            t4["details"] = [["Aclamação", acl]] + ([["Resposta", response.strip("“”")]] if response else [])
+        elif not (keep(4) and any(str(r[0]) == "Aclamação" for r in t4.get("details", []))):
+            # O folheto traz a Oração, mas não a aclamação: só ela fica como sugestão.
+            t4["details"] = [["Aclamação", "Mistério da fé! • sugestão"],
+                             ["Resposta", response_for_acclamation("Mistério da fé!").strip("“”")]]
+        t4["details"] = [r for r in t4["details"] if str(r[0]) != "Atenção"]
+        if len(oe) > 2 and oe[2]:
+            t4["details"].append(["Atenção", oe[2]])
         t4["verifiedByFolheto"] = True
         t4.pop("notIndicated", None)
-    elif not _keep_as_suggestion(t4):
+        t4.pop("suggestion", None)
+    elif not keep(4) and not _keep_as_suggestion(t4):
         t4.update({
             "title": "Oração Eucarística — não identificada no folheto",
             "page": "—", "notIndicated": True,
             "details": [["Indicação", "Oração Eucarística não identificada com segurança no PDF."]],
         })
         t4.pop("verifiedByFolheto", None)
-    if t4.get("verifiedByFolheto"):
-        t4.pop("suggestion", None)
 
-    # Se a bênção solene é mencionada no folheto, a indicação é oficial;
-    # sem número impresso, a página é sugestão e não confirmação.
-    blessing_page = None
-    blessing_mentioned = False
-    normalized_lines = [norm(line) for line in text.splitlines()]
-    for idx, line in enumerate(normalized_lines):
-        is_solemn = "bencao solene" in line
-        is_final = bool(re.search(r"\bben[cç]ao final\b", line))
-        if not (is_solemn or is_final) or len(line) > 160:
-            continue
-        excerpt = " ".join(normalized_lines[idx:idx+3])
-        m = re.search(r"(?:\b(?:mr|ur|missal romano)\b[.,:\s-]*)?\bp(?:ag)?\.\s*(\d{3})\b", excerpt)
-        if is_final and not m:
-            # "Bênção final" sem página = bênção simples; não indica bênção solene.
-            continue
-        blessing_mentioned = True
-        if m:
-            blessing_page = _valid_blessing_page(excerpt) or None
-        break
-
+    # Fita 5 — Bênção Solene ou Oração sobre o povo. Se o folheto a cita, a
+    # indicação é oficial; sem número impresso, vale a página que o formulário do
+    # dia traz no Missal ou, na falta dela, a da bênção pelo texto.
     t5 = tapes[5]
-    if blessing_mentioned:
-        if blessing_page:
-            t5.update({
-                "page": blessing_page,
-                "title": BLESSING_TITLES.get(blessing_page, "Bênção Solene — conforme o folheto"),
-                "details": [["Indicação", "Bênção Solene indicada no folheto oficial."]],
-            })
-            t5.pop("pageSuggestion", None)
-            t5.pop("suggestion", None)
-        else:
-            proposed_page, _ = suggested_blessing(entry)
-            # Folheto do Natal (ex.: Missa da Noite, publicada com a data de
-            # 24/12, dia que ainda é do Advento): a bênção é a do Natal, p. 579,
-            # e não a do Advento.
-            if proposed_page == "578" and "natal" in norm(url):
-                proposed_page = "579"
-            t5.update({
-                "page": proposed_page, "title": "Bênção Solene — conforme o folheto",
-                "details": [["Indicação", "O folheto indica a bênção solene."],
-                            ["Página", "Sugestão de página: número não identificado no folheto."]],
-                "pageSuggestion": True,
-            })
-            t5.pop("suggestion", None)
-        t5["verifiedByFolheto"] = True
-        t5.pop("notIndicated", None)
-    else:
-        # O folheto pode omitir a bênção, mas a Fita 5 continua separada.
-        # Preservar sugestões já cadastradas e conferidas; só recorrer à
-        # sugestão geral quando a página ainda não estiver preenchida.
-        proposed_page = str(t5.get("page", "—")).strip()
-        proposed_title = str(t5.get("title", "")).strip()
-        if not proposed_page.isdigit() or not t5.get("suggestion"):
-            proposed_page, proposed_title = suggested_blessing(entry)
-        t5.update({
-            "page": proposed_page, "title": proposed_title,
-            "suggestion": True,
-            "details": [
-                ["Indicação", "O folheto não indica bênção solene específica."],
-                ["Sugestão", "Bênção sugerida pelo tempo litúrgico ou pela celebração; uso facultativo."],
-            ],
-        })
-        t5.pop("verifiedByFolheto", None)
-        t5.pop("pageSuggestion", None)
-        # Com página sugerida, a fita não é "sem página": o site mostra a página.
-        if any(ch.isdigit() for ch in str(proposed_page)):
-            t5.pop("notIndicated", None)
-        else:
-            t5["notIndicated"] = True
+    own = cal.get(5) or {}
+    if 5 in absent:
+        pass
+    elif blessing:
+        by_text = blessing["text"]
+        page = blessing["page"] or (own.get("page") if own.get("fromMissal") else None) \
+            or (by_text and by_text[0]) or own.get("page") or t5.get("page")
+        title = lc.blessing_title(page, entry_day(entry)) if cal else "Bênção Solene — conforme o folheto"
+        if by_text and by_text[0] == page:
+            title = "Bênção Solene — " + by_text[1]
+        what = "Oração sobre o povo" if "sobre o povo" in title else "Bênção Solene"
+        t5.update({"page": page, "title": title, "verifiedByFolheto": True,
+                   "details": [["Indicação", what + " indicada no folheto oficial."]]})
+        for flag in ("pageSuggestion", "suggestion", "notIndicated", "fromMissal"):
+            t5.pop(flag, None)
+        if page == "133":                 # Natal: cada Missa traz a mesma bênção no fim do seu formulário
+            t5["details"].append(["Missas da Noite e da Aurora", "A mesma bênção está nas págs. 129 e 131."])
+        if not blessing["page"]:
+            t5["details"].append(["Página", "O folheto não imprime o número; esta é a página do Missal para esta bênção."
+                                  if by_text or own.get("fromMissal") else
+                                  "O folheto não imprime o número; página sugerida pelo tempo litúrgico."])
+            if not (by_text or own.get("fromMissal")):
+                t5["pageSuggestion"] = True
+    elif not keep(5):
+        # O folheto pode omitir a bênção, mas a Fita 5 continua: fica a do Missal, como sugestão.
+        if own:
+            t5["page"], t5["title"] = own["page"], own["title"]
+        t5.update({"suggestion": True, "details": [
+            ["Indicação", "O folheto não indica bênção solene específica."],
+            ["Sugestão", ("Bênção indicada pelo próprio Missal para este dia; uso facultativo." if own.get("fromMissal")
+                          else "Bênção sugerida pelo tempo litúrgico ou pela celebração; uso facultativo.")]]})
+        for flag in ("verifiedByFolheto", "pageSuggestion", "notIndicated"):
+            t5.pop(flag, None)
 
-    verified = [n for n, t in tapes.items() if t.get("verifiedByFolheto")]
-    entry["officialVerifiedParts"] = sorted(verified)
-    # No próprio Missal, o formulário tem página já confirmada no índice.
-    # O folheto pode não imprimir o número dessa página. Nesse caso as
-    # escolhas dos ritos, prefácio e OE continuam sendo oficiais.
-    missal_formulary_known = bool(t2.get("folhetoPageNotSpecified")) and (
-        formulary_page_confirmed_in_missal(entry, t2.get("page"))
-    )
-    entry["officialLeafletApplied"] = (
-        all(n in verified for n in (1, 3, 4))
-        and (2 in verified or missal_formulary_known)
-    )
-    entry["ritesPendingOfficial"] = not t1.get("verifiedByFolheto", False)
+    verified = sorted(n for n, t in tapes.items() if t.get("verifiedByFolheto"))
+    entry["officialVerifiedParts"] = verified
+    formulary_known = 2 in verified or (
+        bool(t2.get("folhetoPageNotSpecified")) and formulary_page_confirmed_in_missal(entry, t2.get("page")))
+    entry["officialLeafletApplied"] = leaflet_required_parts(entry) <= set(verified) and formulary_known
+    entry["ritesPendingOfficial"] = 1 not in absent and not t1.get("verifiedByFolheto", False)
     entry["source"] = "Folheto oficial O Povo de Deus • Arquidiocese de Brasília"
-    entry["note"] = (
-        "Separação conforme o folheto oficial. As partes não indicadas "
-        "ou não identificadas estão sinalizadas, sem escolhas inventadas."
-    )
     entry["folhetoUrl"] = url
     fill_folheto_gaps(entry)
     return json.dumps(entry, ensure_ascii=False, sort_keys=True) != snapshot
 
-def christmas_eve_merge(entry, url):
-    """24/12 com o folheto da Missa da Noite de Natal.
 
-    O folheto "NATAL Noite" sai com a data de 24/12, mas o dia 24 tem também a
-    Missa da manhã (Advento). Sem este ajuste, o prefácio e a bênção do Natal
-    substituíam as opções da manhã e a bênção ficava com a página do Advento.
-    Aqui o dia volta a mostrar as duas opções: manhã (Advento) e noite (folheto).
-    """
-    if "24 de dezembro" not in str(entry.get("celebration", "")) or "natal" not in norm(url):
+def christmas_eve_merge(entry, url):
+    """24/12: o dia tem a Missa da manhã (Advento) e, à tarde/noite, a do Natal.
+
+    O folheto traz só uma delas: quase sempre a Missa da Noite de Natal
+    ("NATAL Noite", pág. 128, e não a da Vigília, pág. 126); quando 24/12 cai no
+    domingo, a do 4º Domingo do Advento. Sem este ajuste, o prefácio e a bênção
+    do folheto apagavam os da outra Missa. Aqui o dia continua mostrando as duas
+    lado a lado, e a que tem folheto segue o folheto."""
+    day = entry_day(entry)
+    if not day or (day.month, day.day) != (12, 24):
         return False
+    name = norm(unquote(url).rsplit("/", 1)[-1])
+    natal, vigil = "natal" in name, "vigilia" in name
+    if not natal and day.weekday() != 6:
+        return False
+    night = natal and not vigil
     tapes = {t.get("n"): t for t in entry.get("tapes", [])}
-    t2, t3, t4, t5 = tapes.get(2), tapes.get(3), tapes.get(4), tapes.get(5)
+    t2, t3, t4, t5 = tapes[2], tapes[3], tapes[4], tapes[5]
     before = json.dumps(entry, ensure_ascii=False, sort_keys=True)
-    if t2 and not any(str(r[0]) == "Noite de Natal" for r in t2.get("details", []) if isinstance(r, list) and r):
-        t2.setdefault("details", []).append(
-            ["Noite de Natal", "O folheto deste dia é o da Missa da Noite — pág. 128 (também no dia 25/12)."])
-    if t3 and "453" not in str(t3.get("page", "")):
-        night_page = str(t3.get("page", "")).strip()
-        night_title = str(t3.get("title", "")).strip()
-        t3["page"] = "453 / " + night_page
-        t3["title"] = "Prefácio do Advento II / " + night_title
-        t3["details"] = [["Manhã", "Prefácio do Advento II — pág. 453"],
-                         ["Noite de Natal", f"{night_title} — pág. {night_page} (indicado no folheto)"],
+    when = "Noite de Natal" if night else "Vigília do Natal"
+
+    def has(tape, label):
+        return any(isinstance(r, list) and r and str(r[0]) == label for r in tape.get("details", []))
+
+    if night:
+        morning = str(t2.get("page", "")).split("/")[0].strip()
+        t2.update({"page": f"{morning} / 128", "title": "24 de dezembro — manhã / Noite de Natal",
+                   "verifiedByFolheto": True, "details": [
+                       ["Manhã", f"Missa do dia 24 de dezembro — pág. {morning}"],
+                       [when, "Missa da Noite — pág. 128 (a do folheto deste dia)"],
+                       ["Vigília do Natal", "Se à tarde for celebrada a Missa da Vigília: pág. 126"]]})
+        for flag in ("folhetoPageNotSpecified", "folhetoPageMismatch", "pageUnverified", "suggestion"):
+            t2.pop(flag, None)
+        entry["officialVerifiedParts"] = sorted({2, *(entry.get("officialVerifiedParts") or [])})
+    # Título e observação dizem a mesma coisa que as páginas: com o folheto da
+    # Noite, "Vigília do Natal" ao lado da pág. 128 levaria à Missa errada.
+    motor = lc.build_entry(day)
+    if night:
+        entry["celebration"] = motor["celebration"].replace("Vigília do Natal", "Noite de Natal")
+        entry["liturgicalNote"] = motor["liturgicalNote"].replace(
+            "Tarde/noite: Vigília de Natal, cor branca.",
+            "Noite: Missa da Noite de Natal, a do folheto, cor branca. "
+            "Se à tarde for celebrada a Missa da Vigília: pág. 126.")
+    else:
+        entry["celebration"], entry["liturgicalNote"] = motor["celebration"], motor["liturgicalNote"]
+    if "/" not in str(t3.get("page", "")):
+        read = [str(t3.get("title", "")).strip(), str(t3.get("page", "")).strip()]
+        morning = ["Prefácio do Advento II", "453"] if natal else read
+        evening = read if natal else ["Prefácio do Natal do Senhor I", "455"]
+        mark = " (indicado no folheto)" if t3.get("verifiedByFolheto") else " (sugestão)"
+        t3["page"] = f"{morning[1]} / {evening[1]}"
+        t3["title"] = f"{morning[0]} / {evening[0]}"
+        t3["details"] = [["Manhã", f"{morning[0]} — pág. {morning[1]}" + ("" if natal else mark)],
+                         [when, f"{evening[0]} — pág. {evening[1]}" + (mark if natal else "")],
                          ["Uso", "Escolher conforme a Missa celebrada."]]
-    if t5 and str(t5.get("page", "")).strip() != "578 / 579":
-        t5.update({"page": "578 / 579", "title": "Bênção Solene — Advento / Natal",
-                   "details": [["Manhã", "Bênção do Advento — pág. 578 (sugestão)"],
-                               ["Noite de Natal", "Bênção solene do Natal — pág. 579 (o folheto indica a bênção solene)"]]})
+    # Bênção: a da Missa da Noite está no fim do próprio formulário (pág. 129); é
+    # a mesma da pág. 579, que serve para a Vigília.
+    pages = "578 / 129" if night else "578 / 579"
+    if str(t5.get("page", "")).strip() != pages or not has(t5, when):
+        read = t5.get("verifiedByFolheto")
+        said = "(o folheto indica a bênção solene)"
+        t5.update({"page": pages, "title": "Bênção Solene — Advento / Natal", "details": [
+            ["Manhã", "Bênção do Advento — pág. 578 " + (said if read and not natal else "(sugestão)")],
+            [when, "Bênção solene do Natal — pág. " + ("129, no fim da Missa da Noite; a mesma da pág. 579 " if night else "579 ")
+             + (said if read and natal else "(sugestão)")]]})
         t5.pop("pageSuggestion", None)
-    if t4 and not any(str(r[0]) == "Manhã" for r in t4.get("details", []) if isinstance(r, list) and r):
+    other = "Manhã" if natal else when
+    if t4.get("verifiedByFolheto") and not has(t4, other):
         t4.setdefault("details", []).append(
-            ["Manhã", "Na Missa da manhã, a Oração Eucarística é de livre escolha (sugestão: III, pág. 545)."])
+            [other, ("Na Missa da manhã" if natal else "Na Missa da Vigília do Natal")
+             + ", a Oração Eucarística é de livre escolha (sugestão: III, pág. 545)."])
     if json.dumps(entry, ensure_ascii=False, sort_keys=True) == before:
         return False
     entry["quick"] = quick_from_tapes(entry["tapes"])
@@ -1214,6 +1428,21 @@ def main():
     changed_any = False
     discovered_leaflets = {}
     seen = set()
+    # OCR consome recursos: só relê folhetos de datas próximas.
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    def nearby(key):
+        return -14 <= (date.fromisoformat(key) - today).days <= 35
+
+    # Só o arquivo mais novo de cada data (a Arquidiocese reenvia folhetos
+    # corrigidos) e só o da Missa do dia.
+    chosen = []
+    for url in newest_leaflets(pdfs):
+        kind = leaflet_kind(url, date.fromisoformat(leaflet_date_from_filename(url)))
+        if kind == "dia" or (kind == "natal" and date.fromisoformat(leaflet_date_from_filename(url)).weekday() != 6):
+            chosen.append(url)
+        elif nearby(leaflet_date_from_filename(url)):
+            print(f"[folheto] não é o da Missa do dia ({kind}); ignorado: {url}")
+    replaced = {(leaflet_date_from_filename(u), leaflet_variant(u)): u for u in chosen}
 
     for key, entry in data.items():
         if only and key not in only:
@@ -1225,11 +1454,11 @@ def main():
             changed_any = True
         # Reconstrói também datas oficiais já conhecidas, especialmente as
         # que foram cadastradas sem copiar os dois ritos no primeiro momento.
-        if entry.get("ritesPendingOfficial"):
+        if entry.get("ritesPendingOfficial") and nearby(key):
             known_url = (entry.get("folhetoDesktopUrl") or entry.get("folhetoUrl")
                          or entry.get("folhetoMobileUrl"))
-            if not known_url:
-                continue
+            if not known_url or known_url in chosen or (key, leaflet_variant(known_url)) in replaced:
+                continue                  # será lido logo abaixo
             seen.add(known_url)
             try:
                 source = pdf_text(known_url, allow_ocr=True)
@@ -1243,10 +1472,7 @@ def main():
             except Exception as exc:
                 print(f"[aviso] Folheto do dia {key} não foi processado: {exc}")
 
-    # OCR consome recursos: só analisa os folhetos de datas próximas,
-    # identificadas no nome do arquivo, sem varrer todos os PDFs antigos.
-    today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-    for url in pdfs:
+    for url in chosen:
         if url in seen:
             continue
         seen.add(url)
@@ -1255,17 +1481,20 @@ def main():
             continue
         if only and filename_key not in only:
             continue
-        # Folheto especial de 12/10: usar o modelo das paróquias, não o da Esplanada.
-        if filename_key == "2026-10-12" and "esplanada" in norm(url):
-            continue
-        # Evita OCR duplicado de um rascunho sufixado -1 quando já há PDF final.
-        if url.lower().endswith("-1.pdf") and url[:-6] + ".pdf" in pdfs:
-            continue
-        distance = (date.fromisoformat(filename_key) - today).days
-        if distance < -14 or distance > 35:
+        if not nearby(filename_key):
             continue
         try:
             entry = data[filename_key]
+            if leaflet_variant(url) == "mobile" and entry.get("folhetoDesktopUrl") and leaflet_complete(entry):
+                # O PDF de impressão já confirmou tudo: a versão de celular entra
+                # só como link, sem gastar tempo lendo 15 páginas de novo.
+                print("[folheto] versão de celular só como link; o PDF de impressão já confirmou o dia:", filename_key)
+                if entry.get("folhetoMobileUrl") != url:
+                    entry["folhetoMobileUrl"] = url
+                    changed_any = True
+                if date.fromisoformat(filename_key).weekday() == 6:
+                    discovered_leaflets.setdefault(filename_key, {})["mobile"] = url
+                continue
             already_verified = bool(entry.get("tapes", [{}])[0].get("ritesOfficialUrl"))
             text = pdf_text(url, allow_ocr=not already_verified)
             text_key = parse_date(text)
@@ -1306,15 +1535,6 @@ def main():
             if entry.get(url_field) != url:
                 entry[url_field] = url
                 changed_any = True
-
-            # Priorizar o PDF desktop quando ele já foi lido e confirmou as
-            # partes principais. Se a extração desktop falhou ou não confirmou
-            # as escolhas, processar também a versão celular com OCR ampliado.
-            if (variant == "mobile" and entry.get("folhetoDesktopUrl")
-                    and entry.get("officialLeafletApplied")
-                    and all(n in entry.get("officialVerifiedParts", []) for n in (1, 3, 4))):
-                print("[folheto] mobile mantido apenas como link; PDF desktop já confirmou as indicações:", key)
-                continue
 
             # Quando houver folheto oficial, aplicar escolhas comprovadas
             # da edição completa, nunca textos presumidos pelo calendário.

@@ -5,7 +5,7 @@ Site preparado para funcionar sem atualização manual.
 ## O que ele faz
 
 - abre automaticamente na data atual (fuso de Brasília);
-- preserva o histórico de 30/09/2026 a 31/12/2026 e gera novas datas automaticamente **no dia da celebração**;
+- preserva o histórico desde 30/09/2026 e gera novas datas automaticamente, com 40 dias de antecedência;
 - usa o Missal Romano CNBB 2023 como base das páginas;
 - mantém marcações futuras como **sugestão** quando ainda não há folheto oficial;
 - prepara e confere o dia seguinte às 18h, 21h, 22h, 22h20, 22h40, 23h, 23h20 e 23h40, e confere de novo o dia já publicado às 04h, 04h30, 04h50, 05h, 05h10, 05h30 e 06h (horário de Brasília); o GitHub pode atrasar o início real;
@@ -15,7 +15,7 @@ Site preparado para funcionar sem atualização manual.
 ## Design v3 (novembro de 2026)
 
 - **Tela inicial**: cabeçalho vinho com a semana (o destaque desliza até o dia tocado), fitinha na cor litúrgica do dia, as cinco páginas no topo e uma lista resumida das fitas. A observação litúrgica fica no fim, antes do rodapé com os contatos.
-- **Modo Celebração**: é uma aba; mostra todos os textos de cada fita. Tocar em uma fita ou em uma página da tela inicial abre o modo já naquela fita.
+- **Modo Celebração**: é uma aba; mostra todos os textos de cada fita. Só o botão Celebração abre o modo; tocar num dos cinco números do topo leva até a fita na lista.
 - **Barra inferior de vidro** (celular): Celebração, Calendário, **Início** (centro), Folheto e Mais. No computador, o cabeçalho vira um painel fixo à esquerda com os mesmos comandos.
 - **Etiqueta da Missa do dia**: "Própria do dia", "Missa do domingo da semana" (dias de semana do Tempo Comum sem santo) ou "Conferido no folheto".
 - **Modo escuro**: fundo preto, cabeçalho vinho e números brancos em negrito.
@@ -30,7 +30,8 @@ Nada é publicado sem passar por todas estas conferências; as auditorias de nav
 - **`scripts/check_quality.py`** (toda publicação, diária e de código): dia da semana × data, ordem das fitas, resumo × páginas, cor × código, textos quebrados; de hoje em diante cada dia precisa bater com o calendário litúrgico, salvo partes conferidas no folheto; um único `<main>`, ids únicos e referências ARIA válidas.
 - **`scripts/lint/lint_code.py`** (toda publicação de código): ESLint nos scripts da página e no Service Worker, Stylelint no CSS e pyflakes nos scripts Python.
 - **`scripts/behavior-audit.cjs`** (Chromium e WebKit): todos os dias abrem sem erro no celular e no computador, a página não pula ao abrir, a primeira visita não recarrega, funciona offline e a virada da meia-noite (inclusive sábado → domingo e página aberta desde a véspera).
-- **`scripts/check_folheto_completo.py`** (atualização diária): se o domingo já liberado tem folheto e faltou reconhecer Ritos Iniciais, Prefácio ou Oração Eucarística, a execução falha e abre um aviso (issue) no GitHub.
+- **`scripts/test_special_days.py`** (toda publicação, dentro de `test_regressions.py`): passa todas as regras da publicação em dez anos inteiros (2027 a 2036), nos dias especiais (Cinzas, Ramos, Tríduo, 24/12, 1º/1…) e em folhetos de teste, para que um dia futuro nunca pare o robô.
+- **`scripts/check_folheto_completo.py`** (atualização diária): para todo folheto publicado, de domingo ou de dia de semana, confere se entrou por completo e se a página da Missa é a mesma do calendário. Se não, abre um aviso (issue) por dia no GitHub, que se fecha sozinho quando o problema acaba; o site continua no ar.
 
 ## Publicação
 
@@ -51,10 +52,11 @@ A leitura automática do folheto usa reconhecimento por texto. Quando o layout d
 ## Regra de liberação das datas
 
 - Os dias que já passaram continuam disponíveis para consulta.
-- O dia seguinte não aparece antecipadamente.
-- À meia-noite, o novo dia ainda permanece bloqueado.
+- O dia seguinte só aparece antes da hora quando já tem folheto conferido (ou, no sábado, o domingo).
+- À meia-noite (horário de Brasília), o site passa sozinho para o novo dia.
 - A preparação automática do dia seguinte acontece entre 21h e 23h40, e há tentativas na madrugada e de manhã como recuperação.
-- A rotina atualiza `status.js` na noite anterior; o navegador só libera o dia a partir da meia-noite, caso os dados já tenham sido publicados.
+- A rotina atualiza `status.js` na noite anterior; o navegador só libera o dia a partir da meia-noite.
+- **Se o robô atrasar ou o GitHub sair do ar**, o site não para: o dia já está em `data.js`, preparado e conferido com até 40 dias de antecedência, e aparece com um aviso de que a atualização de hoje ainda não chegou. O mesmo vale para o aparelho sem internet.
 - A seta para a direita fica desativada quando o usuário já está na data mais recente liberada.
 
 ## Revisão automática e tentativas de publicação
@@ -70,7 +72,7 @@ A ordem é:
 5. quando uma escolha é discricionária, mantém a marcação **sugestão**;
 6. atualiza `status.js`, libera o novo dia e publica a versão corrigida.
 
-A automação evita inventar uma página específica da Missa do dia. O calendário atual já está preenchido até 31/12/2026, então as páginas da Fita 2 devem vir do cadastro existente.
+A automação evita inventar uma página específica da Missa do dia: as páginas da Fita 2 vêm do cadastro de 2026 e, nos outros anos, do índice do Missal em `missal-calendar-index.json`.
 
 ## Nomenclatura dos Ritos Iniciais
 
@@ -229,3 +231,17 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
   - `scripts/liturgical_calendar.py` calcula Páscoa, tempos litúrgicos, precedências e transferências (Normas Universais do Ano Litúrgico + calendário próprio do Brasil: Epifania, Ascensão, Pedro e Paulo, Assunção e Todos os Santos no domingo etc.).
   - `missal-calendar-index.json` guarda, para cada formulário do Próprio do Tempo e dos Santos, a página, o prefácio e a bênção indicados no próprio Missal (extraídos uma única vez do PDF; somente metadados).
   - `scripts/generate_daily.py` gera os dias com 40 dias de antecedência; `check_missal_references.py` recalcula cada dia gerado e compara; `test_regressions.py` confere 2026 já revisado, casos de precedência e dez anos completos sem nenhum "?".
+
+## Revisão completa de 22/12/2026
+
+- **O robô pararia em 14/02/2027:** uma verificação recusava a Sexta-feira Santa (que não tem Ritos Iniciais) quando ela entrasse na janela de 40 dias. Agora todas as regras rodam antes em dez anos inteiros, e dois anos (2027 e 2028) foram simulados dia a dia, com folhetos de teste.
+- **Folhetos de 2027:** o de 1º de janeiro era lido e descartado em silêncio, porque a página da Missa só era procurada no cadastro de 2026. O leitor foi refeito parte por parte e conferido com os 87 folhetos reais de novembro de 2025 a janeiro de 2027.
+- **Arquivo certo:** vale a versão mais nova (`-2`, `-3`…) e só o folheto da Missa do dia (Vigília de Pentecostes, Crisma e Esplanada ficam de fora).
+- **24 de dezembro:** com o folheto da Missa da Noite, a segunda opção é a **p. 128** (bênção na 129), e não a da Vigília (126); título e observação do dia dizem "Noite de Natal". Quando 24/12 cai no domingo (2028, 2034), a manhã é a do 4º Domingo do Advento.
+- **Rubricas:** Cinzas sem Ato Penitencial (p. 163), Ramos (p. 216 a 225), bênção das velas em 2/2 (p. 671 a 673), Imaculada Conceição sempre em 8/12, mesmo no domingo (p. 872), Missa do dia de São João Batista na **p. 734** (a 733 é a da Vigília).
+- **Dias já prontos:** `auto_fix.py` mantém todo dia sem folheto igual ao calendário atual; uma correção vale também para os 40 dias já gerados.
+- **Missas votivas:** nenhuma em 2/11; São Josemaria na p. 927 e Santo Onofre na p. 950; incluído São João Henrique Newman (9/10), memória inscrita no Calendário Romano Geral depois da impressão do Missal de 2023.
+- **Sexta-feira Santa:** a fita 2 aparece como "Celebração do dia" / "Paixão" (nesse dia não há Missa).
+- **Telas pequenas e zoom do celular:** com zoom de 150% ou 200% (tela de 260 ou 195 px) nada passa da borda; `behavior-audit.cjs` confere isso em toda publicação. Nas Missas votivas, "846 / 847 / 848" passava da borda em celulares de até 359 px.
+- **Impressão:** sai sempre com as cores do tema claro, sem fita partida entre duas folhas e sem página em branco no fim.
+- **Domínio:** `check_domain.py` consulta a validade no Registro.br e abre um aviso no GitHub 45 dias antes de vencer. É a única parte que só o dono do site pode fazer (renovar).

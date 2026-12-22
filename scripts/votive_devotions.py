@@ -5,14 +5,15 @@ Para cada devoção com data fixa, encontra a próxima vez que ela acontece
 (hoje inclusive) e, pelo calendário perpétuo do site, descobre o Tempo
 litúrgico daquele dia, se a Missa votiva é permitida e qual formulário do
 Comum usar (página do Missal). Devoções sem data usam o dia de hoje.
-Roda em toda atualização do robô; o resultado vai para status.js.
+Roda em toda atualização do robô; o resultado vai para devocoes.js.
 
 Regras da Missa votiva (Instrução Geral do Missal Romano, n. 375–376):
 - permitida nos dias de semana do Tempo Comum, mesmo com memória facultativa;
 - em memória obrigatória e nos dias de semana do Advento até 16/12, do Natal
   desde 2/1 e da Páscoa depois da Oitava: só por necessidade pastoral;
 - não se celebra em domingos, solenidades, festas, Quaresma, Semana Santa,
-  Tríduo, Oitava da Páscoa, Natal até 1/1 e Advento de 17 a 24/12.
+  Tríduo, Oitava da Páscoa, Natal até 1/1, Advento de 17 a 24/12 e no dia de
+  Todos os Fiéis Defuntos (2/11), que tem as suas próprias Missas.
 """
 from __future__ import annotations
 
@@ -25,6 +26,9 @@ WEEKDAYS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
 
 # Devoções e santos populares que NÃO estão no calendário do Missal Romano
 # (conferido no PDF do Missal). id, nome, mês/dia (ou None), tipo.
+# Santa Teresa de Calcutá (decreto de 24/12/2024) e São João Henrique Newman
+# (decreto de 9/11/2025) já são memórias facultativas do Calendário Romano
+# Geral, mas entraram depois da impressão do Missal de 2023: usam o Comum.
 DEVOTIONS = [
     ("gracas", "Nossa Senhora das Graças (Medalha Milagrosa)", (11, 27), "nsra"),
     ("socorro", "Nossa Senhora do Perpétuo Socorro", (6, 27), "nsra"),
@@ -53,10 +57,11 @@ DEVOTIONS = [
     ("valentim", "São Valentim, mártir", (2, 14), "martir"),
     ("filomena", "Santa Filomena, virgem e mártir", (8, 11), "virgem_martir"),
     ("barbara", "Santa Bárbara, virgem e mártir", (12, 4), "virgem_martir"),
-    ("onofre", "Santo Onofre, eremita", (6, 12), "religioso"),
-    ("amaro", "Santo Amaro (São Mauro), abade", (1, 15), "religioso"),
+    ("onofre", "Santo Onofre, eremita", (6, 12), "monge"),
+    ("amaro", "Santo Amaro (São Mauro), abade", (1, 15), "abade"),
     ("roque", "São Roque", (8, 16), "misericordia"),
     ("calcuta", "Santa Teresa de Calcutá, religiosa", (9, 5), "misericordia_religiosa"),
+    ("newman", "São João Henrique Newman, presbítero e doutor da Igreja", (10, 9), "doutor"),
     ("gianna", "Santa Gianna Beretta Molla", (4, 28), "santa_mulher"),
     ("josemaria", "São Josemaria Escrivá, presbítero", (6, 26), "pastor"),
 ]
@@ -68,18 +73,20 @@ KINDS = {
     "trindade": ("Branca", ("O mistério da Santíssima Trindade (próprio)", "1132"), ("589", "Bênção: Oração sobre o povo — à escolha")),
     "martir": ("Vermelha", ("Prefácio dos Santos Mártires I ou II", "502 / 503"), ("587", "Bênção Solene — Na festa de um Santo")),
     "virgem_martir": ("Vermelha", ("Prefácio dos Santos Mártires I ou II", "502 / 503"), ("587", "Bênção Solene — Na festa de um Santo")),
-    "religioso": ("Branca", ("Prefácio das Santas Virgens e dos Religiosos", "508"), ("587", "Bênção Solene — Na festa de um Santo")),
+    "abade": ("Branca", ("Prefácio das Santas Virgens e dos Religiosos", "508"), ("587", "Bênção Solene — Na festa de um Santo")),
+    "monge": ("Branca", ("Prefácio das Santas Virgens e dos Religiosos", "508"), ("587", "Bênção Solene — Na festa de um Santo")),
     "misericordia": ("Branca", ("Prefácio dos Santos I ou II", "500 / 501"), ("587", "Bênção Solene — Na festa de um Santo")),
     "misericordia_religiosa": ("Branca", ("Prefácio das Santas Virgens e dos Religiosos", "508"), ("587", "Bênção Solene — Na festa de um Santo")),
     "santa_mulher": ("Branca", ("Prefácio dos Santos I ou II", "500 / 501"), ("587", "Bênção Solene — Na festa de um Santo")),
     "pastor": ("Branca", ("Prefácio dos Santos Pastores I ou II", "504 / 505"), ("587", "Bênção Solene — Na festa de um Santo")),
+    "doutor": ("Branca", ("Prefácio dos Santos Doutores da Igreja I ou II", "506 / 507"), ("587", "Bênção Solene — Na festa de um Santo")),
 }
 
 # Comum de Nossa Senhora p. 892 (fora dos tempos fortes), 900 Advento,
 # 902 Natal, 903 Tempo Pascal; Comum dos mártires, para um mártir: 911
 # (fora do Tempo Pascal) e 916 (Tempo Pascal); para uma virgem mártir: 919;
-# monges e religiosos 949; obras de misericórdia 954; santas mulheres 957;
-# pastores 926; Missa votiva da Santíssima Trindade: 1131.
+# um abade 949; um monge 950; obras de misericórdia 954; santas mulheres 957;
+# um pastor 927; doutores da Igreja 936; Missa votiva da Santíssima Trindade: 1131.
 NSRA_PAGE = {"Advento": "900", "Natal": "902", "Páscoa": "903"}
 FORM_NAME = {"Advento": "Advento", "Natal": "Natal", "Páscoa": "Tempo Pascal"}
 
@@ -106,6 +113,8 @@ def votive_allowed(day: date, entry: dict) -> tuple[str, str]:
         return "nao", "cai num domingo"
     if grade in ("Solenidade", "Festa"):
         return "nao", f"é {grade.lower()} ({celebration})"
+    if grade == "Comemoração":            # 2/11: só as três Missas do dia (Missal, p. 846)
+        return "nao", f"é a {celebration}"
     if season == "Tríduo Pascal" or grade == "Tríduo Pascal":
         return "nao", "cai no Tríduo Pascal"
     if grade == "Semana Santa":
@@ -137,14 +146,18 @@ def page_for(kind: str, season: str) -> tuple[str, str]:
             else ("911", "Comum dos mártires — para um mártir")
     if kind == "virgem_martir":
         return "919", "Comum dos mártires — para uma virgem mártir"
-    if kind == "religioso":
-        return "949", "Comum dos santos — para monges e religiosos"
+    if kind == "abade":
+        return "949", "Comum dos santos — para um abade"
+    if kind == "monge":
+        return "950", "Comum dos santos — para um monge"
     if kind in ("misericordia", "misericordia_religiosa"):
         return "954", "Comum dos santos — para os que praticaram obras de misericórdia"
     if kind == "santa_mulher":
         return "957", "Comum dos santos — para santas mulheres"
     if kind == "pastor":
-        return "926", "Comum dos pastores — para pastores"
+        return "927", "Comum dos pastores — para um pastor"
+    if kind == "doutor":
+        return "936", "Comum dos doutores da Igreja"
     raise ValueError(kind)
 
 

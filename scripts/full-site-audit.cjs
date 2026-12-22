@@ -65,7 +65,8 @@ async function run(config){
    mark(row,'five-summary-rows',metrics.rows===5,{count:metrics.rows});
    mark(row,'quick-pages-match-data',metrics.pages.length===metrics.dataPages.length&&metrics.pages.every((p,i)=>p===metrics.dataPages[i]),{pages:metrics.pages,data:metrics.dataPages});
    mark(row,'title-matches-data',!!metrics.title&&metrics.title===metrics.celebration,{title:metrics.title});
-   mark(row,'valid-day',metrics.selected===await page.evaluate(() => getVisibleDates().includes(brasiliaTodayKey()) ? brasiliaTodayKey() : getVisibleDates().at(-1)),{selected:metrics.selected,available:metrics.available});
+   // Hoje; se o robô atrasou, a última data já conferida até hoje (nunca uma prévia futura).
+   mark(row,'valid-day',metrics.selected===await page.evaluate(()=>{const d=getVisibleDates(),t=brasiliaTodayKey();return d.includes(t)?t:(d.filter(k=>k<=t).at(-1)||d[0]);}),{selected:metrics.selected,available:metrics.available});
    mark(row,'buttons-text-not-clipped',metrics.overflow.length===0,{overflow:metrics.overflow.slice(0,8)});
    mark(row,'week-strip-marks-selected-day-and-locks-future',metrics.week.count===7&&metrics.week.pressed.length===1&&metrics.week.pressed[0]===metrics.selected&&metrics.week.wrongLock.length===0,metrics.week);
    mark(row,'liturgical-ribbon-painted',/rgb|gradient/.test(metrics.ribbon),{ribbon:metrics.ribbon.slice(0,90)});
@@ -214,9 +215,10 @@ async function run(config){
    });
    mark(row,'christmas-selections-match-data',christmas.every(x=>
      x.shown&&x.pressed.length===1&&x.pressed[0]===(x.choice||"combined") &&
-     (x.choice==="vigil"?x.title.includes("Vigília") && x.label.startsWith("Cor litúrgica do dia: Branca") && x.quick.includes("126"):
-       x.choice==="morning"?x.title.includes("manhã") && x.label.startsWith("Cor litúrgica do dia: Roxa ") && x.quick.includes("124"):
-       x.title.includes("Féria privilegiada") && x.label.includes("Roxa") && x.quick.includes("124 / 126"))
+     // Com o folheto da Missa da Noite a segunda opção é a pág. 128; sem ele, a Vigília (126).
+     (x.choice==="vigil"?/Vigília|Missa da Noite/.test(x.title) && x.label.startsWith("Cor litúrgica do dia: Branca") && /\b12[68]\b/.test(x.quick) && !x.quick.includes("124"):
+       x.choice==="morning"?x.title.includes("manhã") && x.label.startsWith("Cor litúrgica do dia: Roxa ") && x.quick.includes("124") && !/\b12[68]\b/.test(x.quick):
+       x.title.includes("Féria privilegiada") && x.label.includes("Roxa") && /124 \/ 12[68]/.test(x.quick))
    ),{samples:christmas});
    mark(row,'christmas-choice-hidden-on-other-days',await page.evaluate(()=>document.getElementById('v3Dec24').hidden));
    const christmasCycle=await page.evaluate(()=>{const d=window.MISSAL_DATA["2026-12-25"];return{label:cycleLabelFor("2026-12-25",d),value:d.cycle};});
@@ -224,7 +226,9 @@ async function run(config){
 
    /* ---- cópia e imagem ---- */
    const copied=await page.evaluate(()=>buildDetailedCopyText());
-   mark(row,'copy-includes-detailed-rites',copied.includes('Saudação')&&copied.includes('Ato Penitencial')&&copied.includes('Separação rápida'),{length:copied.length});
+   // Na Sexta-feira Santa e na Vigília Pascal não há Ritos Iniciais: vale o que o dia tem.
+   const riteLabels=await page.evaluate(()=>((getDisplayEntry(window.currentDateKey).tapes[0]||{}).details||[]).map(r=>String(r[0]).split(' • ')[0]));
+   mark(row,'copy-includes-detailed-rites',riteLabels.length>0&&riteLabels.every(t=>copied.includes(t))&&copied.includes('Separação rápida'),{length:copied.length,riteLabels});
    let img;
    try{img=await page.evaluate(async()=>{const b=await buildShareImageBlob();const bmp=await createImageBitmap(b);return {size:b?.size,type:b?.type,w:bmp.width,h:bmp.height};});}
    catch(e){img={error:String(e)}}
@@ -301,12 +305,14 @@ async function run(config){
      return {mode:document.body.classList.contains('v3-cel'),top:c.top,bottom:c.bottom,h:innerHeight};});
    mark(row,'quick-third-page-scrolls-to-preface-row',!jump.mode&&jump.top>=-4&&jump.bottom<=jump.h+4,jump);
    // Tocar numa fita da lista não abre o modo Celebração (só o botão Celebração abre).
-   await page.locator('#v3List .v3-r[data-tape="5"]').click();
+   // Fita 2 (Missa do dia): a única que tem página todos os dias — na Quinta-feira Santa
+   // não há bênção e na Sexta-feira Santa só ela existe.
+   await page.locator('#v3List .v3-r[data-tape="2"]').click();
    await page.waitForTimeout(450);
    const rowTap=await page.evaluate(()=>({cel:document.body.classList.contains('v3-cel'),home:!document.getElementById('v3Home').hidden,
-     label:document.querySelector('#v3List .v3-r[data-tape="5"] .v3-num small')?.textContent||'',
-     labelStyle:(()=>{const e=document.querySelector('#v3List .v3-r[data-tape="5"] .v3-num small');if(!e)return null;const c=getComputedStyle(e);return {display:c.display,size:parseFloat(c.fontSize)};})(),
-     cols:getComputedStyle(document.querySelector('#v3List .v3-r[data-tape="5"]')).gridTemplateColumns.split(' ').length}));
+     label:document.querySelector('#v3List .v3-r[data-tape="2"] .v3-num small')?.textContent||'',
+     labelStyle:(()=>{const e=document.querySelector('#v3List .v3-r[data-tape="2"] .v3-num small');if(!e)return null;const c=getComputedStyle(e);return {display:c.display,size:parseFloat(c.fontSize)};})(),
+     cols:getComputedStyle(document.querySelector('#v3List .v3-r[data-tape="2"]')).gridTemplateColumns.split(' ').length}));
    mark(row,'summary-row-stays-on-home',!rowTap.cel&&rowTap.home,rowTap);
    mark(row,'summary-row-shows-page-label',rowTap.label==='PÁGINA'&&rowTap.labelStyle&&rowTap.labelStyle.display==='block'&&rowTap.labelStyle.size<=13&&rowTap.cols===3,rowTap);
    // Linha do Santo do dia e cor litúrgica escrita no selo.
@@ -349,7 +355,7 @@ async function run(config){
    const origins=await page.evaluate(()=>{
      const out=[];for(const k of Object.keys(window.MISSAL_DATA)){render(k);const d=getDisplayEntry(k);const t=d.tapes.find(x=>x.n===2);if(!t)continue;
        const label=document.querySelector('#v3List .v3-r[data-tape="2"] em')?.textContent||'';
-       const want=t.verifiedByFolheto?'Conferido no folheto':t.fromMissal?'Indicada no Missal':t.suggestion?'Sugestão':(d.grade==='Dia de semana'&&/Tempo Comum/.test(d.season))?'Missa do domingo da semana':'Própria do dia';
+       const want=t.verifiedByFolheto?'Conferido no folheto':t.fromMissal?'Indicada no Missal':t.suggestion?'Sugestão':/^\d+ª Semana do Tempo Comum/.test(d.celebration)?'Missa do domingo da semana':'Própria do dia';
        if(label!==want)out.push({k,label,want});}
      const dates=getVisibleDates();render(dates[dates.length-1]);return out;});
    mark(row,'mass-of-the-day-origin-labels',origins.length===0,{wrong:origins.slice(0,5)});

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Confere se o domingo já liberado está 100% conforme o folheto.
+"""Confere se todo folheto já publicado está 100% aplicado no site.
 
-Regra do projeto: nos dias com folheto, tudo deve bater com o folheto. Este
-teste falha (e o workflow abre um aviso no GitHub) quando o domingo da semana
-já está publicado e:
-  - o folheto existe mas não foi aplicado, ou
-  - faltou reconhecer Ritos Iniciais (1), Prefácio (3) ou Oração Eucarística (4).
+Regra do projeto: nos dias com folheto, tudo deve bater com o folheto. Vale
+para domingos e para os dias de semana com folheto próprio (Natal, 1º de
+janeiro, Cinzas, Tríduo Pascal, Corpus Christi…), de hoje em diante. Há erro
+(e o workflow abre um aviso no GitHub) quando:
+  - o folheto foi encontrado nesta execução, mas o dia ficou sem ele, ou
+  - faltou reconhecer uma parte que o dia tem: Ritos Iniciais (1), Prefácio (3)
+    ou Oração Eucarística (4), ou
+  - a página da Missa impressa no folheto é diferente da do calendário do site.
 
-Sem folheto publicado ainda, só avisa (código 2). Não bloqueia a publicação: o dia continua no ar com as sugestões do Missal,
-marcadas como "Sugestão", até o leitor ser corrigido.
+Folheto do domingo ainda não publicado pela arquidiocese: só avisa (código 2).
+Nada disso bloqueia a publicação: o dia continua no ar com as sugestões do
+Missal, marcadas como "Sugestão", até o leitor ser corrigido.
 """
 from __future__ import annotations
 
@@ -20,7 +24,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = {1, 3, 4}
+sys.path.insert(0, str(ROOT / "scripts"))
+from ritos_texts import has_leaflet, leaflet_complete, leaflet_required_parts  # noqa: E402
+
+NAMES = {1: "Ritos Iniciais", 3: "Prefácio", 4: "Oração Eucarística"}
 
 
 def load(path: Path) -> dict:
@@ -28,48 +35,48 @@ def load(path: Path) -> dict:
     return json.loads(src[src.index("{"):src.rindex("}") + 1])
 
 
-def found_but_not_applied(key: str) -> str | None:
-    """Folheto encontrado nesta execução, mas descartado pela rede de segurança."""
+def found_leaflets() -> dict[str, str]:
+    """Folhetos da Missa do dia lidos nesta execução: {data: endereço}."""
     path = Path(os.environ.get("FOLHETOS_ENCONTRADOS", "/tmp/folhetos-encontrados.txt"))
     if not path.is_file():
-        return None
-    for line in path.read_text(encoding="utf-8").splitlines():
-        parts = line.split()
-        if len(parts) == 2 and parts[0] == key:
-            return parts[1]
+        return {}
+    rows = (line.split() for line in path.read_text(encoding="utf-8").splitlines())
+    return {r[0]: r[1] for r in rows if len(r) == 2}
+
+
+def problem(key: str, entry: dict | None, found: dict[str, str]) -> str | None:
+    if not entry:
+        return f"{key}: dia ausente dos dados do site."
+    url = entry.get("folhetoDesktopUrl") or entry.get("folhetoUrl") or entry.get("folhetoMobileUrl") or found.get(key)
+    if key in found and not has_leaflet(entry):
+        return f"{key}: o folheto já foi publicado e lido, mas não foi aplicado (uma verificação falhou).\n  Folheto: {url}"
+    if has_leaflet(entry) and not leaflet_complete(entry):
+        missing = leaflet_required_parts(entry) - set(entry.get("officialVerifiedParts") or [])
+        what = ", ".join(NAMES[m] for m in sorted(missing)) or "a página da Missa"
+        return f"{key}: folheto não foi totalmente aplicado. Faltou: {what}.\n  Folheto: {url}"
+    mass = next((t for t in entry.get("tapes", []) if t.get("n") == 2), {})
+    if mass.get("folhetoPageMismatch"):
+        return (f"{key}: o folheto imprime a pág. {mass['folhetoPageMismatch']} para a Missa e o site mostra a "
+                f"pág. {mass.get('page')}. Conferir qual está certa.\n  Folheto: {url}")
     return None
 
 
 def main() -> int:
     data, status = load(ROOT / "data.js"), load(ROOT / "status.js")
     today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-    sunday = today + timedelta(days=(6 - today.weekday()) % 7)
-    key = sunday.isoformat()
-    if status.get("availableThrough", "") < key and status.get("sundayPreview") != key:
-        print(f"Domingo {key} ainda não liberado; nada a conferir.")
-        return 0
-    d = data.get(key)
-    if not d:
-        print(f"ERRO: domingo {key} liberado mas ausente de data.js")
+    found = found_leaflets()
+    keys = sorted(k for k in set(found) | {k for k, e in data.items() if has_leaflet(e)} if k >= today.isoformat())
+    errors = [p for p in (problem(k, data.get(k), found) for k in keys) if p]
+    if errors:
+        print("ERRO: há folheto que não entrou por completo no site.\n" + "\n".join("- " + e for e in errors))
         return 1
-    url = d.get("folhetoDesktopUrl") or d.get("folhetoUrl")
-    if not url:
-        found = found_but_not_applied(key)
-        if found:
-            print(f"ERRO: o folheto de {key} já foi publicado e lido, mas não foi aplicado "
-                  "porque uma verificação falhou (veja o aviso \"Folheto não aplicado\").\n"
-                  f"Folheto: {found}")
-            return 1
-        print(f"AVISO: domingo {key} liberado; o folheto ainda não foi publicado pela arquidiocese.")
+    if keys:
+        print("Folhetos aplicados por completo: " + ", ".join(keys) + ".")
+    sunday = (today + timedelta(days=(6 - today.weekday()) % 7)).isoformat()
+    released = status.get("availableThrough", "") >= sunday or status.get("sundayPreview") == sunday
+    if released and sunday not in keys:
+        print(f"AVISO: domingo {sunday} liberado; o folheto ainda não foi publicado pela arquidiocese.")
         return 2
-    parts = set(d.get("officialVerifiedParts") or [])
-    missing = sorted(REQUIRED - parts) if d.get("officialLeafletApplied") else sorted(REQUIRED)
-    if missing:
-        names = {1: "Ritos Iniciais", 3: "Prefácio", 4: "Oração Eucarística"}
-        print(f"ERRO: folheto de {key} não foi totalmente aplicado. Faltou: "
-              + ", ".join(names[m] for m in missing) + f"\nFolheto: {url}")
-        return 1
-    print(f"Folheto de {key} aplicado por completo (partes {sorted(parts)}).")
     return 0
 
 

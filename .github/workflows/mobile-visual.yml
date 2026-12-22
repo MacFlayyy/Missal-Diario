@@ -32,7 +32,8 @@ jobs:
       - name: Instalar Playwright
         timeout-minutes: 32
         run: |
-          npm install --no-save playwright@1.56.1
+          # Uma queda rápida do servidor de pacotes não pode deixar a auditoria vermelha.
+          for i in 1 2 3; do npm install --no-save playwright@1.56.1 && break; echo "npm: tentativa $i falhou"; sleep 20; done
           # DPkg::Lock::Timeout: se uma tentativa anterior deixou o apt rodando,
           # a próxima espera o apt terminar em vez de falhar (falha de 08/12/2026).
           echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; DPkg::Lock::Timeout "600";' | sudo tee /etc/apt/apt.conf.d/80-missal >/dev/null
@@ -64,7 +65,7 @@ jobs:
           python-version: '3.12'
       - name: Preparar imagens e HTML de teste igual ao site publicado
         run: |
-          python -m pip install cairosvg==2.8.2 Pillow==11.3.0
+          for i in 1 2 3; do python -m pip install cairosvg==2.8.2 Pillow==11.3.0 && break; echo "pip: tentativa $i falhou"; sleep 20; done
           python scripts/build_app_icons.py
           python scripts/build_brand_logo.py
           python scripts/build_standalone.py

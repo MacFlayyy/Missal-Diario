@@ -16,6 +16,13 @@ INDEX=ROOT/"index.html"
 STANDALONE=ROOT/"Missal-Diario-Standalone.html"
 DATA=ROOT/"data.js"
 
+def load_module(name):
+    """Importa um robô de scripts/ de verdade (sem recortar funções do arquivo)."""
+    import importlib
+    if str(ROOT/"scripts") not in sys.path:
+        sys.path.insert(0, str(ROOT/"scripts"))
+    return importlib.import_module(name)
+
 def read_js_json(path,variable):
     text=path.read_text(encoding="utf-8")
     m=re.search(rf"{re.escape(variable)}\s*=\s*(\{{.*\}})\s*;\s*$",text,re.S)
@@ -215,38 +222,40 @@ def check_saturday_preview():
         assert "2026-10-12" not in (status.get("leafletPreviews") or []),("Folheto incompleto liberado",status)
     print("PASSOU prévias: domingo, madrugada, solenidades, festas e folhetos durante a semana (domingo e dias de semana)")
 
+def assert_day_integrity(key,entry):
+    """Regras que todo dia precisa cumprir (os do site e os que ainda vão entrar)."""
+    import datetime
+    quick_from_tapes=load_module("ritos_texts").quick_from_tapes
+    for tape in entry.get("tapes",[]):
+        for row in tape.get("details",[]):
+            if isinstance(row,list) and len(row)>=2:
+                assert not str(row[1]).strip().endswith(("...","…")), f"{key}: oração truncada"
+    tapes=entry.get("tapes",[])
+    assert len(tapes)==5, f"{key}: cinco fitas são obrigatórias"
+    assert [t.get("n") for t in tapes]==[1,2,3,4,5],f"{key}: ordem de fitas"
+    quick_pages=[
+        "?" if t.get("pageUnverified") else str(t.get("page","—")).strip() or "—"
+        for t in tapes
+    ]
+    # Páginas seguidas iguais aparecem uma vez só (pedido do usuário).
+    expected=quick_from_tapes(tapes)
+    assert entry.get("quick")==expected, f"{key}: separação rápida difere das fitas; quick={entry.get('quick')!r}; esperado={expected!r}; páginas={quick_pages!r}"
+    for tape in tapes:
+        assert tape.get("page"),f"{key}: fita sem página"
+        assert str(tape.get("title","")).strip(),f"{key}: fita sem título"
+        for detail in tape.get("details",[]):
+            assert not any(x in str(detail[1]) for x in (
+                "“A graça de nosso Senhor Jesus Cristo...”",
+                "“No início desta celebração eucarística...”")), f"{key}: texto abreviado"
+    if datetime.date.fromisoformat(key).weekday()==6:
+        assert entry.get("cycle") in {"Ano A","Ano B","Ano C"},f"{key}: ciclo dominical não definido"
+
 def check_liturgical_integrity():
     import copy
-    import datetime
     data=read_js_json(DATA,"window.MISSAL_DATA")
     assert data, "Calendário vazio"
     for key,entry in sorted(data.items()):
-        for tape in entry.get("tapes",[]):
-            for row in tape.get("details",[]):
-                if isinstance(row,list) and len(row)>=2:
-                    assert not str(row[1]).strip().endswith(("...","…")), f"{key}: oração truncada"
-        date=datetime.date.fromisoformat(key)
-        tapes=entry.get("tapes",[])
-        assert len(tapes)==5, f"{key}: cinco fitas são obrigatórias"
-        assert [t.get("n") for t in tapes]==[1,2,3,4,5],f"{key}: ordem de fitas"
-        quick_pages=[
-            "?" if t.get("pageUnverified") else str(t.get("page","—")).strip() or "—"
-            for t in tapes
-        ]
-        # Páginas seguidas iguais aparecem uma vez só (pedido do usuário).
-        sys.path.insert(0, str(ROOT/"scripts"))
-        from ritos_texts import quick_from_tapes
-        expected=quick_from_tapes(tapes)
-        assert entry.get("quick")==expected, f"{key}: separação rápida difere das fitas; quick={entry.get('quick')!r}; esperado={expected!r}; páginas={quick_pages!r}"
-        for tape in tapes:
-            assert tape.get("page"),f"{key}: fita sem página"
-            assert str(tape.get("title","")).strip(),f"{key}: fita sem título"
-            for detail in tape.get("details",[]):
-                assert not any(x in str(detail[1]) for x in (
-                    "“A graça de nosso Senhor Jesus Cristo...”",
-                    "“No início desta celebração eucarística...”")), f"{key}: texto abreviado"
-        if date.weekday()==6:
-            assert entry.get("cycle") in {"Ano A","Ano B","Ano C"},f"{key}: ciclo dominical não definido"
+        assert_day_integrity(key,entry)
 
     # Sem folheto, o Natal mostra as opções do Missal (prefácio e bênção com "/").
     # Depois que o folheto oficial é aplicado, vale a escolha única indicada nele.
@@ -378,7 +387,7 @@ if(getDisplayEntry("2026-12-24").celebration!==data["2026-12-24"].celebration) t
 december24Choice="morning";
 if(!/manhã/.test(getDisplayEntry("2026-12-24").celebration)) throw Error("Missa da manhã não respeitada");
 december24Choice="vigil";
-if(!/Vigília/.test(getDisplayEntry("2026-12-24").celebration)) throw Error("Vigília explícita não respeitada");
+if(!/Vigília|Missa da Noite/.test(getDisplayEntry("2026-12-24").celebration)) throw Error("Missa do Natal explícita não respeitada");
 console.log("PASSOU 24/12: geral, manhã, vigília e horário");
 """
     p=subprocess.run(["node","-e",stub+code+checks],capture_output=True,text=True)
@@ -386,38 +395,41 @@ console.log("PASSOU 24/12: geral, manhã, vigília e horário");
     print(p.stdout.strip())
 
 
+def assert_rites_texts(key,entry):
+    """Fita 1 de um dia. Sexta-feira Santa e Vigília Pascal não têm Ritos Iniciais;
+    na Quarta-feira de Cinzas o Missal omite o Ato Penitencial (p. 163)."""
+    rt=load_module("ritos_texts")
+    fita1=entry["tapes"][0]
+    if rt.absent_part(fita1):
+        assert fita1["page"]=="—" and fita1["details"] and not fita1.get("verifiedByFolheto"), f"{key}: fita 1 ausente mal marcada"
+        return
+    rows=fita1["details"][:2]
+    assert len(rows)==2, f"{key}: faltam a saudação ou o Ato Penitencial"
+    # A fita pode continuar verificada pelo folheto mesmo quando uma
+    # variante incompleta impede marcar o cadastro inteiro como aplicado.
+    rites_official = bool(entry.get("officialLeafletApplied") or fita1.get("verifiedByFolheto"))
+    for row in rows:
+        assert row[1].strip(),f"{key}: abertura ausente"
+        assert "P.:" not in row[1] and "T.:" not in row[1], f"{key}: falas adicionais"
+        assert "\\n" not in row[1] and (rites_official or len(row[1]) <= 280), f"{key}: rito ainda longo"
+        assert "Consultar o texto integral" not in row[1]
+        if rites_official:
+            assert "sugestão" not in row[0].lower(), f"{key}: folheto com sugestão"
+        elif "a conferir" in row[0].lower():
+            # Uma variante oficial incompleta pode deixar um marcador de
+            # conferência no lugar do texto do rito; ele não é uma sugestão.
+            assert "não identificad" in row[1].lower() and "segurança" in row[1].lower(), f"{key}: pendência sem explicação"
+        elif row[0].startswith(("Ato Penitencial — omitido", "Ato Penitencial — substituído")):
+            # Regra do próprio Missal, com a página: não é sugestão.
+            assert "pág. " in row[1], f"{key}: omissão do Ato Penitencial sem a página do Missal"
+        else:
+            assert " • sugestão" in row[0], f"{key}: sugestão sem identificação"
+
 def check_rites_texts():
     data=read_js_json(DATA,"window.MISSAL_DATA")
     assert len(data)>90
     for key,entry in data.items():
-        fita1=entry["tapes"][0]
-        rows=fita1["details"][:2]
-        # A fita pode continuar verificada pelo folheto mesmo quando uma
-        # variante incompleta impede marcar o cadastro inteiro como aplicado.
-        rites_official = bool(entry.get("officialLeafletApplied") or fita1.get("verifiedByFolheto"))
-        for row in rows:
-            assert row[1].strip(),f"{key}: abertura ausente"
-            assert "P.:" not in row[1] and "T.:" not in row[1], f"{key}: falas adicionais"
-            assert "\\n" not in row[1] and (rites_official or len(row[1]) <= 280), f"{key}: rito ainda longo"
-            assert "Consultar o texto integral" not in row[1]
-            if rites_official:
-                assert "sugestão" not in row[0].lower(), f"{key}: folheto com sugestão"
-            elif "a conferir" in row[0].lower():
-                # Uma variante oficial incompleta pode deixar um marcador de
-                # conferência no lugar do texto do rito; ele não é uma sugestão.
-                assert "não identificad" in row[1].lower() and "segurança" in row[1].lower(), f"{key}: pendência sem explicação"
-            elif any(
-                isinstance(item, list) and len(item) >= 2
-                and str(item[0]).startswith("Conferência necessária")
-                and "precisa ser conferido" in str(item[1]).lower()
-                and "antes de substituir" in str(item[1]).lower()
-                for item in fita1.get("details", [])
-            ):
-                # Se o PDF indicar uma fórmula diferente, o texto anterior
-                # pode ser preservado somente com um aviso explícito de revisão.
-                pass
-            else:
-                assert " • sugestão" in row[0], f"{key}: sugestão sem identificação"
+        assert_rites_texts(key,entry)
     assert "3ª opção" in data["2026-10-04"]["tapes"][0]["details"][1][0]
     assert "2ª opção" in data["2026-10-09"]["tapes"][0]["details"][1][0]
     assert 'class="detail-text"' in INDEX.read_text(encoding="utf-8")
@@ -638,47 +650,31 @@ def check_folheto_gap_fallbacks():
 
 
 def check_incomplete_leaflet_variant_protection():
-    """Uma versão mobile sem texto não deve apagar a escolha oficial do PDF."""
-    import ast
+    """Folheto que o leitor não consegue ler (ou lê só em parte) nunca apaga o
+    que já tinha sido conferido."""
     import copy
-    updater=(ROOT/"scripts"/"update_folheto.py").read_text(encoding="utf-8")
-    node=next(n for n in ast.parse(updater).body if isinstance(n,ast.FunctionDef)
-              and n.name=="update_entry_verified")
-    names={
-        "json":json,
-        "fill_folheto_gaps":lambda entry: False,
-        "leaflet_initial_choices":lambda text: (None,None),
-        "leaflet_oe_prefacio":lambda text: (None,None),
-        "detect_missal_page":lambda text: None,
-    }
-    exec(compile(ast.Module(body=[node],type_ignores=[]),"<verified-guard>","exec"),names)
+    u=load_module("update_folheto")
     data=read_js_json(DATA,"window.MISSAL_DATA")
-    item=copy.deepcopy(data["2026-10-04"])
-    before=copy.deepcopy(item)
-    changed=names["update_entry_verified"](item,"", "https://example.org/04_10-Versao-Celular.pdf")
-    assert not changed
-    assert item==before,"PDF alternativo vazio apagou escolhas oficiais"
-    assert item["tapes"][0]["details"][1][0]=="Ato Penitencial — Segunda fórmula, 3ª opção"
-
-    # A mesma proteção deve funcionar quando o folheto confirmou apenas
-    # as fitas 1, 3 e 4, mas a página 2 foi confirmada independentemente.
-    partial=copy.deepcopy(data["2026-10-18"])
-    partial["folhetoDesktopUrl"]="https://example.org/18-10-Prova-Final.pdf"
-    partial["officialLeafletApplied"]=True
-    partial["officialVerifiedParts"]=[1,3,4]
-    partial_before=copy.deepcopy(partial)
-    changed=names["update_entry_verified"](
-        partial,"","https://example.org/18-10-Versao-Celular.pdf"
-    )
-    assert not changed
-    assert partial==partial_before,"PDF alternativo apagou fitas oficiais parciais"
+    for key in ("2026-10-04","2026-10-11","2026-10-18"):
+        item=copy.deepcopy(data[key])
+        before=copy.deepcopy(item)
+        u.update_entry_verified(item,"","https://example.org/Versao-Celular.pdf")
+        for field in ("tapes","officialVerifiedParts","officialLeafletApplied","quick"):
+            assert item[field]==before[field],(key,field,"PDF vazio apagou escolhas oficiais")
+    # Lida só uma parte (a Oração Eucarística): as outras continuam conferidas.
+    partial=copy.deepcopy(data["2026-10-04"])
+    before=copy.deepcopy(partial)
+    u.update_entry_verified(partial,"ORAÇÃO EUCARÍSTICA II - MR., p.536","https://example.org/04_10.pdf")
+    assert partial["tapes"][3]["page"]=="536",partial["tapes"][3]
+    for i in (0,1,2):
+        assert partial["tapes"][i]==before["tapes"][i],(i,"parte conferida foi trocada")
+    assert partial["officialLeafletApplied"] and set(before["officialVerifiedParts"])<=set(partial["officialVerifiedParts"])
     print("PASSOU: PDF alternativo incompleto preserva fitas oficiais completas e parciais")
 
 
 
 def check_known_sunday_page_survives_leaflet_ocr():
     """Página do formulário no Missal não pode virar '?' por OCR incompleto."""
-    import ast
     import copy
     data=read_js_json(DATA,"window.MISSAL_DATA")
     record=data["2026-10-18"]
@@ -696,42 +692,27 @@ def check_known_sunday_page_survives_leaflet_ocr():
     assert record["quick"].split(" → ")[1]=="411",record["quick"]
     assert "?" not in record["quick"],record["quick"]
 
-    source=(ROOT/"scripts"/"update_folheto.py").read_text(encoding="utf-8")
-    nodes=[n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)
-           and n.name in ("formulary_page_confirmed_in_missal","update_entry_verified")]
-    assert len(nodes)==2,"Atualizador perdeu a separação entre Missal e folheto"
-    ns={
-        "json":json,"re":re,"FORMULARY_INDEX_FILE":ROOT/"missal-date-formulary-map.json",
-        "leaflet_initial_choices":lambda _: (None,None),
-        "leaflet_oe_prefacio":lambda _: (None,None),
-        "detect_acclamation":lambda _: None,
-        "detect_missal_page":lambda _: None,
-        "norm":lambda _: "",
-        "fill_folheto_gaps":lambda _: False,
-    }
-    exec(compile(ast.Module(body=nodes,type_ignores=[]),"<folheto-page-regression>","exec"),ns)
-    assert ns["formulary_page_confirmed_in_missal"](record,"411")
-    assert not ns["formulary_page_confirmed_in_missal"](record,"412")
-    old=copy.deepcopy(record)
-    if tape.get("verifiedByFolheto"):
-        original_tape=copy.deepcopy(old["tapes"][1])
-        ns["update_entry_verified"](old,"","https://example.org/18-10-Versao-Celular.pdf")
-        assert old["tapes"][1]==original_tape,"PDF alternativo vazio apagou confirmação do folheto"
-    else:
-        old["tapes"][1]["pageUnverified"]=True
-        old["tapes"][1]["suggestion"]=True
-        old["quick"]="430 → ? → 477 → 536 → 585"
-        same_url=old.get("folhetoDesktopUrl") or old.get("folhetoUrl") or "https://example.org/18-10-folheto.pdf"
-        ns["update_entry_verified"](old,"",same_url)
-        assert old["tapes"][1]["page"]=="411"
-        assert not old["tapes"][1].get("pageUnverified")
-        assert not old["tapes"][1].get("suggestion")
-        assert not old["tapes"][1].get("verifiedByFolheto")
-        assert old["tapes"][1].get("folhetoPageNotSpecified")
+    u=load_module("update_folheto")
+    assert u.formulary_page_confirmed_in_missal(record,"411")
+    assert not u.formulary_page_confirmed_in_missal(record,"412")
     unknown=copy.deepcopy(record)
     unknown["celebration"]="Celebração ainda sem referência conferida"
-    assert not ns["formulary_page_confirmed_in_missal"](unknown,"411")
-    print("PASSOU: Fita 2 do domingo preserva p. 411 mesmo sem OCR do folheto")
+    assert not u.formulary_page_confirmed_in_missal(unknown,"411")
+    # Folheto sem a página no cabeçalho: vale a do índice do Missal, nunca "?".
+    # Em 2027 o cadastro de 2026 não ajuda: a página vem do calendário do site.
+    # (Foi assim que o folheto de 1º/1/2027 era lido e descartado em silêncio.)
+    from datetime import date
+    new_entry=load_module("generate_daily").new_entry
+    text="SAUDAÇÃO INICIAL\nA graça e a paz de Deus, nosso Pai\nATO PENITENCIAL\nEm Jesus Cristo, o justo, que intercede por nós\nHINO DO GLÓRIA\nORAÇÃO EUCARÍSTICA III - MR., p.545"
+    for day,page in ((date(2027,1,1),"138"),(date(2027,5,27),"420"),(date(2027,6,6),"392"),(date(2027,8,15),"780")):
+        old=new_entry(day)
+        assert old["tapes"][1]["page"]==page,(day,old["tapes"][1]["page"])
+        old["tapes"][1]["pageUnverified"]=True
+        u.update_entry_verified(old,text,"https://example.org/folheto.pdf")
+        t2=old["tapes"][1]
+        assert t2["page"]==page and not t2.get("pageUnverified") and not t2.get("suggestion"),(day,t2)
+        assert t2.get("folhetoPageNotSpecified") and "?" not in old["quick"],(day,old["quick"])
+    print("PASSOU: Fita 2 mantém a página do Missal mesmo sem ela no folheto, em qualquer ano")
 
 
 def check_pending_page_copy():
@@ -811,7 +792,7 @@ def check_on_demand_calendar():
         (2027, 5, 23): ("Santíssima Trindade", "Solenidade", "417"),
         (2027, 5, 27): ("Santíssimo Corpo e Sangue de Cristo", "Solenidade", "420"),
         (2027, 6, 4): ("Sagrado Coração de Jesus", "Solenidade", "422"),
-        (2022, 6, 23): ("Natividade de São João Batista", "Solenidade", "733"),  # coincidiu com o Sagrado Coração
+        (2022, 6, 23): ("Natividade de São João Batista", "Solenidade", "734"),  # coincidiu com o Sagrado Coração; 733 é a Missa da Vigília
         (2027, 7, 4): ("Santos Pedro e Paulo, Apóstolos", "Solenidade", "740"),
         (2027, 8, 15): ("Assunção da Bem-aventurada Virgem Maria", "Solenidade", "780"),
         (2028, 8, 20): ("Assunção da Bem-aventurada Virgem Maria", "Solenidade", "780"),
@@ -820,7 +801,9 @@ def check_on_demand_calendar():
         (2031, 11, 2): ("Comemoração de Todos os Fiéis Defuntos", "Comemoração", "846 / 847 / 848"),
         (2027, 11, 21): ("Nosso Senhor Jesus Cristo, Rei do Universo", "Solenidade", "425"),
         (2027, 11, 28): ("1º Domingo do Advento", "Domingo do Advento", "96"),
-        (2030, 12, 9): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "871"),
+        (2030, 12, 8): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "871"),  # domingo: no Brasil fica em 8/12 (Missal, p. 872)
+        (2030, 12, 9): ("Segunda-feira da 2ª Semana do Advento", "Memória facultativa", "104"),
+        (2041, 12, 8): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "871"),
         (2033, 12, 30): ("Sagrada Família de Jesus, Maria e José", "Festa", "134"),
         (2027, 2, 7): ("5º Domingo do Tempo Comum", "Domingo do Tempo Comum", "387"),
         (2027, 5, 30): ("9º Domingo do Tempo Comum", "Domingo do Tempo Comum", "391"),
@@ -878,7 +861,11 @@ def check_specific_missal_pages():
     )["source_pdf_sha256"]
     for key,record in ref["entries"].items():
         assert key in pages,key
-        assert pages[key]["tapes"][1]["page"]==record["missal_formulary_page"],key
+        got=pages[key]["tapes"][1]
+        # 24/12: com o folheto da Missa da Noite, a segunda opção é a pág. 128.
+        if key.endswith("-12-24") and got.get("verifiedByFolheto") and got["page"]=="124 / 128":
+            continue
+        assert got["page"]==record["missal_formulary_page"],key
     original=pages["2026-10-15"]["tapes"][1]["page"]
     assert original=="830",original
     changed="831"
@@ -949,6 +936,7 @@ def check_corrective_audit_2026():
     assert 'quick-markers-mobile-grid-v76' in idx
     assert '<img src="brand-logo.png"' in idx and '<img src="data:image/png;base64,' in standalone
     assert 'brand-logo.webp' in idx and 'brand-logo.webp' not in standalone
+    assert 'src="brand-logo.png"' not in standalone, "a versão em arquivo único não pode depender de imagem solta"
     assert 'app-icon-512.png' in idx
     assert 'technical-checks-passed' in (ROOT/"status.js").read_text(encoding="utf-8")
     assert len((ROOT/"brand-logo.png").read_bytes()) > 1000
@@ -1196,27 +1184,6 @@ def check_year_turn_leaflets():
     print("PASSOU virada do ano: folhetos de janeiro enviados em dezembro e \"1º de janeiro\"")
 
 
-def check_christmas_eve_leaflet():
-    """24/12 com o folheto da Missa da Noite: manhã (Advento) e noite (Natal) lado a lado."""
-    import copy, importlib
-    sys.path.insert(0, str(ROOT / "scripts"))
-    uf = importlib.import_module("update_folheto")
-    data = read_js_json(DATA, "window.MISSAL_DATA")
-    e = copy.deepcopy(data["2026-12-24"])
-    tapes = {t["n"]: t for t in e["tapes"]}
-    # Como o folheto da noite deixava o dia: só o Natal e a bênção do Advento.
-    tapes[3].update({"page": "455", "title": "Prefácio do Natal do Senhor I — Cristo luz", "details": [["Indicação", "Prefácio indicado no folheto oficial"]]})
-    tapes[5].update({"page": "578", "title": "Bênção Solene — conforme o folheto", "details": [["Indicação", "O folheto indica a bênção solene."]]})
-    url = "https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf"
-    assert uf.christmas_eve_merge(e, url) is True
-    assert tapes[3]["page"] == "453 / 455", tapes[3]["page"]
-    assert tapes[5]["page"] == "578 / 579", tapes[5]["page"]
-    assert uf.christmas_eve_merge(e, url) is False, "deve ser idempotente"
-    other = copy.deepcopy(data["2026-12-22"])
-    assert uf.christmas_eve_merge(other, url) is False, "só vale para 24/12"
-    print("PASSOU 24/12: folheto da Missa da Noite mantém as opções da manhã (Advento) e da noite (Natal)")
-
-
 def main():
     verify_html(INDEX)
     verify_html(STANDALONE,standalone=True)
@@ -1246,7 +1213,7 @@ def main():
     check_leaflet_preface_names()
     check_advent_preface_option()
     check_year_turn_leaflets()
-    check_christmas_eve_leaflet()
+    load_module("test_special_days").run()
     print("TODOS OS TESTES PASSARAM")
 
 if __name__=="__main__":

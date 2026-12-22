@@ -186,6 +186,10 @@ def temporal(day):
             week = (sunday_of(day) - adv).days // 7 + 1
             if wd == 0:
                 name = f"{week}º Domingo do Advento" + (" — Gaudete" if week == 3 else "")
+                if day.month == 12 and day.day == 24:
+                    # A Missa do domingo prevalece (Missal, p. 117); à tarde, a da Vigília do Natal (p. 126).
+                    return out(f"adv-{week}-0", name + " / Vigília do Natal", "Domingo do Advento", R_HIGH,
+                               "Advento", "Roxa de manhã / Branca à tarde", special="dec24")
                 return out(f"adv-{week}-0", name, "Domingo do Advento", R_HIGH, "Advento",
                            "Roxa (ou rósea)" if week == 3 else "Roxa")
             if day.month == 12 and day.day >= 17:
@@ -240,8 +244,11 @@ def _ordinary(out, week, wd):
 def _kind(name):
     n = _plain(name)
     if "pais da bem-aventurada" not in n and any(
-            w in n for w in ("virgem maria", "nossa senhora", "imaculad", "assuncao", "visitacao")):
+            w in n for w in ("virgem maria", "nossa senhora", "imaculad", "assuncao", "visitacao",
+                             "nome de maria", "basilica de santa maria")):
         return "mary"
+    if "basilicas dos santos pedro e paulo" in n:
+        return "apostle"                  # 18/11: "Prefácio dos Apóstolos, p. 498-499" (Missal, p. 859)
     if any(w in n for w in ("apresentacao do senhor", "transfiguracao", "exaltacao", "anunciacao",
                             "dedicacao", "todos os santos", "fieis defuntos")):
         return "lord"
@@ -262,7 +269,7 @@ def _saint_color(name, key=""):
     n = _plain(name)
     if key == "11-02":
         return "Preta ou roxa"
-    if any(w in n for w in ("conversao de sao paulo", "catedra", "sao joao, apostolo")):
+    if any(w in n for w in ("conversao de sao paulo", "catedra", "sao joao, apostolo", "dedicacao")):
         return "Branca"
     if any(w in n for w in ("martir", "martirio", "inocentes", "apostol", "evangelista",
                             "exaltacao da santa cruz")):
@@ -314,6 +321,8 @@ def sanctoral_year(year):
             elif key == "11-01":
                 if nominal.weekday() not in (5, 6):       # 2/11 no domingo → sábado, dia 1º
                     day = nominal + timedelta(days=(6 - nominal.weekday()) % 7)
+            elif key == "12-08":
+                pass                      # Brasil: sempre no dia 8, mesmo em Domingo do Advento (Missal, p. 872)
             elif item["rank"] == "S":
                 t = temporal(nominal)
                 in_holy_week_or_octave = -7 <= (nominal - E).days <= 7
@@ -341,6 +350,8 @@ def sanctoral_year(year):
 
 
 def _sanct_rank(item):
+    if item["key"] == "12-08":
+        return R_HIGH - 0.5               # prevalece até sobre o Domingo do Advento (Missal, p. 872)
     if item["rank"] in ("S", "C"):
         return R_SOLEMNITY
     if item["rank"] == "F":
@@ -391,6 +402,9 @@ def liturgical_day(day):
         if celebrated.get("transferred_from"):
             info["note"] = (f"{info['grade']} transferida de "
                             f"{celebrated['transferred_from']:%d/%m} conforme o calendário litúrgico do Brasil.")
+        elif celebrated["key"] == "12-08" and is_sunday:
+            info["note"] = ("Solenidade celebrada neste dia: no Brasil é sempre em 8 de dezembro, "
+                            "mesmo quando cai em Domingo do Advento (Missal, p. 872).")
         else:
             info["note"] = f"{info['grade']} celebrada neste dia."
         if rank == "M" and strong:
@@ -500,7 +514,10 @@ SANCT_PRESCRIBED_PREFACE = {"01-25": "498", "02-22": "498", "04-25": "499",
 
 
 def _preface(info, t):
-    if info["source"] == "santos" and not info.get("seasonal_preface"):
+    printed = (info["sanct"].get("preface") or {}).get("title") == "Prefácio próprio" if info["source"] == "santos" else False
+    # Nos tempos fortes a memória usa o prefácio do tempo, a não ser que o próprio
+    # formulário do santo traga o seu (ex.: São José Operário, 1º de maio, p. 707).
+    if info["source"] == "santos" and (printed or not info.get("seasonal_preface")):
         own = info["sanct"].get("preface")
         pref = dict(own) if own else _ordinary_preface(KIND_PREFACE[info["kind"]])
         if info["sanct"]["key"] in SANCT_PRESCRIBED_PREFACE:
@@ -548,6 +565,34 @@ BLESSING_TITLE = {"578": "Bênção Solene — Advento", "579": "Bênção Solen
                   "588": "Bênção Solene — Dedicação de Igreja"}
 
 
+def blessing_title(page, day):
+    """Título da Bênção Solene impressa numa página do Missal (p. 578–593 ou a
+    própria do dia). Nas páginas com duas bênçãos, vale a que cabe no dia."""
+    page = str(page)
+    info = liturgical_day(day)
+    key = info["sanct"]["key"] if info["source"] == "santos" else info["temporal_key"]
+    own = info["blessing"] or {}
+    if page == str(own.get("page", "")):
+        return own["title"]
+    marian = key == "mae-de-deus" or (info["source"] == "santos" and info["kind"] == "mary")
+    by_page = {
+        "578": "Advento",
+        "579": "Início do ano" if key == "mae-de-deus" else "Natal",
+        "580": "Epifania do Senhor" if key.startswith("epifania") else "Paixão do Senhor",
+        "581": "Ascensão do Senhor" if key.startswith("ascensao") else "Tempo Pascal",
+        "582": "Espírito Santo", "583": "Tempo Comum I, II ou III", "584": "Tempo Comum IV ou V",
+        "585": "Bem-aventurada Virgem Maria" if marian else "Tempo Comum VI",
+        "586": "Santos Pedro e Paulo" if key in ("06-29", "11-18") else "Santos Apóstolos",
+        "587": "Todos os Santos" if key == "11-01" else "Na festa de um Santo",
+        "588": "Dedicação de Igreja" if key == "11-09" else "Celebração pelos Fiéis Defuntos",
+    }
+    if page in by_page:
+        return "Bênção Solene — " + by_page[page]
+    if page in ("589", "590", "591", "592", "593"):
+        return "Bênção: Oração sobre o povo — à escolha"
+    return "Bênção Solene — conforme o folheto"
+
+
 def _blessing(info, t):
     """(página, título, é própria do formulário?)"""
     if info["source"] == "santos":
@@ -566,10 +611,14 @@ def _blessing(info, t):
         if info["kind"] == "mary":
             return {"page": "585", "title": BLESSING_TITLE["585"]}
         if info["kind"] == "apostle":
+            if sanct["key"] == "11-18":
+                return {"page": "586", "title": "Bênção Solene — Santos Pedro e Paulo"}
             return {"page": "586", "title": BLESSING_TITLE["586"]}
         if t["season"] == "Quaresma":
             return {"page": "589", "title": "Bênção: Oração sobre o povo — à escolha", "people": True}
-        if t["season"] in ("Advento", "Natal", "Páscoa") and info["grade"] == "Memória":
+        if sanct["key"] == "09-14":       # Exaltação da Santa Cruz
+            return {"page": "580", "title": "Bênção Solene — Paixão do Senhor"}
+        if info["kind"] == "lord" or (t["season"] in ("Advento", "Natal", "Páscoa") and info["grade"] == "Memória"):
             page, title = SEASON_BLESSING[t["season"]]
             return {"page": page, "title": title}
         return {"page": "587", "title": BLESSING_TITLE["587"]}
@@ -595,6 +644,14 @@ def _blessing(info, t):
 
 
 # ------------------------------------------------------------------ Registro do site
+# Dias em que o Missal muda o começo da Missa (rubricas conferidas no texto do Missal).
+ATO_OMITIDO_CINZAS = "Ato Penitencial — omitido neste dia"
+RITOS_RAMOS = ("Omitem-se os Ritos Iniciais da Missa (e, se for oportuno, o Senhor, tende piedade): "
+               "depois da entrada, o sacerdote reza logo a Coleta (pág. 223 e 224).")
+RITOS_VELAS = ("O sacerdote saúda o povo e benze as velas antes da procissão (pág. 671); "
+               "na igreja canta-se o Glória e reza-se a Coleta, sem Ato Penitencial (pág. 673).")
+
+
 OE_RESPONSE = "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
 
 
@@ -634,7 +691,7 @@ PROPER_PREFACE_NAMES = {
     "242": "O sacerdócio de Cristo e o ministério dos sacerdotes",
     "379": "O mistério de Pentecostes", "418": "O mistério da Santíssima Trindade",
     "423": "O imenso amor de Cristo", "426": "Jesus Cristo, Rei do Universo",
-    "674": "O mistério da Apresentação do Senhor", "690": "A missão de São José",
+    "674": "O mistério da Apresentação do Senhor", "690": "A missão de São José", "707": "A missão de São José",
     "694": "O mistério da Encarnação", "721": "Maria, imagem e Mãe da Igreja",
     "735": "A missão do Precursor", "741": "A dupla missão de Pedro e Paulo na Igreja",
     "755": "Apóstola dos Apóstolos", "768": "O mistério da Transfiguração",
@@ -731,8 +788,11 @@ def build_entry(day):
     grade = info["grade"]
 
     if special == "dec24":
-        tape2 = {"n": 2, "page": "124 / 126", "title": "24 de dezembro — manhã / Vigília do Natal",
-                 "details": [["Manhã", "Missa do dia 24 de dezembro — pág. 124"], ["Tarde/noite", "Missa da Vigília do Natal — pág. 126"]]}
+        sunday = day.weekday() == 6
+        tape2 = {"n": 2, "page": f"{page} / 126",
+                 "title": celebration if sunday else "24 de dezembro — manhã / Vigília do Natal",
+                 "details": [["Manhã", ("Missa do 4º Domingo do Advento" if sunday else "Missa do dia 24 de dezembro") + f" — pág. {page}"],
+                             ["Tarde/noite", "Missa da Vigília do Natal — pág. 126"]]}
         tape3 = {"n": 3, "page": "453 / 455", "title": "Prefácio do Advento II / Prefácio do Natal do Senhor I",
                  "details": [["Manhã", "Prefácio do Advento II — pág. 453"],
                              ["Vigília do Natal", "Prefácio do Natal do Senhor I — pág. 455"],
@@ -741,9 +801,11 @@ def build_entry(day):
         tape4 = _tape_oe(True, day.weekday() == 6)
         tape5 = {"n": 5, "page": "578 / 579", "title": "Bênção Solene — Advento / Natal",
                  "details": [["Manhã", "Bênção do Advento — pág. 578 (sugestão)"],
-                             ["Vigília", "Bênção do Natal — pág. 579 (sugestão)"]], "suggestion": True}
-        subtitle = "Advento • véspera do Natal"
-        note = ("Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. "
+                             ["Vigília", "Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127"]],
+                 "suggestion": True}
+        subtitle = (f"{cycle} • " if sunday else "") + "Advento • véspera do Natal"
+        note = (("Manhã: Missa do 4º Domingo do Advento" if sunday else "Manhã: Missa do dia 24, Advento")
+                + ", cor roxa. Tarde/noite: Vigília de Natal, cor branca. "
                 "Escolher o prefácio e a bênção adequados à celebração.")
     elif special == "natal":
         tape2 = {"n": 2, "page": "128 / 130 / 132", "title": "Natal do Senhor",
@@ -751,7 +813,9 @@ def build_entry(day):
                              ["Vigília de 24/12", "A Missa da Vigília (p. 126) deve ser selecionada no dia 24/12."],
                              ["Escolha", "Usar o formulário correspondente à hora e ao tipo de celebração."]]}
         tape5 = {"n": 5, "page": "579", "title": "Bênção Solene — Natal",
-                 "details": [["Uso", "Sugestão adequada ao tempo ou à celebração"]], "suggestion": True}
+                 "details": [["Uso", "Indicada no próprio formulário do Missal (facultativa)"],
+                             ["No formulário", "A mesma bênção está no fim de cada Missa: pág. 129 (Noite), 131 (Aurora) e 133 (Dia)."]],
+                 "suggestion": True, "fromMissal": True}
         note = "Solenidade celebrada neste dia."
     elif special == "ceia":
         tape2["details"] = [["Formulário", "Missa vespertina da Ceia do Senhor"],
@@ -786,6 +850,19 @@ def build_entry(day):
                              ["Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
                               ATO_PENITENCIAL["Segunda fórmula, 2ª opção"]]],
                  "suggestion": True}
+
+    if not special and info["source"] == "tempo" and info["temporal_key"] == "cinzas":
+        # Missal, p. 163: "Omite-se o Ato Penitencial, que é substituído pela imposição das cinzas."
+        tape1["details"][1] = [ATO_OMITIDO_CINZAS, "Não se faz: é substituído pela imposição das cinzas, depois da homilia (pág. 163)."]
+        tape2["details"].append(["Cinzas", "Bênção e imposição depois da homilia — pág. 163 a 165"])
+    elif not special and info["source"] == "tempo" and info["temporal_key"] == "ramos":
+        tape1["details"].append(["Com procissão ou entrada solene", RITOS_RAMOS])
+        tape2["details"] = [["Bênção dos ramos e procissão", "pág. 216 a 224"], ["Missa (Coleta)", "pág. 225"]]
+    elif info["source"] == "santos" and info["sanct"]["key"] == "11-02":
+        tape2["details"] = [["Três Missas, à escolha", "1ª — pág. 846; 2ª — pág. 847; 3ª — pág. 848"]]
+    elif info["source"] == "santos" and info["sanct"]["key"] == "02-02":
+        tape1["details"].append(["Com a bênção das velas", RITOS_VELAS])
+        tape2["details"] = [["Bênção e procissão das velas", "pág. 671 a 673"], ["Missa", "pág. 673"]]
 
     return {
         "label": label, "celebration": celebration, "subtitle": subtitle,

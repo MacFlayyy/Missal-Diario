@@ -1934,7 +1934,13 @@
   "05-01": [
    {
     "rank": "O",
-    "name": "São José Operário"
+    "name": "São José Operário",
+    "page": "706",
+    "preface": {
+     "page": "707",
+     "title": "Prefácio próprio",
+     "subtitle": "A Missão de São José"
+    }
    }
   ],
   "05-02": [
@@ -2160,7 +2166,7 @@
    {
     "rank": "S",
     "name": "Natividade de São João Batista",
-    "page": "733",
+    "page": "734",
     "preface": {
      "page": "735",
      "title": "Prefácio próprio",
