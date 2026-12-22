@@ -1352,6 +1352,17 @@ def christmas_eve_merge(entry, url):
         for flag in ("folhetoPageNotSpecified", "folhetoPageMismatch", "pageUnverified", "suggestion"):
             t2.pop(flag, None)
         entry["officialVerifiedParts"] = sorted({2, *(entry.get("officialVerifiedParts") or [])})
+    # Título e observação dizem a mesma coisa que as páginas: com o folheto da
+    # Noite, "Vigília do Natal" ao lado da pág. 128 levaria à Missa errada.
+    motor = lc.build_entry(day)
+    if night:
+        entry["celebration"] = motor["celebration"].replace("Vigília do Natal", "Noite de Natal")
+        entry["liturgicalNote"] = motor["liturgicalNote"].replace(
+            "Tarde/noite: Vigília de Natal, cor branca.",
+            "Noite: Missa da Noite de Natal, a do folheto, cor branca. "
+            "Se à tarde for celebrada a Missa da Vigília: pág. 126.")
+    else:
+        entry["celebration"], entry["liturgicalNote"] = motor["celebration"], motor["liturgicalNote"]
     if "/" not in str(t3.get("page", "")):
         read = [str(t3.get("title", "")).strip(), str(t3.get("page", "")).strip()]
         morning = ["Prefácio do Advento II", "453"] if natal else read

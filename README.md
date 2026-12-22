@@ -237,7 +237,11 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
 - **O robô pararia em 14/02/2027:** uma verificação recusava a Sexta-feira Santa (que não tem Ritos Iniciais) quando ela entrasse na janela de 40 dias. Agora todas as regras rodam antes em dez anos inteiros, e dois anos (2027 e 2028) foram simulados dia a dia, com folhetos de teste.
 - **Folhetos de 2027:** o de 1º de janeiro era lido e descartado em silêncio, porque a página da Missa só era procurada no cadastro de 2026. O leitor foi refeito parte por parte e conferido com os 87 folhetos reais de novembro de 2025 a janeiro de 2027.
 - **Arquivo certo:** vale a versão mais nova (`-2`, `-3`…) e só o folheto da Missa do dia (Vigília de Pentecostes, Crisma e Esplanada ficam de fora).
-- **24 de dezembro:** com o folheto da Missa da Noite, a segunda opção é a **p. 128** (bênção na 129), e não a da Vigília (126). Quando 24/12 cai no domingo (2028, 2034), a manhã é a do 4º Domingo do Advento.
+- **24 de dezembro:** com o folheto da Missa da Noite, a segunda opção é a **p. 128** (bênção na 129), e não a da Vigília (126); título e observação do dia dizem "Noite de Natal". Quando 24/12 cai no domingo (2028, 2034), a manhã é a do 4º Domingo do Advento.
 - **Rubricas:** Cinzas sem Ato Penitencial (p. 163), Ramos (p. 216 a 225), bênção das velas em 2/2 (p. 671 a 673), Imaculada Conceição sempre em 8/12, mesmo no domingo (p. 872), Missa do dia de São João Batista na **p. 734** (a 733 é a da Vigília).
 - **Dias já prontos:** `auto_fix.py` mantém todo dia sem folheto igual ao calendário atual; uma correção vale também para os 40 dias já gerados.
 - **Missas votivas:** nenhuma em 2/11; São Josemaria na p. 927 e Santo Onofre na p. 950; incluído São João Henrique Newman (9/10), memória inscrita no Calendário Romano Geral depois da impressão do Missal de 2023.
+- **Sexta-feira Santa:** a fita 2 aparece como "Celebração do dia" / "Paixão" (nesse dia não há Missa).
+- **Telas pequenas e zoom do celular:** com zoom de 150% ou 200% (tela de 260 ou 195 px) nada passa da borda; `behavior-audit.cjs` confere isso em toda publicação. Nas Missas votivas, "846 / 847 / 848" passava da borda em celulares de até 359 px.
+- **Impressão:** sai sempre com as cores do tema claro, sem fita partida entre duas folhas e sem página em branco no fim.
+- **Domínio:** `check_domain.py` consulta a validade no Registro.br e abre um aviso no GitHub 45 dias antes de vencer. É a única parte que só o dono do site pode fazer (renovar).

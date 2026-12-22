@@ -305,12 +305,14 @@ async function run(config){
      return {mode:document.body.classList.contains('v3-cel'),top:c.top,bottom:c.bottom,h:innerHeight};});
    mark(row,'quick-third-page-scrolls-to-preface-row',!jump.mode&&jump.top>=-4&&jump.bottom<=jump.h+4,jump);
    // Tocar numa fita da lista não abre o modo Celebração (só o botão Celebração abre).
-   await page.locator('#v3List .v3-r[data-tape="5"]').click();
+   // Fita 2 (Missa do dia): a única que tem página todos os dias — na Quinta-feira Santa
+   // não há bênção e na Sexta-feira Santa só ela existe.
+   await page.locator('#v3List .v3-r[data-tape="2"]').click();
    await page.waitForTimeout(450);
    const rowTap=await page.evaluate(()=>({cel:document.body.classList.contains('v3-cel'),home:!document.getElementById('v3Home').hidden,
-     label:document.querySelector('#v3List .v3-r[data-tape="5"] .v3-num small')?.textContent||'',
-     labelStyle:(()=>{const e=document.querySelector('#v3List .v3-r[data-tape="5"] .v3-num small');if(!e)return null;const c=getComputedStyle(e);return {display:c.display,size:parseFloat(c.fontSize)};})(),
-     cols:getComputedStyle(document.querySelector('#v3List .v3-r[data-tape="5"]')).gridTemplateColumns.split(' ').length}));
+     label:document.querySelector('#v3List .v3-r[data-tape="2"] .v3-num small')?.textContent||'',
+     labelStyle:(()=>{const e=document.querySelector('#v3List .v3-r[data-tape="2"] .v3-num small');if(!e)return null;const c=getComputedStyle(e);return {display:c.display,size:parseFloat(c.fontSize)};})(),
+     cols:getComputedStyle(document.querySelector('#v3List .v3-r[data-tape="2"]')).gridTemplateColumns.split(' ').length}));
    mark(row,'summary-row-stays-on-home',!rowTap.cel&&rowTap.home,rowTap);
    mark(row,'summary-row-shows-page-label',rowTap.label==='PÁGINA'&&rowTap.labelStyle&&rowTap.labelStyle.display==='block'&&rowTap.labelStyle.size<=13&&rowTap.cols===3,rowTap);
    // Linha do Santo do dia e cor litúrgica escrita no selo.

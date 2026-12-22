@@ -25,7 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import auto_fix  # noqa: E402
+import check_domain  # noqa: E402
 import check_folheto_completo as cfc  # noqa: E402
+import check_missal_references as cmr  # noqa: E402
 import check_quality as cq  # noqa: E402
 import liturgical_calendar as lc  # noqa: E402
 import ritos_texts as rt  # noqa: E402
@@ -67,7 +69,7 @@ def problems_of(key, entry):
     cq.problems.clear()
     cq.check_data({key: entry}, {"availableThrough": key})
     cq.check_calendar({key: entry})
-    found = list(cq.problems)
+    found = list(cq.problems) + cmr.check_perpetual_day(key, entry)
     cq.problems.clear()
     return found
 
@@ -261,6 +263,9 @@ def check_christmas_leaflets():
     assert (t[2]["page"], t[3]["page"], t[5]["page"]) == ("124 / 128", "453 / 455", "578 / 129"), entry["quick"]
     assert {"Manhã", "Noite de Natal", "Vigília do Natal"} == {r[0] for r in t[2]["details"]}, t[2]["details"]
     assert "579" in str(t[5]["details"]) and "Manhã" in str(t[4]["details"]) and 2 in entry["officialVerifiedParts"]
+    # Título, observação e página falam da mesma Missa.
+    assert entry["celebration"] == "24 de dezembro — Féria privilegiada do Advento / Noite de Natal", entry["celebration"]
+    assert "Missa da Noite de Natal" in entry["liturgicalNote"] and "pág. 126" in entry["liturgicalNote"], entry["liturgicalNote"]
     assert not problems_of("2026-12-24", entry) and not auto_fix.fix_entry("2026-12-24", copy.deepcopy(entry))
     vigil = apply(date(2026, 12, 24), leaflet("Formulário de Missa — Missal Romano, p.126-127",
                   body="ORAÇÃO EUCARÍSTICA II - MR., p.536 - Prefácio do Natal do Senhor I - MR., p.455\nMistério da fé!"),
@@ -268,9 +273,10 @@ def check_christmas_leaflets():
     t = tapes_of(vigil)
     assert (t[2]["page"], t[3]["page"], t[5]["page"]) == ("124 / 126", "453 / 455", "578 / 579"), vigil["quick"]
     assert t[2].get("verifiedByFolheto") and not problems_of("2026-12-24", vigil)
+    assert vigil["celebration"].endswith("/ Vigília do Natal") and "Vigília de Natal" in vigil["liturgicalNote"], vigil["celebration"]
     again = copy.deepcopy(entry)
     uf.update_entry(again, night, UPLOADS + name)
-    assert again["tapes"] == entry["tapes"], "reler o mesmo folheto não pode mudar o dia"
+    assert again == entry, "reler o mesmo folheto não pode mudar o dia"
     # 24/12 no domingo (2028): o folheto é o do 4º Domingo do Advento.
     sunday = apply(date(2028, 12, 24), leaflet("Formulário de Missa — Missal Romano, p.116",
                    body="ORAÇÃO EUCARÍSTICA III - MR., p.545 - Prefácio do Advento II - MR., p.453\nMistério da fé!",
@@ -366,12 +372,27 @@ def check_votive_rules():
     print(f"PASSOU Missas votivas: regras do Missal e {len(page)} devoções iguais na página e no robô")
 
 
+def check_domain_alert():
+    """Aviso de renovação do domínio: lê a validade e só reclama a partir de 45 dias."""
+    answer = {"events": [{"eventAction": "registration", "eventDate": "2026-11-10T00:00:00Z"},
+                         {"eventAction": "expiration", "eventDate": "2027-11-10T00:00:00Z"}]}
+    expires = check_domain.expiration(answer)
+    assert check_domain.DOMAIN == "missaldiario.com.br" and expires == date(2027, 11, 10), (check_domain.DOMAIN, expires)
+    assert check_domain.expiration({}) is None
+    for today, code, text in ((date(2027, 9, 25), 0, "em dia até 10/11/2027"), (date(2027, 9, 26), 1, "vence em 45 dia(s)"),
+                              (date(2027, 11, 11), 1, "venceu em 10/11/2027")):
+        got = check_domain.message(expires, today)
+        assert got[0] == code and text in got[1], got
+    print("PASSOU aviso de renovação do domínio: 45 dias antes e depois de vencido")
+
+
 def check_page_choices():
     """A página, nos dias especiais: 24/12 (também no domingo) e partes que não existem."""
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     start = html.index("function getDisplayEntry(dateKey){")
     code = html[start:html.index('document.getElementById("dec24MassChoice")?.addEventListener', start)]
     ready = html[html.index("function sundayLeafletReady(item){"):html.index("function getSundayPreview(){")]
+    ready += html[html.index("  function noMass(d){"):html.index("  function kindOf(t,d){")]
     natal = "ORAÇÃO EUCARÍSTICA I - MR., p.523 - Prefácio do Natal do Senhor I - MR., p.455\nMistério da fé!"
     night = apply(date(2026, 12, 24), leaflet("Formulário de Missa — Missal Romano, p.128", body=natal, blessing="BÊNÇÃO FINAL - MR., p.129"),
                   "2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf")
@@ -400,6 +421,7 @@ for(const k in want){const [day,choice]=k.split(" ");const got=quick(day,choice=
 if(!sundayLeafletReady(data["2027-03-26"])) throw Error("Sexta-feira Santa com folheto não seria liberada antes");
 if(!sundayLeafletReady(data["2027-03-27"])) throw Error("Vigília Pascal com folheto não seria liberada antes");
 if(sundayLeafletReady(data["2027-06-06"])) throw Error("Folheto incompleto liberado antes da hora");
+for(const k in data) if(noMass(data[k])!==(k==="2027-03-26")) throw Error(k+": só a Sexta-feira Santa não tem Missa");
 """
     program = ("const data=" + json.dumps(data, ensure_ascii=False) + ";\nlet december24Choice=null;\n" + code + "\n" + ready + "\n" + checks)
     with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as fh:
@@ -423,6 +445,7 @@ def run():
     check_christmas_leaflets()
     check_leaflet_alert()
     check_votive_rules()
+    check_domain_alert()
     check_page_choices()
 
 

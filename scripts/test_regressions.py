@@ -936,6 +936,7 @@ def check_corrective_audit_2026():
     assert 'quick-markers-mobile-grid-v76' in idx
     assert '<img src="brand-logo.png"' in idx and '<img src="data:image/png;base64,' in standalone
     assert 'brand-logo.webp' in idx and 'brand-logo.webp' not in standalone
+    assert 'src="brand-logo.png"' not in standalone, "a versão em arquivo único não pode depender de imagem solta"
     assert 'app-icon-512.png' in idx
     assert 'technical-checks-passed' in (ROOT/"status.js").read_text(encoding="utf-8")
     assert len((ROOT/"brand-logo.png").read_bytes()) > 1000

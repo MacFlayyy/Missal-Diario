@@ -57,3 +57,66 @@ jobs:
           cmp data.js /tmp/data1.js && cmp status.js /tmp/status1.js && echo "IDEMPOTENTE: nada mudou na segunda passada"
       - name: Mostrar os próximos dias
         run: git diff --stat; python teste_leitor/mostrar.py
+  # Análise do código (inclui o CSS) e a consulta ao Registro.br.
+  codigo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: python -m pip install -q pyflakes==3.4.0 && npm ci --prefix scripts/lint --no-audit --no-fund
+      - run: python scripts/lint/lint_code.py
+      - run: python scripts/check_domain.py || echo "código $?"
+  # As cinco auditorias da página, em Chromium e WebKit, como se fosse cada dia.
+  paginas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        dia: ["hoje", "2026-12-24", "2026-12-25", "2027-01-01", "2027-02-10", "2027-03-21", "2027-03-26", "2027-03-27", "2027-11-02"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.56.1-${{ runner.os }}-ubuntu-24.04-v2
+      - run: |
+          npm install --no-save playwright@1.56.1
+          timeout 900 npx playwright install --with-deps chromium webkit
+          pip install -q -r requirements.txt
+          python scripts/build_app_icons.py && python scripts/build_brand_logo.py
+      - name: Montar o site como estaria nesse dia
+        env:
+          DIA: ${{ matrix.dia }}
+        run: |
+          sudo mkdir -p /home/claude && sudo chmod 755 /home/claude && sudo ln -s "$PWD/teste_leitor/ft" /home/claude/ft
+          python teste_leitor/ft/natal2026.py
+          if [ "$DIA" = "hoje" ]; then SKIP_FOLHETO=1 bash scripts/daily_pipeline.sh | tail -3
+          else python teste_leitor/ft/simular2.py "$PWD" "$DIA" "$DIA"
+            echo "FAKE_ISO=${DIA}T09:00:00-03:00" >> "$GITHUB_ENV"; echo "NODE_OPTIONS=--require /home/claude/ft/pw-fake.cjs" >> "$GITHUB_ENV"; fi
+          (python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1 &) ; sleep 2; curl -fsS http://127.0.0.1:8765/index.html >/dev/null
+      - name: Auditorias
+        env:
+          AUDIT_SKIP_PUBLIC: "1"
+          AUDIT_SKIP_PDF: "1"
+        run: |
+          ruim=0
+          for a in full-site-audit behavior-audit deep-visual-audit today-public-audit mobile-visual-audit; do
+            [ $a = today-public-audit ] && export AUDIT_ORIGIN=http://127.0.0.1:8765/ || unset AUDIT_ORIGIN
+            node scripts/$a.cjs > /tmp/$a.txt 2>&1 && c=0 || c=$?
+            echo "== $a: saída $c, $(grep -cE '^(PASS|OK)' /tmp/$a.txt) ok"; grep -E '^(FAIL|FALHA)|Error' /tmp/$a.txt | cut -c1-500 | head -20
+            [ $c = 0 ] || ruim=1
+          done
+          exit $ruim

@@ -74,6 +74,19 @@ def _allowed_pages():
     return lc, prefaces, blessings
 
 
+def christmas_night(key, day):
+    """24/12 com o folheto da Missa da Noite: a segunda opção é a pág. 128, não a 126."""
+    tapes = day.get("tapes") or []
+    return bool(key.endswith("-12-24") and len(tapes) > 1 and tapes[1].get("verifiedByFolheto")
+                and str(tapes[1].get("page", "")).strip().endswith("/ 128"))
+
+
+def expected_celebration(key, day, name):
+    """Nome da celebração no calendário (em 24/12, conforme a Missa do folheto)."""
+    name = str(name or "").strip()
+    return name.replace("Vigília do Natal", "Noite de Natal") if christmas_night(key, day) else name
+
+
 def check_perpetual_day(key, day):
     """Recalcula o dia e confere páginas, celebração e separação rápida."""
     lc, prefaces, blessings = _allowed_pages()
@@ -87,8 +100,9 @@ def check_perpetual_day(key, day):
     if [t.get("n") for t in tapes] != [1, 2, 3, 4, 5]:
         return [f"{key}: fitas 1–5 ausentes ou desordenadas"]
     for field in ("celebration", "grade", "season", "color"):
-        if day.get(field) != expected[field]:
-            errors.append(f"{key}: {field} {day.get(field)!r} diverge do calendário litúrgico ({expected[field]!r})")
+        want = expected_celebration(key, day, expected[field]) if field == "celebration" else expected[field]
+        if day.get(field) != want:
+            errors.append(f"{key}: {field} {day.get(field)!r} diverge do calendário litúrgico ({want!r})")
     leaflet = bool(day.get("officialLeafletApplied") or day.get("folhetoUrl") or day.get("folhetoDesktopUrl"))
     for tape, exp in zip(tapes, expected["tapes"]):
         n, page = tape.get("n"), str(tape.get("page", "")).strip()
@@ -186,10 +200,7 @@ def check_index_and_data():
         if expected:
             actual_page = str(tapes[1].get("page","")).strip() if len(tapes) > 1 else ""
             registered_page = str(expected.get("missal_formulary_page","")).strip()
-            # 24/12: com o folheto da Missa da Noite, a segunda opção é a pág. 128.
-            night = (key.endswith("-12-24") and actual_page == "124 / 128" and len(tapes) > 1
-                     and tapes[1].get("verifiedByFolheto"))
-            if actual_page != registered_page and not night:
+            if actual_page != registered_page and not christmas_night(key, day):
                 errors.append(
                     f"{key}: página da Missa {actual_page!r} diverge do PDF "
                     f"verificado para a celebração ({registered_page!r})"
@@ -203,7 +214,7 @@ def check_index_and_data():
                 )
             # Os nomes de dias especiais podem mudar de abreviação, mas mudanças
             # litúrgicas devem ser observadas e revisadas separadamente.
-            if str(day.get("celebration","")).strip() != str(expected.get("celebration","")).strip():
+            if str(day.get("celebration","")).strip() != expected_celebration(key, day, expected.get("celebration")):
                 errors.append(f"{key}: celebração diverge do cadastro específico do Missal")
         else:
             unmatched_dates.append(key)

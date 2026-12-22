@@ -3854,6 +3854,9 @@ body.leaflet-reader-open .mobile-nav{z-index:145!important}
       window.applyMissalTheme=apply;
       apply();
       if(m){ if(m.addEventListener) m.addEventListener("change",apply); else if(m.addListener) m.addListener(apply); }
+      /* Impressão: no papel valem sempre as cores do tema claro (no escuro o texto branco saía cinza). */
+      window.addEventListener("beforeprint",function(){document.documentElement.classList.remove("theme-dark");});
+      window.addEventListener("afterprint",apply);
     })();
   </script>
   <style id="novo-design">
@@ -4191,7 +4194,7 @@ html.theme-dark .theme-choice-help{color:var(--d-muted)!important}
 body.v3 .shell,body.v3 .mobile-nav,body.v3 .mobile-more-sheet,body.v3 .mobile-more-backdrop,
 body.v3 .prepare-missal-overlay,body.v3 .back-to-top,body.v3 .celebration-exit,body.v3 .ios-top-cover,
 body.v3>#dateMenu{display:none!important}
-body.v3{--v-bg:#f3efe9;--v-card:#fff;--v-ink:#241c1a;--v-soft:#5f5550;--v-faint:#756a63;--v-line:#efe7de;--v-num:#7a1824;
+body.v3{--v-bg:#f3efe9;--v-card:#fff;--v-ink:#241c1a;--v-soft:#5f5550;--v-faint:#71665f;--v-line:#efe7de;--v-num:#7a1824;
   --v-tint:#f7eaea;--v-ok:#2f6a37;--v-okbg:#e7f1e6;--v-tag:#f1ebe3;--v-sh:0 8px 24px rgba(60,30,20,.07);
   --gl-sat:135%;--gl-t:rgba(255,255,255,.26);--gl-b:rgba(255,255,255,.10);--gl-br:1.02;--gl-line:rgba(255,255,255,.7);--gl-hi:rgba(255,255,255,.95);
   --gl-ind:rgba(255,255,255,.42);--gl-indl:rgba(255,255,255,.85);--gl-ink:#3d3532;--gl-on:#7a1824;--gl-hole:#fff;--gl-ts:rgba(255,255,255,.5);
@@ -4499,12 +4502,41 @@ html.theme-dark .v3-cal i{box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 @media print{.v3-glass,.v3-sheet,.v3-dim,.v3-hb,.v3-mon,.v3-week{display:none!important}}
 /* Até o primeiro desenho do dia, o conteúdo fica invisível (sem "pulos" de layout). */
 body.v3:not(.v3-ready) #v3 .v3-lay{visibility:hidden}
-/* Dia da semana e data nunca quebram no meio ("Terça-/feira"). */
-.v3-nw{white-space:nowrap}
+/* Dia da semana e data ficam juntos ("Terça-/feira" não quebra) enquanto couberem na linha. */
+.v3-nw{display:inline-block;max-width:100%}
+/* Letra grande ou zoom do celular (150% a 200% deixam a tela com 195 a 260 px):
+   nada sai para o lado. De 300 px para cima o desenho é exatamente o mesmo. */
+#v3 .v3-cred a{max-width:100%;padding-top:4px;padding-bottom:4px;overflow-wrap:anywhere}
+#v3 .v3-cred a svg{flex:none}
+#v3 .v3-pix svg.v3-qr{max-width:100%}
+/* Missas votivas: "846 / 847 / 848" (Finados) passava da borda em celulares pequenos. */
+@media (max-width:359px){#v3 .v3-vt .v3-num.sm{white-space:normal;max-width:72px}}
+@media (max-width:299px){
+  #v3 .v3-vt summary{grid-template-columns:auto 1fr}
+  #v3 .v3-vt summary>.v3-num{grid-column:2;text-align:left;max-width:none}
+  #v3 .v3-vt .v3-num small{text-align:left}
+  #v3 .v3-r.v3-r-static,.v3-fh{grid-template-columns:auto 1fr}
+  .v3-r-static>.v3-num,.v3-fh>.v3-num{grid-column:2;text-align:left;max-width:none}
+  #v3 .v3-r-static>.v3-num small,.v3-fh>.v3-num small{text-align:left}
+  #v3 h3,#v3 p,#v3 .v3-vtt b,.v3-fh small{overflow-wrap:anywhere}
+  .v3-acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v3-shh{flex-wrap:wrap}#v3 .v3-mnav,#v3 .v3-shh>.v3-xb{margin-left:auto}
+  #v3 .v3-title,body.v3-cel #v3 .v3-title{font-size:26px}
+}
+@media (max-width:259px){
+  #v3 .v3-gt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .v3-q{gap:3px;padding:8px}.v3-q b{font-size:16px}.v3-q b.sm{font-size:11.5px}.v3-q small{font-size:9px}
+  .v3-week small{font-size:9px}.v3-week b{font-size:15px}
+  .v3-seg{grid-template-columns:1fr}#v3 .v3-acts button{font-size:13px}
+  #v3 .v3-cal button,.v3-cal span.v3-cd{font-size:14px}.v3-cal small{font-size:9px}
+}
 /* Impressão: sem fundo vinho sobrando, sem barra flutuante nem janelas. */
 @media print{
   html.v3-html,html.theme-dark.v3-html{background:#fff!important}
   body.v3{background:#fff!important}
+  #v3{padding-bottom:0}
+  html:not(.theme-dark) #v3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .v3-f,.v3-note,#v3 .v3-r,.v3-cred,#v3 .v3-pix{break-inside:avoid}
   #v3 .v3-glass,#v3 .v3-sheet,#v3Dim,#v3 .v3-toast{display:none!important}
 }
 </style>
@@ -6999,13 +7031,14 @@ render=function(dateKey){
 
 // Aviso quando o robô não passou por hoje (atraso de mais de um dia): ou a Missa
 // de hoje está pronta só pelo Missal, ou nem foi preparada e a página mostra outra
-// data. Evita que alguém use a data anterior achando que é a de hoje.
+// data. Evita que alguém use a data anterior achando que é a de hoje. Se o folheto
+// de hoje já tinha sido aplicado e conferido (ex.: Natal), não falta nada: sem aviso.
 function updateTodayPending(){
   const box=document.getElementById("v3TodayPending");
   if(!box) return;
   const today=brasiliaTodayKey();
   const pending=getVisibleDates().indexOf(today)<0;
-  const late=!pending && String(window.MISSAL_STATUS?.availableThrough || "")<today;
+  const late=!pending && String(window.MISSAL_STATUS?.availableThrough || "")<today && !sundayLeafletReady(data[today]);
   box.hidden=!pending && !late;
   if(box.hidden) return;
   const current=window.currentDateKey;
@@ -7250,7 +7283,15 @@ document.addEventListener("visibilitychange",async()=>{
     return null;
   }
   function pageText(t){return t.pageUnverified?"a conferir":(noPageIndicated(t)?"—":String(t.page==null?"—":t.page));}
-  function rowTitle(t){
+  /* Sexta-feira Santa: não há Missa (nem Oração Eucarística); é a Celebração da Paixão. */
+  function noMass(d){
+    var t=((d && d.tapes) || []).filter(function(x){return x.n===4;})[0];
+    return Boolean(t && t.notIndicated && /não há neste dia/.test(String(t.title||"")));
+  }
+  function kindOf(t,d){return t.n===2 && noMass(d) ? "Celebração do dia" : (KIND[t.n]||"Fita "+t.n);}
+  function shortOf(t,d){return t.n===2 && noMass(d) ? "Paixão" : (SHORT[t.n]||"Fita "+t.n);}
+  function rowTitle(t,d){
+    if(t.n===2 && noMass(d)) return kindOf(t,d);
     if(t.n===4){var ot=String(t.title||KIND[4]).split("—")[0].trim();return ot.split(/\s+para\s+/i)[0]||KIND[4];}
     if(t.n===5) return String(t.title||KIND[5]).split("—")[0].replace(/\s*:\s*$/,"").trim()||KIND[5];
     return KIND[t.n]||String(t.title||"");
@@ -7347,12 +7388,12 @@ document.addEventListener("visibilitychange",async()=>{
     }else{
       quick.innerHTML=d.tapes.map(function(t){
         var p=pageText(t);
-        return '<button type="button" data-tape="'+t.n+'"><b'+(String(p).length>4?' class="sm"':"")+">"+esc(p)+"</b><small>"+esc(SHORT[t.n]||"Fita "+t.n)+'</small><span class="v3-sr">: página da fita '+t.n+", "+esc(KIND[t.n]||"")+". Mostra a fita na lista</span></button>";
+        return '<button type="button" data-tape="'+t.n+'"><b'+(String(p).length>4?' class="sm"':"")+">"+esc(p)+"</b><small>"+esc(shortOf(t,d))+'</small><span class="v3-sr">: página da fita '+t.n+", "+esc(kindOf(t,d))+". Mostra a fita na lista</span></button>";
       }).join("");
       list.innerHTML=d.tapes.map(function(t){
         var o=origin(d,t), s=summary(t,d), p=pageText(t);
         return '<div class="v3-r v3-r-static" data-tape="'+t.n+'" id="v3-row-'+t.n+'">'+
-          '<span class="v3-o" aria-hidden="true">'+t.n+"</span><span><h3>"+esc(rowTitle(t))+"</h3>"+(s?"<p>"+esc(s)+"</p>":"")+
+          '<span class="v3-o" aria-hidden="true">'+t.n+"</span><span><h3>"+esc(rowTitle(t,d))+"</h3>"+(s?"<p>"+esc(s)+"</p>":"")+
           (o?'<em class="'+(o[1]?"ok":"")+'">'+esc(o[0])+"</em>":"")+'</span><span class="'+numClass(p)+'">'+(/\d/.test(p)?"<small>PÁGINA</small>":'<span class="v3-sr">página </span>')+esc(p)+"</span></div>";
       }).join("");
       cardsFor=null; if(view==="cel") buildCards(key);
@@ -7368,7 +7409,7 @@ document.addEventListener("visibilitychange",async()=>{
     cardsFor=key;
       cards.innerHTML=d.tapes.map(function(t){
         var o=origin(d,t), p=pageText(t);
-        return '<article class="v3-f" id="v3-tape-'+t.n+'"><div class="v3-fh"><span class="v3-o" aria-hidden="true">'+t.n+"</span><div><small>"+esc(KIND[t.n]||"Fita "+t.n)+"</small><h3>"+esc(t.title)+"</h3></div>"+
+        return '<article class="v3-f" id="v3-tape-'+t.n+'"><div class="v3-fh"><span class="v3-o" aria-hidden="true">'+t.n+"</span><div><small>"+esc(kindOf(t,d))+"</small><h3>"+esc(t.title)+"</h3></div>"+
           '<div class="'+numClass(p)+'">'+(/\d/.test(p)?"<small>PÁGINA</small>":"")+esc(p)+"</div></div>"+
           (t.details||[]).map(function(r){return '<div class="v3-d"><b>'+formatDetailLabel(String(r[0]))+"</b><span>"+formatDetailValue(r[1])+"</span></div>";}).join("")+
           (o?'<span class="v3-tg'+(o[1]?" ok":"")+'">'+esc(o[0])+"</span>":"")+"</article>";
@@ -7384,7 +7425,7 @@ document.addEventListener("visibilitychange",async()=>{
     var btn=$("v3SundayBtn");
     if(sp){
       var label=weekdayForKey(sp)===0 ? "Domingo disponível — Missa dominical já preparada"
-        : "Missa de "+sp.slice(8,10)+"/"+sp.slice(5,7)+" disponível — "+String((data[sp]||{}).celebration||"já preparada");
+        : (noMass(data[sp])?"Celebração de ":"Missa de ")+sp.slice(8,10)+"/"+sp.slice(5,7)+" disponível — "+String((data[sp]||{}).celebration||"já preparada");
       if(btn.lastChild && btn.lastChild.nodeType===3) btn.lastChild.nodeValue=label;
       btn.dataset.target=sp;
     }
@@ -7729,9 +7770,12 @@ document.addEventListener("visibilitychange",async()=>{
   async function v3ShareImage(){
     var key=window.currentDateKey, d=getDisplayEntry(key); if(!d) return null;
     await loadFonts();
-    var logo=null; try{logo=await loadImage("brand-logo.png");}catch(_e){}
+    // A mesma logo do topo: na versão em arquivo único ela vem embutida no HTML
+    // (um arquivo solto ao lado bloquearia a geração da imagem).
+    var logo=null, topLogo=root.querySelector(".v3-tb img");
+    try{logo=await loadImage((topLogo && topLogo.src) || "brand-logo.png");}catch(_e){}
     var W=1080, P=56, serif='"Cormorant Garamond","Cormorant Fallback",Georgia,serif', text='"Crimson Pro","Crimson Fallback",Georgia,serif';
-    var wine="#7a1824", ink="#241c1a", soft="#5f5550", faint="#756a63", tint="#f7eaea", ok="#2f6a37";
+    var wine="#7a1824", ink="#241c1a", soft="#5f5550", faint="#71665f", tint="#f7eaea", ok="#2f6a37";
     var m=document.createElement("canvas").getContext("2d");
     var titleSize=84, titleLines;
     for(;;){ m.font="700 "+titleSize+"px "+serif; titleLines=wrap(m,d.celebration,W-P*2-20); if(titleLines.length<=4||titleSize<=60) break; titleSize-=6; }
@@ -7740,7 +7784,7 @@ document.addEventListener("visibilitychange",async()=>{
     var tapes=(d.tapes||[]).slice(0,5);
     var rows=tapes.map(function(t){
       m.font="400 31px "+text; var s=clampLines(m,summary(t,d),W-80-190-250,2);
-      m.font="700 44px "+serif; var tl=clampLines(m,rowTitle(t),W-80-190-250,2);
+      m.font="700 44px "+serif; var tl=clampLines(m,rowTitle(t,d),W-80-190-250,2);
       var o=origin(d,t), h=40+tl.length*48+s.length*40+(o?40:0)+32;
       return {t:t,s:s,o:o,tl:tl,h:Math.max(h,150)};
     });
@@ -7791,7 +7835,7 @@ document.addEventListener("visibilitychange",async()=>{
         ctx.fillStyle=tint; rr(ctx,x,y+28,tw,quickH-60,28); ctx.fill();
         ctx.textAlign="center"; ctx.fillStyle=wine; ctx.font="700 "+(String(p).length>4?"30":"62")+"px "+text;
         ctx.fillText(p,x+tw/2,y+28+(String(p).length>4?62:70),tw-12);
-        ctx.fillStyle=soft; ctx.font="600 26px "+text; ctx.fillText(SHORT[t.n]||"Fita "+t.n,x+tw/2,y+28+106,tw-8);
+        ctx.fillStyle=soft; ctx.font="600 26px "+text; ctx.fillText(shortOf(t,d),x+tw/2,y+28+106,tw-8);
         ctx.textAlign="left";
       });
       y+=quickH+32;
