@@ -4905,9 +4905,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261222-673c9176c6b9"></script>
-<script src="status.js?v=20261222-673c9176c6b9"></script>
-<script src="devocoes.js?v=20261222-673c9176c6b9"></script>
+<script src="data.js?v=20261222-4605ad55b849"></script>
+<script src="status.js?v=20261222-4605ad55b849"></script>
+<script src="devocoes.js?v=20261222-4605ad55b849"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -7272,7 +7272,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-673c9176c6b9",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-4605ad55b849",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{
