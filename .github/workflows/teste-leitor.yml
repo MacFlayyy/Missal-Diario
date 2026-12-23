@@ -5,44 +5,6 @@ on:
 permissions:
   contents: read
 jobs:
-  tela:
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        caso: [acessibilidade, html, lighthouse, compatibilidade, portugues]
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: {node-version: "22"}
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
-      - uses: actions/setup-java@v5
-        with: {distribution: temurin, java-version: "21"}
-      - name: preparar
-        run: |
-          for i in 1 2 3; do npm install --no-save playwright@1.56.1 axe-core vnu-jar html-validate lighthouse >/dev/null 2>&1 && break; sleep 20; done
-          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium >/dev/null 2>&1 && break; sleep 20; done
-          python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0
-          python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
-          (python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
-      - name: analisar
-        run: |
-          case "${{ matrix.caso }}" in
-            acessibilidade) timeout 900 node analise/acessibilidade.cjs ;;
-            html)
-              node analise/html_telas.cjs /tmp/telas
-              echo "== validador do W3C: arquivos"; for f in index.html 404.html Missal-Diario-Standalone.html; do echo "-- $f"; java -jar node_modules/vnu-jar/build/dist/vnu.jar --stdout --format gnu "$f" 2>&1 | sed -E 's/^"[^"]*"//' | cut -c1-300 | sort | uniq -c | sort -rn | head -40; done
-              echo "== validador do W3C: telas montadas"; for f in /tmp/telas/*.html; do echo "-- $f"; java -jar node_modules/vnu-jar/build/dist/vnu.jar --stdout --format gnu "$f" 2>&1 | sed -E 's/^"[^"]*":[0-9.-]+: //' | cut -c1-300 | sort | uniq -c | sort -rn | head -25; done
-              echo "== html-validate"; echo '{"extends":["html-validate:standard","html-validate:a11y"]}' > .htmlvalidate.json; for f in 404.html /tmp/telas/inicio.html /tmp/telas/votiva_aberta.html; do echo "-- $f"; npx html-validate --config .htmlvalidate.json --formatter text "$f" 2>&1 | sed -E 's/^[^ ]*:[0-9]+:[0-9]+: //' | cut -c1-220 | sort | uniq -c | sort -rn | head -30; done ;;
-            lighthouse)
-              export CHROME_PATH=$(node -e 'console.log(require("playwright").chromium.executablePath())')
-              node analise/lighthouse.cjs https://missaldiario.com.br/ celular; node analise/lighthouse.cjs https://missaldiario.com.br/ computador ;;
-            compatibilidade) bash analise/compatibilidade.sh ;;
-            portugues) python -m pip install -q language-tool-python; node analise/textos.cjs /tmp/textos.json; timeout 1500 python analise/portugues.py /tmp/textos.json ;;
-          esac || true
   codigo:
     runs-on: ubuntu-24.04
     continue-on-error: true
@@ -54,46 +16,87 @@ jobs:
         with: {path: teste}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: bash teste/analise/codigo.sh || true
       - run: |
-          pip install -q pip-audit bandit vulture zizmor 2>&1 | tail -1
-          echo "== pip-audit"; pip-audit -r requirements.txt 2>&1 | tail -25 || true
-          echo "== npm audit"; (cd scripts/lint && npm audit 2>&1 | tail -25) || true
-          echo "== bandit"; bandit -q -r scripts -ll 2>&1 | grep -E "Issue|Location|Severity" | head -40 || true
-          echo "== vulture"; vulture scripts --min-confidence 80 2>&1 | head -30 || true
-          echo "== actionlint"; bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash) >/dev/null 2>&1; ./actionlint -no-color .github/workflows/*.yml 2>&1 | head -60 || true
-          echo "== zizmor"; zizmor --no-progress --color never .github/workflows 2>&1 | tail -80 || true
-          echo "== shellcheck"; shellcheck scripts/*.sh 2>&1 | head -40 || true
-          echo "== gitleaks (histórico inteiro)"; curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz gitleaks; ./gitleaks git --no-banner --redact -v . 2>&1 | tail -40 || true
-          echo "== tamanho do repositório"; git count-objects -vH; git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' | awk '$1=="blob"' | sort -k2 -rn | head -8
-          echo "FIM código"
-  dominio:
+          echo "== versões mais novas"; for p in beautifulsoup4 requests pypdf cairosvg Pillow pyflakes; do pip index versions "$p" 2>/dev/null | head -1; done
+          for p in playwright eslint globals stylelint; do echo "$p $(npm view $p version)"; done
+          for a in actions/checkout actions/setup-python actions/setup-node actions/cache actions/upload-artifact actions/upload-pages-artifact actions/deploy-pages actions/configure-pages actions/github-script; do echo "$a $(curl -s https://api.github.com/repos/$a/releases/latest | python3 -c 'import json,sys; print(json.load(sys.stdin).get("tag_name"))')"; done
+  pacotes:
     runs-on: ubuntu-24.04
     continue-on-error: true
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-      - run: bash analise/dominio.sh || true
-  codeql:
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: {lingua: [javascript-typescript, python, actions]}
+      matrix: {parte: [0, 1, 2, 3, 4, 5, 6, 7]}
+    env:
+      PARTE: ${{ matrix.parte }}
+      OMP_THREAD_LIMIT: 1
     steps:
       - uses: actions/checkout@v5
-      - uses: github/codeql-action/init@v3
-        with: {languages: "${{ matrix.lingua }}", queries: security-and-quality}
-      - uses: github/codeql-action/analyze@v3
-        with: {upload: never, output: /tmp/sarif}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/cache/restore@v5
+        with:
+          path: textos
+          key: textos-leitor-v2-${{ matrix.parte }}
       - run: |
-          python3 - <<'P'
-          import json,glob,collections
-          for f in glob.glob('/tmp/sarif/**/*.sarif',recursive=True):
-              r=json.load(open(f))['runs'][0]; c=collections.defaultdict(list)
-              for x in r['results']:
-                  l=x['locations'][0]['physicalLocation']; c[x['ruleId']].append(f"{l['artifactLocation']['uri']}:{l.get('region',{}).get('startLine')} {x['message']['text'][:140]}")
-              print('ARQUIVO',f,'achados',len(r['results']))
-              for k,v in sorted(c.items(),key=lambda z:-len(z[1])):
-                  print('REGRA',k,len(v)); [print('    ',i.replace('\n',' ')) for i in v[:12]]
+          mkdir -p textos; mv textos textos_antes
+          pip install -q -U beautifulsoup4 requests pypdf cairosvg Pillow; pip freeze
+          (sudo apt-get update -qq; sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils) >/dev/null 2>&1 || true
+          python teste_leitor/baixar.py || true
+          python teste_leitor/pacotes.py || true
+  robo:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q -r requirements.txt; mkdir -p /tmp/velho /tmp/novo
+          python scripts/build_app_icons.py && python scripts/build_brand_logo.py; cp *.png *.webp *.ico /tmp/velho/
+          pip install -q -U beautifulsoup4 requests pypdf cairosvg Pillow; pip freeze
+          python scripts/build_app_icons.py && python scripts/build_brand_logo.py; cp *.png *.webp *.ico /tmp/novo/
+          echo "== imagens: pacotes antigos × novos"
+          python - <<'P'
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          for f in sorted(Path("/tmp/velho").iterdir()):
+              g = Path("/tmp/novo") / f.name
+              if f.read_bytes() == g.read_bytes(): print("igual", f.name, f.stat().st_size); continue
+              a, b = Image.open(f).convert("RGBA"), Image.open(g).convert("RGBA")
+              d = ImageChops.difference(a, b) if a.size == b.size else None
+              print("DIFERENTE", f.name, a.size, b.size, f.stat().st_size, g.stat().st_size, "maior diferença por canal:", d and d.getextrema())
           P
+          (sudo apt-get update -qq; sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils) >/dev/null 2>&1 || true
+          bash scripts/daily_pipeline.sh > /tmp/robo.log 2>&1; echo "robô saiu com $?"; tail -5 /tmp/robo.log
+          git diff --stat; git diff -U0 -- data.js | grep '^[-+]' | cut -c1-220 | head -40
+          python scripts/check_folheto_completo.py || echo "código $?"
+  telas:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        caso: [antigas webkit 1/2, antigas webkit 2/2, antigas firefox 1/2, antigas firefox 2/2, estragado webkit, estragado firefox]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0, ref: main, path: principal}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: |
+          for i in 1 2 3; do npm install --no-save playwright@1.56.1 >/dev/null 2>&1 && break; sleep 20; done
+          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium webkit firefox >/dev/null 2>&1 && break; sleep 20; done
+          python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0
+          python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
+          (python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          set -- ${{ matrix.caso }}
+          if [ "$1" = antigas ]; then IMAGENS=$PWD timeout 2700 node analise/versoes_antigas.cjs principal "$2" "$3" 2>&1 | tail -60
+          else ORIGEM=http://127.0.0.1:8765/ timeout 2700 node analise/estragado.cjs "$2" 300 2>&1 | tail -60; fi || true

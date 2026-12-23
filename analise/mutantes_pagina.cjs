@@ -1,0 +1,115 @@
+/* Os testes percebem quando a página quebra? Muda um pedacinho do JavaScript por vez (um "se" que nunca entra, um comando a
+   menos, um texto trocado…) e roda as auditorias do site: alguma tem de reclamar. O que nenhuma percebe é um PONTO CEGO:
+   ou o trecho não faz diferença, ou falta um teste ali. Só muda o que as auditorias executam (o resto sai na lista de cobertura).
+   Uso:  node analise/mutantes_pagina.cjs lista mudancas.json            (mede a cobertura e lista todas as mudanças possíveis)
+         node analise/mutantes_pagina.cjs roda mudancas.json 3/14 60 3   (parte 3 de 14, 60 mudanças, 3 de cada vez) */
+const fs = require('fs'), path = require('path'), http = require('http'), {spawn} = require('child_process'), acorn = require('acorn');
+const RAIZ = path.resolve(__dirname, '..'), [, , MODO, ARQ, PARTE = '1/1', QUANTOS = '40', JUNTOS = '2'] = process.argv;
+const AUDITORIAS = ['today-public-audit', 'behavior-audit', 'mobile-visual-audit', 'full-site-audit', 'deep-visual-audit'];
+const TIPOS = {html: 'text/html', js: 'text/javascript', json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', jpg: 'image/jpeg', ico: 'image/x-icon', txt: 'text/plain', xml: 'text/xml'};
+const original = {'index.html': fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8'), 'sw.js': fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8')};
+
+function scripts() {   // pedaços de JavaScript: [arquivo, onde começa, texto]
+  const out = [['sw.js', 0, original['sw.js']]], h = original['index.html'];
+  for (const m of h.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*json)[^>]*>([\s\S]*?)<\/script>/g)) out.push(['index.html', m.index + m[0].indexOf('>') + 1, m[1]]);
+  return out;
+}
+
+function mudancas(arquivo, base, src) {
+  const out = [], add = (tipo, a, b, novo) => { if (src.slice(a, b) !== novo) out.push({arquivo, tipo, a: base + a, b: base + b, novo}); };
+  const TROCA = {'===': '!==', '!==': '===', '==': '!=', '!=': '==', '<': '>=', '>=': '<', '>': '<=', '<=': '>', '-': '+', '*': '/', '/': '*', '%': '*'};
+  const ver = (n, pai) => {
+    if (!n || typeof n.type !== 'string') return;
+    if (n.type === 'BinaryExpression' && TROCA[n.operator]) {
+      const i = src.indexOf(n.operator, n.left.end);
+      if (i < n.right.start) add('conta ou comparação trocada', i, i + n.operator.length, TROCA[n.operator]);
+    } else if (n.type === 'LogicalExpression') {
+      add('só a primeira condição', n.start, n.end, '(' + src.slice(n.left.start, n.left.end) + ')'); add('só a segunda condição', n.start, n.end, '(' + src.slice(n.right.start, n.right.end) + ')');
+    } else if (n.type === 'IfStatement' || n.type === 'ConditionalExpression') {
+      add('"se" que sempre entra', n.test.start, n.test.end, 'true'); add('"se" que nunca entra', n.test.start, n.test.end, 'false');
+    } else if (n.type === 'ExpressionStatement' && ['CallExpression', 'AssignmentExpression', 'ChainExpression'].includes(n.expression.type)) add('comando a menos', n.start, n.end, ';');
+    else if (n.type === 'Literal' && typeof n.value === 'boolean') add('sim/não trocado', n.start, n.end, String(!n.value));
+    else if (n.type === 'Literal' && typeof n.value === 'number') add('número trocado', n.start, n.end, n.value === 0 ? '1' : n.value === 1 ? '0' : String(n.value * 3 + 1));
+    else if (n.type === 'Literal' && typeof n.value === 'string' && n.value.length > 1 && n.value !== 'use strict' && !(pai.type === 'Property' && pai.key === n)) add('texto trocado', n.start, n.end, '"XX"');
+    else if (n.type === 'ReturnStatement' && n.argument) add('devolve nada', n.start, n.end, 'return;');
+    else if (n.type === 'CatchClause' && n.body.body.length) add('erro ignorado', n.body.start, n.body.end, '{}');
+    else if (n.type === 'UnaryExpression' && n.operator === '!') add('negação tirada', n.start, n.argument.start, '');
+    for (const k of Object.keys(n)) {
+      const v = n[k];
+      if (Array.isArray(v)) v.forEach(x => ver(x, n)); else if (v && typeof v.type === 'string') ver(v, n);
+    }
+  };
+  ver(acorn.parse(src, {ecmaVersion: 'latest', sourceType: 'script'}), {});
+  return out;
+}
+
+function servidor(estado) {   // serve a cópia do site com o arquivo mudado, sem escrever nada no disco
+  return new Promise(ok => {
+    const s = http.createServer((q, r) => {
+      let p = decodeURIComponent(q.url.split(/[?#]/)[0]); if (p.endsWith('/')) p += 'index.html';
+      const nome = p.slice(1), arq = path.join(RAIZ, nome), corpo = estado.mudado[nome] ?? (arq.startsWith(RAIZ) && fs.existsSync(arq) && fs.statSync(arq).isFile() ? fs.readFileSync(arq) : null);
+      if (corpo === null) { r.writeHead(404, {'Content-Type': 'text/html'}); return r.end('nada aqui'); }
+      r.writeHead(200, {'Content-Type': (TIPOS[nome.split('.').pop()] || 'application/octet-stream') + (/\.(html|js|json|webmanifest)$/.test(nome) ? '; charset=utf-8' : '')}); r.end(corpo);
+    }).listen(0, '127.0.0.1', () => ok(s));
+  });
+}
+
+function auditar(nome, porta, extra = {}, paraNaPrimeira = true) {   // {passou, falhas}
+  const arq = path.join(RAIZ, 'scripts', `zz-${porta}-${nome}.cjs`), origem = `http://127.0.0.1:${porta}/`;
+  fs.writeFileSync(arq, fs.readFileSync(path.join(RAIZ, 'scripts', nome + '.cjs'), 'utf8').replaceAll('http://127.0.0.1:8765/', origem));
+  return new Promise(ok => {
+    const falhas = [], p = spawn(process.execPath, [arq], {cwd: RAIZ, detached: true, env: {...process.env, AUDIT_ORIGIN: origem, AUDIT_CHROMIUM_ONLY: '1', AUDIT_SKIP_PUBLIC: '1', AUDIT_SKIP_PDF: '1', ...extra}});
+    const mata = () => { try { process.kill(-p.pid, 'SIGKILL'); } catch (e) {} };
+    const limite = setTimeout(() => { falhas.push('passou de 12 minutos'); mata(); }, 720000);
+    let resto = '';
+    p.stdout.on('data', d => {
+      const l = (resto + d).split('\n'); resto = l.pop();
+      for (const x of l) if (/^(FAIL|FALHA)/.test(x)) { falhas.push(x.slice(0, 160)); if (paraNaPrimeira) mata(); }
+    });
+    p.stderr.on('data', () => {});
+    p.on('close', c => { clearTimeout(limite); mata(); if (c && !falhas.length) falhas.push('a auditoria parou no meio'); fs.rmSync(arq, {force: true}); ok(falhas); });
+  });
+}
+
+async function lista() {
+  const PASTA = fs.mkdtempSync('/tmp/cob-'), estado = {mudado: {}}, s = await servidor(estado), porta = s.address().port;
+  for (const a of AUDITORIAS) {
+    const f = await auditar(a, porta, {COBERTURA: PASTA, NODE_OPTIONS: `--require ${path.join(__dirname, 'cobertura.cjs')}`}, false);
+    console.log(a, f.length ? 'FALHOU SEM MUDANÇA NENHUMA: ' + f.join(' | ') : 'ok sem mudança nenhuma');
+  }
+  s.close();
+  const todas = [];
+  for (const [arquivo, base, src] of scripts()) {
+    const usado = new Uint8Array(src.length);
+    if (arquivo === 'sw.js') usado.fill(1);   // o navegador não mede o Service Worker: entra tudo
+    else for (const f of fs.readdirSync(PASTA).filter(x => x.startsWith('src-'))) {
+      if (fs.readFileSync(path.join(PASTA, f), 'utf8') !== src) continue;
+      for (const l of fs.readFileSync(path.join(PASTA, f.replace('src-', 'cov-').replace('.js', '.jsonl')), 'utf8').split('\n')) if (l) for (const [i, j] of JSON.parse(l)) usado.fill(1, i, j);
+    }
+    const m = mudancas(arquivo, base, src), dentro = m.filter(x => usado[x.a - base]); todas.push(...dentro);
+    console.log(`${arquivo} linha ${original[arquivo].slice(0, base).split('\n').length}: ${src.length} letras, ${(100 * usado.reduce((x, y) => x + y, 0) / Math.max(1, src.length)).toFixed(1)}% executadas, ${dentro.length} mudanças possíveis (${m.length - dentro.length} em trecho que nenhuma auditoria executa)`);
+  }
+  // sempre na mesma ordem embaralhada, para poder repetir
+  let x = 23; const sorte = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let i = todas.length - 1; i > 0; i--) { const j = Math.floor(sorte() * (i + 1)); [todas[i], todas[j]] = [todas[j], todas[i]]; }
+  fs.writeFileSync(ARQ, JSON.stringify(todas)); console.log(`FIM lista: ${todas.length} mudanças possíveis`); process.exit(0);
+}
+
+async function roda() {
+  const [n, de] = PARTE.split('/').map(Number), minhas = JSON.parse(fs.readFileSync(ARQ, 'utf8')).filter((_, i) => i % de === n - 1).slice(0, +QUANTOS), t0 = Date.now(), MIN = +(process.env.MINUTOS || 50);
+  const linhaDe = m => original[m.arquivo].slice(0, m.a).split('\n').length, limpo = s => s.replace(/\s+/g, ' ').slice(0, 110);
+  let feitas = 0, cegos = 0; const quem = {};
+  await Promise.all(Array.from({length: +JUNTOS}, async () => {
+    const estado = {mudado: {}}, s = await servidor(estado), porta = s.address().port;
+    while (minhas.length && (Date.now() - t0) / 60000 < MIN) {
+      const m = minhas.shift(), o = original[m.arquivo]; estado.mudado = {[m.arquivo]: o.slice(0, m.a) + m.novo + o.slice(m.b)};
+      let achou = null;
+      for (const a of AUDITORIAS) { const f = await auditar(a, porta); if (f.length) { achou = a; quem[a] = (quem[a] || 0) + 1; break; } }
+      feitas++;
+      if (!achou) { cegos++; console.log(`PONTO CEGO: ${m.arquivo}:${linhaDe(m)} ${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`); }
+    }
+    s.close();
+  }));
+  console.log(`FIM mutantes ${PARTE}: ${feitas} mudanças, ${feitas - cegos} percebidas, ${cegos} ponto(s) cego(s); quem percebeu: ${JSON.stringify(quem)}; ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exit(0);
+}
+(MODO === 'lista' ? lista : roda)().catch(e => { console.log('ERRO', e); process.exit(0); });
