@@ -1,0 +1,29 @@
+name: Teste do leitor de folhetos (temporário)
+on:
+  push:
+    branches: ["teste-leitor-folhetos"]
+permissions:
+  contents: read
+jobs:
+  ruido:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      PARTE: ${{ matrix.parte }}
+      N: "440"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v5
+        with:
+          path: textos
+          key: textos-leitor-v2-${{ matrix.parte }}
+          fail-on-cache-miss: true
+      - run: pip install -q -r requirements.txt
+      - run: python teste_leitor/ruido.py
