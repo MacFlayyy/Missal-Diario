@@ -126,14 +126,10 @@ def check_data(data: dict, status: dict) -> None:
         fail("status.js", f"availableThrough {through} não existe em data.js")
 
 
-# Diferenças antigas e já conferidas (folheto aplicado ou página do título).
-KNOWN_DIFFERENCES = {"2026-10-02", "2026-10-05", "2026-10-06", "2026-10-12"}
-
-
 def check_calendar(data: dict) -> None:
     today = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
     for key, d in sorted(data.items()):
-        if key < today or key in KNOWN_DIFFERENCES:
+        if key < today:
             continue
         e = lc.build_entry(date.fromisoformat(key))
         verified = leaflet_verified_parts(d)

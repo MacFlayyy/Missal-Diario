@@ -13,6 +13,11 @@
       conferida e avisa.
    8. Zoom do celular (150% e 200% deixam a tela com 260 e 195 px): nada sai
       para o lado, nem nas janelas do calendário, de Mais e das Missas votivas.
+   9. Versão nova publicada: quem está usando não perde o dia, a tela nem a altura
+      em que estava; no modo Celebração nada recarrega (nem na virada do dia, como
+      na Missa da Noite de Natal), e quem acabou de abrir não recarrega à toa.
+  10. Site que não consegue abrir (navegador antigo demais, cópia salva pela metade):
+      explica e oferece "Tentar de novo", em vez de ficar em "Carregando" para sempre.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -325,6 +330,132 @@ async function lateRobot() {
   await b.close();
 }
 
+async function keepsPlace() {
+  const b = await chromium.launch();
+  const addDays = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const open = async (iso, through, preview) => {
+    const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block'});
+    await blockBeacon(ctx);
+    const site = {content: 'um', version: ''};
+    await ctx.route('**/status.js*', r => r.fulfill({status: 200, contentType: 'application/javascript',
+      body: 'window.MISSAL_STATUS = ' + JSON.stringify({availableThrough: through, timezone: 'America/Sao_Paulo', leafletPreviews: preview ? [preview] : [], contentVersion: site.content, lastSuccessfulUpdateAt: site.content}) + ';'}));
+    await ctx.route('**/sw.js*', async r => { const res = await r.fetch(); const src = await res.text();
+      r.fulfill({status: 200, contentType: 'application/javascript', body: site.version ? src.replace(/(CACHE_NAME = "missal-diario-)[^"]+/, '$1' + site.version) : src}); });
+    // Conta as aberturas da página (a navegação interna de menus e calendário não conta).
+    await ctx.addInitScript(() => { if (window !== window.top) return; try { sessionStorage.setItem('aberturas', String(Number(sessionStorage.getItem('aberturas') || 0) + 1)); } catch (e) {} });
+    const page = await ctx.newPage();
+    await page.clock.install({time: new Date(iso)});
+    await page.goto(URL, {waitUntil: 'load'}); await page.clock.runFor(1500);
+    const safe = async f => { for (let i = 0; i < 60; i++) { try { return await f(); } catch (e) { if (!/context|navigat|closed/i.test(e.message)) throw e; await new Promise(r => setTimeout(r, 100)); } } };
+    const state = async () => { await page.waitForLoadState('load').catch(() => {}); await page.clock.runFor(300).catch(() => {});
+      return safe(() => page.evaluate(() => ({view: document.body.classList.contains('v3-cel') ? 'cel' : 'home', day: window.currentDateKey, y: Math.round(scrollY)}))); };
+    const pass = async ms => { for (let left = ms; left > 0; left -= 61000) { await page.clock.runFor(Math.min(left, 61000)).catch(() => {}); await new Promise(r => setTimeout(r, 120)); } await new Promise(r => setTimeout(r, 400)); };
+    const loads = () => safe(() => page.evaluate(() => Number(sessionStorage.getItem('aberturas')) - 1));
+    return {ctx, page, site, state, pass, loads};
+  };
+  const probe = await open(new Date().toISOString(), new Date().toISOString().slice(0, 10));
+  const keys = await probe.page.evaluate(() => Object.keys(window.MISSAL_DATA).sort()); await probe.ctx.close();
+  const day = keys.find(k => new Date(k + 'T12:00:00Z').getUTCDay() === 3 && keys.includes(addDays(k, -2)) && keys.includes(addDays(k, 1)));
+  const before = addDays(day, -1), next = addDays(day, 1);
+  // Preparando outro dia na tela inicial quando sai uma versão nova.
+  let t = await open(day + 'T18:00:00-03:00', next);
+  await t.page.evaluate(k => { render(k); scrollTo({top: 420, behavior: 'instant'}); }, before); await t.page.clock.runFor(300);
+  t.site.content = 'dois'; await t.pass(62000);
+  let s = await t.state();
+  ok('versão nova: recarrega e volta ao mesmo dia e altura', await t.loads() === 1 && s.view === 'home' && s.day === before && Math.abs(s.y - 420) < 30, JSON.stringify([await t.loads(), s]));
+  await t.pass(190000);
+  ok('versão nova: não fica recarregando a cada minuto', await t.loads() === 1, 'recargas: ' + await t.loads());
+  await t.ctx.close();
+  // Rede ainda entregando a página antiga e armazenamento bloqueado (cookies desligados):
+  // sem lugar para anotar a última recarga, não pode ficar recarregando em círculo.
+  t = await open(day + 'T18:00:00-03:00', next);
+  await t.ctx.addInitScript(() => Object.defineProperty(window, 'sessionStorage', {get() { throw new DOMException('bloqueado', 'SecurityError'); }}));
+  await t.ctx.route('**/status.js?daily-check*', r => r.fulfill({status: 200, contentType: 'application/javascript',
+    body: 'window.MISSAL_STATUS = ' + JSON.stringify({availableThrough: next, contentVersion: 'outra', lastSuccessfulUpdateAt: 'outra'}) + ';'}));
+  let opened = 0; t.page.on('request', r => { if (r.isNavigationRequest() && r.frame() === t.page.mainFrame()) opened++; });
+  await t.page.reload({waitUntil: 'load'}); opened = 0; await t.pass(250000);
+  ok('armazenamento bloqueado: não recarrega em círculo', opened === 0, 'recargas em 4 minutos: ' + opened);
+  await t.pass(120000);
+  ok('armazenamento bloqueado: mesmo assim se atualiza depois de 5 minutos', opened === 1, 'recargas em 6 minutos: ' + opened);
+  await t.ctx.close();
+  // No modo Celebração, durante a Missa.
+  t = await open(day + 'T19:00:00-03:00', next);
+  await t.page.evaluate(k => { render(k); v3SetView('cel'); }, before); await t.page.clock.runFor(300); await t.page.evaluate(() => scrollTo({top: 500, behavior: 'instant'}));
+  t.site.content = 'dois'; t.site.version = 'teste-nova'; await t.pass(250000);
+  s = await t.state();
+  ok('modo Celebração: não recarrega sozinho durante a Missa', await t.loads() === 0 && s.view === 'cel' && s.day === before, JSON.stringify([await t.loads(), s]));
+  // Saiu e voltou ao site (tela apagada, outro aplicativo): atualiza e volta ao mesmo ponto.
+  await t.page.evaluate(() => { checkPublishedVersion(true); }); await new Promise(r => setTimeout(r, 700));
+  s = await t.state();
+  ok('modo Celebração: ao voltar ao site, atualiza e continua no mesmo ponto', await t.loads() === 1 && s.view === 'cel' && s.day === before && Math.abs(s.y - 500) < 40, JSON.stringify([await t.loads(), s]));
+  await t.ctx.close();
+  // Com o calendário aberto, espera fechar.
+  t = await open(day + 'T18:00:00-03:00', next);
+  await t.page.evaluate(() => document.getElementById('v3MonthBtn').click()); await t.page.clock.runFor(600);
+  t.site.content = 'dois'; await t.pass(125000);
+  ok('calendário aberto: espera para recarregar', await t.loads() === 0, 'recargas: ' + await t.loads());
+  await t.ctx.close();
+  // Missa que passa da meia-noite (Noite de Natal, Vigília Pascal).
+  t = await open(day + 'T22:30:00-03:00', next);
+  await t.page.evaluate(() => v3SetView('cel')); await t.pass(100 * 60000);
+  s = await t.state();
+  ok('Missa que passa da meia-noite: o modo Celebração continua no mesmo dia', await t.loads() === 0 && s.view === 'cel' && s.day === day, JSON.stringify([await t.loads(), s]));
+  await t.page.evaluate(() => v3SetView('home')); await t.pass(125000);
+  s = await t.state();
+  ok('depois da Missa, na tela inicial, passa para o dia novo', await t.loads() === 1 && s.view === 'home' && s.day === next, JSON.stringify([await t.loads(), s]));
+  await t.ctx.close();
+  // Esquecido aberto no modo Celebração: depois de 3 horas sem toque, volta ao dia de hoje.
+  t = await open(day + 'T20:00:00-03:00', next);
+  await t.page.evaluate(() => v3SetView('cel')); await t.pass(5 * 3600000);
+  s = await t.state();
+  ok('esquecido aberto por horas: começa de novo no dia de hoje', await t.loads() === 1 && s.view === 'home' && s.day === next, JSON.stringify([await t.loads(), s]));
+  await t.ctx.close();
+  // Site já salvo no aparelho e versão nova publicada: abre uma vez só.
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo'});
+  await blockBeacon(ctx);
+  let version = '';
+  const stamp = async r => { const res = await r.fetch(); const src = await res.text(), cur = (src.match(/(?:v=|missal-diario-)(20\d{6}-[0-9a-f]{12})/) || [])[1];
+    r.fulfill({response: res, body: version && cur ? src.split(cur).join(version) : src}); };
+  await ctx.route('**/index.html*', stamp); await ctx.route('**/sw.js*', stamp);
+  const page = await ctx.newPage(); let loads = 0;
+  page.on('framenavigated', f => { if (f === page.mainFrame()) loads++; });
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, {timeout: 20000}); await page.waitForTimeout(500);
+  version = '20990101-abcdefabcdef'; loads = 0;
+  await page.goto(URL, {waitUntil: 'load'}); await page.evaluate(() => v3SetView('cel')); await page.waitForTimeout(5000);
+  const now = await page.evaluate(() => ({cel: document.body.classList.contains('v3-cel'), page: PAGE_VERSION, worker: navigator.serviceWorker.controller.scriptURL}));
+  ok('versão nova com o site salvo: abre uma vez só e não sai do modo Celebração', loads === 1 && now.cel && now.page === version && now.worker.endsWith(version), JSON.stringify([loads, now]));
+  await b.close();
+}
+
+async function brokenPage() {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block'});
+  await blockBeacon(ctx);
+  let broken = false;
+  await ctx.route('**/index.html*', async r => { const res = await r.fetch(); const src = await res.text();
+    // Um navegador antigo não entende "?." e descarta o script inteiro.
+    r.fulfill({response: res, body: broken ? src.replace('?.tapes', '?.?.tapes') : src}); });
+  const page = await ctx.newPage();
+  const seen = () => page.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; };
+    return {notice: v('#v3Broken'), button: v('#v3Broken button'), page: v('#v3 .v3-lay')}; });
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(2200);
+  const normal = await seen();
+  ok('site normal: sem aviso de erro', !normal.notice && normal.page, JSON.stringify(normal));
+  broken = true; await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(2200);
+  const failed = await seen();
+  ok('site que não consegue abrir: explica e oferece conserto', failed.notice && failed.button && !failed.page, JSON.stringify(failed));
+  broken = false;
+  await Promise.all([page.waitForNavigation({waitUntil: 'load', timeout: 15000}), page.locator('#v3Broken button').click()]); await page.waitForTimeout(2200);
+  const fixed = await seen();
+  ok('"Tentar de novo" abre o site', !fixed.notice && fixed.page, JSON.stringify(fixed));
+  await ctx.close();
+  const plain = await b.newContext({viewport: {width: 390, height: 844}, javaScriptEnabled: false}); await blockBeacon(plain);
+  const p2 = await plain.newPage(); await p2.goto(URL, {waitUntil: 'load'});
+  const text = await p2.locator('body').innerText();
+  ok('sem JavaScript: explica, sem "Carregando"', /ligue o JavaScript/.test(text) && !/Carregando/.test(text), text.slice(0, 200));
+  await b.close();
+}
+
 async function weakSignal() {
   // Sinal fraco (ex.: dentro da igreja): com o site já salvo no aparelho, a
   // página abre com a cópia salva em poucos segundos, sem esperar a rede.
@@ -362,6 +493,8 @@ async function weakSignal() {
   await backButton();
   await release();
   await lateRobot();
+  await keepsPlace();
+  await brokenPage();
   await weakSignal();
   console.log(`COMPORTAMENTO_FIM ${JSON.stringify({total, failures})}`);
   process.exit(failures ? 1 : 0);

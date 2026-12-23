@@ -340,7 +340,10 @@ def check_cache_safety():
     assert 'k.startsWith("missal-diario-")' in sw
     assert "prepareEscapeHtml(page)" in html
     assert "const statusDate=window.MISSAL_STATUS?.availableThrough || addDaysKey(today,-1);" in html
-    assert "remote[1]!==local[1]" in html
+    # Recarga automática: compara a versão da tela com a publicada e guarda o lugar da pessoa.
+    assert "if(remote && remote!==PAGE_VERSION) autoReload(" in html and "takeSavedPlace());" in html
+    assert html.count("location.reload()")==2, "recarga automática só por autoReload (a outra é a do site aberto sem internet)"
+    assert re.search(r'const CACHE_NAME = "missal-diario-([^"]+)"', sw).group(1) in html, "sw.js e index.html com versões diferentes"
     assert 'const remoteVersion=raw.match(' in html
     assert 'const versionChanged=Boolean(remoteVersion && remoteVersion!==localVersion);' in html
     # Uma barra invertida duplicada dentro dessas regex impede a
@@ -537,12 +540,13 @@ def check_only_openings_from_folheto():
 def check_verified_leaflet_days():
     data=read_js_json(DATA,"window.MISSAL_DATA")
     expected={
-        "2026-10-04":("Saudação A","Segunda fórmula, 3ª opção","477","545"),
-        "2026-10-11":("Saudação A","Primeira fórmula, 3ª opção","614","614"),
-        "2026-10-12":("Saudação E","Primeira fórmula, 2ª opção","828","523"),
-        "2026-10-18":("Saudação B","Terceira fórmula, 2ª opção","626","626"),
+        # (o último valor diz se o folheto traz a bênção solene)
+        "2026-10-04":("Saudação A","Segunda fórmula, 3ª opção","477","545",True),
+        "2026-10-11":("Saudação A","Primeira fórmula, 3ª opção","614","614",False),
+        "2026-10-12":("Saudação E","Primeira fórmula, 2ª opção","828","523",True),
+        "2026-10-18":("Saudação B","Terceira fórmula, 2ª opção","626","626",False),
     }
-    for day,(saud,ato,pref,oe) in expected.items():
+    for day,(saud,ato,pref,oe,official_blessing) in expected.items():
         item=data[day]
         assert item.get("officialLeafletApplied"),day
         assert item["tapes"][0]["details"][0][0] == saud,day
@@ -551,8 +555,9 @@ def check_verified_leaflet_days():
         assert item["tapes"][3]["page"] == oe,day
         blessing=item["tapes"][4]
         assert blessing["page"] == "585",day
-        assert blessing.get("suggestion") is True,f"{day}: bênção sem sugestão"
-        assert "sugestão" in blessing["details"][0][1].lower(),day
+        assert bool(blessing.get("suggestion")) is not official_blessing,f"{day}: bênção oficial ou sugestão?"
+        assert bool(blessing.get("verifiedByFolheto")) is official_blessing,day
+        assert ("sugestão" in str(blessing["details"]).lower()) is not official_blessing,day
         assert "585" in item["quick"],day
         for tape in item["tapes"][:4]:
             assert not tape.get("suggestion"),f"{day}: fita oficial marcada como sugestão"
@@ -744,13 +749,8 @@ def check_on_demand_calendar():
 
     # 2) O motor reproduz os dias de 2026 já conferidos com o Missal.
     data = read_js_json(DATA,"window.MISSAL_DATA")
-    known_differences = {
-        "2026-10-02", "2026-10-05", "2026-10-06",   # cadastro antigo divergia do Calendário do Missal
-        "2026-10-12",                               # folheto indicou a página do título
-        "2026-12-24", "2026-12-25",                 # formato com várias Missas (tratado à parte)
-        "2026-11-01", "2026-12-08", "2026-12-12",   # já passados; desde 22/12/2026 os santos seguem a
-                                                    # página do título no índice impresso do Missal
-    }
+    # (24 e 25/12 têm várias Missas e são conferidos à parte, logo abaixo.)
+    known_differences = {"2026-12-24", "2026-12-25"}
     compared = 0
     for key, old in data.items():
         if key > "2026-12-31" or key in known_differences:
@@ -783,9 +783,9 @@ def check_on_demand_calendar():
         (2027, 3, 25): ("Quinta-feira da Ceia do Senhor", "Tríduo Pascal", "246"),
         (2027, 3, 26): ("Sexta-feira da Paixão do Senhor", "Tríduo Pascal", "257"),
         (2027, 3, 28): ("Domingo da Páscoa na Ressurreição do Senhor", "Solenidade", "313"),
-        (2027, 4, 5): ("Anunciação do Senhor", "Solenidade", "692"),     # transferida da Semana Santa
-        (2035, 3, 17): ("São José, Esposo da Bem-aventurada Virgem Maria", "Solenidade", "688"),
-        (2028, 3, 20): ("São José, Esposo da Bem-aventurada Virgem Maria", "Solenidade", "688"),
+        (2027, 4, 5): ("Anunciação do Senhor", "Solenidade", "693"),     # transferida da Semana Santa
+        (2035, 3, 17): ("São José, Esposo da Bem-aventurada Virgem Maria", "Solenidade", "689"),
+        (2028, 3, 20): ("São José, Esposo da Bem-aventurada Virgem Maria", "Solenidade", "689"),
         (2027, 5, 9): ("Ascensão do Senhor", "Solenidade", "358"),
         (2027, 5, 16): ("Domingo de Pentecostes", "Solenidade", "378"),
         (2027, 5, 17): ("Bem-aventurada Virgem Maria, Mãe da Igreja", "Memória", "720"),
@@ -796,14 +796,14 @@ def check_on_demand_calendar():
         (2027, 7, 4): ("Santos Pedro e Paulo, Apóstolos", "Solenidade", "740"),
         (2027, 8, 15): ("Assunção da Bem-aventurada Virgem Maria", "Solenidade", "780"),
         (2028, 8, 20): ("Assunção da Bem-aventurada Virgem Maria", "Solenidade", "780"),
-        (2027, 11, 7): ("Todos os Santos", "Solenidade", "841"),
-        (2031, 11, 1): ("Todos os Santos", "Solenidade", "841"),         # 2/11 no domingo → sábado
+        (2027, 11, 7): ("Todos os Santos", "Solenidade", "842"),
+        (2031, 11, 1): ("Todos os Santos", "Solenidade", "842"),         # 2/11 no domingo → sábado
         (2031, 11, 2): ("Comemoração de Todos os Fiéis Defuntos", "Comemoração", "846 / 847 / 848"),
         (2027, 11, 21): ("Nosso Senhor Jesus Cristo, Rei do Universo", "Solenidade", "425"),
         (2027, 11, 28): ("1º Domingo do Advento", "Domingo do Advento", "96"),
-        (2030, 12, 8): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "871"),  # domingo: no Brasil fica em 8/12 (Missal, p. 872)
+        (2030, 12, 8): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "872"),  # domingo: no Brasil fica em 8/12 (Missal, p. 872)
         (2030, 12, 9): ("Segunda-feira da 2ª Semana do Advento", "Memória facultativa", "104"),
-        (2041, 12, 8): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "871"),
+        (2041, 12, 8): ("Imaculada Conceição da Bem-aventurada Virgem Maria", "Solenidade", "872"),
         (2033, 12, 30): ("Sagrada Família de Jesus, Maria e José", "Festa", "134"),
         (2027, 2, 7): ("5º Domingo do Tempo Comum", "Domingo do Tempo Comum", "387"),
         (2027, 5, 30): ("9º Domingo do Tempo Comum", "Domingo do Tempo Comum", "391"),

@@ -505,14 +505,14 @@ def detect_acclamation(text):
 def response_for_acclamation(label):
     n = norm(label or "")
     if "tudo isto e misterio da fe" in n:       # só na Oração Eucarística V (Missal, p. 566)
-        return ("“Toda vez que comemos deste Pão, toda vez que bebemos deste Vinho, "
-                "recordamos a paixão de Jesus Cristo e ficamos esperando sua vinda.”")
+        return ("Toda vez que comemos deste Pão, toda vez que bebemos deste Vinho, "
+                "recordamos a paixão de Jesus Cristo e ficamos esperando sua vinda.")
     if "misterio da fe para a salvacao do mundo" in n:
-        return "“Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição.”"
+        return "Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."
     if "misterio da fe e do amor" in n:
-        return "“Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!”"
+        return "Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!"
     if "misterio da fe" in n:
-        return "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+        return "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
     return None
 
 def leaflet_mass_pages(text):
@@ -627,13 +627,13 @@ LEAFLET_OPENINGS = {
 _INTRO_1 = "Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
 LEAFLET_ATO_OPENINGS = {
     "Primeira fórmula, 1ª opção": _INTRO_1,
-    "Primeira fórmula, 2ª opção": "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente.",
-    "Primeira fórmula, 3ª opção": "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova.",
+    "Primeira fórmula, 2ª opção": "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai.",
+    "Primeira fórmula, 3ª opção": "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova. Reconheçamo-nos necessitados da misericórdia do Pai.",
     "Segunda fórmula, 1ª opção": _INTRO_1,
     "Segunda fórmula, 2ª opção": "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.",
     "Segunda fórmula, 3ª opção": "De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.",
     "Terceira fórmula, 1ª opção": _INTRO_1,
-    "Terceira fórmula, 2ª opção": "Em Jesus Cristo, o justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento, para sermos menos indignos de nos aproximar da mesa do Senhor.",
+    "Terceira fórmula, 2ª opção": "Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.",
     "Terceira fórmula, 3ª opção": "O Senhor disse: “Quem dentre vós estiver sem pecado, atire a primeira pedra”. Reconheçamo-nos todos pecadores e perdoemo-nos mutuamente do fundo do coração.",
 }
 
@@ -1159,7 +1159,7 @@ def update_entry_verified(entry, text, url):
                 # Mantém a transcrição já conferida da mesma fórmula.
                 if (isinstance(row, list) and len(row) >= 2
                         and str(row[0]).startswith("Ato Penitencial — " + ato.split(",")[0])
-                        and leaflet_compact(str(row[1])).startswith(leaflet_compact(LEAFLET_ATO_OPENINGS[ato])[:40])
+                        and leaflet_compact(str(row[1])).startswith(leaflet_compact(LEAFLET_ATO_OPENINGS[ato]))
                         and " • sugestão" not in str(row[0])):
                     ato_row = [str(row[0]), str(row[1])]
                     break
@@ -1179,14 +1179,19 @@ def update_entry_verified(entry, text, url):
         t1.pop("verifiedByFolheto", None)
 
     # Fita 2 — Missa do dia. O cabeçalho do folheto traz as páginas do formulário
-    # ("Missal Romano, p.170-171"): elas precisam incluir a página do calendário.
+    # ("Missal Romano, p.170-171"): a primeira precisa ser a página do calendário.
     t2 = tapes[2]
     registered_page = str(t2.get("page", "")).strip()
     options = [int(x) for x in re.findall(r"\d{2,4}", registered_page)]
     same_as_calendar = str((cal.get(2) or {}).get("page")) == registered_page
     masses = _other_rows(cal.get(2), "Formulário") if same_as_calendar else []
-    # (alguns folhetos contam a partir da página seguinte à do título: 827 em vez de 826)
-    hit = next((x for x in options if printed and printed[0] - 1 <= x <= printed[1]), None)
+    # A primeira página impressa é sempre a das orações (antífona ou coleta), a mesma
+    # regra do site: igual em 73 de 73 folhetos de 2025 e 2026. Por isso nenhuma
+    # diferença passa em silêncio, nem de uma página só: em 22/12/2026 o site ficou
+    # algumas horas com a página do título em 42 santos, e a tolerância que havia aqui
+    # ("827 em vez de 826") escondia justamente esse erro.
+    own_mass = [int(x) for r in masses if str(r[0]) == "Missa" for x in re.findall(r"\d{2,4}", str(r[1]))]
+    hit = next((x for x in options + own_mass if printed and x == printed[0]), None)
     if hit is None and options and detect_missal_page(text) == registered_page:
         hit = options[0]
     span = "" if not printed else str(printed[0]) if printed[0] == printed[1] else f"{printed[0]} a {printed[1]}"
@@ -1249,11 +1254,11 @@ def update_entry_verified(entry, text, url):
             acl = "Tudo isto é mistério da fé!"      # a única da Oração Eucarística V (p. 566)
         if acl:
             response = response_for_acclamation(acl)
-            t4["details"] = [["Aclamação", acl]] + ([["Resposta", response.strip("“”")]] if response else [])
+            t4["details"] = [["Aclamação", acl]] + ([["Resposta", response]] if response else [])
         elif not (keep(4) and any(str(r[0]) == "Aclamação" for r in t4.get("details", []))):
             # O folheto traz a Oração, mas não a aclamação: só ela fica como sugestão.
             t4["details"] = [["Aclamação", "Mistério da fé! • sugestão"],
-                             ["Resposta", response_for_acclamation("Mistério da fé!").strip("“”")]]
+                             ["Resposta", response_for_acclamation("Mistério da fé!")]]
         t4["details"] = [r for r in t4["details"] if str(r[0]) != "Atenção"]
         if len(oe) > 2 and oe[2]:
             t4["details"].append(["Atenção", oe[2]])
