@@ -652,7 +652,7 @@ RITOS_VELAS = ("O sacerdote saúda o povo e benze as velas antes da procissão (
                "na igreja canta-se o Glória e reza-se a Coleta, sem Ato Penitencial (pág. 673).")
 
 
-OE_RESPONSE = "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+OE_RESPONSE = "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
 
 
 # Nomes conferidos nos títulos do Missal (pp. 451–521 e prefácios próprios),

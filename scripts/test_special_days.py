@@ -116,7 +116,7 @@ def check_special_days():
     # Imaculada Conceição: no Brasil sempre em 8/12, mesmo no domingo (Missal, p. 872).
     for year in (2030, 2041, 2047):
         entry, t, _ = build(year, 12, 8)
-        assert date(year, 12, 8).weekday() == 6 and t[2]["page"] == "871" and entry["grade"] == "Solenidade", year
+        assert date(year, 12, 8).weekday() == 6 and t[2]["page"] == "872" and entry["grade"] == "Solenidade", year
         assert "Imaculada" not in build(year, 12, 9)[0]["celebration"], year
     # São João Batista: Missa do dia na p. 734 (a 733 é a da Vigília).
     _, t, _ = build(2027, 6, 24)
@@ -236,7 +236,81 @@ def check_leaflet_on_special_days():
     # Folheto e calendário com páginas diferentes: mostra o aviso, não troca em silêncio.
     wrong = apply(date(2027, 6, 6), leaflet("Formulário de Missa — Missal Romano, p.170"))
     assert tapes_of(wrong)[2]["page"] == "392" and tapes_of(wrong)[2]["folhetoPageMismatch"] == "170"
+    # Nem uma página de diferença passa: foi essa tolerância que escondeu o erro de 22/12/2026.
+    for printed, span in (("393", "393"), ("391-393", "391 a 393"), ("391", "391")):
+        near = tapes_of(apply(date(2027, 6, 6), leaflet(f"Formulário de Missa — Missal Romano, p.{printed}")))[2]
+        assert near.get("folhetoPageMismatch") == span and not near.get("verifiedByFolheto"), (printed, near)
+    # 2/2 no domingo: a fita fica na bênção das velas (671); o folheto pode imprimir só a Missa (673).
+    for printed in ("671-675", "673-675"):
+        candles = tapes_of(apply(date(2031, 2, 2), leaflet(f"Formulário de Missa — Missal Romano, p.{printed}")))[2]
+        assert candles["page"] == "671" and candles.get("verifiedByFolheto") and "folhetoPageMismatch" not in candles, candles
     print("PASSOU folheto em dias especiais: 1º/1, Cinzas, Tríduo, Ramos, Páscoa, leitura parcial e página divergente")
+
+
+# Primeira página da Missa impressa nos folhetos "O Povo de Deus" (nov/2025 a jan/2027).
+PRINTED_FIRST_PAGE = {
+    "2025-11-23": 425, "2025-11-30": 96, "2025-12-07": 103, "2025-12-14": 110, "2025-12-21": 116, "2025-12-25": 132,
+    "2025-12-28": 134, "2026-01-01": 138, "2026-01-04": 144, "2026-01-11": 158, "2026-01-18": 384, "2026-01-25": 385,
+    "2026-02-01": 386, "2026-02-08": 387, "2026-02-15": 388, "2026-02-18": 163, "2026-02-22": 170, "2026-03-01": 178,
+    "2026-03-08": 186, "2026-03-15": 195, "2026-03-22": 204, "2026-03-29": 216, "2026-04-02": 246, "2026-04-03": 257,
+    "2026-04-04": 275, "2026-04-05": 313, "2026-04-12": 321, "2026-04-19": 330, "2026-04-26": 337, "2026-05-03": 344,
+    "2026-05-10": 351, "2026-05-17": 358, "2026-05-24": 378, "2026-05-31": 417, "2026-06-04": 420, "2026-06-07": 392,
+    "2026-06-14": 393, "2026-06-21": 394, "2026-06-28": 740, "2026-07-05": 396, "2026-07-12": 397, "2026-07-19": 398,
+    "2026-07-26": 399, "2026-08-02": 400, "2026-08-09": 401, "2026-08-16": 780, "2026-08-23": 403, "2026-08-30": 404,
+    "2026-09-06": 405, "2026-09-13": 406, "2026-09-20": 407, "2026-09-27": 408, "2026-10-04": 409, "2026-10-11": 410,
+    "2026-10-12": 827, "2026-10-18": 411, "2026-10-25": 412, "2026-11-01": 842, "2026-11-02": 848, "2026-11-08": 414,
+    "2026-11-15": 415, "2026-11-22": 425, "2026-11-29": 96, "2026-12-06": 103, "2026-12-13": 110, "2026-12-20": 116,
+    "2026-12-25": 132, "2026-12-27": 134, "2027-01-01": 138,
+}
+# Santos cujo título fica no pé de uma página e as orações, no alto da seguinte: a fita
+# vai na das ORAÇÕES. O índice impresso do Missal traz a do título; usá-lo foi o erro de
+# 22/12/2026. (MM-DD, primeira palavra marcante do nome, página das orações)
+PRAYERS_ON_NEXT_PAGE = """
+01-13 Hilário 662; 01-20 Sebastião 664; 01-22 Vicente 665; 01-28 Aquino 669; 02-02 Apresentação 671; 02-03 Oscar 676;
+02-06 Miki 677; 02-08 Bakhita 678; 03-19 José 689; 03-25 Anunciação 693; 04-28 Montfort 703; 04-30 Pio 705;
+06-05 Bonifácio 727; 06-08 Efrém 728; 06-19 Romualdo 731; 06-22 Fisher 733; 06-28 Irineu 737; 07-05 Zaccaria 745;
+07-11 Bento 748; 07-20 Apolinário 753; 07-24 Charbel 757; 08-02 Eymard 765; 08-06 Transfiguração 768; 08-10 Lourenço 773;
+08-14 Kolbe 777; 08-19 Eudes 783; 08-21 Pio 785; 08-23 Rosa 787; 08-25 Calazans 790; 09-09 Claver 798; 09-28 Ruiz 812;
+10-12 Aparecida 827; 11-01 Todos 842; 11-15 Alberto 857; 11-16 Gertrudes 858; 11-23 Columbano 863; 12-06 Nicolau 869;
+12-08 Imaculada 872; 12-10 Loreto 875; 12-12 Guadalupe 876; 12-21 Canísio 879; 12-26 Estêvão 880
+"""
+
+
+def check_prayer_pages():
+    """A fita da Missa vai na página onde começam as orações, a mesma que o folheto imprime."""
+    for key, first in PRINTED_FIRST_PAGE.items():
+        page = tapes_of(new_entry(date.fromisoformat(key)))[2]["page"]
+        assert str(first) in page.split(" / "), f"{key}: folheto imprime {first} e o calendário traz {page}"
+    saints = json.loads((ROOT / "scripts" / "santos_paginas_missal.json").read_text(encoding="utf-8"))
+    index = json.loads((ROOT / "missal-calendar-index.json").read_text(encoding="utf-8"))["sanctoral"]
+    listed = [item.split() for item in PRAYERS_ON_NEXT_PAGE.replace("\n", " ").split(";")]
+    assert len(listed) == 42
+    for day, word, page in listed:
+        found = {k: v for k, v in saints.items() if k.startswith(day + "|") and word in k}
+        assert list(found.values()) == [page], (day, word, page, found)
+        for x in index.get(day, []):
+            if word in x["name"] and x.get("page"):
+                assert x["page"] == page, (day, x)
+    print(f"PASSOU página das orações: {len(PRINTED_FIRST_PAGE)} folhetos reais e {len(listed)} santos com o título na página anterior")
+
+
+def check_rite_texts():
+    """Saudação, Ato Penitencial e aclamação guardados: o texto inteiro do Missal, nunca um pedaço."""
+    raw = (ROOT / "data.js").read_text(encoding="utf-8")
+    stored = json.JSONDecoder().raw_decode(raw[raw.index("{"):])[0]
+    for key, entry in stored.items():
+        tapes = tapes_of(entry)
+        for label, text in tapes[1].get("details", []):
+            name = label.split(" • ")[0]
+            if name.startswith("Saudação ") and name[9:] in uf.LEAFLET_OPENINGS:
+                assert text == uf.LEAFLET_OPENINGS[name[9:]], (key, label, text)
+            elif name.removeprefix("Ato Penitencial — ") in uf.LEAFLET_ATO_OPENINGS:
+                assert text == uf.LEAFLET_ATO_OPENINGS[name.removeprefix("Ato Penitencial — ")], (key, label, text)
+        rows = {r[0]: r[1] for r in tapes[4].get("details", [])}
+        if "Resposta" in rows:
+            want = uf.response_for_acclamation(rows.get("Aclamação", ""))
+            assert rows["Resposta"] == want and "“" not in want, (key, rows)
+    print(f"PASSOU textos dos ritos: {len(stored)} dias iguais ao Missal, sem trecho cortado")
 
 
 def check_refresh():
@@ -454,6 +528,8 @@ def run():
     check_leaflet_files()
     check_leaflet_reading()
     check_leaflet_on_special_days()
+    check_prayer_pages()
+    check_rite_texts()
     check_refresh()
     check_christmas_leaflets()
     check_leaflet_alert()

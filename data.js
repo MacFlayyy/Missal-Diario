@@ -8,9 +8,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Branca",
     "colorHex": "#f7f1df",
-    "note": "São Jerônimo é celebrado hoje como Memória.",
-    "liturgicalNote": "São Jerônimo é celebrado hoje como Memória.",
+    "note": "Memória celebrada neste dia.",
+    "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -50,7 +51,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Uso",
-            "Sugestão. O Missal permite este prefácio também nas memórias dos Doutores da Igreja."
+            "Sugestão"
           ]
         ],
         "suggestion": true
@@ -59,17 +60,21 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
-            "Aclamação • sugestão",
-            "“Mistério da fé!”"
+            "Aclamação",
+            "Mistério da fé! • sugestão"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -78,14 +83,14 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Uso",
-            "Sugestão, aplicada aqui à celebração de São Jerônimo."
+            "Sugestão adequada ao tempo ou à celebração"
           ]
         ],
         "suggestion": true
       }
     ],
-    "quick": "430 → 814 → 506 → 536 → 587",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 814 → 506 → 536 → 587"
   },
   "2026-10-01": {
     "label": "Quinta-feira • 01/10/2026",
@@ -96,13 +101,14 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Branca",
     "colorHex": "#f7f1df",
-    "note": "Santa Teresa do Menino Jesus é celebrada hoje como Memória.",
-    "liturgicalNote": "Santa Teresa do Menino Jesus é celebrada hoje como Memória.",
+    "note": "Memória celebrada neste dia.",
+    "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
-        "page": "430 / 434",
+        "page": "430",
         "title": "Ritos Iniciais",
         "details": [
           [
@@ -138,7 +144,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Uso",
-            "Sugestão."
+            "Sugestão"
           ]
         ],
         "suggestion": true
@@ -147,17 +153,21 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
-            "Aclamação • sugestão",
-            "“Mistério da fé!”"
+            "Aclamação",
+            "Mistério da fé! • sugestão"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -166,14 +176,14 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Uso",
-            "Sugestão, aplicada aqui à celebração de Santa Teresa do Menino Jesus."
+            "Sugestão adequada ao tempo ou à celebração"
           ]
         ],
         "suggestion": true
       }
     ],
-    "quick": "430 / 434 → 816 → 506 → 536 → 587",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 816 → 506 → 536 → 587"
   },
   "2026-10-02": {
     "label": "Sexta-feira • 02/10/2026",
@@ -184,13 +194,14 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Branca",
     "colorHex": "#f7f1df",
-    "note": "Os Santos Anjos da Guarda são celebrados hoje como Memória.",
-    "liturgicalNote": "Memória dos Santos Anjos da Guarda.",
-    "source": "Missal Romano CNBB 2023 • sugestões onde indicado",
+    "note": "Memória celebrada neste dia.",
+    "liturgicalNote": "Memória celebrada neste dia.",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
-        "page": "430 / 434",
+        "page": "430",
         "title": "Ritos Iniciais",
         "details": [
           [
@@ -206,7 +217,7 @@ window.MISSAL_DATA = {
       },
       {
         "n": 2,
-        "page": "817–818",
+        "page": "817",
         "title": "Santos Anjos da Guarda",
         "details": [
           [
@@ -218,58 +229,63 @@ window.MISSAL_DATA = {
       {
         "n": 3,
         "page": "818",
-        "title": "Prefácio — A glorificação de Deus pela veneração dos Anjos",
+        "title": "Prefácio próprio — A glorificação de Deus pela veneração dos Anjos",
         "details": [
           [
             "Uso",
-            "Prefácio próprio da celebração."
+            "No próprio formulário da celebração"
           ]
-        ]
+        ],
+        "fromMissal": true
       },
       {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
-            "Aclamação • sugestão",
-            "“Mistério da fé!”"
+            "Aclamação",
+            "Mistério da fé! • sugestão"
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
-        "page": "585",
-        "title": "Bênção Solene — Tempo Comum VI (2Ts 2,16-17)",
+        "page": "587",
+        "title": "Bênção Solene — Na festa de um Santo",
         "details": [
           [
             "Uso",
-            "Sugestão, adequada ao Tempo Comum."
+            "Sugestão adequada ao tempo ou à celebração"
           ]
         ],
         "suggestion": true
       }
     ],
-    "quick": "430 / 434 → 817–818 → 818 → 536 → 585",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 817 → 818 → 536 → 587"
   },
   "2026-10-03": {
     "label": "Sábado • 03/10/2026",
-    "celebration": "Santos André de Soveral, Ambrósio Francisco Ferro, presbíteros, Mateus Moreira, leigo, e companheiros mártires",
+    "celebration": "Santos André de Soveral e Ambrósio Francisco Ferro, presbíteros, Mateus Moreira e companheiros, mártires",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "Santos André de Soveral, Ambrósio Francisco Ferro, Mateus Moreira e companheiros mártires",
+    "saint": "Santos André de Soveral e Ambrósio Francisco Ferro, Mateus Moreira e companheiros",
     "grade": "Memória",
     "season": "Tempo Comum",
     "color": "Vermelha",
     "colorHex": "#9f2d2d",
-    "note": "Memória litúrgica celebrada neste dia.",
-    "liturgicalNote": "Memória litúrgica celebrada neste dia.",
-    "source": "Missal Romano CNBB 2023 • sugestões onde indicado",
+    "note": "Memória celebrada neste dia.",
+    "liturgicalNote": "Memória celebrada neste dia.",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
     "cycle": "Ano II",
     "tapes": [
       {
@@ -291,22 +307,26 @@ window.MISSAL_DATA = {
       {
         "n": 2,
         "page": "819",
-        "title": "Missa do dia",
+        "title": "Santos André de Soveral e Ambrósio Francisco Ferro, presbíteros, Mateus Moreira e companheiros, mártires",
         "details": [
           [
             "Formulário",
-            "Memória própria"
+            "Missa do dia"
           ]
         ]
       },
       {
         "n": 3,
         "page": "502",
-        "title": "Prefácio próprio para esta celebração",
+        "title": "Prefácio dos Santos Mártires I",
         "details": [
           [
+            "Título",
+            "O testemunho do martírio"
+          ],
+          [
             "Uso",
-            "Sugestão adequada à celebração"
+            "Sugestão"
           ]
         ],
         "suggestion": true
@@ -315,13 +335,21 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
-            "Aclamação • sugestão",
-            "Mistério da fé!"
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -330,12 +358,13 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Uso",
-            "Sugestão adequada à celebração"
+            "Sugestão adequada ao tempo ou à celebração"
           ]
         ],
         "suggestion": true
       }
     ],
+    "generated": "calendario-perpetuo",
     "quick": "430 → 819 → 502 → 536 → 587"
   },
   "2026-10-04": {
@@ -375,7 +404,7 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Missa do dia conforme folheto oficial"
+            "Página da Missa indicada e conferida no folheto oficial (pág. 409)."
           ]
         ],
         "verifiedByFolheto": true
@@ -414,11 +443,11 @@ window.MISSAL_DATA = {
         "title": "Bênção Solene — Tempo Comum VI",
         "details": [
           [
-            "Uso",
-            "Sugestão: o folheto oficial não indica bênção solene específica."
+            "Indicação",
+            "Bênção Solene indicada no folheto oficial."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       }
     ],
     "quick": "430 → 409 → 477 → 545 → 585",
@@ -431,21 +460,22 @@ window.MISSAL_DATA = {
       1,
       2,
       3,
-      4
+      4,
+      5
     ]
   },
   "2026-10-05": {
     "label": "Segunda-feira • 05/10/2026",
-    "celebration": "São Benedito, o Negro, religioso",
+    "celebration": "27ª Semana do Tempo Comum",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "São Benedito, o Negro",
-    "grade": "Memória",
+    "saint": "São Benedito",
+    "grade": "Memória facultativa",
     "season": "Tempo Comum",
-    "color": "Branca",
-    "colorHex": "#f7f1df",
-    "note": "Memória própria do calendário do Brasil.",
-    "liturgicalNote": "Memória de São Benedito, o Negro, celebrada neste dia.",
-    "source": "Missal Romano CNBB 2023 • sugestões onde indicado",
+    "color": "Verde",
+    "colorHex": "#3b6f50",
+    "note": "São Benedito — memória facultativa",
+    "liturgicalNote": "São Benedito — memória facultativa",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
     "cycle": "Ano II",
     "tapes": [
       {
@@ -466,27 +496,27 @@ window.MISSAL_DATA = {
       },
       {
         "n": 2,
-        "page": "821",
-        "title": "São Benedito, o Negro, religioso",
+        "page": "409",
+        "title": "27ª Semana do Tempo Comum",
         "details": [
           [
             "Formulário",
-            "Missa do dia • memória própria"
+            "Missa do dia"
           ]
         ]
       },
       {
         "n": 3,
-        "page": "508",
-        "title": "Prefácio das Santas Virgens e Religiosos",
+        "page": "509",
+        "title": "Prefácio Comum I",
         "details": [
           [
             "Título",
-            "O sinal da vida consagrada a Deus"
+            "A restauração universal em Cristo"
           ],
           [
             "Uso",
-            "Sugestão; o Missal permite este prefácio também nas memórias dos Santos Religiosos."
+            "Sugestão"
           ]
         ],
         "suggestion": true
@@ -495,45 +525,50 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
-            "Aclamação • sugestão",
-            "Mistério da fé!"
+            "Aclamação",
+            "Mistério da fé! • sugestão"
           ],
           [
             "Resposta",
             "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
-        "page": "587",
-        "title": "Bênção Solene — Na festa de um Santo",
+        "page": "585",
+        "title": "Bênção Solene — Tempo Comum VI",
         "details": [
           [
             "Uso",
-            "Sugestão adequada à celebração."
+            "Sugestão adequada ao tempo ou à celebração"
           ]
         ],
         "suggestion": true
       }
     ],
-    "quick": "430 → 821 → 508 → 536 → 587"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 409 → 509 → 536 → 585"
   },
   "2026-10-06": {
     "label": "Terça-feira • 06/10/2026",
-    "celebration": "Santa Faustina Kowalska, virgem",
+    "celebration": "27ª Semana do Tempo Comum",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "Santa Faustina Kowalska",
+    "saint": "São Bruno; Santa Faustina Kowalska",
     "grade": "Memória facultativa",
     "season": "Tempo Comum",
-    "color": "Branca",
-    "colorHex": "#f7f1df",
-    "note": "Memória facultativa de Santa Faustina Kowalska. No calendário ferial, a 27ª Semana do Tempo Comum é verde.",
-    "liturgicalNote": "Memória facultativa celebrada em 6 de outubro; formulário próprio no Missal Romano.",
-    "source": "Missal Romano CNBB 2023 • sugestões onde indicado",
+    "color": "Verde",
+    "colorHex": "#3b6f50",
+    "note": "São Bruno; Santa Faustina Kowalska — memórias facultativas",
+    "liturgicalNote": "São Bruno; Santa Faustina Kowalska — memórias facultativas",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
     "cycle": "Ano II",
     "tapes": [
       {
@@ -554,27 +589,27 @@ window.MISSAL_DATA = {
       },
       {
         "n": 2,
-        "page": "823 / 939 ou 952",
-        "title": "Santa Faustina Kowalska, virgem",
+        "page": "409",
+        "title": "27ª Semana do Tempo Comum",
         "details": [
           [
             "Formulário",
-            "Próprio de Santa Faustina; completar com o Comum das Virgens ou das Santas Mulheres, religiosas."
+            "Missa do dia"
           ]
         ]
       },
       {
         "n": 3,
-        "page": "508",
-        "title": "Prefácio das Santas Virgens e Religiosos",
+        "page": "509",
+        "title": "Prefácio Comum I",
         "details": [
           [
             "Título",
-            "O sinal da vida consagrada a Deus"
+            "A restauração universal em Cristo"
           ],
           [
             "Uso",
-            "Sugestão adequada à memória facultativa."
+            "Sugestão"
           ]
         ],
         "suggestion": true
@@ -583,38 +618,43 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
-            "Aclamação • sugestão",
-            "Mistério da fé!"
+            "Aclamação",
+            "Mistério da fé! • sugestão"
           ],
           [
             "Resposta",
             "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
-        "page": "587",
-        "title": "Bênção Solene — Na festa de um Santo",
+        "page": "585",
+        "title": "Bênção Solene — Tempo Comum VI",
         "details": [
           [
             "Uso",
-            "Sugestão adequada à celebração."
+            "Sugestão adequada ao tempo ou à celebração"
           ]
         ],
         "suggestion": true
       }
     ],
-    "quick": "430 → 823 / 939 ou 952 → 508 → 536 → 587"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 409 → 509 → 536 → 585"
   },
   "2026-10-07": {
     "label": "Quarta-feira • 07/10/2026",
     "celebration": "Bem-aventurada Virgem Maria do Rosário",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "Nossa Senhora do Rosário",
+    "saint": "Bem-aventurada Virgem Maria do Rosário",
     "grade": "Memória",
     "season": "Tempo Comum",
     "color": "Branca",
@@ -622,6 +662,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -670,6 +711,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -677,14 +719,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -699,21 +740,22 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 823 → 493 → 536 → 585",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 823 → 493 → 536 → 585"
   },
   "2026-10-08": {
     "label": "Quinta-feira • 08/10/2026",
     "celebration": "27ª Semana do Tempo Comum",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "Sem memória litúrgica própria neste dia",
+    "saint": "—",
     "grade": "Dia de semana",
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "Indicações dos Ritos Iniciais apresentadas como sugestões; conferir os textos no Missal Romano e no folheto oficial, quando disponível.",
-    "liturgicalNote": "27ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -762,6 +804,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -769,14 +812,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -791,15 +833,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 409 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": [
-        "Saudação corrigida para Saudação A como sugestão.",
-        "Ato Penitencial corrigido para fórmula/opção válidas."
-      ]
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 409 → 509 → 536 → 585"
   },
   "2026-10-09": {
     "label": "Sexta-feira • 09/10/2026",
@@ -813,6 +848,7 @@ window.MISSAL_DATA = {
     "note": "São Dionísio e companheiros; São João Leonardi — memórias facultativas",
     "liturgicalNote": "São Dionísio e companheiros; São João Leonardi — memórias facultativas",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -861,6 +897,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -868,14 +905,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -890,12 +926,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 409 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 409 → 509 → 536 → 585"
   },
   "2026-10-10": {
     "label": "Sábado • 10/10/2026",
@@ -909,6 +941,7 @@ window.MISSAL_DATA = {
     "note": "Santa Maria no Sábado — memória facultativa",
     "liturgicalNote": "Santa Maria no Sábado — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -957,6 +990,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -964,14 +998,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -986,12 +1019,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 409 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 409 → 509 → 536 → 585"
   },
   "2026-10-11": {
     "label": "Domingo • 11/10/2026",
@@ -1017,7 +1046,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Ato Penitencial — Primeira fórmula, 3ª opção",
-            "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova."
+            "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova. Reconheçamo-nos necessitados da misericórdia do Pai."
           ]
         ],
         "verifiedByFolheto": true
@@ -1029,7 +1058,7 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Formulário",
-            "Missa do dia conforme folheto oficial"
+            "Página da Missa indicada e conferida no folheto oficial (pág. 410)."
           ]
         ],
         "verifiedByFolheto": true
@@ -1116,19 +1145,19 @@ window.MISSAL_DATA = {
           ],
           [
             "Ato Penitencial — Primeira fórmula, 2ª opção",
-            "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente."
+            "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai."
           ]
         ],
         "verifiedByFolheto": true
       },
       {
         "n": 2,
-        "page": "826",
+        "page": "827",
         "title": "Bem-aventurada Virgem Maria da Conceição Aparecida",
         "details": [
           [
             "Formulário",
-            "Missa do dia conforme folheto oficial"
+            "Página da Missa indicada e conferida no folheto oficial (pág. 827 a 829)."
           ]
         ],
         "verifiedByFolheto": true
@@ -1167,14 +1196,18 @@ window.MISSAL_DATA = {
         "title": "Bênção Solene — Bem-aventurada Virgem Maria",
         "details": [
           [
-            "Uso",
-            "Sugestão: o folheto oficial não indica bênção solene específica."
+            "Indicação",
+            "Bênção Solene indicada no folheto oficial."
+          ],
+          [
+            "Página",
+            "O folheto não imprime o número; esta é a página do Missal para esta bênção."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       }
     ],
-    "quick": "430 → 826 → 828 → 523 → 585",
+    "quick": "430 → 827 → 828 → 523 → 585",
     "cycle": "—",
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/10/55_2-Povo-Deus-61-12_10_NSra-APARECIDA-Paroquias-Prova-Final.pdf",
     "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/10/55_2-Povo-Deus-61-12_10_NSra-APARECIDA-Paroquias-Prova-Final.pdf",
@@ -1184,7 +1217,8 @@ window.MISSAL_DATA = {
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
     "autoReview": {
       "reviewed": true,
@@ -1200,9 +1234,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "28ª semana do Tempo Comum.",
-    "liturgicalNote": "28ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -1251,6 +1286,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -1258,14 +1294,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -1280,12 +1315,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 410 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 410 → 509 → 536 → 585"
   },
   "2026-10-14": {
     "label": "Quarta-feira • 14/10/2026",
@@ -1299,6 +1330,7 @@ window.MISSAL_DATA = {
     "note": "São Calisto I — memória facultativa",
     "liturgicalNote": "São Calisto I — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -1347,6 +1379,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -1354,14 +1387,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -1376,12 +1408,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 410 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 410 → 509 → 536 → 585"
   },
   "2026-10-15": {
     "label": "Quinta-feira • 15/10/2026",
@@ -1395,6 +1423,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -1443,6 +1472,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -1450,14 +1480,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -1472,12 +1501,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 830 → 506 → 536 → 587",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 830 → 506 → 536 → 587"
   },
   "2026-10-16": {
     "label": "Sexta-feira • 16/10/2026",
@@ -1491,6 +1516,7 @@ window.MISSAL_DATA = {
     "note": "Santa Edviges; Santa Margarida Maria Alacoque — memórias facultativas",
     "liturgicalNote": "Santa Edviges; Santa Margarida Maria Alacoque — memórias facultativas",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -1539,6 +1565,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -1546,14 +1573,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -1568,12 +1594,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 410 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 410 → 509 → 536 → 585"
   },
   "2026-10-17": {
     "label": "Sábado • 17/10/2026",
@@ -1587,6 +1609,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -1635,6 +1658,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -1642,14 +1666,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -1664,12 +1687,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 832 → 502 → 536 → 587",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 832 → 502 → 536 → 587"
   },
   "2026-10-18": {
     "label": "Domingo • 18/10/2026",
@@ -1691,11 +1710,11 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Saudação B",
-            "A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor."
+            "A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco."
           ],
           [
             "Ato Penitencial — Terceira fórmula, 2ª opção",
-            "Em Jesus Cristo, o justo, que intercede por nós e nos reconcilia com o Pai."
+            "Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor."
           ]
         ],
         "verifiedByFolheto": true
@@ -1779,6 +1798,7 @@ window.MISSAL_DATA = {
     "note": "São Pedro de Alcântara; Santos João de Brébeuf e Isaac Jogues e companheiros; São Paulo da Cruz — memórias facultativas",
     "liturgicalNote": "São Pedro de Alcântara; Santos João de Brébeuf e Isaac Jogues e companheiros; São Paulo da Cruz — memórias facultativas",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -1827,6 +1847,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -1834,14 +1855,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -1856,12 +1876,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 411 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 411 → 509 → 536 → 585"
   },
   "2026-10-20": {
     "label": "Terça-feira • 20/10/2026",
@@ -1872,9 +1888,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "29ª semana do Tempo Comum.",
-    "liturgicalNote": "29ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -1923,6 +1940,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -1930,14 +1948,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -1952,12 +1969,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 411 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 411 → 509 → 536 → 585"
   },
   "2026-10-21": {
     "label": "Quarta-feira • 21/10/2026",
@@ -1968,9 +1981,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "29ª semana do Tempo Comum.",
-    "liturgicalNote": "29ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2019,6 +2033,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2026,14 +2041,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2048,12 +2062,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 411 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 411 → 509 → 536 → 585"
   },
   "2026-10-22": {
     "label": "Quinta-feira • 22/10/2026",
@@ -2067,6 +2077,7 @@ window.MISSAL_DATA = {
     "note": "São João Paulo II — memória facultativa",
     "liturgicalNote": "São João Paulo II — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2115,6 +2126,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2122,14 +2134,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2144,12 +2155,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 411 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 411 → 509 → 536 → 585"
   },
   "2026-10-23": {
     "label": "Sexta-feira • 23/10/2026",
@@ -2163,6 +2170,7 @@ window.MISSAL_DATA = {
     "note": "São João de Capistrano — memória facultativa",
     "liturgicalNote": "São João de Capistrano — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2211,6 +2219,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2218,14 +2227,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2240,25 +2248,22 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 411 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 411 → 509 → 536 → 585"
   },
   "2026-10-24": {
     "label": "Sábado • 24/10/2026",
     "celebration": "29ª Semana do Tempo Comum",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "Santa Maria no Sábado; Santo Antônio Maria Claret",
+    "saint": "Santo Antônio Maria Claret; Santa Maria no Sábado",
     "grade": "Memória facultativa",
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "Santa Maria no Sábado; Santo Antônio Maria Claret — memórias facultativas",
-    "liturgicalNote": "Santa Maria no Sábado; Santo Antônio Maria Claret — memórias facultativas",
+    "note": "Santo Antônio Maria Claret; Santa Maria no Sábado — memórias facultativas",
+    "liturgicalNote": "Santo Antônio Maria Claret; Santa Maria no Sábado — memórias facultativas",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2307,6 +2312,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2314,14 +2320,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2336,12 +2341,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 411 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 411 → 509 → 536 → 585"
   },
   "2026-10-25": {
     "label": "Domingo • 25/10/2026",
@@ -2367,7 +2368,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Ato Penitencial — Terceira fórmula (introdução, 3ª opção) + Invocações alternativas para os diversos tempos — Tempo Comum, nº 4",
-            "O Senhor disse: “Quem dentre vós estiver sem pecado, atire a primeira pedra”. Reconheçamo-nos todos pecadores e perdoemo-nos mutuamente do fundo do coração. (breve silêncio) — Senhor, que vieste procurar quem estava perdido, tende piedade de nós. Assembleia: Senhor, tende piedade de nós. — Cristo, que vieste dar a vida em resgate de muitos, tende piedade de nós. Assembleia: Cristo, tende piedade de nós. — Senhor, que congregais na unidade os filhos de Deus dispersos, tende piedade de nós. Assembleia: Senhor, tende piedade de nós. — Conclusão: Deus todo-poderoso, tenha compaixão de nós, perdoe os nossos pecados e nos conduza à vida eterna. Amém."
+            "O Senhor disse: “Quem dentre vós estiver sem pecado, atire a primeira pedra”. Reconheçamo-nos todos pecadores e perdoemo-nos mutuamente do fundo do coração. (breve silêncio) — Senhor, que viestes procurar quem estava perdido, tende piedade de nós. Assembleia: Senhor, tende piedade de nós. — Cristo, que viestes dar a vida em resgate de muitos, tende piedade de nós. Assembleia: Cristo, tende piedade de nós. — Senhor, que congregais na unidade os filhos de Deus dispersos, tende piedade de nós. Assembleia: Senhor, tende piedade de nós. — Conclusão: Deus todo-poderoso tenha compaixão de nós, perdoe os nossos pecados e nos conduza à vida eterna. Amém."
           ]
         ],
         "verifiedByFolheto": true
@@ -2452,9 +2453,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "30ª semana do Tempo Comum.",
-    "liturgicalNote": "30ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2503,6 +2505,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2510,14 +2513,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2532,8 +2534,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 412 → 509 → 536 → 585",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 412 → 509 → 536 → 585"
   },
   "2026-10-27": {
     "label": "Terça-feira • 27/10/2026",
@@ -2544,9 +2546,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "30ª semana do Tempo Comum.",
-    "liturgicalNote": "30ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2595,6 +2598,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2602,14 +2606,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2624,14 +2627,14 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 412 → 509 → 536 → 585",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 412 → 509 → 536 → 585"
   },
   "2026-10-28": {
     "label": "Quarta-feira • 28/10/2026",
-    "celebration": "Santos Simão e Judas Tadeu, apóstolos",
+    "celebration": "Santos Simão e Judas, Apóstolos",
     "subtitle": "Tempo Comum",
-    "saint": "Santos Simão e Judas Tadeu",
+    "saint": "Santos Simão e Judas, Apóstolos",
     "grade": "Festa",
     "season": "Tempo Comum",
     "color": "Vermelha",
@@ -2639,6 +2642,7 @@ window.MISSAL_DATA = {
     "note": "Festa celebrada neste dia.",
     "liturgicalNote": "Festa celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -2659,7 +2663,7 @@ window.MISSAL_DATA = {
       {
         "n": 2,
         "page": "839",
-        "title": "Santos Simão e Judas Tadeu, apóstolos",
+        "title": "Santos Simão e Judas, Apóstolos",
         "details": [
           [
             "Formulário",
@@ -2687,6 +2691,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "545",
         "title": "Oração Eucarística III",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2694,14 +2699,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2710,19 +2714,15 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Uso",
-            "Pode-se utilizar esta bênção conforme a indicação do próprio dos Santos Simão e Judas (p. 840). Uso facultativo."
-          ],
-          [
-            "Referência no Missal Romano",
-            "Formulário: p. 839; indicação da bênção: p. 840; bênção: p. 586. Indicação facultativa."
+            "Indicada no próprio formulário do Missal (facultativa)"
           ]
         ],
         "suggestion": true,
         "fromMissal": true
       }
     ],
-    "quick": "430 → 839 → 498 → 545 → 586",
-    "cycle": "—"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 839 → 498 → 545 → 586"
   },
   "2026-10-29": {
     "label": "Quinta-feira • 29/10/2026",
@@ -2733,9 +2733,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "30ª semana do Tempo Comum.",
-    "liturgicalNote": "30ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2784,6 +2785,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2791,14 +2793,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2813,8 +2814,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 412 → 509 → 536 → 585",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 412 → 509 → 536 → 585"
   },
   "2026-10-30": {
     "label": "Sexta-feira • 30/10/2026",
@@ -2825,9 +2826,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "30ª semana do Tempo Comum.",
-    "liturgicalNote": "30ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2876,6 +2878,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2883,14 +2886,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2905,8 +2907,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 412 → 509 → 536 → 585",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 412 → 509 → 536 → 585"
   },
   "2026-10-31": {
     "label": "Sábado • 31/10/2026",
@@ -2920,6 +2922,7 @@ window.MISSAL_DATA = {
     "note": "Santa Maria no Sábado — memória facultativa",
     "liturgicalNote": "Santa Maria no Sábado — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -2968,6 +2971,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -2975,14 +2979,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -2997,8 +3000,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 412 → 509 → 536 → 585",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 412 → 509 → 536 → 585"
   },
   "2026-11-01": {
     "label": "Domingo • 01/11/2026",
@@ -3035,11 +3038,11 @@ window.MISSAL_DATA = {
         "title": "Todos os Santos",
         "details": [
           [
-            "Referência do Missal",
-            "Página 842 confirmada no índice do Missal Romano CNBB 2023 (o folheto não imprime o número desta página)."
+            "Formulário",
+            "Página da Missa indicada e conferida no folheto oficial (pág. 842 a 844)."
           ]
         ],
-        "folhetoPageNotSpecified": true
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
@@ -3087,6 +3090,7 @@ window.MISSAL_DATA = {
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/10/58-Povo-Deus-61-01_11_Todos-os-SANTOS-Prova-Final.pdf",
     "officialVerifiedParts": [
       1,
+      2,
       3,
       4,
       5
@@ -3131,11 +3135,15 @@ window.MISSAL_DATA = {
         "title": "Comemoração de Todos os Fiéis Defuntos",
         "details": [
           [
-            "Referência do Missal",
-            "Página 846 / 847 / 848 confirmada no índice do Missal Romano CNBB 2023 (o folheto não imprime o número desta página)."
+            "Três Missas, à escolha",
+            "1ª — pág. 846; 2ª — pág. 847; 3ª — pág. 848"
+          ],
+          [
+            "Formulário",
+            "Página da Missa indicada e conferida no folheto oficial (pág. 848)."
           ]
         ],
-        "folhetoPageNotSpecified": true
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
@@ -3187,6 +3195,7 @@ window.MISSAL_DATA = {
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/10/59-Povo-Deus-61-02_11_FINADOS-Prova-Final-2.pdf",
     "officialVerifiedParts": [
       1,
+      2,
       3,
       4,
       5
@@ -3199,14 +3208,15 @@ window.MISSAL_DATA = {
     "label": "Terça-feira • 03/11/2026",
     "celebration": "31ª Semana do Tempo Comum",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "São Martinho de Lima",
+    "saint": "São Martinho (de Lima)",
     "grade": "Memória facultativa",
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "São Martinho de Lima — memória facultativa",
-    "liturgicalNote": "São Martinho de Lima — memória facultativa",
+    "note": "São Martinho (de Lima) — memória facultativa",
+    "liturgicalNote": "São Martinho (de Lima) — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -3255,6 +3265,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -3262,14 +3273,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -3284,8 +3294,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 413 → 509 → 536 → 585",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 413 → 509 → 536 → 585"
   },
   "2026-11-04": {
     "label": "Quarta-feira • 04/11/2026",
@@ -3299,6 +3309,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -3347,6 +3358,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -3354,14 +3366,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -3376,8 +3387,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 849 → 504 → 536 → 587",
-    "cycle": "Ano II"
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 849 → 504 → 536 → 587"
   },
   "2026-11-05": {
     "label": "Quinta-feira • 05/11/2026",
@@ -3388,9 +3399,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "31ª semana do Tempo Comum.",
-    "liturgicalNote": "31ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -3439,6 +3451,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -3446,14 +3459,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -3468,12 +3480,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 413 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 413 → 509 → 536 → 585"
   },
   "2026-11-06": {
     "label": "Sexta-feira • 06/11/2026",
@@ -3484,9 +3492,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "31ª semana do Tempo Comum.",
-    "liturgicalNote": "31ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -3535,6 +3544,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -3542,14 +3552,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -3564,12 +3573,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 413 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 413 → 509 → 536 → 585"
   },
   "2026-11-07": {
     "label": "Sábado • 07/11/2026",
@@ -3583,6 +3588,7 @@ window.MISSAL_DATA = {
     "note": "Santa Maria no Sábado — memória facultativa",
     "liturgicalNote": "Santa Maria no Sábado — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -3631,6 +3637,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -3638,14 +3645,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -3660,12 +3666,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 413 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 413 → 509 → 536 → 585"
   },
   "2026-11-08": {
     "label": "Domingo • 08/11/2026",
@@ -3775,7 +3777,7 @@ window.MISSAL_DATA = {
     "label": "Segunda-feira • 09/11/2026",
     "celebration": "Dedicação da Basílica do Latrão",
     "subtitle": "Tempo Comum",
-    "saint": "—",
+    "saint": "Dedicação da Basílica do Latrão",
     "grade": "Festa",
     "season": "Tempo Comum",
     "color": "Branca",
@@ -3783,6 +3785,7 @@ window.MISSAL_DATA = {
     "note": "Festa celebrada neste dia.",
     "liturgicalNote": "Festa celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -3817,19 +3820,17 @@ window.MISSAL_DATA = {
         "title": "Prefácio próprio — O mistério da Igreja, esposa de Cristo e templo do Espírito Santo",
         "details": [
           [
-            "Título",
-            "O mistério da Igreja, esposa de Cristo e templo do Espírito Santo"
-          ],
-          [
             "Uso",
-            "Prefácio próprio da Dedicação da Basílica do Latrão."
+            "No próprio formulário da celebração"
           ]
-        ]
+        ],
+        "fromMissal": true
       },
       {
         "n": 4,
         "page": "545",
         "title": "Oração Eucarística III",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -3837,35 +3838,30 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
         "page": "588",
-        "title": "Bênção apropriada à dedicação de uma igreja",
+        "title": "Bênção Solene — Dedicação de Igreja",
         "details": [
           [
             "Uso",
-            "Sugestão adequada ao tempo ou à celebração"
+            "Indicada no próprio formulário do Missal (facultativa)"
           ]
         ],
-        "suggestion": true
+        "suggestion": true,
+        "fromMissal": true
       }
     ],
-    "quick": "430 → 850 → 852 → 545 → 588",
-    "cycle": "—",
-    "missalPageReferenceVerified": true,
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 850 → 852 → 545 → 588"
   },
   "2026-11-10": {
     "label": "Terça-feira • 10/11/2026",
@@ -3879,6 +3875,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -3927,6 +3924,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -3934,14 +3932,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -3956,12 +3953,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 853 → 506 → 536 → 587",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 853 → 506 → 536 → 587"
   },
   "2026-11-11": {
     "label": "Quarta-feira • 11/11/2026",
@@ -3975,6 +3968,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4023,6 +4017,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4030,14 +4025,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4052,12 +4046,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 854 → 504 → 536 → 587",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 854 → 504 → 536 → 587"
   },
   "2026-11-12": {
     "label": "Quinta-feira • 12/11/2026",
@@ -4071,6 +4061,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4119,6 +4110,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4126,14 +4118,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4148,12 +4139,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 855 → 502 → 536 → 587",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 855 → 502 → 536 → 587"
   },
   "2026-11-13": {
     "label": "Sexta-feira • 13/11/2026",
@@ -4164,9 +4151,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "32ª semana do Tempo Comum.",
-    "liturgicalNote": "32ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4215,6 +4203,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4222,14 +4211,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4244,12 +4232,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 414 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 414 → 509 → 536 → 585"
   },
   "2026-11-14": {
     "label": "Sábado • 14/11/2026",
@@ -4263,6 +4247,7 @@ window.MISSAL_DATA = {
     "note": "Santa Maria no Sábado — memória facultativa",
     "liturgicalNote": "Santa Maria no Sábado — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4311,6 +4296,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4318,14 +4304,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4340,12 +4325,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 414 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 414 → 509 → 536 → 585"
   },
   "2026-11-15": {
     "label": "Domingo • 15/11/2026",
@@ -4463,6 +4444,7 @@ window.MISSAL_DATA = {
     "note": "Santa Margarida da Escócia; Santa Gertrudes — memórias facultativas",
     "liturgicalNote": "Santa Margarida da Escócia; Santa Gertrudes — memórias facultativas",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4511,6 +4493,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4518,14 +4501,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4540,12 +4522,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 415 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 415 → 509 → 536 → 585"
   },
   "2026-11-17": {
     "label": "Terça-feira • 17/11/2026",
@@ -4559,6 +4537,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4607,6 +4586,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4614,14 +4594,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4636,25 +4615,22 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 858 → 508 → 536 → 587",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 858 → 508 → 536 → 587"
   },
   "2026-11-18": {
     "label": "Quarta-feira • 18/11/2026",
     "celebration": "33ª Semana do Tempo Comum",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "Dedicação das Basílicas dos Santos Pedro e Paulo",
+    "saint": "Dedicação das basílicas dos Santos Pedro e Paulo",
     "grade": "Memória facultativa",
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "Dedicação das Basílicas dos Santos Pedro e Paulo — memória facultativa",
-    "liturgicalNote": "Dedicação das Basílicas dos Santos Pedro e Paulo — memória facultativa",
+    "note": "Dedicação das basílicas dos Santos Pedro e Paulo — memória facultativa",
+    "liturgicalNote": "Dedicação das basílicas dos Santos Pedro e Paulo — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4703,6 +4679,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4710,14 +4687,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4732,12 +4708,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 415 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 415 → 509 → 536 → 585"
   },
   "2026-11-19": {
     "label": "Quinta-feira • 19/11/2026",
@@ -4751,6 +4723,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4799,6 +4772,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4806,14 +4780,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4828,12 +4801,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 860 → 502 → 536 → 587",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 860 → 502 → 536 → 587"
   },
   "2026-11-20": {
     "label": "Sexta-feira • 20/11/2026",
@@ -4844,9 +4813,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "33ª semana do Tempo Comum.",
-    "liturgicalNote": "33ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4895,6 +4865,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4902,14 +4873,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -4924,18 +4894,14 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 415 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 415 → 509 → 536 → 585"
   },
   "2026-11-21": {
     "label": "Sábado • 21/11/2026",
     "celebration": "Apresentação da Bem-aventurada Virgem Maria",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "Bem-aventurada Virgem Maria",
+    "saint": "Apresentação da Bem-aventurada Virgem Maria",
     "grade": "Memória",
     "season": "Tempo Comum",
     "color": "Branca",
@@ -4943,6 +4909,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -4991,6 +4958,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -4998,14 +4966,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5020,12 +4987,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 861 → 493 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 861 → 493 → 536 → 585"
   },
   "2026-11-22": {
     "label": "Domingo • 22/11/2026",
@@ -5051,7 +5014,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Ato Penitencial — Primeira fórmula, 3ª opção",
-            "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova."
+            "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova. Reconheçamo-nos necessitados da misericórdia do Pai."
           ]
         ],
         "verifiedByFolheto": true
@@ -5062,11 +5025,11 @@ window.MISSAL_DATA = {
         "title": "Nosso Senhor Jesus Cristo, Rei do Universo",
         "details": [
           [
-            "Referência do Missal",
-            "Página 425 confirmada no índice do Missal Romano CNBB 2023 (o folheto não imprime o número desta página)."
+            "Formulário",
+            "Página da Missa indicada e conferida no folheto oficial (pág. 425 a 427)."
           ]
         ],
-        "folhetoPageNotSpecified": true
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
@@ -5118,6 +5081,7 @@ window.MISSAL_DATA = {
     "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/11/62-Povo-Deus-61-22_11_CRISTO-REI-Prova-Final.pdf",
     "officialVerifiedParts": [
       1,
+      2,
       3,
       4
     ],
@@ -5141,6 +5105,7 @@ window.MISSAL_DATA = {
     "note": "São Clemente I; São Columbano — memórias facultativas",
     "liturgicalNote": "São Clemente I; São Columbano — memórias facultativas",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -5189,6 +5154,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -5196,14 +5162,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5218,12 +5183,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 416 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 416 → 509 → 536 → 585"
   },
   "2026-11-24": {
     "label": "Terça-feira • 24/11/2026",
@@ -5237,6 +5198,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -5285,6 +5247,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -5292,14 +5255,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5314,12 +5276,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 863 → 502 → 536 → 587",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 863 → 502 → 536 → 587"
   },
   "2026-11-25": {
     "label": "Quarta-feira • 25/11/2026",
@@ -5333,6 +5291,7 @@ window.MISSAL_DATA = {
     "note": "Santa Catarina de Alexandria — memória facultativa",
     "liturgicalNote": "Santa Catarina de Alexandria — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -5381,6 +5340,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -5388,14 +5348,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5410,12 +5369,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 416 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 416 → 509 → 536 → 585"
   },
   "2026-11-26": {
     "label": "Quinta-feira • 26/11/2026",
@@ -5426,9 +5381,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "34ª semana do Tempo Comum.",
-    "liturgicalNote": "34ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -5477,6 +5433,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -5484,14 +5441,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5506,12 +5462,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 416 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 416 → 509 → 536 → 585"
   },
   "2026-11-27": {
     "label": "Sexta-feira • 27/11/2026",
@@ -5522,9 +5474,10 @@ window.MISSAL_DATA = {
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "34ª semana do Tempo Comum.",
-    "liturgicalNote": "34ª semana do Tempo Comum.",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -5573,6 +5526,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -5580,14 +5534,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5602,12 +5555,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 416 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 416 → 509 → 536 → 585"
   },
   "2026-11-28": {
     "label": "Sábado • 28/11/2026",
@@ -5621,6 +5570,7 @@ window.MISSAL_DATA = {
     "note": "Santa Maria no Sábado — memória facultativa",
     "liturgicalNote": "Santa Maria no Sábado — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano II",
     "tapes": [
       {
         "n": 1,
@@ -5669,6 +5619,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -5676,14 +5627,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5698,12 +5648,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 416 → 509 → 536 → 585",
-    "cycle": "Ano II",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 416 → 509 → 536 → 585"
   },
   "2026-11-29": {
     "label": "Domingo • 29/11/2026",
@@ -5818,6 +5764,7 @@ window.MISSAL_DATA = {
     "note": "Festa celebrada neste dia.",
     "liturgicalNote": "Festa celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -5866,6 +5813,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "545",
         "title": "Oração Eucarística III",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -5873,14 +5821,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5889,23 +5836,15 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Uso",
-            "Pode-se utilizar esta bênção conforme a indicação do próprio de Santo André (p. 866). Uso facultativo."
-          ],
-          [
-            "Referência no Missal Romano",
-            "Formulário: p. 865; indicação da bênção: p. 866; bênção: p. 586. Indicação facultativa."
+            "Indicada no próprio formulário do Missal (facultativa)"
           ]
         ],
         "suggestion": true,
         "fromMissal": true
       }
     ],
-    "quick": "430 → 865 → 498 → 545 → 586",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 865 → 498 → 545 → 586"
   },
   "2026-12-01": {
     "label": "Terça-feira • 01/12/2026",
@@ -5916,9 +5855,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "Dia de semana — Advento: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Advento: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -5959,6 +5899,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true
@@ -5967,6 +5911,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -5974,14 +5919,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -5996,12 +5940,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 98 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 98 → 451 → 536 → 578"
   },
   "2026-12-02": {
     "label": "Quarta-feira • 02/12/2026",
@@ -6012,9 +5952,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "Dia de semana — Advento: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Advento: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6055,6 +5996,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true
@@ -6063,6 +6008,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6070,14 +6016,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6092,12 +6037,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 99 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 99 → 451 → 536 → 578"
   },
   "2026-12-03": {
     "label": "Quinta-feira • 03/12/2026",
@@ -6111,6 +6052,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6151,6 +6093,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true
@@ -6159,6 +6105,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6166,14 +6113,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6188,12 +6134,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 867 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 867 → 451 → 536 → 578"
   },
   "2026-12-04": {
     "label": "Sexta-feira • 04/12/2026",
@@ -6207,6 +6149,7 @@ window.MISSAL_DATA = {
     "note": "São João Damasceno — memória facultativa",
     "liturgicalNote": "São João Damasceno — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6247,6 +6190,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true
@@ -6255,6 +6202,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6262,14 +6210,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6284,12 +6231,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 101 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 101 → 451 → 536 → 578"
   },
   "2026-12-05": {
     "label": "Sábado • 05/12/2026",
@@ -6300,9 +6243,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "Dia de semana — Advento: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Advento: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6343,6 +6287,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true
@@ -6351,6 +6299,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6358,14 +6307,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6380,12 +6328,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 102 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 102 → 451 → 536 → 578"
   },
   "2026-12-06": {
     "label": "Domingo • 06/12/2026",
@@ -6411,7 +6355,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Ato Penitencial — Primeira fórmula, 2ª opção",
-            "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente."
+            "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai."
           ]
         ],
         "verifiedByFolheto": true
@@ -6500,6 +6444,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6540,6 +6485,10 @@ window.MISSAL_DATA = {
           [
             "Uso",
             "Sugestão"
+          ],
+          [
+            "Outra opção",
+            "Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
           ]
         ],
         "suggestion": true
@@ -6548,6 +6497,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6555,14 +6505,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6577,12 +6526,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 869 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 869 → 451 → 536 → 578"
   },
   "2026-12-08": {
     "label": "Terça-feira • 08/12/2026",
@@ -6596,6 +6541,7 @@ window.MISSAL_DATA = {
     "note": "Solenidade celebrada neste dia.",
     "liturgicalNote": "Solenidade celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6630,19 +6576,17 @@ window.MISSAL_DATA = {
         "title": "Prefácio próprio — Do mistério de Maria e da Igreja",
         "details": [
           [
-            "Título",
-            "Do mistério de Maria e da Igreja"
-          ],
-          [
             "Uso",
-            "Prefácio próprio da Imaculada Conceição."
+            "No próprio formulário da celebração"
           ]
-        ]
+        ],
+        "fromMissal": true
       },
       {
         "n": 4,
         "page": "545",
         "title": "Oração Eucarística III",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6650,14 +6594,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6673,13 +6616,8 @@ window.MISSAL_DATA = {
         "fromMissal": true
       }
     ],
-    "quick": "430 → 872 → 873 → 545 → 585",
-    "cycle": "—",
-    "missalPageReferenceVerified": true,
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 872 → 873 → 545 → 585"
   },
   "2026-12-09": {
     "label": "Quarta-feira • 09/12/2026",
@@ -6693,6 +6631,7 @@ window.MISSAL_DATA = {
     "note": "São João Diego Cuauhtlatoatzin — memória facultativa",
     "liturgicalNote": "São João Diego Cuauhtlatoatzin — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6745,6 +6684,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6752,14 +6692,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6774,12 +6713,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 106 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 106 → 451 → 536 → 578"
   },
   "2026-12-10": {
     "label": "Quinta-feira • 10/12/2026",
@@ -6793,6 +6728,7 @@ window.MISSAL_DATA = {
     "note": "Bem-aventurada Virgem Maria de Loreto — memória facultativa",
     "liturgicalNote": "Bem-aventurada Virgem Maria de Loreto — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6845,6 +6781,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6852,14 +6789,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6874,12 +6810,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 107 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 107 → 451 → 536 → 578"
   },
   "2026-12-11": {
     "label": "Sexta-feira • 11/12/2026",
@@ -6893,6 +6825,7 @@ window.MISSAL_DATA = {
     "note": "São Dâmaso I — memória facultativa",
     "liturgicalNote": "São Dâmaso I — memória facultativa",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -6945,6 +6878,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -6952,14 +6886,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -6974,18 +6907,14 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 108 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 108 → 451 → 536 → 578"
   },
   "2026-12-12": {
     "label": "Sábado • 12/12/2026",
     "celebration": "Bem-aventurada Virgem Maria de Guadalupe",
     "subtitle": "Advento",
-    "saint": "Nossa Senhora de Guadalupe",
+    "saint": "Bem-aventurada Virgem Maria de Guadalupe",
     "grade": "Festa",
     "season": "Advento",
     "color": "Branca",
@@ -6993,6 +6922,7 @@ window.MISSAL_DATA = {
     "note": "Festa celebrada neste dia.",
     "liturgicalNote": "Festa celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -7041,6 +6971,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "545",
         "title": "Oração Eucarística III",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -7048,14 +6979,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -7064,23 +6994,15 @@ window.MISSAL_DATA = {
         "details": [
           [
             "Uso",
-            "Pode-se utilizar esta bênção conforme a indicação do próprio de Nossa Senhora de Guadalupe (p. 876). Uso facultativo."
-          ],
-          [
-            "Referência no Missal Romano",
-            "Formulário: p. 876; bênção: p. 585. Indicação facultativa."
+            "Indicada no próprio formulário do Missal (facultativa)"
           ]
         ],
         "suggestion": true,
         "fromMissal": true
       }
     ],
-    "quick": "430 → 876 → 493 → 545 → 585",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 876 → 493 → 545 → 585"
   },
   "2026-12-13": {
     "label": "Domingo • 13/12/2026",
@@ -7106,7 +7028,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Ato Penitencial — Terceira fórmula, 2ª opção",
-            "Em Jesus Cristo, o justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento, para sermos menos indignos de nos aproximar da mesa do Senhor."
+            "Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor."
           ]
         ],
         "verifiedByFolheto": true
@@ -7195,6 +7117,7 @@ window.MISSAL_DATA = {
     "note": "Memória celebrada neste dia.",
     "liturgicalNote": "Memória celebrada neste dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -7247,6 +7170,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -7254,14 +7178,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -7276,12 +7199,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 877 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 877 → 451 → 536 → 578"
   },
   "2026-12-15": {
     "label": "Terça-feira • 15/12/2026",
@@ -7292,9 +7211,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "Dia de semana — Advento: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Advento: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -7347,6 +7267,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -7354,14 +7275,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -7376,12 +7296,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 112 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 112 → 451 → 536 → 578"
   },
   "2026-12-16": {
     "label": "Quarta-feira • 16/12/2026",
@@ -7392,9 +7308,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "Dia de semana — Advento: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Advento: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -7447,6 +7364,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -7454,14 +7372,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -7476,12 +7393,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 113 → 451 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 113 → 451 → 536 → 578"
   },
   "2026-12-17": {
     "label": "Quinta-feira • 17/12/2026",
@@ -7492,9 +7405,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "17 de dezembro — Féria privilegiada do Advento.",
+    "liturgicalNote": "17 de dezembro — Féria privilegiada do Advento.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -7547,6 +7461,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -7554,14 +7469,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -7576,12 +7490,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 117 → 453 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 117 → 453 → 536 → 578"
   },
   "2026-12-18": {
     "label": "Sexta-feira • 18/12/2026",
@@ -7592,9 +7502,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "18 de dezembro — Féria privilegiada do Advento.",
+    "liturgicalNote": "18 de dezembro — Féria privilegiada do Advento.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -7647,6 +7558,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -7654,14 +7566,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -7676,12 +7587,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 118 → 453 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 118 → 453 → 536 → 578"
   },
   "2026-12-19": {
     "label": "Sábado • 19/12/2026",
@@ -7692,9 +7599,10 @@ window.MISSAL_DATA = {
     "season": "Advento",
     "color": "Roxa",
     "colorHex": "#6b4f7b",
-    "note": "Dia de semana do Advento.",
-    "liturgicalNote": "Dia de semana do Advento.",
+    "note": "19 de dezembro — Féria privilegiada do Advento.",
+    "liturgicalNote": "19 de dezembro — Féria privilegiada do Advento.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -7747,6 +7655,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -7754,14 +7663,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -7776,12 +7684,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 119 → 453 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 119 → 453 → 536 → 578"
   },
   "2026-12-20": {
     "label": "Domingo • 20/12/2026",
@@ -7896,6 +7800,7 @@ window.MISSAL_DATA = {
     "note": "São Pedro Canísio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
     "liturgicalNote": "São Pedro Canísio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
     "tapes": [
       {
         "n": 1,
@@ -7948,6 +7853,7 @@ window.MISSAL_DATA = {
         "n": 4,
         "page": "536",
         "title": "Oração Eucarística II",
+        "suggestion": true,
         "details": [
           [
             "Aclamação",
@@ -7955,14 +7861,13 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
             "Sugestão"
           ]
-        ],
-        "suggestion": true
+        ]
       },
       {
         "n": 5,
@@ -7977,12 +7882,8 @@ window.MISSAL_DATA = {
         "suggestion": true
       }
     ],
-    "quick": "430 → 121 → 453 → 536 → 578",
-    "cycle": "—",
-    "autoReview": {
-      "reviewed": true,
-      "corrections": []
-    }
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 121 → 453 → 536 → 578"
   },
   "2026-12-22": {
     "label": "Terça-feira • 22/12/2026",
@@ -8057,7 +7958,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -8158,7 +8059,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -8452,7 +8353,7 @@ window.MISSAL_DATA = {
       },
       {
         "n": 2,
-        "page": "879",
+        "page": "880",
         "title": "Santo Estêvão, Protomártir",
         "details": [
           [
@@ -8489,7 +8390,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -8512,7 +8413,7 @@ window.MISSAL_DATA = {
       }
     ],
     "generated": "calendario-perpetuo",
-    "quick": "430 → 879 → 455 → 545 → 579"
+    "quick": "430 → 880 → 455 → 545 → 579"
   },
   "2026-12-27": {
     "label": "Domingo • 27/12/2026",
@@ -8679,7 +8580,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -8773,7 +8674,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -8866,7 +8767,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -8959,7 +8860,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9008,7 +8909,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Ato Penitencial — Primeira fórmula, 2ª opção",
-            "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente."
+            "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai."
           ]
         ],
         "verifiedByFolheto": true
@@ -9149,7 +9050,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9246,7 +9147,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9348,7 +9249,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9449,7 +9350,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9550,7 +9451,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9651,7 +9552,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9752,7 +9653,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9853,7 +9754,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -9942,7 +9843,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10035,7 +9936,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10128,7 +10029,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10221,7 +10122,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10314,7 +10215,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10407,7 +10308,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10500,7 +10401,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10593,7 +10494,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10686,7 +10587,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10779,7 +10680,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10872,7 +10773,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -10965,7 +10866,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11058,7 +10959,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11151,7 +11052,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11244,7 +11145,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11337,7 +11238,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11431,7 +11332,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11524,7 +11425,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11580,7 +11481,7 @@ window.MISSAL_DATA = {
       },
       {
         "n": 2,
-        "page": "668",
+        "page": "669",
         "title": "Santo Tomás de Aquino, presbítero e doutor da Igreja",
         "details": [
           [
@@ -11617,7 +11518,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11639,7 +11540,7 @@ window.MISSAL_DATA = {
       }
     ],
     "generated": "calendario-perpetuo",
-    "quick": "430 → 668 → 506 → 536 → 587"
+    "quick": "430 → 669 → 506 → 536 → 587"
   },
   "2027-01-29": {
     "label": "Sexta-feira • 29/01/2027",
@@ -11710,7 +11611,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11803,7 +11704,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
@@ -11896,7 +11797,7 @@ window.MISSAL_DATA = {
           ],
           [
             "Resposta",
-            "“Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!”"
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
           ],
           [
             "Uso",
