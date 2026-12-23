@@ -28,7 +28,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import liturgical_calendar as lc  # noqa: E402
-from ritos_texts import has_leaflet, leaflet_verified_parts  # noqa: E402
+from ritos_texts import ACLAMACOES, ATO_PENITENCIAL, SAUDACOES, has_leaflet, leaflet_verified_parts  # noqa: E402
 
 WEEKDAYS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira",
             "Sexta-feira", "Sábado", "Domingo"]
@@ -40,6 +40,7 @@ TEXT_RULES = [
     (re.compile(r"^\s|\s$"), "espaço sobrando nas pontas"),
     (re.compile(r"\.\.(?!\.)"), "ponto duplo"),
     (re.compile(r"\b(\w{2,})\s+\1\b", re.I), "palavra repetida"),
+    (re.compile(r"[<>\x00-\x1f\ufffd]|&\w+;"), "código ou sinal estranho"),
 ]
 URL_KEYS = {"folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl", "colorHex", "source", "sourceUrl"}
 
@@ -79,6 +80,19 @@ def walk_text(value, where, key=""):
             fail(where, f"aspas sem par → {value[:90]}")
 
 
+def check_fixed_texts(key: str, tapes: list) -> None:
+    """Saudação, Ato Penitencial, aclamação e resposta são textos fixos do Missal: só podem ser os de ritos_texts.py."""
+    for t in tapes:
+        rows = {a.replace(" • sugestão", ""): b.replace(" • sugestão", "") for a, b in t.get("details", [])}
+        known = {**{f"Saudação {k}": v for k, v in SAUDACOES.items()}, **{f"Ato Penitencial — {k}": v for k, v in ATO_PENITENCIAL.items()}}
+        for label, text in rows.items():
+            if text != known.get(label, text):
+                fail(key, f"fita {t.get('n')}: {label} com texto diferente do Missal: {text[:70]}")
+        said = rows.get("Aclamação")
+        if said is not None and (said not in ACLAMACOES or rows.get("Resposta", ACLAMACOES[said]) != ACLAMACOES[said]):
+            fail(key, f"fita {t.get('n')}: aclamação e resposta não combinam com o Missal: {said[:50]} / {rows.get('Resposta', '')[:50]}")
+
+
 def check_data(data: dict, status: dict) -> None:
     for key, d in sorted(data.items()):
         day = date.fromisoformat(key)
@@ -108,9 +122,14 @@ def check_data(data: dict, status: dict) -> None:
             for field, kind in TAPE_KINDS.items():
                 if field in t and not isinstance(t[field], kind):
                     fail(key, f"fita {t.get('n')}: {field} com valor inesperado: {t[field]!r}")
+            if not t.get("details"):
+                fail(key, f"fita {t.get('n')} sem explicação nenhuma")
             for row in t.get("details", []):
                 if not (isinstance(row, list) and len(row) == 2 and all(isinstance(x, str) and x.strip() for x in row)):
                     fail(key, f"fita {t.get('n')} com detalhe malformado: {row!r}")
+                    break
+            else:
+                check_fixed_texts(key, [t])
         mass_page = str(tapes[1].get("page", "")).split()[0] if len(tapes) > 1 else ""
         for t in tapes:
             for row in t.get("details", []):

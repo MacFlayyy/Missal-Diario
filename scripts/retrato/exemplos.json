@@ -1,0 +1,5495 @@
+{
+"dias":{
+"2026-10-04":{
+"label":"Domingo • 04/10/2026",
+"celebration":"27º Domingo do Tempo Comum",
+"subtitle":"Ano A • Tempo Comum",
+"saint":"São Francisco de Assis",
+"grade":"Domingo do Tempo Comum",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#3b6f50",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"Memória de São Francisco de Assis omitida por coincidir com o domingo.",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"cycle":"Ano A",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 3ª opção",
+"De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"409",
+"title":"27º Domingo do Tempo Comum",
+"details":[
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 409)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"477",
+"title":"Prefácio dos Domingos do Tempo Comum IV",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"details":[
+[
+"Aclamação",
+"Mistério da fé para a salvação do mundo!"
+],
+[
+"Resposta",
+"Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Indicação",
+"Bênção Solene indicada no folheto oficial."
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 409 → 477 → 545 → 585",
+"ritesPendingOfficial":false,
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/09/53-Povo-Deus-61-04_10_27o-Domingo-TC-Prova-Final.pdf",
+"folhetoMobileUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/09/53-Povo-Deus-61-04_10_27o-Domingo-TC-Versao-Celular.pdf",
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/09/53-Povo-Deus-61-04_10_27o-Domingo-TC-Prova-Final.pdf",
+"officialLeafletApplied":true,
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+]
+},
+"2026-10-05":{
+"label":"Segunda-feira • 05/10/2026",
+"celebration":"Nossa Senhora <b>Exemplo</b> & \"Padroeira\" de um nome tão comprido que não cabe em quatro linhas da imagem, nem com a letra menor de todas, e por isso termina com reticências no fim da quinta linha, sem nunca passar por cima do que vem embaixo",
+"subtitle":"Exemplo",
+"saint":"São Primeiro, bispo e mártir; Santa Segunda, virgem; São Terceiro, presbítero",
+"grade":"Solenidade — exemplo de grau muito comprido para caber na etiqueta da imagem sem sair pela direita dela",
+"season":"Tempo Comum",
+"color":"Vermelha ou branca",
+"colorHex":"#c8283a",
+"liturgicalNote":"Observação do dia, sem ponto no fim",
+"note":"Outra observação, diferente da primeira!",
+"cycle":"Ano II",
+"source":"Exemplo",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"1131",
+"title":"Missa",
+"details":[
+[
+"Formulário",
+"Próprio"
+],
+[
+"Cor",
+"Vermelha ou branca"
+],
+[
+"Atenção",
+"Linha a mais, que vai no texto copiado"
+]
+]
+},
+{
+"n":3,
+"page":"?",
+"pageUnverified":true,
+"title":"Prefácio da Bem-aventurada Virgem Maria I",
+"details":[
+[
+"Título",
+"A maternidade da Virgem Maria"
+],
+[
+"Uso",
+"Sugestão. O Missal permite também o do Tempo"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"",
+"notIndicated":true,
+"title":"Oração Eucarística à escolha",
+"details":[]
+},
+{
+"n":5,
+"page":"585 / 586",
+"title":"Bênção Solene: — do Tempo Comum — fórmula própria",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 1131 → ? → — → 585 / 586"
+},
+"2026-10-06":{
+"label":"Terça-feira • 06/10/2026",
+"celebration":"Missa pelos doentes",
+"subtitle":"—",
+"saint":"—",
+"grade":"—",
+"season":"—",
+"color":"Rósea",
+"colorHex":"#e58fb0",
+"liturgicalNote":"—",
+"note":"—",
+"cycle":"—",
+"source":"Exemplo",
+"liturgicalYear":"2026",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"1131",
+"title":"Missa do dia",
+"details":[],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"614",
+"title":"Prefácio próprio da Oração Eucarística VI-A",
+"details":[
+[
+"Título",
+"A Igreja a caminho da unidade"
+],
+[
+"Uso",
+"Sugestão; o Missal permite também o do Tempo."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"614",
+"title":"Oração Eucarística VI-A para diversas circunstâncias — a Igreja a caminho da unidade",
+"details":[
+[
+"Aclamação",
+"Mistério da fé e do amor! • sugestão"
+],
+[
+"Resposta • sugestão",
+"Todas as vezes que comemos deste pão…"
+],
+[
+"Uso",
+"Sugestão."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção",
+"details":[
+[
+"Uso",
+"Indicada no folheto"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 1131 → 614 → 614 → 585"
+},
+"2026-10-07":{
+"label":"Quarta-feira • 07/10/2026",
+"celebration":"Dia de cor desconhecida",
+"subtitle":"",
+"saint":"",
+"grade":"Festa",
+"season":"Tempo Comum",
+"color":"Dourada",
+"colorHex":"#d4af37",
+"liturgicalNote":"",
+"note":"",
+"cycle":"",
+"source":"Exemplo",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 3ª opção",
+"De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"409",
+"title":"27º Domingo do Tempo Comum",
+"details":[
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 409)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"477",
+"title":"Prefácio dos Domingos do Tempo Comum IV",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"details":[
+[
+"Aclamação",
+"Mistério da fé para a salvação do mundo!"
+],
+[
+"Resposta",
+"Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum I",
+"details":[
+[
+"Uso",
+"Sugestão O Missal também permite a Oração sobre o povo"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 409 → 477 → 545 → 585"
+},
+"2026-10-08":{
+"label":"Quinta-feira • 08/10/2026",
+"celebration":"Dia sem marcações",
+"subtitle":"",
+"saint":"—",
+"grade":"Dia de semana",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#2f6347",
+"liturgicalNote":"—",
+"note":"As marcações deste dia ainda não foram preparadas",
+"cycle":"—",
+"source":"Exemplo",
+"tapes":[],
+"quick":"—"
+},
+"2026-10-11":{
+"label":"Domingo • 11/10/2026",
+"celebration":"28º Domingo do Tempo Comum",
+"subtitle":"Ano A • Tempo Comum",
+"saint":"São João XXIII",
+"grade":"Domingo do Tempo Comum",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#3b6f50",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"São João XXIII — memória facultativa omitida por coincidir com domingo",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Primeira fórmula, 3ª opção",
+"No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova. Reconheçamo-nos necessitados da misericórdia do Pai."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"410",
+"title":"28º Domingo do Tempo Comum",
+"details":[
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 410)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"614",
+"title":"Prefácio próprio — A Igreja a caminho da unidade",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"614",
+"title":"Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade",
+"details":[
+[
+"Aclamação",
+"Mistério da fé para a salvação do mundo!"
+],
+[
+"Resposta",
+"Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão: o folheto oficial não indica bênção solene específica."
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 410 → 614 → 585",
+"cycle":"Ano A",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/10/54-Povo-Deus-61-11_10_28o-Domingo-TC-Prova-Final.pdf",
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/10/54-Povo-Deus-61-11_10_28o-Domingo-TC-Prova-Final.pdf",
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"officialVerifiedParts":[
+1,
+2,
+3,
+4
+]
+},
+"2026-11-01":{
+"label":"Domingo • 01/11/2026",
+"celebration":"Todos os Santos",
+"subtitle":"Ano A • Tempo Comum",
+"saint":"Todos os Santos",
+"grade":"Solenidade",
+"season":"Tempo Comum",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"Solenidade celebrada neste dia.",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação G",
+"A graça e a paz daquele que é, que era e que vem, estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 3ª opção",
+"De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"842",
+"title":"Todos os Santos",
+"details":[
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 842 a 844)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"843",
+"title":"Prefácio de Todos os Santos — A Glória de Jerusalém, nossa mãe",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"523",
+"title":"Oração Eucarística I",
+"details":[
+[
+"Aclamação",
+"Mistério da fé!"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"587",
+"title":"Bênção Solene — Na festa de um Santo",
+"details":[
+[
+"Indicação",
+"Bênção Solene indicada no folheto oficial."
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 842 → 843 → 523 → 587",
+"cycle":"Ano A",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/10/58-Povo-Deus-61-01_11_Todos-os-SANTOS-Prova-Final.pdf",
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+],
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/10/58-Povo-Deus-61-01_11_Todos-os-SANTOS-Prova-Final.pdf",
+"folhetoMobileUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/10/58-Povo-Deus-61-01_11_Todos-os-SANTOS-Versao-Celular.pdf"
+},
+"2026-11-02":{
+"label":"Segunda-feira • 02/11/2026",
+"celebration":"Comemoração de Todos os Fiéis Defuntos",
+"subtitle":"Ano II • Tempo Comum",
+"saint":"—",
+"grade":"Comemoração",
+"season":"Tempo Comum",
+"color":"Preta ou roxa",
+"colorHex":"#3f3646",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"Comemoração celebrada neste dia.",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Primeira fórmula, 1ª opção",
+"Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"846 / 847 / 848",
+"title":"Comemoração de Todos os Fiéis Defuntos",
+"details":[
+[
+"Três Missas, à escolha",
+"1ª — pág. 846; 2ª — pág. 847; 3ª — pág. 848"
+],
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 848)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"521",
+"title":"Prefácio dos Defuntos IV — Da vida terrena à glória do céu",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+],
+[
+"Atenção",
+"O folheto indica p. 518; no Missal Romano 2023 este prefácio está na p. 521."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"537",
+"title":"Oração Eucarística II",
+"details":[
+[
+"Aclamação",
+"Mistério da fé!"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"588",
+"title":"Bênção Solene — Celebração pelos Fiéis Defuntos",
+"details":[
+[
+"Indicação",
+"Bênção Solene indicada no folheto oficial."
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 846 / 847 / 848 → 521 → 537 → 588",
+"cycle":"Ano II",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/10/59-Povo-Deus-61-02_11_FINADOS-Prova-Final-2.pdf",
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+],
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/10/59-Povo-Deus-61-02_11_FINADOS-Prova-Final-2.pdf"
+},
+"2026-12-13":{
+"label":"Domingo • 13/12/2026",
+"celebration":"3º Domingo do Advento — Gaudete",
+"subtitle":"Ano B • Advento",
+"saint":"Santa Luzia",
+"grade":"Domingo do Advento",
+"season":"Advento",
+"color":"Roxa (ou rósea)",
+"colorHex":"#7a5b85",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"Santa Luzia — memória omitida por coincidir com domingo",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação G",
+"A graça e a paz daquele que é, que era e que vem, estejam convosco."
+],
+[
+"Ato Penitencial — Terceira fórmula, 2ª opção",
+"Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"110",
+"title":"3º Domingo do Advento — Gaudete",
+"details":[
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 110)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"453",
+"title":"Prefácio do Advento II — A dupla espera de Cristo",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"details":[
+[
+"Aclamação",
+"Mistério da fé!"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"578",
+"title":"Bênção Solene — Advento",
+"details":[
+[
+"Indicação",
+"Bênção Solene indicada no folheto oficial."
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 110 → 453 → 536 → 578",
+"cycle":"Ano B",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf",
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+],
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Prova-Final.pdf",
+"folhetoMobileUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/03-Povo-Deus-62-13_12_3o-Domingo-ADVENTO-Versao-celular-1.pdf"
+},
+"2026-12-14":{
+"label":"Segunda-feira • 14/12/2026",
+"celebration":"São João da Cruz, presbítero e doutor da Igreja",
+"subtitle":"Advento",
+"saint":"São João da Cruz",
+"grade":"Memória",
+"season":"Advento",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Memória celebrada neste dia.",
+"liturgicalNote":"Memória celebrada neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"877",
+"title":"São João da Cruz, presbítero e doutor da Igreja",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"451",
+"title":"Prefácio do Advento I",
+"details":[
+[
+"Título",
+"As duas vindas de Cristo"
+],
+[
+"Uso",
+"Sugestão"
+],
+[
+"Outra opção",
+"Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"578",
+"title":"Bênção Solene — Advento",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 877 → 451 → 536 → 578"
+},
+"2026-12-20":{
+"label":"Domingo • 20/12/2026",
+"celebration":"4º Domingo do Advento",
+"subtitle":"Ano B • Advento",
+"saint":"—",
+"grade":"Domingo do Advento",
+"season":"Advento",
+"color":"Roxa",
+"colorHex":"#6b4f7b",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"4º Domingo do Advento",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação C",
+"O Senhor, que encaminha os nossos corações para o amor de Deus e a constância de Cristo, esteja convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"116",
+"title":"4º Domingo do Advento",
+"details":[
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 116)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"454",
+"title":"Prefácio do Advento IIA — Maria, a nova Eva",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"details":[
+[
+"Aclamação",
+"Mistério da fé para a salvação do mundo!"
+],
+[
+"Resposta",
+"Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"578",
+"title":"Bênção Solene — Advento",
+"details":[
+[
+"Indicação",
+"Bênção Solene indicada no folheto oficial."
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 116 → 454 → 545 → 578",
+"cycle":"Ano B",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Prova-Final.pdf",
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+],
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Prova-Final.pdf",
+"folhetoMobileUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/04-Povo-Deus-62-20_12_4o-Domingo-ADVENTO-Versao-celular.pdf"
+},
+"2026-12-21":{
+"label":"Segunda-feira • 21/12/2026",
+"celebration":"21 de dezembro — Féria privilegiada do Advento",
+"subtitle":"Advento",
+"saint":"São Pedro Canísio",
+"grade":"Féria privilegiada do Advento",
+"season":"Advento",
+"color":"Roxa",
+"colorHex":"#6b4f7b",
+"note":"São Pedro Canísio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
+"liturgicalNote":"São Pedro Canísio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"121",
+"title":"21 de dezembro — Féria privilegiada do Advento",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"453",
+"title":"Prefácio do Advento II",
+"details":[
+[
+"Título",
+"A dupla espera de Cristo"
+],
+[
+"Uso",
+"Sugestão"
+],
+[
+"Outra opção",
+"Prefácio do Advento IIA — Maria, a nova Eva — pág. 454"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"578",
+"title":"Bênção Solene — Advento",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 121 → 453 → 536 → 578"
+},
+"2026-12-22":{
+"label":"Terça-feira • 22/12/2026",
+"celebration":"22 de dezembro — Féria privilegiada do Advento",
+"subtitle":"Advento",
+"saint":"—",
+"grade":"Féria privilegiada do Advento",
+"season":"Advento",
+"color":"Roxa",
+"colorHex":"#6b4f7b",
+"note":"22 de dezembro — Féria privilegiada do Advento.",
+"liturgicalNote":"22 de dezembro — Féria privilegiada do Advento.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"122",
+"title":"22 de dezembro — Féria privilegiada do Advento",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"453",
+"title":"Prefácio do Advento II",
+"details":[
+[
+"Título",
+"A dupla espera de Cristo"
+],
+[
+"Uso",
+"Sugestão"
+],
+[
+"Outra opção",
+"Prefácio do Advento IIA — Maria, a nova Eva — pág. 454"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"578",
+"title":"Bênção Solene — Advento",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 122 → 453 → 536 → 578"
+},
+"2026-12-23":{
+"label":"Quarta-feira • 23/12/2026",
+"celebration":"23 de dezembro — Féria privilegiada do Advento",
+"subtitle":"Advento",
+"saint":"São João Câncio",
+"grade":"Féria privilegiada do Advento",
+"season":"Advento",
+"color":"Roxa",
+"colorHex":"#6b4f7b",
+"note":"São João Câncio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
+"liturgicalNote":"São João Câncio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"123",
+"title":"23 de dezembro — Féria privilegiada do Advento",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"453",
+"title":"Prefácio do Advento II",
+"details":[
+[
+"Título",
+"A dupla espera de Cristo"
+],
+[
+"Uso",
+"Sugestão"
+],
+[
+"Outra opção",
+"Prefácio do Advento IIA — Maria, a nova Eva — pág. 454"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"578",
+"title":"Bênção Solene — Advento",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 123 → 453 → 536 → 578"
+},
+"2026-12-24":{
+"label":"Quinta-feira • 24/12/2026",
+"celebration":"24 de dezembro — Féria privilegiada do Advento / Noite de Natal",
+"subtitle":"Advento • véspera do Natal",
+"saint":"—",
+"grade":"Féria privilegiada do Advento",
+"season":"Advento",
+"color":"Roxa de manhã / Branca à tarde",
+"colorHex":"#6b4f7b",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"Manhã: Missa do dia 24, Advento, cor roxa. Noite: Missa da Noite de Natal, a do folheto, cor branca. Se à tarde for celebrada a Missa da Vigília: pág. 126. Escolher o prefácio e a bênção adequados à celebração.",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Terceira fórmula, 1ª opção",
+"Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"124 / 128",
+"title":"24 de dezembro — manhã / Noite de Natal",
+"details":[
+[
+"Manhã",
+"Missa do dia 24 de dezembro — pág. 124"
+],
+[
+"Noite de Natal",
+"Missa da Noite — pág. 128 (a do folheto deste dia)"
+],
+[
+"Vigília do Natal",
+"Se à tarde for celebrada a Missa da Vigília: pág. 126"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"453 / 455",
+"title":"Prefácio do Advento II / Prefácio do Natal do Senhor I — Cristo luz",
+"details":[
+[
+"Manhã",
+"Prefácio do Advento II — pág. 453"
+],
+[
+"Noite de Natal",
+"Prefácio do Natal do Senhor I — Cristo luz — pág. 455 (indicado no folheto)"
+],
+[
+"Uso",
+"Escolher conforme a Missa celebrada."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"523",
+"title":"Oração Eucarística I",
+"details":[
+[
+"Aclamação",
+"Mistério da fé!"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Manhã",
+"Na Missa da manhã, a Oração Eucarística é de livre escolha (sugestão: III, pág. 545)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"578 / 129",
+"title":"Bênção Solene — Advento / Natal",
+"details":[
+[
+"Manhã",
+"Bênção do Advento — pág. 578 (sugestão)"
+],
+[
+"Noite de Natal",
+"Bênção solene do Natal — pág. 129, no fim da Missa da Noite; a mesma da pág. 579 (o folheto indica a bênção solene)"
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 124 / 128 → 453 / 455 → 523 → 578 / 129",
+"cycle":"—",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf",
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+],
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf",
+"folhetoMobileUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Versao-celular.pdf"
+},
+"2026-12-25":{
+"label":"Sexta-feira • 25/12/2026",
+"celebration":"Natal do Senhor",
+"subtitle":"Natal",
+"saint":"—",
+"grade":"Solenidade",
+"season":"Natal",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"Solenidade celebrada neste dia.",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação G",
+"A graça e a paz daquele que é, que era e que vem, estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"128 / 130 / 132",
+"title":"Natal do Senhor",
+"details":[
+[
+"Missas de 25/12",
+"Missa da Noite — p. 128; Missa da Aurora — p. 130; Missa do Dia — p. 132."
+],
+[
+"Vigília de 24/12",
+"A Missa da Vigília (p. 126) deve ser selecionada no dia 24/12."
+],
+[
+"Escolha",
+"Usar o formulário correspondente à hora e ao tipo de celebração."
+],
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 132 a 133)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"457",
+"title":"Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"523",
+"title":"Oração Eucarística I",
+"details":[
+[
+"Aclamação",
+"Mistério da fé e do amor!"
+],
+[
+"Resposta",
+"Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"133",
+"title":"Bênção Solene — própria desta celebração",
+"details":[
+[
+"Indicação",
+"Bênção Solene indicada no folheto oficial."
+],
+[
+"Missas da Noite e da Aurora",
+"A mesma bênção está nas págs. 129 e 131."
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 128 / 130 / 132 → 457 → 523 → 133",
+"cycle":"—",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf",
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+],
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf",
+"folhetoMobileUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Versao-celular.pdf"
+},
+"2026-12-26":{
+"label":"Sábado • 26/12/2026",
+"celebration":"Santo Estêvão, Protomártir",
+"subtitle":"Natal",
+"saint":"Santo Estêvão, Protomártir",
+"grade":"Festa",
+"season":"Natal",
+"color":"Vermelha",
+"colorHex":"#9f2d2d",
+"note":"Festa celebrada neste dia.",
+"liturgicalNote":"Festa celebrada neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"880",
+"title":"Santo Estêvão, Protomártir",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"455",
+"title":"Prefácio do Natal do Senhor I",
+"details":[
+[
+"Título",
+"Cristo luz"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 880 → 455 → 545 → 579"
+},
+"2026-12-27":{
+"label":"Domingo • 27/12/2026",
+"celebration":"Sagrada Família de Jesus, Maria e José",
+"subtitle":"Ano B • Natal",
+"saint":"São João, Apóstolo e Evangelista",
+"grade":"Festa",
+"season":"Natal",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"São João, Apóstolo e Evangelista — festa omitida neste ano pelo domingo da Sagrada Família",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação D",
+"O Deus da esperança, que nos cumula de toda alegria e paz em nossa fé, pela ação do Espírito Santo, esteja convosco."
+],
+[
+"Ato Penitencial — Terceira fórmula, 1ª opção",
+"Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"134",
+"title":"Sagrada Família de Jesus, Maria e José",
+"details":[
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 134)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"456",
+"title":"Prefácio do Natal do Senhor II — A restauração universal na Encarnação",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"details":[
+[
+"Aclamação",
+"Mistério da fé para a salvação do mundo!"
+],
+[
+"Resposta",
+"Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Indicação",
+"Bênção Solene indicada no folheto oficial."
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 134 → 456 → 545 → 579",
+"cycle":"Ano B",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+],
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf"
+},
+"2026-12-28":{
+"label":"Segunda-feira • 28/12/2026",
+"celebration":"Os Santos Inocentes, Mártires",
+"subtitle":"Natal",
+"saint":"Os Santos Inocentes, Mártires",
+"grade":"Festa",
+"season":"Natal",
+"color":"Vermelha",
+"colorHex":"#9f2d2d",
+"note":"Festa celebrada neste dia.",
+"liturgicalNote":"Festa celebrada neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"882",
+"title":"Os Santos Inocentes, Mártires",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"455",
+"title":"Prefácio do Natal do Senhor I",
+"details":[
+[
+"Título",
+"Cristo luz"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 882 → 455 → 545 → 579"
+},
+"2027-01-01":{
+"label":"Sexta-feira • 01/01/2027",
+"celebration":"Santa Maria, Mãe de Deus",
+"subtitle":"Natal",
+"saint":"Oitava do Natal do Senhor",
+"grade":"Solenidade",
+"season":"Natal",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"Santa Maria, Mãe de Deus.",
+"source":"Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação F",
+"Irmãos eleitos segundo a presciência de Deus Pai, pela santificação do Espírito para obedecer a Jesus Cristo e participar da bênção da aspersão do seu sangue, graça e paz vos sejam concedidas abundantemente."
+],
+[
+"Ato Penitencial — Primeira fórmula, 2ª opção",
+"O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"138",
+"title":"Santa Maria, Mãe de Deus",
+"details":[
+[
+"Formulário",
+"Página da Missa indicada e conferida no folheto oficial (pág. 138 a 139)."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"493",
+"title":"Prefácio da Bem-aventurada Virgem Maria I — A maternidade da Bem-aventurada Virgem Maria",
+"details":[
+[
+"Indicação",
+"Prefácio indicado no folheto oficial"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"523",
+"title":"Oração Eucarística I",
+"details":[
+[
+"Aclamação",
+"Mistério da fé e do amor!"
+],
+[
+"Resposta",
+"Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"139",
+"title":"Bênção Solene — própria desta celebração",
+"details":[
+[
+"Indicação",
+"Bênção Solene indicada no folheto oficial."
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 138 → 493 → 523 → 139",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/08-Povo-Deus-62-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf",
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+],
+"officialLeafletApplied":true,
+"ritesPendingOfficial":false,
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2026/12/08-Povo-Deus-62-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf"
+},
+"2027-01-03":{
+"label":"Domingo • 03/01/2027",
+"celebration":"Epifania do Senhor",
+"subtitle":"Ano B • Natal",
+"saint":"Santíssimo Nome de Jesus",
+"grade":"Solenidade",
+"season":"Natal",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Santíssimo Nome de Jesus — memória facultativa omitida neste dia.",
+"liturgicalNote":"Santíssimo Nome de Jesus — memória facultativa omitida neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano B",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"144",
+"title":"Epifania do Senhor",
+"details":[
+[
+"Missa do dia",
+"pág. 144"
+],
+[
+"Missa da Vigília",
+"pág. 142 — na tarde/noite da véspera"
+]
+]
+},
+{
+"n":3,
+"page":"458",
+"title":"Prefácio da Epifania do Senhor",
+"details":[
+[
+"Título",
+"Cristo, luz dos povos"
+],
+[
+"Uso",
+"Indicado no próprio formulário da Missa"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão enquanto não houver indicação do folheto"
+]
+]
+},
+{
+"n":5,
+"page":"145",
+"title":"Bênção Solene — própria desta celebração",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 144 → 458 → 545 → 145"
+},
+"2027-01-10":{
+"label":"Domingo • 10/01/2027",
+"celebration":"Batismo do Senhor",
+"subtitle":"Ano B • Natal",
+"saint":"—",
+"grade":"Festa",
+"season":"Natal",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Batismo do Senhor.",
+"liturgicalNote":"Batismo do Senhor.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano B",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"158",
+"title":"Batismo do Senhor",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"159",
+"title":"Prefácio próprio — O Batismo do Senhor",
+"details":[
+[
+"Uso",
+"No próprio formulário da celebração"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão enquanto não houver indicação do folheto"
+]
+]
+},
+{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 158 → 159 → 545 → 579"
+},
+"2027-01-15":{
+"label":"Sexta-feira • 15/01/2027",
+"celebration":"1ª Semana do Tempo Comum",
+"subtitle":"Ano I • Tempo Comum",
+"saint":"—",
+"grade":"Dia de semana",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#3b6f50",
+"note":"Dia de semana — Tempo Comum: Missa do dia.",
+"liturgicalNote":"Dia de semana — Tempo Comum: Missa do dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano I",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"383",
+"title":"1ª Semana do Tempo Comum",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"509",
+"title":"Prefácio Comum I",
+"details":[
+[
+"Título",
+"A restauração universal em Cristo"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 383 → 509 → 536 → 585"
+},
+"2027-01-16":{
+"label":"Sábado • 16/01/2027",
+"celebration":"1ª Semana do Tempo Comum",
+"subtitle":"Ano I • Tempo Comum",
+"saint":"Santa Maria no Sábado",
+"grade":"Memória facultativa",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#3b6f50",
+"note":"Santa Maria no Sábado — memória facultativa",
+"liturgicalNote":"Santa Maria no Sábado — memória facultativa",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano I",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"383",
+"title":"1ª Semana do Tempo Comum",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"509",
+"title":"Prefácio Comum I",
+"details":[
+[
+"Título",
+"A restauração universal em Cristo"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 383 → 509 → 536 → 585"
+},
+"2027-01-17":{
+"label":"Domingo • 17/01/2027",
+"celebration":"2º Domingo do Tempo Comum",
+"subtitle":"Ano B • Tempo Comum",
+"saint":"Santo Antão — memória omitida",
+"grade":"Domingo do Tempo Comum",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#3b6f50",
+"note":"Santo Antão — memória omitida neste ano.",
+"liturgicalNote":"Santo Antão — memória omitida neste ano.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano B",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"384",
+"title":"2º Domingo do Tempo Comum",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"477",
+"title":"Prefácio dos Domingos do Tempo Comum IV",
+"details":[
+[
+"Título",
+"A história da salvação"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão enquanto não houver indicação do folheto"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 384 → 477 → 545 → 585"
+},
+"2027-01-20":{
+"label":"Quarta-feira • 20/01/2027",
+"celebration":"2ª Semana do Tempo Comum",
+"subtitle":"Ano I • Tempo Comum",
+"saint":"São Fabiano; São Sebastião",
+"grade":"Memória facultativa",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#3b6f50",
+"note":"São Fabiano; São Sebastião — memórias facultativas",
+"liturgicalNote":"São Fabiano; São Sebastião — memórias facultativas",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano I",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"384",
+"title":"2ª Semana do Tempo Comum",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"509",
+"title":"Prefácio Comum I",
+"details":[
+[
+"Título",
+"A restauração universal em Cristo"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 384 → 509 → 536 → 585"
+},
+"2027-01-25":{
+"label":"Segunda-feira • 25/01/2027",
+"celebration":"Conversão de São Paulo, Apóstolo",
+"subtitle":"Tempo Comum",
+"saint":"Conversão de São Paulo, Apóstolo",
+"grade":"Festa",
+"season":"Tempo Comum",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Festa celebrada neste dia.",
+"liturgicalNote":"Festa celebrada neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"666",
+"title":"Conversão de São Paulo, Apóstolo",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"498",
+"title":"Prefácio dos Apóstolos I",
+"details":[
+[
+"Título",
+"Os Apóstolos, pastores do povo de Deus"
+],
+[
+"Uso",
+"Indicado no próprio formulário da Missa"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"586",
+"title":"Bênção Solene — Santos Apóstolos",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 666 → 498 → 545 → 586"
+},
+"2027-02-02":{
+"label":"Terça-feira • 02/02/2027",
+"celebration":"Apresentação do Senhor",
+"subtitle":"Tempo Comum",
+"saint":"Apresentação do Senhor",
+"grade":"Festa",
+"season":"Tempo Comum",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Festa celebrada neste dia.",
+"liturgicalNote":"Festa celebrada neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+],
+[
+"Com a bênção das velas",
+"O sacerdote saúda o povo e benze as velas antes da procissão (pág. 671); na igreja canta-se o Glória e reza-se a Coleta, sem Ato Penitencial (pág. 673)."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"671",
+"title":"Apresentação do Senhor",
+"details":[
+[
+"Bênção e procissão das velas",
+"pág. 671 a 673"
+],
+[
+"Missa",
+"pág. 673"
+]
+]
+},
+{
+"n":3,
+"page":"674",
+"title":"Prefácio próprio — O mistério da Apresentação do Senhor",
+"details":[
+[
+"Uso",
+"No próprio formulário da celebração"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 671 → 674 → 545 → 585"
+},
+"2027-02-10":{
+"label":"Quarta-feira • 10/02/2027",
+"celebration":"Quarta-feira de Cinzas",
+"subtitle":"Quaresma",
+"saint":"Santa Escolástica — memória omitida",
+"grade":"Quarta-feira de Cinzas",
+"season":"Quaresma",
+"color":"Roxa",
+"colorHex":"#6b4f7b",
+"note":"Santa Escolástica — memória omitida neste ano.",
+"liturgicalNote":"Santa Escolástica — memória omitida neste ano.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — omitido neste dia",
+"Não se faz: é substituído pela imposição das cinzas, depois da homilia (pág. 163)."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"163",
+"title":"Quarta-feira de Cinzas",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+],
+[
+"Cinzas",
+"Bênção e imposição depois da homilia — pág. 163 a 165"
+]
+]
+},
+{
+"n":3,
+"page":"461",
+"title":"Prefácio da Quaresma III",
+"details":[
+[
+"Título",
+"Os frutos da abstinência"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"166",
+"title":"Bênção: Oração sobre o povo — própria do dia",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 163 → 461 → 545 → 166"
+},
+"2027-03-21":{
+"label":"Domingo • 21/03/2027",
+"celebration":"Domingo de Ramos da Paixão do Senhor",
+"subtitle":"Ano B • Quaresma",
+"saint":"—",
+"grade":"Domingo de Ramos",
+"season":"Quaresma",
+"color":"Vermelha",
+"colorHex":"#9f2d2d",
+"note":"Domingo de Ramos da Paixão do Senhor.",
+"liturgicalNote":"Domingo de Ramos da Paixão do Senhor.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano B",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+],
+[
+"Com procissão ou entrada solene",
+"Omitem-se os Ritos Iniciais da Missa (e, se for oportuno, o Senhor, tende piedade): depois da entrada, o sacerdote reza logo a Coleta (pág. 223 e 224)."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"216",
+"title":"Domingo de Ramos da Paixão do Senhor",
+"details":[
+[
+"Bênção dos ramos e procissão",
+"pág. 216 a 224"
+],
+[
+"Missa (Coleta)",
+"pág. 225"
+]
+]
+},
+{
+"n":3,
+"page":"226",
+"title":"Prefácio próprio — A Paixão do Senhor",
+"details":[
+[
+"Uso",
+"No próprio formulário da celebração"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão enquanto não houver indicação do folheto"
+]
+]
+},
+{
+"n":5,
+"page":"226",
+"title":"Bênção: Oração sobre o povo — própria do dia",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 216 → 226 → 545 → 226"
+},
+"2027-03-25":{
+"label":"Quinta-feira • 25/03/2027",
+"celebration":"Quinta-feira da Ceia do Senhor",
+"subtitle":"Tríduo Pascal",
+"saint":"—",
+"grade":"Tríduo Pascal",
+"season":"Tríduo Pascal",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Missa vespertina da Ceia do Senhor. Diz-se o Glória; não há bênção final.",
+"liturgicalNote":"Missa vespertina da Ceia do Senhor. Diz-se o Glória; não há bênção final.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"246",
+"title":"Quinta-feira da Ceia do Senhor",
+"details":[
+[
+"Formulário",
+"Missa vespertina da Ceia do Senhor"
+],
+[
+"Missa do Crisma",
+"Pela manhã, na catedral — pág. 232 (onde for celebrada)"
+],
+[
+"Lava-pés",
+"Depois da homilia, onde houver"
+]
+]
+},
+{
+"n":3,
+"page":"486",
+"title":"Prefácio da Santíssima Eucaristia I",
+"details":[
+[
+"Título",
+"Sacrifício e sacramento de Cristo"
+],
+[
+"Uso",
+"Indicado no próprio formulário da Missa"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"—",
+"title":"Bênção Solene — não há neste dia",
+"notIndicated":true,
+"details":[
+[
+"Indicação",
+"A Missa termina com a transladação do Santíssimo Sacramento, sem bênção final."
+]
+]
+}
+],
+"quick":"430 → 246 → 486 → 545"
+},
+"2027-03-26":{
+"label":"Sexta-feira • 26/03/2027",
+"celebration":"Sexta-feira da Paixão do Senhor",
+"subtitle":"Tríduo Pascal",
+"saint":"—",
+"grade":"Tríduo Pascal",
+"season":"Tríduo Pascal",
+"color":"Vermelha",
+"colorHex":"#9f2d2d",
+"note":"Não há Missa: Celebração da Paixão do Senhor. Sem ritos iniciais (entrada em silêncio e prostração).",
+"liturgicalNote":"Não há Missa: Celebração da Paixão do Senhor. Sem ritos iniciais (entrada em silêncio e prostração).",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"—",
+"title":"Ritos Iniciais — não há neste dia",
+"notIndicated":true,
+"details":[
+[
+"Indicação",
+"Entrada em silêncio e prostração; não há saudação nem ato penitencial."
+]
+]
+},
+{
+"n":2,
+"page":"257",
+"title":"Sexta-feira da Paixão do Senhor",
+"details":[
+[
+"Celebração",
+"Celebração da Paixão do Senhor (não há Missa neste dia)"
+],
+[
+"Partes",
+"Liturgia da Palavra, Adoração da Cruz e Sagrada Comunhão"
+]
+]
+},
+{
+"n":3,
+"page":"—",
+"title":"Prefácio — não há neste dia",
+"notIndicated":true,
+"details":[
+[
+"Indicação",
+"Nesta celebração não há Prefácio."
+]
+]
+},
+{
+"n":4,
+"page":"—",
+"title":"Oração Eucarística — não há neste dia",
+"notIndicated":true,
+"details":[
+[
+"Indicação",
+"Neste dia não se celebra a Eucaristia; distribui-se a Comunhão consagrada na véspera."
+]
+]
+},
+{
+"n":5,
+"page":"—",
+"title":"Bênção Solene — não há neste dia",
+"notIndicated":true,
+"details":[
+[
+"Indicação",
+"A celebração termina com a oração sobre o povo, no próprio formulário."
+]
+]
+}
+],
+"quick":"257"
+},
+"2027-03-27":{
+"label":"Sábado • 27/03/2027",
+"celebration":"Sábado Santo — Vigília Pascal na Noite Santa",
+"subtitle":"Ano B • Tríduo Pascal",
+"saint":"—",
+"grade":"Tríduo Pascal",
+"season":"Tríduo Pascal",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Não há Missa durante o dia. À noite: Vigília Pascal (bênção do fogo, Precônio, leituras, liturgia batismal e eucarística).",
+"liturgicalNote":"Não há Missa durante o dia. À noite: Vigília Pascal (bênção do fogo, Precônio, leituras, liturgia batismal e eucarística).",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano B",
+"tapes":[
+{
+"n":1,
+"page":"—",
+"title":"Ritos Iniciais — não há neste dia",
+"notIndicated":true,
+"details":[
+[
+"Indicação",
+"A Vigília começa com a bênção do fogo e a preparação do círio; não há ato penitencial."
+]
+]
+},
+{
+"n":2,
+"page":"275",
+"title":"Sábado Santo — Vigília Pascal na Noite Santa",
+"details":[
+[
+"Formulário",
+"Vigília Pascal na Noite Santa"
+],
+[
+"Durante o dia",
+"No Sábado Santo não há Missa; a Vigília é celebrada à noite."
+]
+]
+},
+{
+"n":3,
+"page":"466",
+"title":"Prefácio da Páscoa I",
+"details":[
+[
+"Título",
+"O mistério pascal"
+],
+[
+"Uso",
+"Indicado no próprio formulário da Missa"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"312",
+"title":"Bênção Solene — própria desta celebração",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"275 → 466 → 545 → 312"
+},
+"2027-03-28":{
+"label":"Domingo • 28/03/2027",
+"celebration":"Domingo da Páscoa na Ressurreição do Senhor",
+"subtitle":"Ano B • Páscoa",
+"saint":"—",
+"grade":"Solenidade",
+"season":"Páscoa",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Domingo da Páscoa na Ressurreição do Senhor.",
+"liturgicalNote":"Domingo da Páscoa na Ressurreição do Senhor.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano B",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"313",
+"title":"Domingo da Páscoa na Ressurreição do Senhor",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"466",
+"title":"Prefácio da Páscoa I",
+"details":[
+[
+"Título",
+"O mistério pascal"
+],
+[
+"Uso",
+"Indicado no próprio formulário da Missa"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão enquanto não houver indicação do folheto"
+]
+]
+},
+{
+"n":5,
+"page":"314",
+"title":"Bênção Solene — própria desta celebração",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 313 → 466 → 545 → 314"
+},
+"2027-05-15":{
+"label":"Sábado • 15/05/2027",
+"celebration":"Sábado da 7ª Semana da Páscoa",
+"subtitle":"Páscoa",
+"saint":"—",
+"grade":"Dia de semana",
+"season":"Páscoa",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Dia de semana — Páscoa: Missa do dia.",
+"liturgicalNote":"Dia de semana — Páscoa: Missa do dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"371",
+"title":"Sábado da 7ª Semana da Páscoa",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"473",
+"title":"Prefácio depois da Ascensão do Senhor",
+"details":[
+[
+"Título",
+"Na espera da vinda do Espírito"
+],
+[
+"Uso",
+"Indicado pela rubrica do Missal para estes dias"
+],
+[
+"Atenção",
+"Dias entre a Ascensão e Pentecostes: este prefácio, ou o da Páscoa ou da Ascensão (p. 466–472)."
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"581",
+"title":"Bênção Solene — Tempo Pascal",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 371 → 473 → 536 → 581"
+},
+"2027-05-27":{
+"label":"Quinta-feira • 27/05/2027",
+"celebration":"Santíssimo Corpo e Sangue de Cristo",
+"subtitle":"Ano B • Tempo Comum",
+"saint":"Santo Agostinho de Cantuária",
+"grade":"Solenidade",
+"season":"Tempo Comum",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Santo Agostinho de Cantuária — memória facultativa omitida neste dia.",
+"liturgicalNote":"Santo Agostinho de Cantuária — memória facultativa omitida neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano B",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"420",
+"title":"Santíssimo Corpo e Sangue de Cristo",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"486",
+"title":"Prefácio da Santíssima Eucaristia I",
+"details":[
+[
+"Título",
+"Sacrifício e sacramento de Cristo"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 420 → 486 → 545 → 585"
+},
+"2027-06-24":{
+"label":"Quinta-feira • 24/06/2027",
+"celebration":"Natividade de São João Batista",
+"subtitle":"Tempo Comum",
+"saint":"Natividade de São João Batista",
+"grade":"Solenidade",
+"season":"Tempo Comum",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Solenidade celebrada neste dia.",
+"liturgicalNote":"Solenidade celebrada neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"734",
+"title":"Natividade de São João Batista",
+"details":[
+[
+"Missa do dia",
+"pág. 734"
+],
+[
+"Missa da Vigília",
+"pág. 733 — na tarde/noite da véspera"
+]
+]
+},
+{
+"n":3,
+"page":"735",
+"title":"Prefácio próprio — A missão do Precursor",
+"details":[
+[
+"Uso",
+"No próprio formulário da celebração"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"587",
+"title":"Bênção Solene — Na festa de um Santo",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 734 → 735 → 545 → 587"
+},
+"2027-12-24":{
+"label":"Sexta-feira • 24/12/2027",
+"celebration":"24 de dezembro — Féria privilegiada do Advento / Vigília do Natal",
+"subtitle":"Advento • véspera do Natal",
+"saint":"—",
+"grade":"Féria privilegiada do Advento",
+"season":"Advento",
+"color":"Roxa de manhã / Branca à tarde",
+"colorHex":"#6b4f7b",
+"note":"Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"liturgicalNote":"Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"124 / 126",
+"title":"24 de dezembro — manhã / Vigília do Natal",
+"details":[
+[
+"Manhã",
+"Missa do dia 24 de dezembro — pág. 124"
+],
+[
+"Tarde/noite",
+"Missa da Vigília do Natal — pág. 126"
+]
+]
+},
+{
+"n":3,
+"page":"453 / 455",
+"title":"Prefácio do Advento II / Prefácio do Natal do Senhor I",
+"details":[
+[
+"Manhã",
+"Prefácio do Advento II — pág. 453"
+],
+[
+"Vigília do Natal",
+"Prefácio do Natal do Senhor I — pág. 455"
+],
+[
+"Uso",
+"Escolher conforme a Missa celebrada."
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"578 / 579",
+"title":"Bênção Solene — Advento / Natal",
+"details":[
+[
+"Manhã",
+"Bênção do Advento — pág. 578 (sugestão)"
+],
+[
+"Vigília",
+"Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 124 / 126 → 453 / 455 → 545 → 578 / 579"
+},
+"2027-12-25":{
+"label":"Sábado • 25/12/2027",
+"celebration":"Natal do Senhor",
+"subtitle":"Natal",
+"saint":"—",
+"grade":"Solenidade",
+"season":"Natal",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Solenidade celebrada neste dia.",
+"liturgicalNote":"Solenidade celebrada neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"128 / 130 / 132",
+"title":"Natal do Senhor",
+"details":[
+[
+"Missas de 25/12",
+"Missa da Noite — p. 128; Missa da Aurora — p. 130; Missa do Dia — p. 132."
+],
+[
+"Vigília de 24/12",
+"A Missa da Vigília (p. 126) deve ser selecionada no dia 24/12."
+],
+[
+"Escolha",
+"Usar o formulário correspondente à hora e ao tipo de celebração."
+]
+]
+},
+{
+"n":3,
+"page":"455",
+"title":"Prefácio do Natal do Senhor I",
+"details":[
+[
+"Título",
+"Cristo luz"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+],
+[
+"No formulário",
+"A mesma bênção está no fim de cada Missa: pág. 129 (Noite), 131 (Aurora) e 133 (Dia)."
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+],
+"quick":"430 → 128 / 130 / 132 → 455 → 545 → 579"
+},
+"2028-12-24":{
+"label":"Domingo • 24/12/2028",
+"celebration":"4º Domingo do Advento / Vigília do Natal",
+"subtitle":"Ano A • Advento • véspera do Natal",
+"saint":"—",
+"grade":"Domingo do Advento",
+"season":"Advento",
+"color":"Roxa de manhã / Branca à tarde",
+"colorHex":"#6b4f7b",
+"note":"Manhã: Missa do 4º Domingo do Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"liturgicalNote":"Manhã: Missa do 4º Domingo do Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano A",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"116 / 126",
+"title":"4º Domingo do Advento / Vigília do Natal",
+"details":[
+[
+"Manhã",
+"Missa do 4º Domingo do Advento — pág. 116"
+],
+[
+"Tarde/noite",
+"Missa da Vigília do Natal — pág. 126"
+]
+]
+},
+{
+"n":3,
+"page":"453 / 455",
+"title":"Prefácio do Advento II / Prefácio do Natal do Senhor I",
+"details":[
+[
+"Manhã",
+"Prefácio do Advento II — pág. 453"
+],
+[
+"Vigília do Natal",
+"Prefácio do Natal do Senhor I — pág. 455"
+],
+[
+"Uso",
+"Escolher conforme a Missa celebrada."
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão enquanto não houver indicação do folheto"
+]
+]
+},
+{
+"n":5,
+"page":"578 / 579",
+"title":"Bênção Solene — Advento / Natal",
+"details":[
+[
+"Manhã",
+"Bênção do Advento — pág. 578 (sugestão)"
+],
+[
+"Vigília",
+"Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 116 / 126 → 453 / 455 → 545 → 578 / 579"
+},
+"2031-12-24":{
+"label":"Quarta-feira • 24/12/2031",
+"celebration":"24 de dezembro — Féria privilegiada do Advento / Vigília do Natal",
+"subtitle":"Advento • véspera do Natal",
+"saint":"—",
+"grade":"Féria privilegiada do Advento",
+"season":"Advento",
+"color":"Roxa de manhã / Branca à tarde",
+"colorHex":"#6b4f7b",
+"note":"Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"liturgicalNote":"Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"124 / 126",
+"title":"24 de dezembro — manhã / Vigília do Natal",
+"details":[
+[
+"Manhã",
+"Missa do dia 24 de dezembro — pág. 124"
+],
+[
+"Tarde/noite",
+"Missa da Vigília do Natal — pág. 126"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"453 / 455",
+"title":"Prefácio do Advento II / Prefácio do Natal do Senhor I",
+"details":[
+[
+"Manhã",
+"Prefácio do Advento II — pág. 453"
+],
+[
+"Vigília do Natal",
+"Prefácio do Natal do Senhor I — pág. 455"
+],
+[
+"Uso",
+"Escolher conforme a Missa celebrada."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"details":[
+[
+"Aclamação",
+"Mistério da fé!"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"578 / 579",
+"title":"Bênção Solene — Advento / Natal",
+"details":[
+[
+"Manhã",
+"Bênção do Advento — pág. 578 (sugestão)"
+],
+[
+"Vigília",
+"Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127"
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 124 / 126 → 453 / 455 → 545 → 578 / 579",
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2031/12/05-Povo-Deus-24_12_NATAL-Vigilia.pdf",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2031/12/05-Povo-Deus-24_12_NATAL-Vigilia.pdf",
+"officialLeafletApplied":true,
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+]
+},
+"2034-12-24":{
+"label":"Domingo • 24/12/2034",
+"celebration":"4º Domingo do Advento / Vigília do Natal",
+"subtitle":"Ano A • Advento • véspera do Natal",
+"saint":"—",
+"grade":"Domingo do Advento",
+"season":"Advento",
+"color":"Roxa de manhã / Branca à tarde",
+"colorHex":"#6b4f7b",
+"note":"Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
+"liturgicalNote":"Manhã: Missa do 4º Domingo do Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano A",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"116 / 126",
+"title":"4º Domingo do Advento / Vigília do Natal",
+"details":[
+[
+"Manhã",
+"Missa do 4º Domingo do Advento — pág. 116"
+],
+[
+"Tarde/noite",
+"Missa da Vigília do Natal — pág. 126"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"453 / 455",
+"title":"Prefácio do Advento II / Prefácio do Natal do Senhor I",
+"details":[
+[
+"Manhã",
+"Prefácio do Advento II — pág. 453"
+],
+[
+"Vigília do Natal",
+"Prefácio do Natal do Senhor I — pág. 455"
+],
+[
+"Uso",
+"Escolher conforme a Missa celebrada."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"details":[
+[
+"Aclamação",
+"Mistério da fé!"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão enquanto não houver indicação do folheto"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"578 / 579",
+"title":"Bênção Solene — Advento / Natal",
+"details":[
+[
+"Manhã",
+"Bênção do Advento — pág. 578 (sugestão)"
+],
+[
+"Vigília",
+"Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127"
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 116 / 126 → 453 / 455 → 545 → 578 / 579",
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2034/12/04-Povo-Deus-24_12_4o-DOMINGO-DO-ADVENTO.pdf",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2034/12/04-Povo-Deus-24_12_4o-DOMINGO-DO-ADVENTO.pdf",
+"officialLeafletApplied":true,
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"devocoes":{
+"generated":"2026-12-23",
+"devotions":{
+"gracas":{
+"date":"2027-11-27",
+"weekday":"sábado",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"",
+"page":"892",
+"form":"Comum de Nossa Senhora — Tempo Comum",
+"fixedDate":true,
+"name":"Nossa Senhora das Graças (Medalha Milagrosa)",
+"md":"11-27"
+},
+"socorro":{
+"date":"2027-06-27",
+"weekday":"domingo",
+"season":"Tempo Comum",
+"allowed":"nao",
+"reason":"cai num domingo",
+"page":"892",
+"form":"Comum de Nossa Senhora — Tempo Comum",
+"fixedDate":true,
+"name":"Nossa Senhora do Perpétuo Socorro",
+"md":"06-27"
+},
+"auxiliadora":{
+"date":"2027-05-24",
+"weekday":"segunda-feira",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"",
+"page":"892",
+"form":"Comum de Nossa Senhora — Tempo Comum",
+"fixedDate":true,
+"name":"Nossa Senhora Auxiliadora",
+"md":"05-24"
+},
+"caravaggio":{
+"date":"2027-05-26",
+"weekday":"quarta-feira",
+"season":"Tempo Comum",
+"allowed":"pastoral",
+"reason":"é memória obrigatória (São Filipe Néri, presbítero)",
+"page":"892",
+"form":"Comum de Nossa Senhora — Tempo Comum",
+"fixedDate":true,
+"name":"Nossa Senhora de Caravaggio",
+"md":"05-26"
+},
+"bomconselho":{
+"date":"2027-04-26",
+"weekday":"segunda-feira",
+"season":"Páscoa",
+"allowed":"pastoral",
+"reason":"é dia de semana do Tempo Pascal",
+"page":"903",
+"form":"Comum de Nossa Senhora — Tempo Pascal",
+"fixedDate":true,
+"name":"Nossa Senhora do Bom Conselho",
+"md":"04-26"
+},
+"merces":{
+"date":"2027-09-24",
+"weekday":"sexta-feira",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"",
+"page":"892",
+"form":"Comum de Nossa Senhora — Tempo Comum",
+"fixedDate":true,
+"name":"Nossa Senhora das Mercês",
+"md":"09-24"
+},
+"salete":{
+"date":"2027-09-19",
+"weekday":"domingo",
+"season":"Tempo Comum",
+"allowed":"nao",
+"reason":"cai num domingo",
+"page":"892",
+"form":"Comum de Nossa Senhora — Tempo Comum",
+"fixedDate":true,
+"name":"Nossa Senhora da Salete",
+"md":"09-19"
+},
+"navegantes":{
+"date":"2027-02-02",
+"weekday":"terça-feira",
+"season":"Tempo Comum",
+"allowed":"nao",
+"reason":"é festa (Apresentação do Senhor)",
+"page":"892",
+"form":"Comum de Nossa Senhora — Tempo Comum",
+"fixedDate":true,
+"name":"Nossa Senhora dos Navegantes",
+"md":"02-02"
+},
+"candeias":{
+"date":"2027-02-02",
+"weekday":"terça-feira",
+"season":"Tempo Comum",
+"allowed":"nao",
+"reason":"é festa (Apresentação do Senhor)",
+"page":"892",
+"form":"Comum de Nossa Senhora — Tempo Comum",
+"fixedDate":true,
+"name":"Nossa Senhora da Luz (das Candeias)",
+"md":"02-02"
+},
+"nazare":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora de Nazaré",
+"md":""
+},
+"penha":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora da Penha",
+"md":""
+},
+"desatadora":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora Desatadora dos Nós",
+"md":""
+},
+"bomparto":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora do Bom Parto",
+"md":""
+},
+"cabeca":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora da Cabeça",
+"md":""
+},
+"abadia":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora da Abadia",
+"md":""
+},
+"gloria":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora da Glória",
+"md":""
+},
+"piedade":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora da Piedade",
+"md":""
+},
+"medianeira":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora Medianeira",
+"md":""
+},
+"desterro":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora do Desterro",
+"md":""
+},
+"pompeia":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora do Rosário de Pompeia",
+"md":""
+},
+"copacabana":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"900",
+"form":"Comum de Nossa Senhora — Advento",
+"fixedDate":false,
+"name":"Nossa Senhora de Copacabana",
+"md":""
+},
+"paieterno":{
+"date":"2026-12-23",
+"weekday":"quarta-feira",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai entre 17 e 24 de dezembro (Advento)",
+"page":"1131",
+"form":"Missa votiva da Santíssima Trindade",
+"fixedDate":false,
+"name":"Divino Pai Eterno",
+"md":""
+},
+"expedito":{
+"date":"2027-04-19",
+"weekday":"segunda-feira",
+"season":"Páscoa",
+"allowed":"pastoral",
+"reason":"é dia de semana do Tempo Pascal",
+"page":"916",
+"form":"Comum dos mártires — para um mártir, Tempo Pascal",
+"fixedDate":true,
+"name":"Santo Expedito, mártir",
+"md":"04-19"
+},
+"cristovao":{
+"date":"2027-07-25",
+"weekday":"domingo",
+"season":"Tempo Comum",
+"allowed":"nao",
+"reason":"cai num domingo",
+"page":"911",
+"form":"Comum dos mártires — para um mártir",
+"fixedDate":true,
+"name":"São Cristóvão, mártir",
+"md":"07-25"
+},
+"valentim":{
+"date":"2027-02-14",
+"weekday":"domingo",
+"season":"Quaresma",
+"allowed":"nao",
+"reason":"cai num domingo",
+"page":"911",
+"form":"Comum dos mártires — para um mártir",
+"fixedDate":true,
+"name":"São Valentim, mártir",
+"md":"02-14"
+},
+"filomena":{
+"date":"2027-08-11",
+"weekday":"quarta-feira",
+"season":"Tempo Comum",
+"allowed":"pastoral",
+"reason":"é memória obrigatória (Santa Clara, virgem)",
+"page":"919",
+"form":"Comum dos mártires — para uma virgem mártir",
+"fixedDate":true,
+"name":"Santa Filomena, virgem e mártir",
+"md":"08-11"
+},
+"barbara":{
+"date":"2027-12-04",
+"weekday":"sábado",
+"season":"Advento",
+"allowed":"sim",
+"reason":"",
+"page":"919",
+"form":"Comum dos mártires — para uma virgem mártir",
+"fixedDate":true,
+"name":"Santa Bárbara, virgem e mártir",
+"md":"12-04"
+},
+"onofre":{
+"date":"2027-06-12",
+"weekday":"sábado",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"",
+"page":"950",
+"form":"Comum dos santos — para um monge",
+"fixedDate":true,
+"name":"Santo Onofre, eremita",
+"md":"06-12"
+},
+"amaro":{
+"date":"2027-01-15",
+"weekday":"sexta-feira",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"",
+"page":"949",
+"form":"Comum dos santos — para um abade",
+"fixedDate":true,
+"name":"Santo Amaro (São Mauro), abade",
+"md":"01-15"
+},
+"roque":{
+"date":"2027-08-16",
+"weekday":"segunda-feira",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"",
+"page":"954",
+"form":"Comum dos santos — para os que praticaram obras de misericórdia",
+"fixedDate":true,
+"name":"São Roque",
+"md":"08-16"
+},
+"calcuta":{
+"date":"2027-09-05",
+"weekday":"domingo",
+"season":"Tempo Comum",
+"allowed":"nao",
+"reason":"cai num domingo",
+"page":"954",
+"form":"Comum dos santos — para os que praticaram obras de misericórdia (ou Comum das virgens, pág. 939)",
+"fixedDate":true,
+"name":"Santa Teresa de Calcutá, virgem",
+"md":"09-05"
+},
+"newman":{
+"date":"2027-10-09",
+"weekday":"sábado",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"",
+"page":"936",
+"form":"Comum dos doutores da Igreja",
+"fixedDate":true,
+"name":"São João Henrique Newman, presbítero e doutor da Igreja",
+"md":"10-09"
+},
+"gianna":{
+"date":"2027-04-28",
+"weekday":"quarta-feira",
+"season":"Páscoa",
+"allowed":"sim",
+"reason":"",
+"page":"957",
+"form":"Comum dos santos — para santas mulheres",
+"fixedDate":true,
+"name":"Santa Gianna Beretta Molla",
+"md":"04-28"
+},
+"josemaria":{
+"date":"2027-06-26",
+"weekday":"sábado",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"",
+"page":"927",
+"form":"Comum dos pastores — para um pastor",
+"fixedDate":true,
+"name":"São Josemaria Escrivá, presbítero",
+"md":"06-26"
+}
+},
+"saints":[
+{
+"k":"01-01",
+"n":"Santa Maria, Mãe de Deus",
+"g":"Solenidade",
+"dm":"01/01",
+"date":"2027-01-01",
+"weekday":"sexta-feira",
+"season":"Natal",
+"allowed":"sim",
+"reason":"celebra-se neste dia (solenidade)",
+"c":"Branca",
+"p":"138",
+"pf":{
+"n":3,
+"page":"493",
+"title":"Prefácio da Bem-aventurada Virgem Maria I",
+"details":[
+[
+"Título",
+"A maternidade da Bem-aventurada Virgem Maria"
+],
+[
+"Uso",
+"Indicado no próprio formulário da Missa"
+]
+],
+"fromMissal":true
+},
+"oe":true,
+"b":{
+"n":5,
+"page":"139",
+"title":"Bênção Solene — própria desta celebração",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+},
+{
+"k":"01-02",
+"n":"Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores da Igreja",
+"g":"Memória",
+"dm":"02/01",
+"date":"2027-01-02",
+"weekday":"sábado",
+"season":"Natal",
+"allowed":"sim",
+"reason":"celebra-se neste dia (memória)",
+"c":"Branca",
+"p":"659",
+"pf":{
+"n":3,
+"page":"455",
+"title":"Prefácio do Natal do Senhor I",
+"details":[
+[
+"Título",
+"Cristo luz"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"01-03",
+"n":"Santíssimo Nome de Jesus",
+"g":"Memória facultativa",
+"dm":"03/01",
+"date":"2027-01-03",
+"weekday":"domingo",
+"season":"Natal",
+"allowed":"nao",
+"reason":"cai num domingo",
+"c":"Branca",
+"p":"660",
+"pf":{
+"n":3,
+"page":"455",
+"title":"Prefácio do Natal do Senhor I",
+"details":[
+[
+"Título",
+"Cristo luz"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"01-07",
+"n":"São Raimundo de Penhaforte, presbítero",
+"g":"Memória facultativa",
+"dm":"07/01",
+"date":"2027-01-07",
+"weekday":"quinta-feira",
+"season":"Natal",
+"allowed":"sim",
+"reason":"memória facultativa: pode celebrar",
+"c":"Branca",
+"p":"661",
+"pf":{
+"n":3,
+"page":"458",
+"title":"Prefácio da Epifania do Senhor",
+"details":[
+[
+"Título",
+"Cristo, luz dos povos"
+],
+[
+"Uso",
+"Indicado pela rubrica do Missal para estes dias"
+],
+[
+"Atenção",
+"Depois da Epifania: Prefácio da Epifania (p. 458) ou do Natal (p. 455–457)."
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"01-17",
+"n":"Santo Antão, abade",
+"g":"Memória",
+"dm":"17/01",
+"date":"2027-01-17",
+"weekday":"domingo",
+"season":"Tempo Comum",
+"allowed":"nao",
+"reason":"cai num domingo",
+"c":"Branca",
+"p":"662",
+"pf":{
+"n":3,
+"page":"508",
+"title":"Prefácio das Santas Virgens e Religiosos",
+"details":[
+[
+"Título",
+"O sinal da vida consagrada a Deus"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"587",
+"title":"Bênção Solene — Na festa de um Santo",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"01-20",
+"n":"São Fabiano, papa e mártir",
+"g":"Memória facultativa",
+"dm":"20/01",
+"date":"2027-01-20",
+"weekday":"quarta-feira",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"memória facultativa: pode celebrar",
+"c":"Vermelha",
+"p":"663",
+"pf":{
+"n":3,
+"page":"502",
+"title":"Prefácio dos Santos Mártires I",
+"details":[
+[
+"Título",
+"O testemunho do martírio"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"587",
+"title":"Bênção Solene — Na festa de um Santo",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"01-21",
+"n":"Santa Inês, virgem e mártir",
+"g":"Memória",
+"dm":"21/01",
+"date":"2027-01-21",
+"weekday":"quinta-feira",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"celebra-se neste dia (memória)",
+"c":"Vermelha",
+"p":"664",
+"pf":{
+"n":3,
+"page":"502",
+"title":"Prefácio dos Santos Mártires I",
+"details":[
+[
+"Título",
+"O testemunho do martírio"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"587",
+"title":"Bênção Solene — Na festa de um Santo",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"01-25",
+"n":"Conversão de São Paulo, Apóstolo",
+"g":"Festa",
+"dm":"25/01",
+"date":"2027-01-25",
+"weekday":"segunda-feira",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"celebra-se neste dia (festa)",
+"c":"Branca",
+"p":"666",
+"pf":{
+"n":3,
+"page":"498",
+"title":"Prefácio dos Apóstolos I",
+"details":[
+[
+"Título",
+"Os Apóstolos, pastores do povo de Deus"
+],
+[
+"Uso",
+"Indicado no próprio formulário da Missa"
+]
+],
+"fromMissal":true
+},
+"oe":true,
+"b":{
+"n":5,
+"page":"586",
+"title":"Bênção Solene — Santos Apóstolos",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+},
+{
+"k":"02-10",
+"n":"Santa Escolástica, virgem",
+"g":"Memória",
+"dm":"10/02",
+"date":"2027-02-10",
+"weekday":"quarta-feira",
+"season":"Quaresma",
+"allowed":"nao",
+"reason":"cai na Quarta-feira de Cinzas",
+"c":"Branca",
+"p":"678",
+"pf":{
+"n":3,
+"page":"459",
+"title":"Prefácio da Quaresma I",
+"details":[
+[
+"Título",
+"O sentido espiritual da Quaresma"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"589",
+"title":"Bênção: Oração sobre o povo — à escolha",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"02-11",
+"n":"Bem-aventurada Virgem Maria de Lourdes",
+"g":"Memória facultativa",
+"dm":"11/02",
+"date":"2027-02-11",
+"weekday":"quinta-feira",
+"season":"Quaresma",
+"allowed":"nao",
+"reason":"neste dia faz-se só a comemoração (coleta do santo); a Missa é a do dia",
+"c":"Branca",
+"p":"679",
+"pf":{
+"n":3,
+"page":"459",
+"title":"Prefácio da Quaresma I",
+"details":[
+[
+"Título",
+"O sentido espiritual da Quaresma"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Bem-aventurada Virgem Maria",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"02-23",
+"n":"São Policarpo, bispo e mártir",
+"g":"Memória",
+"dm":"23/02",
+"date":"2027-02-23",
+"weekday":"terça-feira",
+"season":"Quaresma",
+"allowed":"nao",
+"reason":"neste dia faz-se só a comemoração (coleta do santo); a Missa é a do dia",
+"c":"Vermelha",
+"p":"683",
+"pf":{
+"n":3,
+"page":"459",
+"title":"Prefácio da Quaresma I",
+"details":[
+[
+"Título",
+"O sentido espiritual da Quaresma"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"589",
+"title":"Bênção: Oração sobre o povo — à escolha",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"03-07",
+"n":"Santas Perpétua e Felicidade, mártires",
+"g":"Memória",
+"dm":"07/03",
+"date":"2027-03-07",
+"weekday":"domingo",
+"season":"Quaresma",
+"allowed":"nao",
+"reason":"cai num domingo",
+"c":"Vermelha",
+"p":"684",
+"pf":{
+"n":3,
+"page":"459",
+"title":"Prefácio da Quaresma I",
+"details":[
+[
+"Título",
+"O sentido espiritual da Quaresma"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"589",
+"title":"Bênção: Oração sobre o povo — à escolha",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"03-23",
+"n":"São Turíbio de Mogrovejo, bispo",
+"g":"Memória facultativa",
+"dm":"23/03",
+"date":"2027-03-23",
+"weekday":"terça-feira",
+"season":"Quaresma",
+"allowed":"nao",
+"reason":"cai na Semana Santa",
+"c":"Branca",
+"p":"691",
+"pf":{
+"n":3,
+"page":"459",
+"title":"Prefácio da Quaresma I",
+"details":[
+[
+"Título",
+"O sentido espiritual da Quaresma"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"589",
+"title":"Bênção: Oração sobre o povo — à escolha",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"04-02",
+"n":"São Francisco de Paula, eremita",
+"g":"Memória facultativa",
+"dm":"02/04",
+"date":"2027-04-02",
+"weekday":"sexta-feira",
+"season":"Páscoa",
+"allowed":"nao",
+"reason":"cai na Oitava da Páscoa",
+"c":"Branca",
+"p":"696",
+"pf":{
+"n":3,
+"page":"466",
+"title":"Prefácio da Páscoa I",
+"details":[
+[
+"Título",
+"O mistério pascal"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"581",
+"title":"Bênção Solene — Tempo Pascal",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"04-05",
+"n":"São Vicente Ferrer, presbítero",
+"g":"Memória facultativa",
+"dm":"05/04",
+"date":"2027-04-05",
+"weekday":"segunda-feira",
+"season":"Páscoa",
+"allowed":"nao",
+"reason":"é solenidade (Anunciação do Senhor)",
+"c":"Branca",
+"p":"697",
+"pf":{
+"n":3,
+"page":"466",
+"title":"Prefácio da Páscoa I",
+"details":[
+[
+"Título",
+"O mistério pascal"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"581",
+"title":"Bênção Solene — Tempo Pascal",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"04-25",
+"n":"São Marcos, Evangelista",
+"g":"Festa",
+"dm":"25/04",
+"date":"2027-04-25",
+"weekday":"domingo",
+"season":"Páscoa",
+"allowed":"nao",
+"reason":"cai num domingo",
+"c":"Vermelha",
+"p":"701",
+"pf":{
+"n":3,
+"page":"499",
+"title":"Prefácio dos Apóstolos II",
+"details":[
+[
+"Título",
+"A Igreja fundada sobre os Apóstolos e o seu testemunho"
+],
+[
+"Uso",
+"Indicado no próprio formulário da Missa"
+]
+],
+"fromMissal":true
+},
+"oe":true,
+"b":{
+"n":5,
+"page":"587",
+"title":"Bênção Solene — Na festa de um Santo",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+},
+{
+"k":"05-03",
+"n":"Santos Filipe e Tiago, Apóstolos",
+"g":"Festa",
+"dm":"03/05",
+"date":"2027-05-03",
+"weekday":"segunda-feira",
+"season":"Páscoa",
+"allowed":"sim",
+"reason":"celebra-se neste dia (festa)",
+"c":"Vermelha",
+"p":"709",
+"pf":{
+"n":3,
+"page":"498",
+"title":"Prefácio dos Apóstolos I",
+"details":[
+[
+"Título",
+"Os Apóstolos, pastores do povo de Deus"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":true,
+"b":{
+"n":5,
+"page":"586",
+"title":"Bênção Solene — Santos Apóstolos",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+},
+{
+"k":"06-05",
+"n":"São Bonifácio, bispo e mártir",
+"g":"Memória",
+"dm":"05/06",
+"date":"2027-06-05",
+"weekday":"sábado",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"memória facultativa: pode celebrar",
+"c":"Vermelha",
+"p":"727",
+"pf":{
+"n":3,
+"page":"502",
+"title":"Prefácio dos Santos Mártires I",
+"details":[
+[
+"Título",
+"O testemunho do martírio"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"587",
+"title":"Bênção Solene — Na festa de um Santo",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"imaculado-coracao",
+"n":"Imaculado Coração da Bem-aventurada Virgem Maria",
+"g":"Memória",
+"dm":"sábado depois do Sagrado Coração",
+"date":"2027-06-05",
+"weekday":"sábado",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"memória facultativa: pode celebrar",
+"c":"Branca",
+"p":"722",
+"pf":{
+"n":3,
+"page":"493",
+"title":"Prefácio da Bem-aventurada Virgem Maria I",
+"details":[
+[
+"Título",
+"A maternidade da Bem-aventurada Virgem Maria"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Bem-aventurada Virgem Maria",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+},
+{
+"k":"06-29",
+"n":"Santos Pedro e Paulo, Apóstolos",
+"g":"Solenidade",
+"dm":"29/06",
+"date":"2027-07-04",
+"weekday":"domingo",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"celebra-se neste dia (solenidade)",
+"c":"Vermelha",
+"p":"740",
+"pf":{
+"n":3,
+"page":"741",
+"title":"Prefácio próprio — A dupla missão de Pedro e Paulo na Igreja",
+"details":[
+[
+"Uso",
+"No próprio formulário da celebração"
+]
+],
+"fromMissal":true
+},
+"oe":true,
+"b":{
+"n":5,
+"page":"586",
+"title":"Bênção Solene — Santos Pedro e Paulo",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+},
+{
+"k":"09-19",
+"n":"São Januário, bispo e mártir",
+"g":"Memória facultativa",
+"dm":"19/09",
+"date":"2027-09-19",
+"weekday":"domingo",
+"season":"Tempo Comum",
+"allowed":"nao",
+"reason":"cai num domingo",
+"c":"Vermelha",
+"p":"805",
+"pf":{
+"n":3,
+"page":"502",
+"title":"Prefácio dos Santos Mártires I",
+"details":[
+[
+"Título",
+"O testemunho do martírio"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"587",
+"title":"Bênção Solene — Na festa de um Santo",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+},
+{
+"k":"11-02",
+"n":"Comemoração de Todos os Fiéis Defuntos",
+"g":"Comemoração",
+"dm":"02/11",
+"date":"2027-11-02",
+"weekday":"terça-feira",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":"celebra-se neste dia (comemoração)",
+"c":"Preta ou roxa",
+"p":"846 / 847 / 848",
+"pf":{
+"n":3,
+"page":"521",
+"title":"Prefácio dos Defuntos IV",
+"details":[
+[
+"Título",
+"Da vida terrena à glória do céu"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":true,
+"b":{
+"n":5,
+"page":"588",
+"title":"Bênção Solene — Celebração pelos Fiéis Defuntos",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+},
+{
+"k":"12-12",
+"n":"Bem-aventurada Virgem Maria de Guadalupe",
+"g":"Festa",
+"dm":"12/12",
+"date":"2027-12-12",
+"weekday":"domingo",
+"season":"Advento",
+"allowed":"nao",
+"reason":"cai num domingo",
+"c":"Branca",
+"p":"876",
+"pf":{
+"n":3,
+"page":"493",
+"title":"Prefácio da Bem-aventurada Virgem Maria I",
+"details":[
+[
+"Título",
+"A maternidade da Bem-aventurada Virgem Maria"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":true,
+"b":{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Bem-aventurada Virgem Maria",
+"details":[
+[
+"Uso",
+"Indicada no próprio formulário do Missal (facultativa)"
+]
+],
+"suggestion":true,
+"fromMissal":true
+}
+},
+{
+"k":"12-29",
+"n":"São Tomás Becket, bispo e mártir",
+"g":"Memória facultativa",
+"dm":"29/12",
+"date":"2026-12-29",
+"weekday":"terça-feira",
+"season":"Natal",
+"allowed":"nao",
+"reason":"neste dia faz-se só a comemoração (coleta do santo); a Missa é a do dia",
+"c":"Vermelha",
+"p":"883",
+"pf":{
+"n":3,
+"page":"455",
+"title":"Prefácio do Natal do Senhor I",
+"details":[
+[
+"Título",
+"Cristo luz"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+"oe":false,
+"b":{
+"n":5,
+"page":"579",
+"title":"Bênção Solene — Natal",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+}
+],
+"saturday":{
+"date":"2027-01-16",
+"weekday":"sábado",
+"season":"Tempo Comum",
+"allowed":"sim",
+"reason":""
+},
+"days":{
+"2026-12-23":[
+"Advento",
+"nao",
+"cai entre 17 e 24 de dezembro (Advento)"
+],
+"2026-12-24":[
+"Advento",
+"nao",
+"cai entre 17 e 24 de dezembro (Advento)"
+],
+"2026-12-25":[
+"Natal",
+"nao",
+"é solenidade (Natal do Senhor)"
+],
+"2027-01-12":[
+"Tempo Comum",
+"sim",
+""
+],
+"2027-01-13":[
+"Tempo Comum",
+"sim",
+""
+],
+"2027-01-16":[
+"Tempo Comum",
+"sim",
+""
+],
+"2027-01-17":[
+"Tempo Comum",
+"nao",
+"cai num domingo"
+],
+"2027-01-25":[
+"Tempo Comum",
+"nao",
+"é festa (Conversão de São Paulo, Apóstolo)"
+],
+"2027-05-11":[
+"Páscoa",
+"sim",
+""
+],
+"2027-02-10":[
+"Quaresma",
+"nao",
+"é Quarta-feira de Cinzas"
+],
+"2026-10-06":[
+"Tempo Comum",
+"pastoral",
+"há memória obrigatória neste dia"
+]
+},
+"nsra":{
+"Tempo Comum":[
+"892",
+"Comum de Nossa Senhora — Tempo Comum"
+],
+"Advento":[
+"900",
+"Comum de Nossa Senhora — Advento"
+],
+"Natal":[
+"902",
+"Comum de Nossa Senhora — Natal"
+],
+"Páscoa":[
+"903",
+"Comum de Nossa Senhora — Tempo Pascal"
+]
+}
+}
+}

@@ -544,18 +544,24 @@ def check_rite_texts():
     """Saudação, Ato Penitencial e aclamação guardados: o texto inteiro do Missal, nunca um pedaço."""
     raw = (ROOT / "data.js").read_text(encoding="utf-8")
     stored = json.JSONDecoder().raw_decode(raw[raw.index("{"):])[0]
-    for key, entry in stored.items():
-        tapes = tapes_of(entry)
-        for label, text in tapes[1].get("details", []):
-            name = label.split(" • ")[0]
-            if name.startswith("Saudação ") and name[9:] in uf.LEAFLET_OPENINGS:
-                assert text == uf.LEAFLET_OPENINGS[name[9:]], (key, label, text)
-            elif name.removeprefix("Ato Penitencial — ") in uf.LEAFLET_ATO_OPENINGS:
-                assert text == uf.LEAFLET_ATO_OPENINGS[name.removeprefix("Ato Penitencial — ")], (key, label, text)
-        rows = {r[0]: r[1] for r in tapes[4].get("details", [])}
-        if "Resposta" in rows:
-            want = uf.response_for_acclamation(rows.get("Aclamação", ""))
-            assert rows["Resposta"] == want and "“" not in want, (key, rows)
+    assert all(uf.response_for_acclamation(said) == answer and "“" not in answer for said, answer in rt.ACLAMACOES.items())
+
+    def problems_with(changed):
+        cq.problems.clear()
+        cq.check_data(changed, {"availableThrough": min(changed)})
+        found = list(cq.problems)
+        cq.problems.clear()
+        return found
+    assert not problems_with(stored), problems_with(stored)[:5]
+    # Texto trocado ou código perdido no meio de um dia não vai ao ar.
+    key = next(k for k in stored if stored[k]["tapes"][3].get("details", [["", ""]])[0][0].startswith("Aclamação"))
+    for n, row, text in ((0, 0, "Outra coisa"), (0, 1, "Outra coisa"), (3, 0, "Outra coisa"), (3, 1, "Outra coisa"), (2, 0, "Prefácio <img src=x>")):
+        wrong = {key: copy.deepcopy(stored[key])}
+        wrong[key]["tapes"][n]["details"][row][1] = text
+        assert problems_with(wrong), (key, n, row, text)
+    wrong = {key: copy.deepcopy(stored[key])}
+    wrong[key]["tapes"][2]["details"] = []
+    assert problems_with(wrong), "fita sem explicação"
     print(f"PASSOU textos dos ritos: {len(stored)} dias iguais ao Missal, sem trecho cortado")
 
 

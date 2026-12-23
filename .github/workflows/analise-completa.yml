@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: analise-completa
-  cancel-in-progress: true
+  cancel-in-progress: false   # execução cancelada também manda aviso ao celular do dono
 
 jobs:
   grupo:

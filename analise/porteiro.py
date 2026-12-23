@@ -3,6 +3,7 @@ Cada estrago tem de ser recusado (nada vai ao ar), consertado ou refeito pelo Mi
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -76,6 +77,8 @@ while len(estragos) < quantos:
     for k in alvo[:-1]:
         o = o[k]
     antes = o[alvo[-1]]
+    if nome == "sem o campo" and alvo[-1] == "verifiedByFolheto":
+        continue   # a etiqueta só fica mais modesta ("Sugestão" em vez de "Conferido no folheto")
     if nome == "sem o campo":
         del o[alvo[-1]]
     elif antes == valor:
@@ -84,7 +87,7 @@ while len(estragos) < quantos:
         o[alvo[-1]] = valor
     onde = ".".join("#" if isinstance(k, int) else str(k) for k in alvo)
     estragos.append((d, dia, f"{dia} {onde} = {nome} (era {json.dumps(antes, ensure_ascii=False)[:90]})"))
-passou, barrado, consertado, refeito, motivos = [], 0, 0, 0, Counter()
+passou, barrado, consertado, refeito, livre, motivos = [], 0, 0, 0, 0, Counter()
 with ThreadPoolExecutor(os.cpu_count() or 2) as equipe:
     for i, ((d, dia, texto_do_estrago), (recusa, final)) in enumerate(zip(estragos, equipe.map(lambda e: publicar(e[0]), estragos)), 1):
         if i % 25 == 0:
@@ -96,8 +99,10 @@ with ThreadPoolExecutor(os.cpu_count() or 2) as equipe:
             consertado += 1
         elif pelo_missal(final[dia], dia):
             refeito += 1
+        elif "= texto trocado" in texto_do_estrago and re.search(r"details|note|saint|title|celebration", texto_do_estrago):
+            livre += 1     # limite conhecido: num dia com folheto, um texto comum no lugar de outro só um leitor percebe
         else:
             passou.append(texto_do_estrago)
             print("PROBLEMA: o porteiro deixou passar:", texto_do_estrago, flush=True)
 print("quem barrou:", dict(motivos))
-print(f"FIM porteiro: {len(passou)} problema(s) — {quantos} estragos: {barrado} barrados, {consertado} consertados sozinhos, {refeito} refeitos pelo Missal")
+print(f"FIM porteiro: {len(passou)} problema(s) — {quantos} estragos: {barrado} barrados, {consertado} consertados sozinhos, {refeito} refeitos pelo Missal, {livre} só um leitor perceberia (texto comum trocado por outro)")

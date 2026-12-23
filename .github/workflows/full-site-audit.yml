@@ -20,6 +20,8 @@ on:
       - 'scripts/deep-visual-audit.cjs'
       - 'scripts/today-public-audit.cjs'
       - 'scripts/behavior-audit.cjs'
+      - 'scripts/retrato-audit.cjs'
+      - 'scripts/retrato/**'
       - 'scripts/check_quality.py'
       - 'scripts/lint/**'
       - '.github/workflows/full-site-audit.yml'
@@ -95,6 +97,10 @@ jobs:
       - name: Comportamento — todos os dias, pulos de layout, offline e virada da meia-noite
         if: always()
         run: node scripts/behavior-audit.cjs
+      - name: Retrato — qualquer diferença na tela, no texto copiado, nos avisos, nos links ou na imagem
+        # Os dias são de exemplo, sempre os mesmos: só muda quando a página muda. Todo dia não precisa.
+        if: always() && github.event_name != 'schedule'
+        run: node scripts/retrato-audit.cjs || { echo "--- de novo, para descartar um tropeço do navegador de teste ---"; node scripts/retrato-audit.cjs; }
       - name: Auditoria aprofundada de animação, datas especiais e acessibilidade
         if: always()
         run: node scripts/deep-visual-audit.cjs

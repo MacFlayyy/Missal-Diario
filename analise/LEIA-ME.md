@@ -27,7 +27,7 @@ Cada análise escreve linhas `PROBLEMA: …` ou `PONTO CEGO: …` e termina com 
 | `regras` | Acessibilidade em todas as telas, contraste medido na foto da tela, HTML válido, nada que falte em celular antigo, notas do Google |
 | `textos` | Português de tudo o que se lê; toda celebração possível em toda largura de tela e na imagem |
 | `navegadores` | Chrome, Firefox e Safari, nas versões mais novas, mostram o mesmo? Temas e cores? E com o servidor fora do ar? |
-| `auditorias` | As cinco auditorias do dia a dia, nos motores mais novos (as diárias usam uma versão fixa) |
+| `auditorias` | O retrato e as cinco auditorias do dia a dia, nos motores mais novos (as diárias usam uma versão fixa) |
 | `uso` | Outros fusos e idiomas, horas de uso, dados estragados, armazenamento cheio, relógio errado, botões sem internet |
 | `toques` | Milhares de toques, teclas, voltar, girar a tela e recarregar, ao acaso |
 | `antigas` | Quem tem salva qualquer versão já publicada recebe a de hoje? |
@@ -35,10 +35,18 @@ Cada análise escreve linhas `PROBLEMA: …` ou `PONTO CEGO: …` e termina com 
 | `folhetos` | Todos os folhetos reais do último ano, lidos de novo; e milhares de leituras ruins: alguma parte errada sai como "Conferido no folheto"? |
 | `futuro` | O robô e a página, um dia depois do outro, nos próximos doze meses, com folhetos inventados; e a meia-noite no meio da execução |
 | `robos` | Estragar o código dos robôs: os testes percebem? |
-| `mutacao` | Estragar o JavaScript da página: as auditorias percebem? |
+| `mutacao` | Estragar o JavaScript da página: o retrato e as auditorias percebem? |
 
 Só à mão, porque é para olhar: `node analise/folha_de_fotos.cjs /tmp/fotos 41 inicio` (cada um dos próximos dias) e
 `node analise/antes_e_depois.cjs PASTA_ANTES PASTA_DEPOIS` (tudo o que mudou na tela entre duas versões; usar em todo conserto de página).
+
+## O retrato
+
+`scripts/retrato-audit.cjs` usa o site com dias de exemplo, sempre os mesmos, e anota tudo: cada palavra, cor e botão da tela, o que o
+leitor de tela lê, o texto copiado, os avisos e quanto tempo ficam, os links, a recarga automática e cada traço da imagem. Compara com
+`scripts/retrato/esperado.txt`, que foi lido e conferido. As outras auditorias dizem se algo está errado; o retrato diz se **qualquer coisa mudou**.
+Roda sozinho quando a página muda. Mudança de propósito: `node scripts/retrato-audit.cjs --gravar` e **ler a diferença** (`git diff scripts/retrato`):
+só pode ter mudado o que era para mudar.
 
 ## O que já se sabe (não é defeito)
 
