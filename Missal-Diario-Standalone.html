@@ -18056,7 +18056,9 @@ function getDisplayEntry(dateKey){
   const folheto=String(base.folhetoDesktopUrl||base.folhetoUrl||base.folhetoMobileUrl||"").split("/").pop();
   const destaMissa=vigilia?/natal/i.test(folheto):(domingo && !!folheto);
   const outraMissa=folheto && !destaMissa ? "O folheto deste dia é o "+(domingo?"do 4º Domingo do Advento.":"da Missa da Noite.") : "";
-  if(outraMissa) d.note="";   // a observação geral fala das partes conferidas no folheto: aqui não há nenhuma
+  // A observação geral do dia fala das partes conferidas no folheto (aqui não há nenhuma) ou, sem folheto, das duas
+  // Missas ("Manhã: … Tarde/noite: … Escolher o prefácio…"): com a Missa já escolhida, só confunde.
+  if(outraMissa || /^Manhã:/.test(String(d.note||""))) d.note="";
   const daOutra=vigilia?/^Manhã$/:/^(Noite de Natal|Vigília do Natal|Vigília|Tarde\/noite)$/;
   for(const t of d.tapes){
     const conferida=destaMissa && t.verifiedByFolheto;
@@ -19369,7 +19371,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-69c10b6b3155",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-9be6344bf9db",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);

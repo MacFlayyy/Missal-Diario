@@ -870,6 +870,20 @@ async function tools(browserType, label) {
   await page.locator('#v3MonthBtn').click(); await page.waitForTimeout(400); await page.locator('#v3CalToday').click();
   ok(`${label} calendário: Ir para hoje`, await until(() => window.currentDateKey === getVisibleDates().filter(k => k <= brasiliaTodayKey()).pop()), await now());
 
+  // 24/12: tocar em cada opção troca a Missa inteira, e nada fala da outra (com e sem o folheto do dia).
+  const eve = await page.evaluate(() => Object.keys(window.MISSAL_DATA).filter(k => k.endsWith('-12-24')).pop() || '');
+  if (eve) {
+    const seen = [];
+    for (const leaflet of [true, false]) {
+      await page.evaluate(([k, keep]) => { if (!keep) { const d = window.MISSAL_DATA[k]; for (const f of ['folhetoUrl', 'folhetoDesktopUrl', 'folhetoMobileUrl']) delete d[f]; for (const t of d.tapes) delete t.verifiedByFolheto;
+        d.note = d.liturgicalNote; } render(k); window.scrollTo(0, 0); }, [eve, leaflet]);
+      for (const mass of ['morning', 'vigil', 'combined']) { await page.locator(`#v3Dec24 [data-dec24-mass="${mass}"]`).click(); await page.waitForTimeout(150);
+        seen.push(await page.evaluate(m => { const both = m === 'combined', pages = [...document.querySelectorAll('#v3List .v3-num')].map(e => e.textContent), note = document.getElementById('v3NoteHome').textContent;
+          return (document.querySelector('#v3Dec24 [aria-pressed="true"]').dataset.dec24Mass === m && pages.length === 5 && pages.some(x => / \/ /.test(x)) === both && (both || !/Escolher o prefácio/.test(note))) || m + ' ' + pages + ' ' + note; }, mass)); } }
+    ok(`${label} 24/12: cada opção mostra só a Missa dela`, seen.every(x => x === true), JSON.stringify(seen.filter(x => x !== true)));
+    await page.evaluate(() => render(getVisibleDates().filter(k => k <= brasiliaTodayKey()).pop()));
+  }
+
   // Celular lento, dois toques seguidos na barra: vale o último.
   const twice = async (a, b) => { await page.evaluate(([x, y]) => { for (const t of [x, y]) document.querySelector(`.v3-gt[data-v3-tab="${t}"]`).click(); }, [a, b]); await page.waitForTimeout(500);
     return page.evaluate(() => `${document.body.classList.contains('v3-cel') ? 'cel' : 'home'}/${document.querySelector('.v3-gt[aria-current="page"]').dataset.v3Tab}`); };
