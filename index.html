@@ -16,6 +16,8 @@
   <meta name="twitter:card" content="summary">
 
   <meta name="theme-color" content="#651420" />
+  <!-- iPhone: nada de transformar páginas, datas ou a chave Pix em link de telefone. -->
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Missal Diário" />
@@ -4225,6 +4227,19 @@ html.theme-dark body.v3{--v-bg:#000;--v-card:#1c1c1e;--v-ink:#fff;--v-soft:#b8b8
   --gl-ind:rgba(255,255,255,.16);--gl-indl:rgba(255,255,255,.22);--gl-ink:#e5e5ea;--gl-on:#fff;--gl-hole:#4a4a4e;--gl-ts:rgba(0,0,0,.4)}
 html.v3-html{background:#f3efe9!important}
 html.theme-dark.v3-html{background:#000!important}
+/* No iPhone deitado, o Safari aumenta parte das letras por conta própria e desarruma a tela; o "aA" da pessoa continua valendo. */
+@supports (-webkit-touch-callout:none){html.v3-html{-webkit-text-size-adjust:100%}}
+/* App instalado no iPhone e no iPad: relógio e bateria (sempre brancos) ficam por cima da página. Atrás deles vai o
+   vinho do cabeçalho; ao rolar (ou no iPad, em que o cabeçalho não ocupa a tela toda), uma faixa da mesma cor.
+   A fitinha, branca no Natal, começa a aparecer abaixo da bateria. */
+@media (display-mode:standalone){
+  #v3::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#5e121c;z-index:140;pointer-events:none;opacity:0;transition:opacity .15s ease}
+  body.v3-rolou #v3::before{opacity:1}
+}
+@media (display-mode:standalone) and (max-width:899px){
+  .v3-rib,.v3-ribw{-webkit-mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px)*1.15));mask-image:linear-gradient(transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px)*1.15))}
+}
+@media (display-mode:standalone) and (min-width:600px){#v3::before{opacity:1}}
 /* No iPhone, o "elástico" do topo mostra vinho (como o cabeçalho), e o de baixo o fundo da página */
 @media (max-width:899px){
   html.v3-html{background:linear-gradient(#5e121c 0 50%,#f3efe9 50% 100%)!important}
@@ -4416,7 +4431,7 @@ body.v3-cel #v3 .v3-title{font-size:30px;margin:10px 56px 4px 0}
 .v3-dim{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.5);z-index:150;opacity:0;pointer-events:none;transition:opacity .28s ease}
 .v3-dim.open{opacity:1;pointer-events:auto}
 .v3-sheet{position:fixed;left:0;right:0;bottom:0;background:var(--v-card);color:var(--v-ink);border-radius:28px 28px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));z-index:160;
-  transform:translateY(105%);transition:transform .36s var(--v-ease);pointer-events:none;max-height:92vh;max-height:calc(100dvh - env(safe-area-inset-top) - 24px);overflow:auto}
+  transform:translateY(105%);transition:transform .36s var(--v-ease);pointer-events:none;max-height:92vh;max-height:calc(100% - env(safe-area-inset-top) - 24px);overflow:auto}
 .v3-sheet.open{transform:none;pointer-events:auto}
 .v3-sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--v-line);margin:0 auto 12px}
 .v3-shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
@@ -4453,8 +4468,8 @@ html.theme-dark .v3-toast{background:rgba(72,72,76,.98)}
 /* ---------- computador ---------- */
 @media (min-width:900px){
   #v3{padding-bottom:0}
-  .v3-lay{max-width:1180px;margin:0 auto;padding:24px 32px 40px;display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
-  .v3-hero{border-radius:32px;padding:24px;position:sticky;top:24px;min-height:min(640px,calc(100vh - 48px));display:flex;flex-direction:column;align-items:flex-start}
+  .v3-lay{max-width:1180px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 32px 40px;display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+  .v3-hero{border-radius:32px;padding:24px;position:sticky;top:calc(24px + env(safe-area-inset-top));min-height:min(640px,calc(100vh - 48px));display:flex;flex-direction:column;align-items:flex-start}
   .v3-week{width:100%}
   .v3-ribw{right:28px;width:42px;height:96px}.v3-rib{right:30px;width:38px;height:92px}
   #v3 .v3-title{font-size:44px}
@@ -4495,7 +4510,7 @@ html.theme-dark .v3-toast{background:rgba(72,72,76,.98)}
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1100px){
   #v3{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   .v3-lay{display:grid;grid-template-columns:minmax(260px,42%) 1fr;gap:14px;align-items:start;padding:0 calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left))}
-  .v3-hero{position:sticky;top:0;border-radius:0 0 26px 26px;padding:calc(10px + env(safe-area-inset-top)) 14px 16px;max-height:100vh;overflow:auto}
+  .v3-hero{position:sticky;top:0;border-radius:0 0 26px 26px;padding:calc(10px + env(safe-area-inset-top)) 14px 16px;max-height:100vh;max-height:100dvh;overflow:auto}
   .v3-tb{margin-bottom:8px}.v3-tb img{width:30px;height:30px}#v3 .v3-tb .v3-brand{font-size:20px}
   #v3 .v3-mon{min-height:36px;margin-bottom:6px;font-size:14px}
   .v3-week{margin-bottom:10px}#v3 .v3-week button,.v3-wi{height:46px}
@@ -4504,7 +4519,8 @@ html.theme-dark .v3-toast{background:rgba(72,72,76,.98)}
   .v3-q{margin:12px 0 0}.v3-pill{margin:12px 0 0}.v3-sec{margin:18px 8px 8px}
   .v3-ls,.v3-note,.v3-cred,.v3-f{margin-left:0;margin-right:0}
   .v3-glass{left:50%;right:auto;width:min(520px,calc(100% - 28px));transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));height:60px}
-  .v3-sheet{max-height:94vh}
+  /* Em %, a janela cabe na parte visível da tela; em vh, a barra do Safari escondia o X. */
+  .v3-sheet{max-height:calc(100% - 12px)}
 }
 /* Tela baixa (celular deitado, tela dividida): a barra passa por cima do painel vinho; vidro mais cheio para as letras não sumirem. */
 @media (max-height:520px){
@@ -4512,7 +4528,9 @@ html.theme-dark .v3-toast{background:rgba(72,72,76,.98)}
 }
 /* Deitado e com a barra de baixo: o fim do painel (em 24/12, o botão "Noite de Natal") não fica atrás dela. */
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:899px){
-  .v3-hero{padding-bottom:calc(80px + env(safe-area-inset-bottom));max-height:100dvh}
+  .v3-hero{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  /* A câmera do iPhone não cobre a primeira coluna do calendário nem o X. */
+  .v3-sheet{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
 }
 @media (max-width:359px){
   .v3-q b{font-size:22px}.v3-q small{font-size:11px}#v3 .v3-title{font-size:30px}
@@ -4951,9 +4969,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261223-033bc5bab8e4"></script>
-<script src="status.js?v=20261223-033bc5bab8e4"></script>
-<script src="devocoes.js?v=20261223-033bc5bab8e4"></script>
+<script src="data.js?v=20261223-7fd7689a0347"></script>
+<script src="status.js?v=20261223-7fd7689a0347"></script>
+<script src="devocoes.js?v=20261223-7fd7689a0347"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -7358,7 +7376,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-033bc5bab8e4",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-7fd7689a0347",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);
@@ -7724,6 +7742,10 @@ updateBackToTop();
     b.style.position=s.p; b.style.top=s.t; b.style.left=s.l; b.style.right=s.rt; b.style.width=s.w;
     r.style.overflow=s.o; r.style.overscrollBehavior=s.ob;
     var prev=r.style.scrollBehavior; r.style.scrollBehavior="auto"; window.scrollTo(0,s.y); r.style.scrollBehavior=prev;
+  }
+  if(window.navigator.standalone){
+    var clockStrip=function(){document.body.classList.toggle("v3-rolou",(lockState?lockState.y:window.scrollY)>4);};
+    window.addEventListener("scroll",clockStrip,{passive:true}); clockStrip();
   }
   function focusables(el){return [].slice.call(el.querySelectorAll("button:not([disabled]),a[href]")).filter(function(x){return x.getClientRects().length;});}
   // Botão "voltar" do celular (Android) fecha a janela aberta em vez de sair do site.

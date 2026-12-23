@@ -32,6 +32,7 @@
   17. Celular deitado: a barra de baixo não esconde botão nenhum, e os nomes dela dão para ler.
   18. Impressão: a data por extenso, o nome livre da fitinha e as marcações em uma folha.
   19. iPhone que volta de outro site sem avisar os quadros da tela: tudo continua respondendo ao toque.
+  20. App instalado no iPhone e no iPad: relógio e bateria legíveis por cima da página, e a câmera não cobre botões.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -646,6 +647,44 @@ async function noFrames(browserType, label) {
   await b.close();
 }
 
+async function installedOnIphone() {
+  // App instalado no iPhone: relógio e bateria (sempre brancos) ficam por cima da página, e a câmera cobre um lado quando
+  // o celular deita. Nenhum navegador de teste tem essas áreas: aqui elas entram no lugar de env(safe-area-inset-…).
+  const b = await chromium.launch();
+  const open = async (viewport, inset) => {
+    const ctx = await b.newContext({viewport, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', reducedMotion: 'reduce'}); await blockBeacon(ctx);
+    await ctx.addInitScript(() => Object.defineProperty(navigator, 'standalone', {get: () => true}));
+    await ctx.route('**/index.html*', async r => { const res = await r.fetch();
+      r.fulfill({response: res, body: (await res.text()).replace(/env\(safe-area-inset-(top|right|bottom|left)(?:,\s*0px)?\)/g, (_, side) => (inset[side] || 0) + 'px').replace(/\(display-mode:\s*standalone\)/g, '(min-width:1px)')}); });
+    const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(600); return page;
+  };
+  const bad = [];
+  for (const [name, viewport, top] of [['iPhone', {width: 393, height: 852}, 59], ['iPad em pé', {width: 820, height: 1180}, 24], ['iPad deitado', {width: 1180, height: 820}, 24]]) {
+    const page = await open(viewport, {top});
+    const days = await page.evaluate(() => { const white = Object.keys(window.MISSAL_DATA).sort().filter(k => /^branca/i.test(getDisplayEntry(k).color)); return [window.currentDateKey, white[white.length - 1]]; });
+    for (const day of days) for (const y of [0, 40, 350]) {
+      await page.evaluate(([k, top]) => { render(k); window.scrollTo({top, behavior: 'instant'}); }, [day, y]); await page.waitForTimeout(250);
+      const shot = (await page.screenshot({clip: {x: 0, y: 0, width: viewport.width, height: top - 2}})).toString('base64');
+      const contrast = await page.evaluate(async src => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+        const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let most = 0;
+        for (let k = 0; k < d.length; k += 4) { const [r, q, z] = [0, 1, 2].map(j => { const v = d[k + j] / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); most = Math.max(most, .2126 * r + .7152 * q + .0722 * z); }
+        return 1.05 / (most + .05); }, shot);
+      if (contrast < 4.5) bad.push(`${name} ${day} rolando ${y}: contraste ${contrast.toFixed(1)}`);
+    }
+    await page.context().close();
+  }
+  ok('app no iPhone e no iPad: relógio e bateria legíveis, parado, rolando e com a fitinha branca', !bad.length, bad.join(' | '));
+  const side = await open({width: 852, height: 393}, {left: 59, right: 59, bottom: 21}), hidden = [];
+  for (const [tab, sheet] of [['cal', 'v3CalSheet'], ['more', 'v3MoreSheet']]) {
+    await side.locator(`.v3-gt[data-v3-tab="${tab}"]`).click(); await side.waitForTimeout(500);
+    hidden.push(...await side.evaluate(id => { const box = document.getElementById(id), r = box.getBoundingClientRect(), out = [...box.querySelectorAll('button')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.left < 59 || q.right > innerWidth - 59); }).map(e => id + ' ' + (e.id || e.textContent.trim()).slice(0, 20));
+      if (r.top < 4) out.push(id + ' começa fora da tela'); return out; }, sheet));
+    await side.keyboard.press('Escape'); await side.waitForTimeout(400);
+  }
+  ok('app no iPhone deitado: a câmera não cobre os botões das janelas', !hidden.length, hidden.join(', '));
+  await b.close();
+}
+
 async function printedSheet() {
   // No papel (a faixa da semana não é impressa): a data aparece por extenso, o nome da celebração não passa por
   // baixo da fitinha, o que só serve na tela fica de fora e ninguém gasta folha à toa.
@@ -881,6 +920,7 @@ async function weakSignal() {
   await forcedDark();
   await insideApps();
   await phoneOnItsSide();
+  await installedOnIphone();
   await printedSheet();
   await backButton();
   await release();

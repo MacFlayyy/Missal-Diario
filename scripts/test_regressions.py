@@ -338,6 +338,11 @@ def check_cache_safety():
     html=INDEX.read_text(encoding="utf-8")
     sw=(ROOT/"sw.js").read_text(encoding="utf-8")
     assert 'k.startsWith("missal-diario-")' in sw
+    # Só um iPhone de verdade mostra estes: números que viram link de telefone, letras que crescem sozinhas com o celular
+    # deitado, e janela medida em vh (que conta com a barra do Safari escondida) com o X para fora da tela.
+    assert '<meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />' in html
+    assert "@supports (-webkit-touch-callout:none){html.v3-html{-webkit-text-size-adjust:100%}}" in html
+    assert "max-height:92vh;max-height:calc(100% - env(safe-area-inset-top) - 24px)" in html and ".v3-sheet{max-height:calc(100% - 12px)}" in html
     assert "prepareEscapeHtml(page)" in html
     assert "const statusDate=window.MISSAL_STATUS?.availableThrough || addDaysKey(today,-1);" in html
     # Recarga automática: compara a versão da tela com a publicada e guarda o lugar da pessoa.

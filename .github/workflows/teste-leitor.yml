@@ -5,35 +5,34 @@ on:
 permissions:
   contents: read
 jobs:
-  toques_safari:
+  motor_safari:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        caso: [borda, semhist-cel, semhist-pc, semrec-cel1, semrec-cel2, semrec-pc, comportamento]
+        caso: [borda-webkit, borda-firefox, comportamento, hoje, inteira, celular, visual]
     steps:
       - uses: actions/checkout@v5
-        with: {fetch-depth: 40}
       - uses: actions/setup-node@v5
         with: {node-version: "22"}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: |
           for i in 1 2 3; do npm install --no-save playwright@1.56.1 && break; sleep 20; done
-          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium webkit && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
+          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium webkit firefox && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
           for i in 1 2 3; do python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0 && break; sleep 20; done
-          if [ "${{ matrix.caso }}" = borda ]; then git show 6cfb2e5:index.html > index.html; git show 6cfb2e5:sw.js > sw.js; fi
           python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
-          (python -m http.server 8791 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
-          cp teste_leitor/ft/macaco2.cjs scripts/
-          N=http://127.0.0.1:8791/
+          cp teste_leitor/ft/borda.cjs scripts/
+          (python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          N=http://127.0.0.1:8765/
+          export AUDIT_ORIGIN=$N AUDIT_SKIP_PUBLIC=1 AUDIT_SKIP_PDF=1
           case "${{ matrix.caso }}" in
-            borda) for S in recarregar internet recarregar internet; do SEM=$S timeout 500 node scripts/macaco2.cjs $N 125 25 webkit 1 || true; done ;;
-            semhist-cel) NOHIST=1 timeout 2100 node scripts/macaco2.cjs $N 350 21,22,26,27,28 webkit 1 ;;
-            semhist-pc) NOHIST=1 timeout 2100 node scripts/macaco2.cjs $N 350 43,44,45,46,49 webkit 0 ;;
-            semrec-cel1) SEM=recarregar timeout 2100 node scripts/macaco2.cjs $N 450 71,72,73,74 webkit 1 ;;
-            semrec-cel2) SEM=recarregar,tela timeout 2100 node scripts/macaco2.cjs $N 450 75,76,77,78 webkit 1 ;;
-            semrec-pc) SEM=recarregar timeout 2100 node scripts/macaco2.cjs $N 450 81,82,83,84 webkit 0 ;;
-            comportamento) AUDIT_ORIGIN=$N timeout 2100 node scripts/behavior-audit.cjs ;;
-          esac || true
+            borda-webkit) timeout 2100 node scripts/borda.cjs $N webkit ;;
+            borda-firefox) timeout 2100 node scripts/borda.cjs $N firefox ;;
+            comportamento) timeout 2100 node scripts/behavior-audit.cjs ;;
+            hoje) timeout 2100 node scripts/today-public-audit.cjs ;;
+            inteira) timeout 2100 node scripts/full-site-audit.cjs ;;
+            celular) timeout 2100 node scripts/mobile-visual-audit.cjs ;;
+            visual) timeout 2100 node scripts/deep-visual-audit.cjs ;;
+          esac
