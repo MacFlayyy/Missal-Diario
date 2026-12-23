@@ -25,6 +25,7 @@
       escuro do Samsung Internet): o branco litúrgico continua branco na fitinha e nas bolinhas.
   13. Site aberto dentro do Instagram, do Facebook etc.: Gerar imagem e Instalar dizem o que fazer.
   14. Em todos os dias, o texto copiado e a imagem trazem o que a tela mostra.
+  15. Com "Reduzir movimento" ligado no aparelho, a página aparece de uma vez.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -668,6 +669,22 @@ async function tools(browserType, label) {
   await b.close();
 }
 
+async function reducedMotion(browserType, label) {
+  // "Reduzir movimento" ligado no aparelho: a página aparece de uma vez, e trocar o tema também.
+  const b = await browserType.launch();
+  const page = await b.newPage({viewport: {width: 390, height: 844}, reducedMotion: 'reduce'});
+  await page.route(/cloudflareinsights\.com|fonts\.g/, r => r.abort());
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(900);
+  const got = await page.evaluate(() => {
+    const seen = () => ['v3Dot', 'v3Title', 'v3Quick', 'v3List'].map(id => getComputedStyle(document.getElementById(id)).visibility), body = document.body;
+    body.classList.remove('v3-ready'); const before = seen(); body.classList.add('v3-ready'); const after = seen();
+    const ink = () => getComputedStyle(document.querySelector('#v3List h3')).color, light = ink(); setMissalTheme('escuro'); const dark = ink(); setMissalTheme('claro');
+    return {before, after, light, dark, moving: document.getAnimations().length};
+  });
+  ok(`${label} com "Reduzir movimento", tudo aparece de uma vez`, got.before.every(v => v === 'hidden') && got.after.every(v => v === 'visible') && got.light !== got.dark && got.moving === 0, JSON.stringify(got));
+  await b.close();
+}
+
 async function weakSignal() {
   // Sinal fraco (ex.: dentro da igreja): com o site já salvo no aparelho, a
   // página abre com a cópia salva em poucos segundos, sem esperar a rede.
@@ -703,6 +720,7 @@ async function weakSignal() {
     await allDays(type, label, {width: 1280, height: 800});
     await phoneZoom(type, label);
     await tools(type, label);
+    await reducedMotion(type, label);
   }
   await layoutShift(chromium, 'Chromium', {width: 390, height: 844});
   await layoutShift(chromium, 'Chromium', {width: 1350, height: 940});

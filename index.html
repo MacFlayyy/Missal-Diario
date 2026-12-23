@@ -371,7 +371,8 @@
       .back-to-top{right:14px;bottom:14px}
     }
     @media(prefers-reduced-motion:reduce){
-      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+      /* Sem transição nenhuma: com uma duração mínima, tudo passava a ter transição, e a página aparecia por partes (cada nível esperava o de cima). */
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
     }
 
   
@@ -4932,9 +4933,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261223-d49d9caf312c"></script>
-<script src="status.js?v=20261223-d49d9caf312c"></script>
-<script src="devocoes.js?v=20261223-d49d9caf312c"></script>
+<script src="data.js?v=20261223-f3bbbd206b8a"></script>
+<script src="status.js?v=20261223-f3bbbd206b8a"></script>
+<script src="devocoes.js?v=20261223-f3bbbd206b8a"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -7312,7 +7313,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-d49d9caf312c",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-f3bbbd206b8a",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{

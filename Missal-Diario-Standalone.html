@@ -372,7 +372,8 @@
       .back-to-top{right:14px;bottom:14px}
     }
     @media(prefers-reduced-motion:reduce){
-      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+      /* Sem transição nenhuma: com uma duração mínima, tudo passava a ter transição, e a página aparecia por partes (cada nível esperava o de cima). */
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
     }
 
   
@@ -17875,7 +17876,8 @@ function setupInstallButton(){
     if(insideOtherApp()){
       notifyUser("Abra o site no navegador do celular (menu ••• ou ⋮ → “Abrir no navegador”). Lá dá para “Adicionar à tela inicial”.");
     }else if(isIos()){
-      notifyUser("No iPhone ou iPad: toque no botão Compartilhar do navegador e escolha “Adicionar à Tela de Início”.");
+      // No Safari do iOS 26 o Compartilhar fica escondido dentro do botão •••.
+      notifyUser("No iPhone ou iPad: toque em Compartilhar (se não aparecer, está dentro do •••) e escolha “Adicionar à Tela de Início”.");
     }else{
       notifyUser("Abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”, se disponível.");
     }
@@ -19260,7 +19262,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-d49d9caf312c",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-f3bbbd206b8a",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{
