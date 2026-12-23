@@ -5,36 +5,10 @@ on:
 permissions:
   contents: read
 jobs:
-  fontes:
+  segunda-fonte:
     runs-on: ubuntu-24.04
     continue-on-error: true
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - run: python3 teste_leitor/fontes.py || true
-  telas:
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 55
-    strategy:
-      fail-fast: false
-      matrix:
-        caso: [navegadores, antigas webkit 1/2, antigas webkit 2/2, antigas firefox 1/1]
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/checkout@v5
-        with: {fetch-depth: 0, ref: main, path: principal}
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
-      - uses: actions/setup-node@v5
-        with: {node-version: "22"}
-      - run: |
-          set +e
-          for i in 1 2 3; do npm install --no-save playwright@latest >/dev/null 2>&1 && break; sleep 20; done
-          for i in 1 2 3; do timeout 900 npx playwright install --with-deps chromium webkit firefox >/dev/null 2>&1 && break; sleep 20; done
-          python -m pip install -q -r requirements.txt; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
-          (python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
-          set -- ${{ matrix.caso }}
-          if [ "$1" = antigas ]; then IMAGENS=$PWD timeout 2700 node analise/versoes_antigas.cjs principal "$2" "$3" 2>&1 | tail -70
-          else timeout 2400 node teste_leitor/ft/navegadores.cjs http://127.0.0.1:8765/ > /tmp/n.txt 2>&1; echo "saiu com $?; $(grep -c '^OK' /tmp/n.txt) ok"; grep -v '^OK' /tmp/n.txt | cut -c1-900 | tail -40; fi
-          exit 0
+      - run: python3 analise/segunda_fonte.py 374 || true

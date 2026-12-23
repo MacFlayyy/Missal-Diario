@@ -1,60 +1,60 @@
-"""Os próximos dias do site, lado a lado com a liturgia diária de fora (Canção Nova): celebração e cor. Só lê título e cor de cada dia.
-Cor diferente é PROBLEMA para conferir; os nomes saem lado a lado para ler (memória facultativa costuma ser escolha de cada um).
-Uso: python analise/segunda_fonte.py [quantos dias]"""
-import html
+"""Os próximos dias do site, lado a lado com a liturgia diária de fora (API aberta que publica a da CNBB): celebração e cor.
+Só lê o título e a cor. Cor diferente é PROBLEMA para conferir; os nomes saem lado a lado para ler (nas memórias facultativas
+cada um escolhe). Depois do último dia do data.js, usa o calendário do próprio site. Uso: segunda_fonte.py [quantos dias] [só diferenças]"""
 import json
 import re
 import sys
 import time
 import unicodedata
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[1]
-FONTE = "https://liturgia.cancaonova.com/pb/liturgia/?sDia={d}&sMes={m:02d}&sAno={a}"
+sys.path.insert(0, str(RAIZ / "scripts"))
+import liturgical_calendar as lc  # noqa: E402
+
+FONTE = "https://liturgia.up.railway.app/v2/?dia={:%d}&mes={:%m}&ano={:%Y}"
 texto = (RAIZ / "data.js").read_text(encoding="utf-8")
 dados = json.loads(texto[texto.index("{"):texto.rindex("}") + 1])
-quantos = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+quantos, so_diferencas = int(sys.argv[1]) if len(sys.argv) > 1 else 45, len(sys.argv) > 2
+CORES = {"branc": "Branca", "verde": "Verde", "vermelh": "Vermelha", "rox": "Roxa", "ros": "Roxa (ou rósea)", "pret": "Preta ou roxa"}
+VAZIAS = set("de do da dos das e o a os as na no em ou ano feira santo santa sao santos santas festa solenidade memoria facultativa missa dia tempo semana domingo senhor".split())
 
 
-def limpo(s):
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
-
-
-def raiz_cor(s):
-    s = unicodedata.normalize("NFD", s.lower())
-    return {"b": "branca", "ve": "verde", "vm": "vermelha", "ro": "roxa", "rs": "rosa", "p": "preta"}.get(
-        "vm" if s.startswith("verm") else "rs" if s.startswith("ros") else s[:2] if s[:2] in ("ve", "ro") else s[:1], s)
+def palavras(s):
+    s = "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+    return {p for p in re.findall(r"[a-z]{3,}", s) if p not in VAZIAS}
 
 
 def de_fora(dia):
-    pedido = urllib.request.Request(FONTE.format(d=dia.day, m=dia.month, a=dia.year), headers={"User-Agent": "Mozilla/5.0 (Missal Diario; conferencia do calendario)"})
-    with urllib.request.urlopen(pedido, timeout=30) as r:
-        pagina = r.read().decode("utf-8", "replace")
-    titulo = re.search(r'<h1[^>]*class="[^"]*entry-title[^"]*"[^>]*>(.*?)</h1>', pagina, re.S) or re.search(r"<title>(.*?)</title>", pagina, re.S)
-    cor = re.search(r"Cor\s+Lit[úu]rgica\s*:?\s*(?:<[^>]+>\s*)*([A-Za-zÀ-ú]+)", html.unescape(pagina), re.I)
-    return limpo(titulo.group(1)) if titulo else "?", cor.group(1) if cor else "?"
+    for tentativa in range(4):
+        try:
+            pedido = urllib.request.Request(FONTE.format(dia, dia, dia), headers={"User-Agent": "missaldiario.com.br (conferencia do calendario)"})
+            with urllib.request.urlopen(pedido, timeout=30) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            return " ".join(str(d.get("liturgia") or "?").split()), str(d.get("cor") or "?")
+        except Exception as erro:  # noqa: BLE001
+            falha = str(erro)[:60]
+            time.sleep(4 * (tentativa + 1))
+    return f"não respondeu ({falha})", "?"
 
 
-hoje, problemas, lidos = datetime.now(ZoneInfo("America/Sao_Paulo")).date(), 0, 0
+hoje, problemas, lidos, para_ler = datetime.now(ZoneInfo("America/Sao_Paulo")).date(), 0, 0, 0
 for i in range(quantos):
     dia = hoje + timedelta(days=i)
-    nosso = dados.get(dia.isoformat())
-    if not nosso:
-        continue
-    for tentativa in range(3):
-        try:
-            nome, cor = de_fora(dia)
-            break
-        except Exception as erro:  # noqa: BLE001
-            nome, cor = f"não respondeu ({erro})", "?"
-            time.sleep(5)
-    lidos += cor != "?"
-    cores = {raiz_cor(c) for c in re.split(r"\s*(?:/|ou)\s*|\s+de manhã\s*|\s+à tarde\s*|[()]", nosso["color"]) if len(c.strip()) > 3}
-    diferente = cor != "?" and raiz_cor(cor) not in cores
-    problemas += diferente
-    print(f"{'PROBLEMA: cor diferente ' if diferente else ''}{dia:%d/%m} | site: {nosso['celebration']} · {nosso['grade']} · {nosso['color']} | fora: {nome} · {cor}", flush=True)
-    time.sleep(1)
-print(f"FIM segunda fonte: {problemas} problema(s) — {lidos} dias comparados com a Canção Nova")
+    nosso = dados.get(dia.isoformat()) or lc.build_entry(dia)
+    nome, cor = de_fora(dia)
+    esperada = next((v for k, v in CORES.items() if cor.lower().startswith(k)), None)
+    lidos += esperada is not None
+    ruim = esperada is not None and esperada not in nosso["color"] and not (esperada == "Roxa (ou rósea)" and "Roxa" in nosso["color"])
+    problemas += ruim
+    comum = palavras(nome) & palavras(" ".join([nosso["celebration"], nosso["grade"], nosso["saint"], nosso["season"]]))
+    ler = not comum and palavras(nome)
+    para_ler += bool(ler)
+    if ruim or ler or not so_diferencas:
+        marca = "PROBLEMA: cor diferente" if ruim else "ler" if ler else "ok"
+        print(f"{marca} {dia:%d/%m/%Y} | site: {nosso['celebration']} · {nosso['grade']} · {nosso['color']} | fora: {nome} · {cor}", flush=True)
+    time.sleep(.4)
+print(f"FIM segunda fonte: {problemas} problema(s) — {lidos} de {quantos} dias comparados; {para_ler} nome(s) para ler com calma")
