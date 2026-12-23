@@ -46,6 +46,11 @@ URL_KEYS = {"folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl", "colorHex", "
 problems: list[str] = []
 
 
+# Como começa o título de cada fita (a da Missa leva o nome do dia) e o tipo de cada campo dela.
+TITLE_STARTS = {1: "Ritos Iniciais", 3: "Prefácio", 4: "Oração Eucarística", 5: ("Bênção Solene", "Bênção: Oração")}
+TAPE_KINDS = {"page": str, "title": str, "details": list, "verifiedByFolheto": bool, "suggestion": bool, "notIndicated": bool, "pageUnverified": bool}
+
+
 def fail(where: str, msg: str) -> None:
     problems.append(f"{where}: {msg}")
 
@@ -98,6 +103,11 @@ def check_data(data: dict, status: dict) -> None:
         for t in tapes:
             if not str(t.get("title", "")).strip():
                 fail(key, f"fita {t.get('n')} sem título")
+            elif not str(t["title"]).startswith(TITLE_STARTS.get(t.get("n"), "")):
+                fail(key, f"fita {t.get('n')} com o título de outra parte: {t['title']}")
+            for field, kind in TAPE_KINDS.items():
+                if field in t and not isinstance(t[field], kind):
+                    fail(key, f"fita {t.get('n')}: {field} com valor inesperado: {t[field]!r}")
             for row in t.get("details", []):
                 if not (isinstance(row, list) and len(row) == 2 and all(isinstance(x, str) and x.strip() for x in row)):
                     fail(key, f"fita {t.get('n')} com detalhe malformado: {row!r}")
@@ -120,6 +130,9 @@ def check_data(data: dict, status: dict) -> None:
         for field in ("celebration", "season", "grade", "cycle"):
             if not str(d.get(field, "")).strip():
                 fail(key, f"campo vazio: {field}")
+        for field in ("celebration", "season", "grade", "cycle", "saint", "note", "liturgicalNote", "subtitle"):
+            if field in d and not isinstance(d[field], str):
+                fail(key, f"{field} com valor inesperado: {d[field]!r}")
         walk_text(d, key)
 
     through = status.get("availableThrough", "")

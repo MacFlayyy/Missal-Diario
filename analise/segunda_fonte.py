@@ -48,7 +48,7 @@ for i in range(quantos):
     nome, cor = de_fora(dia)
     esperada = next((v for k, v in CORES.items() if cor.lower().startswith(k)), None)
     lidos += esperada is not None
-    ruim = esperada is not None and esperada not in nosso["color"] and not (esperada == "Roxa (ou rósea)" and "Roxa" in nosso["color"])
+    ruim = esperada is not None and esperada.lower() not in nosso["color"].lower() and not (esperada == "Roxa (ou rósea)" and "Roxa" in nosso["color"])
     problemas += ruim
     comum = palavras(nome) & palavras(" ".join([nosso["celebration"], nosso["grade"], nosso["saint"], nosso["season"]]))
     ler = not comum and palavras(nome)

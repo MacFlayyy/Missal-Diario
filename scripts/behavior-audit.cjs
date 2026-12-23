@@ -34,6 +34,7 @@
   19. iPhone que volta de outro site sem avisar os quadros da tela: tudo continua respondendo ao toque.
   20. App instalado no iPhone e no iPad: relógio e bateria legíveis por cima da página, e a câmera não cobre botões.
   21. iPhone antigo (iOS até 14.4), que não separa com "gap" os itens em linha: tudo no mesmo lugar.
+  22. Folheto sem internet: explica, em vez de abrir a tela de erro do navegador; o segundo toque tenta assim mesmo.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -325,6 +326,12 @@ async function copyAndImageMatchScreen() {
       const copied = buildDetailedCopyText(), text = join(copied);
       window.DRAWN = []; const image = await buildShareImageBlob(), drawn = join(window.DRAWN.join(' '));
       if (!image || image.size < 50000) miss('imagem vazia');
+      // As cores da fitinha e da bolinha da imagem são as da tela (as duas, em 24/12), lidas do próprio desenho.
+      const paint = getComputedStyle($('v3Rib')).background, svg = [...paint.matchAll(/%23([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/gi)].map(m => m.slice(1).map(v => parseInt(v, 16)));   // (o branco da tela é um desenho SVG)
+      const want = svg.length ? svg : [...paint.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)].map(m => m.slice(1).map(Number)), paper = Object.assign(document.createElement('canvas'), {width: 1080, height: 320}).getContext('2d', {willReadFrequently: true});
+      paper.drawImage(await createImageBitmap(image), 0, 0);
+      for (const [what, x, y, color] of [['fitinha', 959, 80, want[0]], ['fitinha, 2ª cor', 997, 80, want[want.length - 1]], ['bolinha', 83, 297, want[0]], ['bolinha, 2ª cor', 97, 297, want[want.length - 1]]]) {
+        const got = [...paper.getImageData(x, y, 1, 1).data]; if (!color || color.some((v, i) => Math.abs(v - got[i]) > 3)) miss(`imagem: ${what} ${got.slice(0, 3)} e na tela ${color}`); }
       for (const id of ['v3Title', 'v3Chip', 'v3Grade']) { const v = join($(id).textContent);
         if (!text.includes(v)) miss('copiado sem ' + id); if (id !== 'v3Grade' && !drawn.includes(v)) miss('imagem sem ' + id); }
       for (const q of quick) for (const pg of q.split('/')) if (!drawn.includes(join(pg))) miss('imagem sem a página ' + q);

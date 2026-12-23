@@ -25,12 +25,12 @@ rodar(async () => {
   for (const [h, quando, titulo] of versoes) {
     commit = h; await liga(); const c = await b.newContext({viewport: {width: 390, height: 844}, timezoneId: 'America/Sao_Paulo'}); await c.route(/fonts\.g|arqbrasilia/, q => q.abort()); await c.route(/cloudflare/, q => q.fulfill({contentType: 'text/javascript', headers: {'Access-Control-Allow-Origin': '*'}, body: ''})); const erros = [];
     try {
-      const p = await c.newPage(); p.on('pageerror', e => erros.push(e.message)); await p.goto(O, {waitUntil: 'load'}); await p.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => 1), new Promise((_, n) => setTimeout(() => n(new Error('o guardador de cópias antigo não instalou')), 12000))])); await p.waitForTimeout(500); await p.reload({waitUntil: 'load'}); await p.waitForTimeout(500);
+      let trocou = false; const p = await c.newPage(); p.on('pageerror', e => { if (trocou) erros.push(e.message); }); /* erro do código antigo não conta */ await p.goto(O, {waitUntil: 'load'}); await p.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => 1), new Promise((_, n) => setTimeout(() => n(new Error('o guardador de cópias antigo não instalou')), 12000))])); await p.waitForTimeout(500); await p.reload({waitUntil: 'load'}); await p.waitForTimeout(500);
       const antes = await ver(p); if (antes.v === ATUAL) console.log('  (igual à atual) ' + h);
       commit = null;   // sai a versão atual
       const nova = await c.newPage(); nova.on('pageerror', e => erros.push(e.message)); await nova.goto(O, {waitUntil: 'load'}); const [ok1, t1, e1] = await chega(nova, 15000); tempos.abrir.push(t1);
       if (!ok1) r.problema(`${h} (${quando}) ao abrir de novo continua em ${JSON.stringify(e1)} — ${titulo.slice(0, 60)}`);
-      await p.bringToFront(); await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('focus')); }).catch(() => {}); const [ok2, t2, e2] = await chega(p, 75000); tempos.aberta.push(t2);
+      await p.bringToFront(); await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('focus')); }).catch(() => {}); const [ok2, t2, e2] = await chega(p, 75000); trocou = true; tempos.aberta.push(t2);
       if (!ok2) r.problema(`${h} (${quando}) a página que ficou aberta não se atualizou em 75 s: ${JSON.stringify(e2)} — ${titulo.slice(0, 60)}`);
       await nova.reload({waitUntil: 'load'}).catch(() => {}); await nova.waitForTimeout(700); await desliga(); const fora = await c.newPage(); await fora.goto(O, {waitUntil: 'load', timeout: 20000}).catch(() => {}); const [ok3, , e3] = await chega(fora, 6000);
       if (!ok3) r.problema(`${h} (${quando}) sem internet, depois de atualizar, abre ${JSON.stringify(e3)}`);
