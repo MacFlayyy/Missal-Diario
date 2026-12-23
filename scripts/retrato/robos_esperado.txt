@@ -151,6 +151,60 @@ fita 5 · – Indicação | O folheto parece indicar a bênção da p. 591, mas 
 == folheto bênção simples
 fita 5 · – Indicação | O folheto não indica bênção solene específica.
 (34 linhas, e3bd807a)
+== folheto sem os títulos dos ritos
+(34 linhas, bd32c717)
+== folheto sem os títulos e sem o Glória
+fita 1 · – Saudação H | O Senhor esteja convosco.
+fita 1 · – Ato Penitencial — Segunda fórmula, 3ª opção | De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.
+(34 linhas, 63aaaa96)
+== folheto só o título do ato
+(28 linhas, d389bf17)
+== folheto Kyrie com invocações
+fita 1 · – Ato Penitencial — Terceira fórmula, 1ª opção | Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.
+(34 linhas, c826b341)
+== folheto Confesso a Deus
+fita 1 · – Ato Penitencial — Primeira fórmula, 1ª opção | Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.
+(34 linhas, 43aaf09f)
+== folheto Tende compaixão
+fita 1 · – Ato Penitencial — Segunda fórmula, 1ª opção | Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.
+(34 linhas, b32e7941)
+== folheto aspersão permitida
+fita 1 · – Se houver aspersão | O folheto permite trocar o Ato Penitencial pelo Rito da Aspersão da água — pág. 1224 a 1227.
+(35 linhas, f4b91e3b)
+== folheto Oração com "MR" mal lido
+(34 linhas, bd32c717)
+== folheto Oração com a página de outra
+fita 4 · – Atenção | O folheto indica p. 523; no Missal Romano 2023 esta Oração está na p. 545.
+(28 linhas, 07f1a6ba)
+== folheto Oração só pelo texto
+(29 linhas, 4355ad1c)
+== folheto duas Orações no mesmo folheto
+(29 linhas, 4355ad1c)
+== folheto Diversas Circunstâncias sem o número
+quick = 430 → 392 → 632 → 585
+fita 3 · 632 · Prefácio próprio — Jesus que passa fazendo o bem [verifiedByFolheto=true]
+fita 4 · 632 · Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem [verifiedByFolheto=true]
+(34 linhas, 7b2c3d71)
+== folheto Diversas Circunstâncias sem o nome
+(22 linhas, f46abd12)
+== folheto prefácio repetido no texto
+(27 linhas, b7ab4a07)
+== folheto resposta de outra aclamação
+(36 linhas, 40b24529)
+== folheto aclamação só pela resposta
+(36 linhas, e6b8f477)
+== folheto bênção com página de Diversas
+fita 5 · – Atenção | O folheto indica p. 614, que não é página de bênção; no Missal Romano 2023 esta está na p. 585.
+(36 linhas, b20bbccf)
+== folheto bênção com a página ao lado do cabeçalho
+(34 linhas, e3bd807a)
+== folheto bênção em intervalo
+fita 5 · – Atenção | O folheto indica p. 584; no Missal Romano 2023 esta bênção está na p. 585.
+(36 linhas, e96043bc)
+== folheto Missa em intervalo ao contrário
+(34 linhas, bd32c717)
+== folheto Missa em intervalo enorme
+(34 linhas, bd32c717)
 == o mesmo, relido: vazio
 (0 linhas, e3b0c442)
 == outro no lugar: vazio
@@ -178,7 +232,38 @@ saiu: fita 4 · 545 · Oração Eucarística III [verifiedByFolheto=true]
 (4 linhas, 6523bc9d)
 == outro no lugar: Oração II na página 537
 (8 linhas, 03f09428)
-== folheto de 2027-01-01, p. 138-139
+== o mesmo, relido: Oração só com o número
+(0 linhas, e3b0c442)
+== outro no lugar: Oração só com o número
+(4 linhas, a4d17cb0)
+== o mesmo, relido: Reconciliação I com outro prefácio
+saiu: fita 3 · 509 · Prefácio Comum I — A restauração universal em Cristo [verifiedByFolheto=true]
+saiu: fita 4 · – Aclamação | Mistério da fé!
+(10 linhas, cbeb9a7e)
+== outro no lugar: Reconciliação I com outro prefácio
+(14 linhas, 1ba3c8c2)
+== o mesmo, relido: prefácio sem página
+(4 linhas, 5356947d)
+== outro no lugar: prefácio sem página
+(8 linhas, 641453cc)
+== o mesmo, relido: bênção só com o número
+(0 linhas, e3b0c442)
+== outro no lugar: bênção só com o número
+(4 linhas, a4d17cb0)
+== o mesmo, relido: bênção com o texto de uma e o número de outra
+saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+(5 linhas, 9221382d)
+== outro no lugar: bênção com o texto de uma e o número de outra
+(9 linhas, aefc987f)
+== o mesmo, relido: bênção simples
+(0 linhas, e3b0c442)
+== outro no lugar: bênção simples
+(4 linhas, a4d17cb0)
+== o mesmo, relido: só o título do ato
+(0 linhas, e3b0c442)
+== outro no lugar: só o título do ato
+(4 linhas, a4d17cb0)
+== folheto especial 1, de 2027-01-01, p. 138-139
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/01_01-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/01_01-Prova-Final.pdf
 quick = 430 → 138 → 493 → 523 → 139
@@ -197,12 +282,12 @@ saiu: fita 4 · – Uso | Sugestão
 saiu: fita 5 · 139 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
 saiu: fita 5 · – Uso | Indicada no próprio formulário do Missal (facultativa)
 (37 linhas, 1c6597e6)
-== folheto de 2027-01-01, p. 138
+== folheto especial 2, de 2027-01-01, p. 138
 officialVerifiedParts = [1, 2, 4, 5]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 138).
 fita 3 · 493 · Prefácio da Bem-aventurada Virgem Maria I [fromMissal=true, suggestion=true]
 (31 linhas, 065e9947)
-== folheto de 2027-01-03, p. 144
+== folheto especial 3, de 2027-01-03, p. 144
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/03_01-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/03_01-Prova-Final.pdf
 quick = 430 → 144 → 458 → 523 → 145
@@ -217,7 +302,7 @@ saiu: fita 2 · 144 · Epifania do Senhor
 saiu: fita 3 · 458 · Prefácio da Epifania do Senhor [fromMissal=true]
 saiu: fita 3 · – Título | Cristo, luz dos povos
 (33 linhas, 86ca4148)
-== folheto de 2027-02-10, p. 163-166
+== folheto especial 4, de 2027-02-10, p. 163-166
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/02/10_02-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/02/10_02-Prova-Final.pdf
 quick = 430 → 163 → 462 → 536 → 166
@@ -233,7 +318,7 @@ saiu: fita 3 · 461 · Prefácio da Quaresma III [suggestion=true]
 saiu: fita 3 · – Título | Os frutos da abstinência
 saiu: fita 5 · 166 · Bênção: Oração sobre o povo — própria do dia [fromMissal=true, suggestion=true]
 (33 linhas, fbd5f59f)
-== folheto de 2027-02-14, p. 170-171
+== folheto especial 5, de 2027-02-14, p. 170-171
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/02/14_02-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/02/14_02-Prova-Final.pdf
 fita 2 · 170 · 1º Domingo da Quaresma [verifiedByFolheto=true]
@@ -245,7 +330,7 @@ saiu: fita 2 · 170 · 1º Domingo da Quaresma
 saiu: fita 3 · 171 · Prefácio próprio — A tentação do Senhor [fromMissal=true]
 saiu: fita 5 · 171 · Bênção: Oração sobre o povo — própria do dia [fromMissal=true, suggestion=true]
 (32 linhas, a1251ae2)
-== folheto de 2027-03-21, p. 216-223
+== folheto especial 6, de 2027-03-21, p. 216-223
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/21_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/21_03-Prova-Final.pdf
 quick = 430 → 216 → 226 → 536 → 226
@@ -258,13 +343,13 @@ saiu: quick = 430 → 216 → 226 → 545 → 226
 saiu: fita 2 · 216 · Domingo de Ramos da Paixão do Senhor
 saiu: fita 3 · 226 · Prefácio próprio — A Paixão do Senhor [fromMissal=true]
 (30 linhas, a6a44bdd)
-== folheto de 2027-03-21, p. 223
+== folheto especial 7, de 2027-03-21, p. 223
 officialVerifiedParts = [1, 4]
 fita 2 · 216 · Domingo de Ramos da Paixão do Senhor [folhetoPageMismatch=223, folhetoPageNotSpecified=true]
 fita 2 · – Referência do Missal | Página 216 confirmada no índice do Missal Romano CNBB 2023.
 fita 2 · – Atenção | O folheto imprime a pág. 223 para esta Missa. Conferir antes da celebração.
 (31 linhas, 6362613e)
-== folheto de 2027-03-25, p. 246
+== folheto especial 8, de 2027-03-25, p. 246
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/25_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/25_03-Prova-Final.pdf
 quick = 430 → 246 → 486 → 523
@@ -277,7 +362,7 @@ saiu: fita 2 · 246 · Quinta-feira da Ceia do Senhor
 saiu: fita 2 · – Formulário | Missa vespertina da Ceia do Senhor
 saiu: fita 3 · 486 · Prefácio da Santíssima Eucaristia I [fromMissal=true]
 (28 linhas, 148fac3a)
-== folheto de 2027-03-26, p. 257-273
+== folheto especial 9, de 2027-03-26, p. 257-273
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/26_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/26_03-Prova-Final.pdf
 officialVerifiedParts = [2]
@@ -286,7 +371,7 @@ fita 2 · – Formulário | Página da Missa indicada e conferida no folheto ofi
 saiu: note = Não há Missa: Celebração da Paixão do Senhor. Sem ritos iniciais (entrada em silêncio e prostração).
 saiu: fita 2 · 257 · Sexta-feira da Paixão do Senhor
 (12 linhas, 0f24643a)
-== folheto de 2027-03-27, p. 275
+== folheto especial 10, de 2027-03-27, p. 275
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/27_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/27_03-Prova-Final.pdf
 officialVerifiedParts = [2, 4, 5]
@@ -295,15 +380,14 @@ fita 2 · 275 · Sábado Santo — Vigília Pascal na Noite Santa [verifiedByFol
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 275).
 fita 3 · 466 · Prefácio da Páscoa I [fromMissal=true, suggestion=true]
 fita 5 · 312 · Bênção Solene — própria desta celebração [verifiedByFolheto=true]
-fita 5 · – Atenção | O folheto indica p. 310, que não é página de bênção; no Missal Romano 2023 esta está na p. 312.
 saiu: note = Não há Missa durante o dia. À noite: Vigília Pascal (bênção do fogo, Precônio, leituras, liturgia batismal e eucarística).
 saiu: quick = 275 → 466 → 545 → 312
 saiu: fita 2 · 275 · Sábado Santo — Vigília Pascal na Noite Santa
 saiu: fita 2 · – Formulário | Vigília Pascal na Noite Santa
 saiu: fita 3 · 466 · Prefácio da Páscoa I [fromMissal=true]
 saiu: fita 5 · 312 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
-(27 linhas, 7c67ac8f)
-== folheto de 2027-03-28, p. 313
+(26 linhas, c29b2c00)
+== folheto especial 11, de 2027-03-28, p. 313
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/28_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/28_03-Prova-Final.pdf
 quick = 430 → 313 → 466 → 523 → 314
@@ -317,7 +401,27 @@ saiu: quick = 430 → 313 → 466 → 545 → 314
 saiu: fita 2 · 313 · Domingo da Páscoa na Ressurreição do Senhor
 saiu: fita 3 · – Título | O mistério pascal
 (29 linhas, 634aacc4)
-== folheto de 2027-05-09, p. 365
+== folheto especial 12, de 2027-03-28, p. 313
+fita 5 · 314 · Bênção Solene — Páscoa do Senhor [verifiedByFolheto=true]
+saiu: fita 5 · 314 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
+(31 linhas, c8593c97)
+== folheto especial 13, de 2027-03-28, p. 313
+quick = 430 → 313 → 466 → 523 → 581
+fita 5 · 581 · Bênção Solene — Tempo Pascal [verifiedByFolheto=true]
+(31 linhas, 8d721e04)
+== folheto especial 14, de 2027-04-04, p. 321
+folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/04/04_04-Prova-Final.pdf
+folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/04/04_04-Prova-Final.pdf
+quick = 430 → 321 → 466 → 523 → 322
+fita 2 · 321 · 2º Domingo da Páscoa — Divina Misericórdia [verifiedByFolheto=true]
+fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 321).
+fita 5 · 322 · Bênção Solene — própria desta celebração [verifiedByFolheto=true]
+saiu: note = Santo Isidoro — memória facultativa omitida neste dia.
+saiu: quick = 430 → 321 → 466 → 545 → 322
+saiu: fita 2 · 321 · 2º Domingo da Páscoa — Divina Misericórdia
+saiu: fita 5 · 322 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
+(30 linhas, 9a7721e5)
+== folheto especial 15, de 2027-05-09, p. 365
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/09_05-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/09_05-Prova-Final.pdf
 fita 2 · 358 · Ascensão do Senhor [folhetoPageMismatch=365, folhetoPageNotSpecified=true]
@@ -326,7 +430,7 @@ fita 2 · – Atenção | O folheto imprime a pág. 365 para esta Missa. Conferi
 saiu: note = Ascensão do Senhor.
 saiu: fita 2 · 358 · Ascensão do Senhor
 (27 linhas, f39669de)
-== folheto de 2027-05-16, p. 378
+== folheto especial 16, de 2027-05-16, p. 378
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/16_05-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/16_05-Prova-Final.pdf
 fita 2 · 378 · Domingo de Pentecostes [verifiedByFolheto=true]
@@ -337,7 +441,7 @@ saiu: note = Domingo de Pentecostes.
 saiu: fita 2 · 378 · Domingo de Pentecostes
 saiu: fita 3 · 379 · Prefácio próprio — O mistério de Pentecostes [fromMissal=true]
 (28 linhas, c1c749f7)
-== folheto de 2027-06-29, p. 740
+== folheto especial 17, de 2027-06-29, p. 740
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/29_06-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/29_06-Prova-Final.pdf
 quick = 430 → 395 → 509 → 523 → 585
@@ -349,7 +453,7 @@ saiu: quick = 430 → 395 → 509 → 536 → 585
 saiu: fita 2 · 395 · 13ª Semana do Tempo Comum
 saiu: fita 4 · 536 · Oração Eucarística II [suggestion=true]
 (30 linhas, a1837660)
-== folheto de 2027-10-12, p. 827
+== folheto especial 18, de 2027-10-12, p. 827
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/10/12_10-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/10/12_10-Prova-Final.pdf
 fita 2 · 827 · Bem-aventurada Virgem Maria da Conceição Aparecida [verifiedByFolheto=true]
@@ -359,7 +463,7 @@ saiu: note = Solenidade celebrada neste dia.
 saiu: fita 2 · 827 · Bem-aventurada Virgem Maria da Conceição Aparecida
 saiu: fita 3 · 828 · Prefácio próprio — Do mistério de Maria e da Igreja [fromMissal=true]
 (29 linhas, f8c350a0)
-== folheto de 2027-11-02, p. 848
+== folheto especial 19, de 2027-11-02, p. 848
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/02_11-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/02_11-Prova-Final.pdf
 quick = 430 → 846 / 847 / 848 → 521 → 536 → 588
@@ -374,7 +478,7 @@ saiu: fita 3 · 521 · Prefácio dos Defuntos IV [suggestion=true]
 saiu: fita 3 · – Título | Da vida terrena à glória do céu
 saiu: fita 5 · 588 · Bênção Solene — Celebração pelos Fiéis Defuntos [fromMissal=true, suggestion=true]
 (34 linhas, 9cf66900)
-== folheto de 2027-11-28, p. 96
+== folheto especial 20, de 2027-11-28, p. 96
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/28_11-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/28_11-Prova-Final.pdf
 quick = 430 → 96 → 451 → 536 → 578
@@ -389,7 +493,7 @@ saiu: fita 3 · – Título | As duas vindas de Cristo
 saiu: fita 3 · – Outra opção | Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452
 saiu: fita 5 · 578 · Bênção Solene — Advento [fromMissal=true, suggestion=true]
 (36 linhas, 092c15c1)
-== folheto de 2027-12-25, p. 132-133
+== folheto especial 21, de 2027-12-25, p. 132-133
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/25_12-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/25_12-Prova-Final.pdf
 quick = 430 → 128 / 130 / 132 → 457 → 523 → 133
@@ -405,7 +509,7 @@ saiu: fita 3 · – Título | Cristo luz
 saiu: fita 5 · 579 · Bênção Solene — Natal [fromMissal=true, suggestion=true]
 saiu: fita 5 · – No formulário | A mesma bênção está no fim de cada Missa: pág. 129 (Noite), 131 (Aurora) e 133 (Dia).
 (38 linhas, 131e1389)
-== folheto de 2027-12-26, p. 134
+== folheto especial 22, de 2027-12-26, p. 134
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/26_12-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/26_12-Prova-Final.pdf
 quick = 430 → 134 → 457 → 536 → 579
@@ -417,7 +521,7 @@ saiu: quick = 430 → 134 → 455 → 545 → 579
 saiu: fita 2 · 134 · Sagrada Família de Jesus, Maria e José
 saiu: fita 5 · 579 · Bênção Solene — Natal [suggestion=true]
 (35 linhas, dee7550f)
-== folheto de 2031-02-02, p. 671-675
+== folheto especial 23, de 2031-02-02, p. 671-675
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2031/02/02_02-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2031/02/02_02-Prova-Final.pdf
 fita 2 · 671 · Apresentação do Senhor [verifiedByFolheto=true]
@@ -526,12 +630,785 @@ saiu: quick = 430 → 116 / 126 → 453 / 455 → 545 → 578 / 579
 (40 linhas, 382a4d29)
 == 24/12/2028, folheto: Missa da Noite num domingo (relido)
 (0 linhas, e3b0c442)
+== folheto completo num dia inteiro
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia inteiro
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia inteiro
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia inteiro
+(32 linhas, f1e3faf0)
+== folheto completo num dia com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia com folheto
+(4 linhas, a4d17cb0)
+== folheto completo num dia sem label
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem label
+quick = 430 → ? → 477 → 545 → 585
+fita 2 · 392 · 10º Domingo do Tempo Comum [pageUnverified=true, suggestion=true]
+fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índice do Missal nem na leitura do folheto. Conferir.
+(18 linhas, 21155e3f)
+== folheto só a saudação num dia sem label
+(18 linhas, 21155e3f)
+== folheto Oração sem aclamação num dia sem label
+(32 linhas, f1e3faf0)
+== folheto completo num dia label errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia label errado
+(18 linhas, 21155e3f)
+== folheto só a saudação num dia label errado
+(18 linhas, 21155e3f)
+== folheto Oração sem aclamação num dia label errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem celebration
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem celebration
+(18 linhas, 21155e3f)
+== folheto só a saudação num dia sem celebration
+(18 linhas, 21155e3f)
+== folheto Oração sem aclamação num dia sem celebration
+(32 linhas, f1e3faf0)
+== folheto completo num dia celebration errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia celebration errado
+(18 linhas, 21155e3f)
+== folheto só a saudação num dia celebration errado
+(18 linhas, 21155e3f)
+== folheto Oração sem aclamação num dia celebration errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem subtitle
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem subtitle
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia sem subtitle
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia sem subtitle
+(32 linhas, f1e3faf0)
+== folheto completo num dia subtitle errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia subtitle errado
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia subtitle errado
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia subtitle errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem grade
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem grade
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia sem grade
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia sem grade
+(32 linhas, f1e3faf0)
+== folheto completo num dia grade errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia grade errado
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia grade errado
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia grade errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem season
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem season
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia sem season
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia sem season
+(32 linhas, f1e3faf0)
+== folheto completo num dia season errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia season errado
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia season errado
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia season errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem color
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem color
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia sem color
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia sem color
+(32 linhas, f1e3faf0)
+== folheto completo num dia color errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia color errado
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia color errado
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia color errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem colorHex
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem colorHex
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia sem colorHex
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia sem colorHex
+(32 linhas, f1e3faf0)
+== folheto completo num dia colorHex errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia colorHex errado
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia colorHex errado
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia colorHex errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem cycle
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem cycle
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia sem cycle
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia sem cycle
+(32 linhas, f1e3faf0)
+== folheto completo num dia cycle errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia cycle errado
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia cycle errado
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia cycle errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem saint
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem saint
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia sem saint
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia sem saint
+(32 linhas, f1e3faf0)
+== folheto completo num dia saint errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia saint errado
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia saint errado
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia saint errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem note
+(34 linhas, 8bf99ec0)
+== folheto vazio num dia sem note
+(15 linhas, f8ef5dc9)
+== folheto só a saudação num dia sem note
+(15 linhas, f8ef5dc9)
+== folheto Oração sem aclamação num dia sem note
+(31 linhas, 78fd3abf)
+== folheto completo num dia note errado
+saiu: note = Outra  coisa 
+(35 linhas, abc9e6b6)
+== folheto vazio num dia note errado
+(16 linhas, 368b71b9)
+== folheto só a saudação num dia note errado
+(16 linhas, 368b71b9)
+== folheto Oração sem aclamação num dia note errado
+(32 linhas, 13252776)
+== folheto completo num dia sem liturgicalNote
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia sem liturgicalNote
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia sem liturgicalNote
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia sem liturgicalNote
+(32 linhas, f1e3faf0)
+== folheto completo num dia liturgicalNote errado
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia liturgicalNote errado
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia liturgicalNote errado
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia liturgicalNote errado
+(32 linhas, f1e3faf0)
+== folheto completo num dia sem quick
+(34 linhas, aa028545)
+== folheto vazio num dia sem quick
+quick = 430 → 392 → 477 → 545 → 585
+(17 linhas, 4ab5363f)
+== folheto só a saudação num dia sem quick
+(17 linhas, 4ab5363f)
+== folheto Oração sem aclamação num dia sem quick
+(31 linhas, 8ce18c3f)
+== folheto completo num dia quick errado
+saiu: quick = Outra  coisa 
+(35 linhas, ea060172)
+== folheto vazio num dia quick errado
+(18 linhas, 2ef25923)
+== folheto só a saudação num dia quick errado
+(18 linhas, 2ef25923)
+== folheto Oração sem aclamação num dia quick errado
+(32 linhas, 95fecc83)
+== folheto completo num dia fita 1 sem title
+fita 1 · 430 · None [verifiedByFolheto=true]
+saiu: fita 1 · 430 · None [suggestion=true]
+(35 linhas, d1cd0078)
+== folheto vazio num dia fita 1 sem title
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia fita 1 sem title
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia fita 1 sem title
+(32 linhas, 0dd8a9f9)
+== folheto completo num dia fita 1 sem details
+(33 linhas, 6f7b5c4e)
+== folheto vazio num dia fita 1 sem details
+fita 1 · – Saudação — a conferir • sugestão | Não identificada com segurança na leitura do folheto.
+fita 1 · – Ato Penitencial — a conferir • sugestão | Não identificado com segurança na leitura do folheto.
+(18 linhas, 875305b2)
+== folheto só a saudação num dia fita 1 sem details
+(18 linhas, 875305b2)
+== folheto Oração sem aclamação num dia fita 1 sem details
+(30 linhas, d243dd3c)
+== folheto completo num dia fita 1 com página errada
+quick = 999 → 392 → 509 → 545 → 585
+fita 1 · 999 · Ritos Iniciais [verifiedByFolheto=true]
+saiu: fita 1 · 999 · Ritos Iniciais [suggestion=true]
+(35 linhas, 5f9dd1d8)
+== folheto vazio num dia fita 1 com página errada
+quick = 999 → 392 → 477 → 545 → 585
+(18 linhas, ee82d7c1)
+== folheto só a saudação num dia fita 1 com página errada
+(18 linhas, ee82d7c1)
+== folheto Oração sem aclamação num dia fita 1 com página errada
+(32 linhas, 5a2c4f0c)
+== folheto completo num dia fita 1 com página errada, com folheto
+(6 linhas, 2e32c668)
+== folheto vazio num dia fita 1 com página errada, com folheto
+(4 linhas, 907c0e75)
+== folheto só a saudação num dia fita 1 com página errada, com folheto
+(4 linhas, 907c0e75)
+== folheto Oração sem aclamação num dia fita 1 com página errada, com folheto
+(6 linhas, 2e32c668)
+== folheto completo num dia fita 1 não indicada
+quick = 392 → 509 → 545 → 585
+fita 1 · — · Ritos Iniciais [verifiedByFolheto=true]
+saiu: fita 1 · — · Ritos Iniciais [notIndicated=true, suggestion=true]
+(35 linhas, 1104ee30)
+== folheto vazio num dia fita 1 não indicada
+quick = 392 → 477 → 545 → 585
+fita 1 · — · Ritos Iniciais — a conferir no folheto
+fita 1 · – Conferência | Saudação e Ato Penitencial não identificados com segurança no folheto.
+(23 linhas, 565acdc2)
+== folheto só a saudação num dia fita 1 não indicada
+(23 linhas, 565acdc2)
+== folheto Oração sem aclamação num dia fita 1 não indicada
+(32 linhas, 952188cc)
+== folheto completo num dia fita 2 sem title
+fita 2 · 392 · None [verifiedByFolheto=true]
+saiu: fita 2 · 392 · None
+(35 linhas, 21e293ab)
+== folheto vazio num dia fita 2 sem title
+fita 2 · 392 · None [folhetoPageNotSpecified=true]
+(16 linhas, 6e557a55)
+== folheto só a saudação num dia fita 2 sem title
+(16 linhas, 6e557a55)
+== folheto Oração sem aclamação num dia fita 2 sem title
+(32 linhas, 4355337d)
+== folheto completo num dia fita 2 sem details
+(34 linhas, da478eee)
+== folheto vazio num dia fita 2 sem details
+(15 linhas, fec124ad)
+== folheto só a saudação num dia fita 2 sem details
+(15 linhas, fec124ad)
+== folheto Oração sem aclamação num dia fita 2 sem details
+(31 linhas, 3ff415aa)
+== folheto completo num dia fita 2 com página errada
+officialVerifiedParts = [1, 3, 4, 5]
+quick = 430 → ? → 509 → 545 → 585
+fita 2 · 999 · 10º Domingo do Tempo Comum [pageUnverified=true, suggestion=true]
+saiu: fita 2 · 999 · 10º Domingo do Tempo Comum
+(35 linhas, c041793c)
+== folheto vazio num dia fita 2 com página errada
+(18 linhas, 9691c753)
+== folheto só a saudação num dia fita 2 com página errada
+(18 linhas, 9691c753)
+== folheto Oração sem aclamação num dia fita 2 com página errada
+(32 linhas, 8a1f0277)
+== folheto completo num dia fita 2 com página errada, com folheto
+quick = 430 → 999 → 509 → 545 → 585
+(6 linhas, 1009b8b1)
+== folheto vazio num dia fita 2 com página errada, com folheto
+(4 linhas, df32a4a3)
+== folheto só a saudação num dia fita 2 com página errada, com folheto
+(4 linhas, df32a4a3)
+== folheto Oração sem aclamação num dia fita 2 com página errada, com folheto
+(6 linhas, 1009b8b1)
+== folheto completo num dia fita 2 não indicada
+fita 2 · — · 10º Domingo do Tempo Comum [notIndicated=true, pageUnverified=true, suggestion=true]
+saiu: fita 2 · — · 10º Domingo do Tempo Comum [notIndicated=true]
+(35 linhas, 7a6b399c)
+== folheto vazio num dia fita 2 não indicada
+(18 linhas, 79248241)
+== folheto só a saudação num dia fita 2 não indicada
+(18 linhas, 79248241)
+== folheto Oração sem aclamação num dia fita 2 não indicada
+(32 linhas, 448da672)
+== folheto completo num dia fita 3 sem title
+saiu: fita 3 · 477 · None [suggestion=true]
+(35 linhas, 4d737208)
+== folheto vazio num dia fita 3 sem title
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia fita 3 sem title
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia fita 3 sem title
+(32 linhas, 9d64a030)
+== folheto completo num dia fita 3 sem details
+(33 linhas, c07cb160)
+== folheto vazio num dia fita 3 sem details
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia fita 3 sem details
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia fita 3 sem details
+(30 linhas, 8f5e1c28)
+== folheto completo num dia fita 3 com página errada
+saiu: fita 3 · 999 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
+(35 linhas, 62cace8c)
+== folheto vazio num dia fita 3 com página errada
+quick = 430 → 392 → 999 → 545 → 585
+(18 linhas, 3ae89e0c)
+== folheto só a saudação num dia fita 3 com página errada
+(18 linhas, 3ae89e0c)
+== folheto Oração sem aclamação num dia fita 3 com página errada
+(32 linhas, baeb832a)
+== folheto completo num dia fita 3 com página errada, com folheto
+saiu: fita 3 · 999 · Prefácio Comum I — A restauração universal em Cristo [verifiedByFolheto=true]
+(6 linhas, 7e388f9f)
+== folheto vazio num dia fita 3 com página errada, com folheto
+(4 linhas, 67a24209)
+== folheto só a saudação num dia fita 3 com página errada, com folheto
+(4 linhas, 67a24209)
+== folheto Oração sem aclamação num dia fita 3 com página errada, com folheto
+(6 linhas, 7e388f9f)
+== folheto completo num dia fita 3 não indicada
+saiu: fita 3 · — · Prefácio dos Domingos do Tempo Comum IV [notIndicated=true, suggestion=true]
+(35 linhas, bca709b4)
+== folheto vazio num dia fita 3 não indicada
+quick = 430 → 392 → 545 → 585
+fita 3 · — · Prefácio — a conferir no folheto
+fita 3 · – Conferência | Prefácio não identificado com segurança no folheto.
+(23 linhas, dcdfbee9)
+== folheto só a saudação num dia fita 3 não indicada
+(23 linhas, dcdfbee9)
+== folheto Oração sem aclamação num dia fita 3 não indicada
+(32 linhas, 09efcc06)
+== folheto completo num dia fita 4 sem title
+saiu: fita 4 · 545 · None [suggestion=true]
+(35 linhas, e2ca0e04)
+== folheto vazio num dia fita 4 sem title
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia fita 4 sem title
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia fita 4 sem title
+(32 linhas, fe082728)
+== folheto completo num dia fita 4 sem details
+fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
+(34 linhas, 4e291930)
+== folheto vazio num dia fita 4 sem details
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia fita 4 sem details
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia fita 4 sem details
+fita 4 · – Aclamação | Mistério da fé! • sugestão
+(33 linhas, 3bf3c13d)
+== folheto completo num dia fita 4 com página errada
+saiu: fita 4 · 999 · Oração Eucarística III [suggestion=true]
+(35 linhas, 988f189f)
+== folheto vazio num dia fita 4 com página errada
+quick = 430 → 392 → 477 → 999 → 585
+(18 linhas, 196b188f)
+== folheto só a saudação num dia fita 4 com página errada
+(18 linhas, 196b188f)
+== folheto Oração sem aclamação num dia fita 4 com página errada
+(32 linhas, 27a23e72)
+== folheto completo num dia fita 4 com página errada, com folheto
+saiu: fita 4 · 999 · Oração Eucarística III [verifiedByFolheto=true]
+(6 linhas, 22a1984c)
+== folheto vazio num dia fita 4 com página errada, com folheto
+quick = 430 → 392 → 509 → 999 → 585
+(4 linhas, 25de2bfa)
+== folheto só a saudação num dia fita 4 com página errada, com folheto
+(4 linhas, 25de2bfa)
+== folheto Oração sem aclamação num dia fita 4 com página errada, com folheto
+(6 linhas, 22a1984c)
+== folheto completo num dia fita 4 não indicada
+saiu: fita 4 · — · Oração Eucarística III [notIndicated=true, suggestion=true]
+(35 linhas, e449806e)
+== folheto vazio num dia fita 4 não indicada
+quick = 430 → 392 → 477 → 585
+fita 4 · — · Oração Eucarística — a conferir no folheto
+fita 4 · – Conferência | Oração Eucarística/aclamação não identificada com segurança no folheto.
+(24 linhas, d1227e78)
+== folheto só a saudação num dia fita 4 não indicada
+(24 linhas, d1227e78)
+== folheto Oração sem aclamação num dia fita 4 não indicada
+(32 linhas, 35c1d9d6)
+== folheto completo num dia fita 5 sem title
+saiu: fita 5 · 585 · None [suggestion=true]
+(35 linhas, aa658539)
+== folheto vazio num dia fita 5 sem title
+fita 5 · 585 · Bênção Solene — Tempo Comum VI [suggestion=true]
+(18 linhas, 2884d011)
+== folheto só a saudação num dia fita 5 sem title
+(18 linhas, 2884d011)
+== folheto Oração sem aclamação num dia fita 5 sem title
+(34 linhas, b1b6a9a0)
+== folheto completo num dia fita 5 sem details
+(34 linhas, 0f655c24)
+== folheto vazio num dia fita 5 sem details
+(15 linhas, 51e94ae4)
+== folheto só a saudação num dia fita 5 sem details
+(15 linhas, 51e94ae4)
+== folheto Oração sem aclamação num dia fita 5 sem details
+(31 linhas, a0608086)
+== folheto completo num dia fita 5 com página errada
+saiu: fita 5 · 999 · Bênção Solene — Tempo Comum VI [suggestion=true]
+(35 linhas, 5b889dd6)
+== folheto vazio num dia fita 5 com página errada
+(18 linhas, 2c61a12f)
+== folheto só a saudação num dia fita 5 com página errada
+(18 linhas, 2c61a12f)
+== folheto Oração sem aclamação num dia fita 5 com página errada
+(34 linhas, e7539799)
+== folheto completo num dia fita 5 com página errada, com folheto
+saiu: fita 5 · 999 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+(6 linhas, 1532b397)
+== folheto vazio num dia fita 5 com página errada, com folheto
+quick = 430 → 392 → 509 → 545 → 999
+(4 linhas, f1c4f54a)
+== folheto só a saudação num dia fita 5 com página errada, com folheto
+(4 linhas, f1c4f54a)
+== folheto Oração sem aclamação num dia fita 5 com página errada, com folheto
+(6 linhas, 8b554c65)
+== folheto completo num dia fita 5 não indicada
+saiu: fita 5 · — · Bênção Solene — Tempo Comum VI [notIndicated=true, suggestion=true]
+(35 linhas, c6f0d6ed)
+== folheto vazio num dia fita 5 não indicada
+(18 linhas, b9f06b7b)
+== folheto só a saudação num dia fita 5 não indicada
+(18 linhas, b9f06b7b)
+== folheto Oração sem aclamação num dia fita 5 não indicada
+(34 linhas, 7d4aadd3)
+== folheto completo num dia fita 1 não indicada, mas com página
+saiu: fita 1 · 430 · Ritos Iniciais [notIndicated=true, suggestion=true]
+(35 linhas, 59931a24)
+== folheto vazio num dia fita 1 não indicada, mas com página
+fita 1 · 430 · Ritos Iniciais [suggestion=true]
+(18 linhas, fdb22d78)
+== folheto só a saudação num dia fita 1 não indicada, mas com página
+(18 linhas, fdb22d78)
+== folheto Oração sem aclamação num dia fita 1 não indicada, mas com página
+(32 linhas, 354811c7)
+== folheto completo num dia fita 1 não indicada, mas com página, com folheto
+saiu: fita 1 · 430 · Ritos Iniciais [notIndicated=true, verifiedByFolheto=true]
+(6 linhas, 3d7c1751)
+== folheto vazio num dia fita 1 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia fita 1 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia fita 1 não indicada, mas com página, com folheto
+(6 linhas, 3d7c1751)
+== folheto completo num dia fita 1 que deixou de ser conferida, com folheto
+saiu: officialVerifiedParts = [2, 3, 4, 5]
+saiu: fita 1 · 430 · Ritos Iniciais
+(8 linhas, 99cef4d3)
+== folheto vazio num dia fita 1 que deixou de ser conferida, com folheto
+fita 1 · – Saudação B • sugestão | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção • sugestão | Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.
+saiu: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+saiu: fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção | Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.
+(8 linhas, 3f93bef8)
+== folheto só a saudação num dia fita 1 que deixou de ser conferida, com folheto
+(8 linhas, 3f93bef8)
+== folheto Oração sem aclamação num dia fita 1 que deixou de ser conferida, com folheto
+(8 linhas, 99cef4d3)
+== folheto completo num dia fita 1 marcada como conferida, mas fora da lista, com folheto
+(6 linhas, 0b1d8bcf)
+== folheto vazio num dia fita 1 marcada como conferida, mas fora da lista, com folheto
+saiu: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+(8 linhas, c1e81f33)
+== folheto só a saudação num dia fita 1 marcada como conferida, mas fora da lista, com folheto
+(8 linhas, c1e81f33)
+== folheto Oração sem aclamação num dia fita 1 marcada como conferida, mas fora da lista, com folheto
+(6 linhas, 0b1d8bcf)
+== folheto completo num dia fita 1 a conferir no folheto
+(6 linhas, 919c0679)
+== folheto vazio num dia fita 1 a conferir no folheto
+(4 linhas, 495a1af1)
+== folheto só a saudação num dia fita 1 a conferir no folheto
+(4 linhas, 495a1af1)
+== folheto Oração sem aclamação num dia fita 1 a conferir no folheto
+(6 linhas, 919c0679)
+== folheto completo num dia fita 1 sem a marca de sugestão
+saiu: fita 1 · – Saudação A | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+(35 linhas, 922ea230)
+== folheto vazio num dia fita 1 sem a marca de sugestão
+fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+(22 linhas, 246c0271)
+== folheto só a saudação num dia fita 1 sem a marca de sugestão
+(22 linhas, 246c0271)
+== folheto Oração sem aclamação num dia fita 1 sem a marca de sugestão
+(32 linhas, e78689e1)
+== folheto completo num dia fita 2 não indicada, mas com página
+fita 2 · 392 · 10º Domingo do Tempo Comum [notIndicated=true, verifiedByFolheto=true]
+saiu: fita 2 · 392 · 10º Domingo do Tempo Comum [notIndicated=true]
+(35 linhas, 78d8df0d)
+== folheto vazio num dia fita 2 não indicada, mas com página
+fita 2 · 392 · 10º Domingo do Tempo Comum [folhetoPageNotSpecified=true, notIndicated=true]
+(16 linhas, 1e9705dd)
+== folheto só a saudação num dia fita 2 não indicada, mas com página
+(16 linhas, 1e9705dd)
+== folheto Oração sem aclamação num dia fita 2 não indicada, mas com página
+(32 linhas, e820be7f)
+== folheto completo num dia fita 2 não indicada, mas com página, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia fita 2 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia fita 2 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia fita 2 não indicada, mas com página, com folheto
+(4 linhas, a4d17cb0)
+== folheto completo num dia fita 2 que deixou de ser conferida, com folheto
+saiu: officialVerifiedParts = [1, 3, 4, 5]
+(8 linhas, 4e9a3424)
+== folheto vazio num dia fita 2 que deixou de ser conferida, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia fita 2 que deixou de ser conferida, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia fita 2 que deixou de ser conferida, com folheto
+(8 linhas, 4e9a3424)
+== folheto completo num dia fita 2 marcada como conferida, mas fora da lista, com folheto
+(6 linhas, 595459a0)
+== folheto vazio num dia fita 2 marcada como conferida, mas fora da lista, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia fita 2 marcada como conferida, mas fora da lista, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia fita 2 marcada como conferida, mas fora da lista, com folheto
+(6 linhas, 595459a0)
+== folheto completo num dia fita 2 a conferir no folheto
+quick = 430 → 509 → 545 → 585
+(6 linhas, c59baf44)
+== folheto vazio num dia fita 2 a conferir no folheto
+(4 linhas, b3652d4a)
+== folheto só a saudação num dia fita 2 a conferir no folheto
+(4 linhas, b3652d4a)
+== folheto Oração sem aclamação num dia fita 2 a conferir no folheto
+(6 linhas, c59baf44)
+== folheto completo num dia fita 2 sem a marca de sugestão
+(35 linhas, 81cdc3bf)
+== folheto vazio num dia fita 2 sem a marca de sugestão
+(16 linhas, 6d3c4998)
+== folheto só a saudação num dia fita 2 sem a marca de sugestão
+(16 linhas, 6d3c4998)
+== folheto Oração sem aclamação num dia fita 2 sem a marca de sugestão
+(32 linhas, f1e3faf0)
+== folheto completo num dia fita 3 não indicada, mas com página
+saiu: fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV [notIndicated=true, suggestion=true]
+(35 linhas, 7ff72522)
+== folheto vazio num dia fita 3 não indicada, mas com página
+fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
+(18 linhas, 5ed9960d)
+== folheto só a saudação num dia fita 3 não indicada, mas com página
+(18 linhas, 5ed9960d)
+== folheto Oração sem aclamação num dia fita 3 não indicada, mas com página
+(32 linhas, ac3c22a0)
+== folheto completo num dia fita 3 não indicada, mas com página, com folheto
+saiu: fita 3 · 509 · Prefácio Comum I — A restauração universal em Cristo [notIndicated=true, verifiedByFolheto=true]
+(6 linhas, 83b4143c)
+== folheto vazio num dia fita 3 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia fita 3 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia fita 3 não indicada, mas com página, com folheto
+(6 linhas, 83b4143c)
+== folheto completo num dia fita 3 que deixou de ser conferida, com folheto
+saiu: officialVerifiedParts = [1, 2, 4, 5]
+saiu: fita 3 · 509 · Prefácio Comum I — A restauração universal em Cristo
+(8 linhas, fabbafb9)
+== folheto vazio num dia fita 3 que deixou de ser conferida, com folheto
+fita 3 · 509 · Prefácio Comum I — A restauração universal em Cristo [suggestion=true]
+(4 linhas, 660aec84)
+== folheto só a saudação num dia fita 3 que deixou de ser conferida, com folheto
+(4 linhas, 660aec84)
+== folheto Oração sem aclamação num dia fita 3 que deixou de ser conferida, com folheto
+(8 linhas, fabbafb9)
+== folheto completo num dia fita 3 marcada como conferida, mas fora da lista, com folheto
+(6 linhas, 38e065e0)
+== folheto vazio num dia fita 3 marcada como conferida, mas fora da lista, com folheto
+(4 linhas, 428b5137)
+== folheto só a saudação num dia fita 3 marcada como conferida, mas fora da lista, com folheto
+(4 linhas, 428b5137)
+== folheto Oração sem aclamação num dia fita 3 marcada como conferida, mas fora da lista, com folheto
+(6 linhas, 38e065e0)
+== folheto completo num dia fita 3 a conferir no folheto
+saiu: fita 3 · — · Prefácio Comum I — a conferir no folheto [verifiedByFolheto=true]
+(6 linhas, ce9f0910)
+== folheto vazio num dia fita 3 a conferir no folheto
+(4 linhas, eaeb102a)
+== folheto só a saudação num dia fita 3 a conferir no folheto
+(4 linhas, eaeb102a)
+== folheto Oração sem aclamação num dia fita 3 a conferir no folheto
+(6 linhas, ce9f0910)
+== folheto completo num dia fita 3 sem a marca de sugestão
+saiu: fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV
+(35 linhas, 78f5f533)
+== folheto vazio num dia fita 3 sem a marca de sugestão
+(18 linhas, 02c89bb4)
+== folheto só a saudação num dia fita 3 sem a marca de sugestão
+(18 linhas, 02c89bb4)
+== folheto Oração sem aclamação num dia fita 3 sem a marca de sugestão
+(32 linhas, ce977b2d)
+== folheto completo num dia fita 4 não indicada, mas com página
+saiu: fita 4 · 545 · Oração Eucarística III [notIndicated=true, suggestion=true]
+(35 linhas, 34b8c31f)
+== folheto vazio num dia fita 4 não indicada, mas com página
+fita 4 · 545 · Oração Eucarística III [suggestion=true]
+(18 linhas, 0ee80644)
+== folheto só a saudação num dia fita 4 não indicada, mas com página
+(18 linhas, 0ee80644)
+== folheto Oração sem aclamação num dia fita 4 não indicada, mas com página
+(32 linhas, 4d655c88)
+== folheto completo num dia fita 4 não indicada, mas com página, com folheto
+saiu: fita 4 · 545 · Oração Eucarística III [notIndicated=true, verifiedByFolheto=true]
+(6 linhas, fe9f1b63)
+== folheto vazio num dia fita 4 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia fita 4 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia fita 4 não indicada, mas com página, com folheto
+(6 linhas, fe9f1b63)
+== folheto completo num dia fita 4 que deixou de ser conferida, com folheto
+saiu: officialVerifiedParts = [1, 2, 3, 5]
+saiu: fita 4 · 545 · Oração Eucarística III
+(8 linhas, 8898e0d2)
+== folheto vazio num dia fita 4 que deixou de ser conferida, com folheto
+(4 linhas, 1589738b)
+== folheto só a saudação num dia fita 4 que deixou de ser conferida, com folheto
+(4 linhas, 1589738b)
+== folheto Oração sem aclamação num dia fita 4 que deixou de ser conferida, com folheto
+(10 linhas, 774402f2)
+== folheto completo num dia fita 4 marcada como conferida, mas fora da lista, com folheto
+(6 linhas, 6822510e)
+== folheto vazio num dia fita 4 marcada como conferida, mas fora da lista, com folheto
+(4 linhas, 05ae40fe)
+== folheto só a saudação num dia fita 4 marcada como conferida, mas fora da lista, com folheto
+(4 linhas, 05ae40fe)
+== folheto Oração sem aclamação num dia fita 4 marcada como conferida, mas fora da lista, com folheto
+(8 linhas, b4de7100)
+== folheto completo num dia fita 4 a conferir no folheto
+saiu: fita 4 · — · Oração Eucarística III — a conferir no folheto [verifiedByFolheto=true]
+(6 linhas, 3c342c50)
+== folheto vazio num dia fita 4 a conferir no folheto
+quick = 430 → 392 → 509 → 585
+(4 linhas, 4ae11227)
+== folheto só a saudação num dia fita 4 a conferir no folheto
+(4 linhas, 4ae11227)
+== folheto Oração sem aclamação num dia fita 4 a conferir no folheto
+(6 linhas, 3c342c50)
+== folheto completo num dia fita 4 sem a marca de sugestão
+(33 linhas, d8570906)
+== folheto vazio num dia fita 4 sem a marca de sugestão
+(18 linhas, 9244f5eb)
+== folheto só a saudação num dia fita 4 sem a marca de sugestão
+(18 linhas, 9244f5eb)
+== folheto Oração sem aclamação num dia fita 4 sem a marca de sugestão
+(34 linhas, b85e2454)
+== folheto completo num dia fita 5 não indicada, mas com página
+saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [notIndicated=true, suggestion=true]
+(35 linhas, ba611794)
+== folheto vazio num dia fita 5 não indicada, mas com página
+(18 linhas, 01a4b948)
+== folheto só a saudação num dia fita 5 não indicada, mas com página
+(18 linhas, 01a4b948)
+== folheto Oração sem aclamação num dia fita 5 não indicada, mas com página
+(34 linhas, 61dc2ff2)
+== folheto completo num dia fita 5 não indicada, mas com página, com folheto
+saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [notIndicated=true, verifiedByFolheto=true]
+(6 linhas, 9871017c)
+== folheto vazio num dia fita 5 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia fita 5 não indicada, mas com página, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia fita 5 não indicada, mas com página, com folheto
+(4 linhas, a4d17cb0)
+== folheto completo num dia fita 5 que deixou de ser conferida, com folheto
+saiu: officialVerifiedParts = [1, 2, 3, 4]
+saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI
+(8 linhas, c992cbfe)
+== folheto vazio num dia fita 5 que deixou de ser conferida, com folheto
+quick = 430 → 392 → 509 → 545
+fita 5 · — · Bênção Solene — conferir folheto
+fita 5 · – Conferência | Indicação de bênção solene ainda não confirmada na leitura do folheto.
+saiu: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+(8 linhas, ffd7203f)
+== folheto só a saudação num dia fita 5 que deixou de ser conferida, com folheto
+(8 linhas, ffd7203f)
+== folheto Oração sem aclamação num dia fita 5 que deixou de ser conferida, com folheto
+(9 linhas, d7195bfd)
+== folheto completo num dia fita 5 marcada como conferida, mas fora da lista, com folheto
+(6 linhas, c7cfba6e)
+== folheto vazio num dia fita 5 marcada como conferida, mas fora da lista, com folheto
+(8 linhas, da2336ed)
+== folheto só a saudação num dia fita 5 marcada como conferida, mas fora da lista, com folheto
+(8 linhas, da2336ed)
+== folheto Oração sem aclamação num dia fita 5 marcada como conferida, mas fora da lista, com folheto
+(9 linhas, 1aea1e32)
+== folheto completo num dia fita 5 a conferir no folheto
+saiu: fita 5 · — · Bênção Solene — a conferir no folheto [verifiedByFolheto=true]
+(6 linhas, f1c73b76)
+== folheto vazio num dia fita 5 a conferir no folheto
+(4 linhas, 1c4101d3)
+== folheto só a saudação num dia fita 5 a conferir no folheto
+(4 linhas, 1c4101d3)
+== folheto Oração sem aclamação num dia fita 5 a conferir no folheto
+(6 linhas, a980e57d)
+== folheto completo num dia fita 5 sem a marca de sugestão
+(35 linhas, 6fab1dca)
+== folheto vazio num dia fita 5 sem a marca de sugestão
+(18 linhas, 09becd0a)
+== folheto só a saudação num dia fita 5 sem a marca de sugestão
+(18 linhas, 09becd0a)
+== folheto Oração sem aclamação num dia fita 5 sem a marca de sugestão
+(34 linhas, e714ae35)
+== folheto completo num dia sem a lista do que foi conferido, com folheto
+(5 linhas, 9060e5c9)
+== folheto vazio num dia sem a lista do que foi conferido, com folheto
+saiu: officialLeafletApplied = true
+saiu: ritesPendingOfficial = false
+saiu: fita 2 · 392 · 10º Domingo do Tempo Comum [verifiedByFolheto=true]
+(28 linhas, 0e0c2f10)
+== folheto só a saudação num dia sem a lista do que foi conferido, com folheto
+(28 linhas, 0e0c2f10)
+== folheto Oração sem aclamação num dia sem a lista do que foi conferido, com folheto
+(12 linhas, 859594c8)
+== folheto completo num dia fitas fora de ordem
+(35 linhas, 9573613f)
+== folheto vazio num dia fitas fora de ordem
+(16 linhas, d05918e5)
+== folheto só a saudação num dia fitas fora de ordem
+(16 linhas, d05918e5)
+== folheto Oração sem aclamação num dia fitas fora de ordem
+(32 linhas, ccc49d6c)
+== folheto completo num dia fita a conferir, com folheto
+saiu: fita 2 · 392 · 10º Domingo do Tempo Comum [pageUnverified=true, verifiedByFolheto=true]
+(6 linhas, 8ad6c0c3)
+== folheto vazio num dia fita a conferir, com folheto
+(4 linhas, fbb71541)
+== folheto só a saudação num dia fita a conferir, com folheto
+(4 linhas, fbb71541)
+== folheto Oração sem aclamação num dia fita a conferir, com folheto
+(6 linhas, 8ad6c0c3)
 == folheto completo de 2027-01-10
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/10_01-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/10_01-Prova-Final.pdf
 quick = 430 → 158 → 626 → 585
 fita 1 · – Saudação G | A graça e a paz daquele que é, que era e que vem, estejam convosco.
-fita 1 · – Ato Penitencial — Terceira fórmula, 1ª opção | Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.
 fita 2 · 158 · Batismo do Senhor [verifiedByFolheto=true]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 158).
 saiu: note = Batismo do Senhor.
@@ -556,7 +1433,6 @@ saiu: fita 2 · 385 · 3º Domingo do Tempo Comum
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/02/07_02-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/02/07_02-Prova-Final.pdf
 quick = 430 → 387 → 472 → 523 → 585
-fita 1 · – Ato Penitencial — Primeira fórmula, 1ª opção | Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.
 fita 2 · 387 · 5º Domingo do Tempo Comum [verifiedByFolheto=true]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 387).
 fita 3 · 472 · Prefácio da Ascensão do Senhor II — O mistério da Ascensão [verifiedByFolheto=true]
@@ -604,18 +1480,9 @@ fita 4 · 614 · Oração Eucarística para Diversas Circunstâncias I — A Igr
 saiu: fita 5 · 226 · Bênção: Oração sobre o povo — própria do dia [fromMissal=true, suggestion=true]
 (35 linhas, ff7076b4)
 == folheto completo de 2027-04-04
-folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/04/04_04-Prova-Final.pdf
-folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/04/04_04-Prova-Final.pdf
 quick = 430 → 321 → 554 → 581
-fita 2 · 321 · 2º Domingo da Páscoa — Divina Misericórdia [verifiedByFolheto=true]
-fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 321).
 fita 3 · 554 · Prefácio próprio da Oração Eucarística IV [verifiedByFolheto=true]
 fita 4 · 554 · Oração Eucarística IV [verifiedByFolheto=true]
-fita 5 · 581 · Bênção Solene — Tempo Pascal [verifiedByFolheto=true]
-saiu: note = Santo Isidoro — memória facultativa omitida neste dia.
-saiu: quick = 430 → 321 → 466 → 545 → 322
-saiu: fita 2 · 321 · 2º Domingo da Páscoa — Divina Misericórdia
-saiu: fita 5 · 322 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
 (37 linhas, 6a0b0bd9)
 == folheto completo de 2027-04-18
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/04/18_04-Prova-Final.pdf
@@ -635,7 +1502,6 @@ saiu: fita 5 · 581 · Bênção Solene — Tempo Pascal [fromMissal=true, sugge
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/02_05-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/02_05-Prova-Final.pdf
 quick = 430 → 351 → 554 → 581
-fita 1 · – Ato Penitencial — Segunda fórmula, 3ª opção | De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.
 fita 2 · 351 · 6º Domingo da Páscoa [verifiedByFolheto=true]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 351).
 saiu: note = Santo Atanásio — memória omitida neste ano.
@@ -777,7 +1643,6 @@ saiu: fita 2 · 413 · 31º Domingo do Tempo Comum
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/14_11-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/14_11-Prova-Final.pdf
 quick = 430 → 415 → 477 → 523 → 585
-fita 1 · – Ato Penitencial — Segunda fórmula, 1ª opção | Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.
 fita 2 · 415 · 33º Domingo do Tempo Comum [verifiedByFolheto=true]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 415).
 fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV — A história da salvação [verifiedByFolheto=true]
@@ -803,231 +1668,255 @@ quick = 430 → 134 → 455 → 536 → 585
 fita 3 · 455 · Prefácio do Natal do Senhor I — Cristo luz [verifiedByFolheto=true]
 (35 linhas, 2e07dce9)
 == página da bênção
-página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 139
-página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 139
-página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → null
-página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → null
-página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → null
-página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → null
-página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 578
-página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 578
-página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 578
-página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 578
-página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 578
-página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 578
-página da bênção(null, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 585
-página da bênção(null, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 585
-página da bênção(null, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 585
-página da bênção(null, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 585
-página da bênção(null, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 585
-página da bênção(null, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 585
-página da bênção(null, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 585
-página da bênção(null, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 585
-página da bênção(null, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 579
-página da bênção(null, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 579
-página da bênção(null, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 579
-página da bênção(null, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 579
-página da bênção(null, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 579
-página da bênção(null, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 579
-página da bênção(null, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 579
-página da bênção(null, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 579
-página da bênção(139, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 139
-página da bênção(139, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(139, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(139, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 139
-página da bênção(139, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → null
-página da bênção(139, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → null
-página da bênção(139, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → null
-página da bênção(139, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → null
-página da bênção(139, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 578
-página da bênção(139, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(139, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(139, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 578
-página da bênção(139, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 578
-página da bênção(139, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 578
-página da bênção(139, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 578
-página da bênção(139, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 578
-página da bênção(139, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 585
-página da bênção(139, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 585
-página da bênção(139, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 585
-página da bênção(139, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 585
-página da bênção(139, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 585
-página da bênção(139, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 585
-página da bênção(139, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 585
-página da bênção(139, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 585
-página da bênção(139, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 579
-página da bênção(139, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 579
-página da bênção(139, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 579
-página da bênção(139, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 579
-página da bênção(139, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 579
-página da bênção(139, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 579
-página da bênção(139, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 579
-página da bênção(139, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 579
-página da bênção(159, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 139
-página da bênção(159, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(159, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(159, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 139
-página da bênção(159, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → null
-página da bênção(159, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → null
-página da bênção(159, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → null
-página da bênção(159, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → null
-página da bênção(159, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 578
-página da bênção(159, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(159, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(159, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 578
-página da bênção(159, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 578
-página da bênção(159, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 578
-página da bênção(159, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 578
-página da bênção(159, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 578
-página da bênção(159, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 585
-página da bênção(159, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 585
-página da bênção(159, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 585
-página da bênção(159, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 585
-página da bênção(159, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 585
-página da bênção(159, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 585
-página da bênção(159, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 585
-página da bênção(159, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 585
-página da bênção(159, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 579
-página da bênção(159, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 579
-página da bênção(159, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 579
-página da bênção(159, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 579
-página da bênção(159, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 579
-página da bênção(159, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 579
-página da bênção(159, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 579
-página da bênção(159, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 579
-página da bênção(578, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → null
-página da bênção(578, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → null
-página da bênção(578, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → null
-página da bênção(578, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → null
-página da bênção(578, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 578
-página da bênção(578, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 578
-página da bênção(578, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 578
-página da bênção(578, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 578
-página da bênção(578, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 578
-página da bênção(578, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 578
-página da bênção(578, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 578
-página da bênção(578, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 578
-página da bênção(578, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 578
-página da bênção(578, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 578
-página da bênção(578, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 578
-página da bênção(578, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 578
-página da bênção(578, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 585
-página da bênção(578, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 585
-página da bênção(578, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 585
-página da bênção(578, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 585
-página da bênção(578, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 585
-página da bênção(578, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 585
-página da bênção(578, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 585
-página da bênção(578, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 585
-página da bênção(578, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 579
-página da bênção(578, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 579
-página da bênção(578, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 579
-página da bênção(578, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 579
-página da bênção(578, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 579
-página da bênção(578, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 579
-página da bênção(578, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 579
-página da bênção(578, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 579
-página da bênção(585, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → null
-página da bênção(585, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → null
-página da bênção(585, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → null
-página da bênção(585, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → null
-página da bênção(585, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → null
-página da bênção(585, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → null
-página da bênção(585, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → null
-página da bênção(585, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → null
-página da bênção(585, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 578
-página da bênção(585, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(585, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(585, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 578
-página da bênção(585, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 578
-página da bênção(585, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 578
-página da bênção(585, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 578
-página da bênção(585, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 578
-página da bênção(585, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 585
-página da bênção(585, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 585
-página da bênção(585, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 585
-página da bênção(585, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 585
-página da bênção(585, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 585
-página da bênção(585, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 585
-página da bênção(585, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 585
-página da bênção(585, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 585
-página da bênção(585, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 579
-página da bênção(585, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 579
-página da bênção(585, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 579
-página da bênção(585, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 579
-página da bênção(585, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 579
-página da bênção(585, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 579
-página da bênção(585, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 579
-página da bênção(585, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 579
-página da bênção(129, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 139
-página da bênção(129, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(129, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 129
-página da bênção(129, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 139
-página da bênção(129, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 129
-página da bênção(129, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 129
-página da bênção(129, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 129
-página da bênção(129, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 129
-página da bênção(129, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 578
-página da bênção(129, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(129, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 129
-página da bênção(129, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 578
-página da bênção(129, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 578
-página da bênção(129, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 578
-página da bênção(129, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 129
-página da bênção(129, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 578
-página da bênção(129, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 585
-página da bênção(129, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 585
-página da bênção(129, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 585
-página da bênção(129, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 585
-página da bênção(129, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 585
-página da bênção(129, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 585
-página da bênção(129, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 585
-página da bênção(129, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 585
-página da bênção(129, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 579
-página da bênção(129, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 579
-página da bênção(129, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 579
-página da bênção(129, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 579
-página da bênção(129, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 579
-página da bênção(129, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 579
-página da bênção(129, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 579
-página da bênção(129, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 579
-página da bênção(999, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 139
-página da bênção(999, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(999, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(999, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 139
-página da bênção(999, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → null
-página da bênção(999, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → null
-página da bênção(999, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → null
-página da bênção(999, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → null
-página da bênção(999, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 578
-página da bênção(999, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 139
-página da bênção(999, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 139
-página da bênção(999, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 578
-página da bênção(999, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 578
-página da bênção(999, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 578
-página da bênção(999, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 578
-página da bênção(999, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 578
-página da bênção(999, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 585
-página da bênção(999, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 585
-página da bênção(999, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 585
-página da bênção(999, ["585", "Tempo Comum I"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 585
-página da bênção(999, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 585
-página da bênção(999, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 585
-página da bênção(999, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 585
-página da bênção(999, ["585", "Tempo Comum I"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 585
-página da bênção(999, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-06-06) → 579
-página da bênção(999, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-05) → 579
-página da bênção(999, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 2027-12-24) → 579
-página da bênção(999, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, null) → 579
-página da bênção(999, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-06-06) → 579
-página da bênção(999, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-05) → 579
-página da bênção(999, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 2027-12-24) → 579
-página da bênção(999, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, null) → 579
-(224 linhas, ae101a5e)
+página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → null
+página da bênção(null, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(null, null, {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(null, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(null, ["578", "Advento"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(null, ["585", "Tempo Comum VI"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(null, ["585", "Tempo Comum VI"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 585
+página da bênção(null, ["585", "Tempo Comum VI"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(null, ["585", "Tempo Comum VI"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(null, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(null, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(null, ["579", "Natal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(null, ["579", "Natal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(null, ["579", "Início do ano"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(null, ["579", "Início do ano"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(null, ["579", "Início do ano"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(null, ["579", "Início do ano"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(null, ["581", "Tempo Pascal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(null, ["581", "Tempo Pascal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 581
+página da bênção(null, ["581", "Tempo Pascal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(null, ["581", "Tempo Pascal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(null, ["314", "Páscoa do Senhor"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(null, ["314", "Páscoa do Senhor"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 314
+página da bênção(null, ["314", "Páscoa do Senhor"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(null, ["314", "Páscoa do Senhor"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(139, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(139, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → null
+página da bênção(139, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(139, null, {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(139, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(139, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(139, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(139, ["578", "Advento"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(139, ["585", "Tempo Comum VI"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(139, ["585", "Tempo Comum VI"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 585
+página da bênção(139, ["585", "Tempo Comum VI"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(139, ["585", "Tempo Comum VI"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(139, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(139, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(139, ["579", "Natal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(139, ["579", "Natal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(139, ["579", "Início do ano"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(139, ["579", "Início do ano"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 139
+página da bênção(139, ["579", "Início do ano"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(139, ["579", "Início do ano"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(139, ["581", "Tempo Pascal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(139, ["581", "Tempo Pascal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 581
+página da bênção(139, ["581", "Tempo Pascal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(139, ["581", "Tempo Pascal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(139, ["314", "Páscoa do Senhor"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(139, ["314", "Páscoa do Senhor"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 314
+página da bênção(139, ["314", "Páscoa do Senhor"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(139, ["314", "Páscoa do Senhor"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(159, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(159, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → null
+página da bênção(159, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(159, null, {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(159, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(159, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(159, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(159, ["578", "Advento"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(159, ["585", "Tempo Comum VI"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(159, ["585", "Tempo Comum VI"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 585
+página da bênção(159, ["585", "Tempo Comum VI"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(159, ["585", "Tempo Comum VI"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(159, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(159, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(159, ["579", "Natal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(159, ["579", "Natal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(159, ["579", "Início do ano"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(159, ["579", "Início do ano"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(159, ["579", "Início do ano"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(159, ["579", "Início do ano"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(159, ["581", "Tempo Pascal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(159, ["581", "Tempo Pascal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 581
+página da bênção(159, ["581", "Tempo Pascal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(159, ["581", "Tempo Pascal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(159, ["314", "Páscoa do Senhor"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(159, ["314", "Páscoa do Senhor"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 314
+página da bênção(159, ["314", "Páscoa do Senhor"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(159, ["314", "Páscoa do Senhor"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(578, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(578, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(578, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(578, null, {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(578, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(578, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(578, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(578, ["578", "Advento"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(578, ["585", "Tempo Comum VI"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(578, ["585", "Tempo Comum VI"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 585
+página da bênção(578, ["585", "Tempo Comum VI"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(578, ["585", "Tempo Comum VI"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(578, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(578, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(578, ["579", "Natal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(578, ["579", "Natal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(578, ["579", "Início do ano"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(578, ["579", "Início do ano"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(578, ["579", "Início do ano"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(578, ["579", "Início do ano"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(578, ["581", "Tempo Pascal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(578, ["581", "Tempo Pascal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 581
+página da bênção(578, ["581", "Tempo Pascal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(578, ["581", "Tempo Pascal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(578, ["314", "Páscoa do Senhor"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(578, ["314", "Páscoa do Senhor"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 314
+página da bênção(578, ["314", "Páscoa do Senhor"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(578, ["314", "Páscoa do Senhor"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(585, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(585, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → null
+página da bênção(585, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(585, null, {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(585, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(585, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(585, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(585, ["578", "Advento"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(585, ["585", "Tempo Comum VI"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(585, ["585", "Tempo Comum VI"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 585
+página da bênção(585, ["585", "Tempo Comum VI"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(585, ["585", "Tempo Comum VI"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(585, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(585, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(585, ["579", "Natal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(585, ["579", "Natal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(585, ["579", "Início do ano"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(585, ["579", "Início do ano"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(585, ["579", "Início do ano"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(585, ["579", "Início do ano"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(585, ["581", "Tempo Pascal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(585, ["581", "Tempo Pascal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 581
+página da bênção(585, ["581", "Tempo Pascal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(585, ["581", "Tempo Pascal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(585, ["314", "Páscoa do Senhor"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(585, ["314", "Páscoa do Senhor"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 314
+página da bênção(585, ["314", "Páscoa do Senhor"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(585, ["314", "Páscoa do Senhor"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(129, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(129, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 129
+página da bênção(129, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(129, null, {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 129
+página da bênção(129, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(129, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(129, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(129, ["578", "Advento"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(129, ["585", "Tempo Comum VI"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(129, ["585", "Tempo Comum VI"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 585
+página da bênção(129, ["585", "Tempo Comum VI"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(129, ["585", "Tempo Comum VI"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(129, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 129
+página da bênção(129, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 129
+página da bênção(129, ["579", "Natal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 129
+página da bênção(129, ["579", "Natal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 129
+página da bênção(129, ["579", "Início do ano"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(129, ["579", "Início do ano"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(129, ["579", "Início do ano"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(129, ["579", "Início do ano"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(129, ["581", "Tempo Pascal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(129, ["581", "Tempo Pascal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 581
+página da bênção(129, ["581", "Tempo Pascal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(129, ["581", "Tempo Pascal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(129, ["314", "Páscoa do Senhor"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(129, ["314", "Páscoa do Senhor"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 314
+página da bênção(129, ["314", "Páscoa do Senhor"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(129, ["314", "Páscoa do Senhor"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(314, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(314, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → null
+página da bênção(314, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(314, null, {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(314, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(314, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(314, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(314, ["578", "Advento"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(314, ["585", "Tempo Comum VI"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(314, ["585", "Tempo Comum VI"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 585
+página da bênção(314, ["585", "Tempo Comum VI"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(314, ["585", "Tempo Comum VI"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(314, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(314, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(314, ["579", "Natal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(314, ["579", "Natal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(314, ["579", "Início do ano"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(314, ["579", "Início do ano"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(314, ["579", "Início do ano"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(314, ["579", "Início do ano"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(314, ["581", "Tempo Pascal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(314, ["581", "Tempo Pascal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 581
+página da bênção(314, ["581", "Tempo Pascal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(314, ["581", "Tempo Pascal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(314, ["314", "Páscoa do Senhor"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(314, ["314", "Páscoa do Senhor"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 314
+página da bênção(314, ["314", "Páscoa do Senhor"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(314, ["314", "Páscoa do Senhor"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(581, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(581, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → null
+página da bênção(581, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(581, null, {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → null
+página da bênção(581, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(581, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 578
+página da bênção(581, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(581, ["578", "Advento"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 578
+página da bênção(581, ["585", "Tempo Comum VI"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(581, ["585", "Tempo Comum VI"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 585
+página da bênção(581, ["585", "Tempo Comum VI"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(581, ["585", "Tempo Comum VI"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 585
+página da bênção(581, ["579", "Natal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(581, ["579", "Natal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(581, ["579", "Natal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(581, ["579", "Natal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(581, ["579", "Início do ano"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 139
+página da bênção(581, ["579", "Início do ano"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 579
+página da bênção(581, ["579", "Início do ano"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(581, ["579", "Início do ano"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 579
+página da bênção(581, ["581", "Tempo Pascal"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(581, ["581", "Tempo Pascal"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 581
+página da bênção(581, ["581", "Tempo Pascal"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(581, ["581", "Tempo Pascal"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 581
+página da bênção(581, ["314", "Páscoa do Senhor"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(581, ["314", "Páscoa do Senhor"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}) → 314
+página da bênção(581, ["314", "Páscoa do Senhor"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(581, ["314", "Páscoa do Senhor"], {"page": "579", "title": "Bênção do formulário", "fromMissal": true}) → 314
+página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 999) → null
+página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 814) → null
+página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 539) → 139
+página da bênção(null, null, {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 081) → null
+página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 999) → null
+página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 814) → null
+página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 539) → null
+página da bênção(null, null, {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 081) → null
+página da bênção(null, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}, 999) → null
+página da bênção(null, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}, 814) → 314
+página da bênção(null, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}, 539) → null
+página da bênção(null, null, {"page": "314", "title": "Bênção do formulário", "fromMissal": true}, 081) → null
+página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 999) → 578
+página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 814) → 578
+página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 539) → 578
+página da bênção(null, ["578", "Advento"], {"page": "139", "title": "Bênção do formulário", "fromMissal": true}, 081) → 578
+página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 999) → 578
+página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 814) → 578
+página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 539) → 578
+página da bênção(null, ["578", "Advento"], {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}, 081) → 578
+página da bênção(null, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}, 999) → 578
+página da bênção(null, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}, 814) → 578
+página da bênção(null, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}, 539) → 578
+página da bênção(null, ["578", "Advento"], {"page": "314", "title": "Bênção do formulário", "fromMissal": true}, 081) → 578
+(248 linhas, 58a57d96)
 == título da bênção
 título da bênção(578, 2027-06-06) → Bênção Solene — Advento
 título da bênção(578, 2027-12-05) → Bênção Solene — Advento
@@ -1039,6 +1928,15 @@ título da bênção(578, 2027-01-01) → Bênção Solene — Advento
 título da bênção(578, 2027-01-03) → Bênção Solene — Advento
 título da bênção(578, 2027-11-02) → Bênção Solene — Advento
 título da bênção(578, 2027-08-06) → Bênção Solene — Advento
+título da bênção(578, 2027-07-04) → Bênção Solene — Advento
+título da bênção(578, 2027-11-18) → Bênção Solene — Advento
+título da bênção(578, 2027-11-07) → Bênção Solene — Advento
+título da bênção(578, 2027-11-09) → Bênção Solene — Advento
+título da bênção(578, 2027-08-15) → Bênção Solene — Advento
+título da bênção(578, 2027-10-12) → Bênção Solene — Advento
+título da bênção(578, 2027-12-25) → Bênção Solene — Advento
+título da bênção(578, 2027-03-21) → Bênção Solene — Advento
+título da bênção(578, 2027-05-23) → Bênção Solene — Advento
 título da bênção(579, 2027-06-06) → Bênção Solene — Natal
 título da bênção(579, 2027-12-05) → Bênção Solene — Natal
 título da bênção(579, 2027-02-21) → Bênção Solene — Natal
@@ -1049,6 +1947,15 @@ título da bênção(579, 2027-01-01) → Bênção Solene — Início do ano
 título da bênção(579, 2027-01-03) → Bênção Solene — Natal
 título da bênção(579, 2027-11-02) → Bênção Solene — Natal
 título da bênção(579, 2027-08-06) → Bênção Solene — Natal
+título da bênção(579, 2027-07-04) → Bênção Solene — Natal
+título da bênção(579, 2027-11-18) → Bênção Solene — Natal
+título da bênção(579, 2027-11-07) → Bênção Solene — Natal
+título da bênção(579, 2027-11-09) → Bênção Solene — Natal
+título da bênção(579, 2027-08-15) → Bênção Solene — Natal
+título da bênção(579, 2027-10-12) → Bênção Solene — Natal
+título da bênção(579, 2027-12-25) → Bênção Solene — Natal
+título da bênção(579, 2027-03-21) → Bênção Solene — Natal
+título da bênção(579, 2027-05-23) → Bênção Solene — Natal
 título da bênção(580, 2027-06-06) → Bênção Solene — Paixão do Senhor
 título da bênção(580, 2027-12-05) → Bênção Solene — Paixão do Senhor
 título da bênção(580, 2027-02-21) → Bênção Solene — Paixão do Senhor
@@ -1059,6 +1966,15 @@ título da bênção(580, 2027-01-01) → Bênção Solene — Paixão do Senhor
 título da bênção(580, 2027-01-03) → Bênção Solene — Epifania do Senhor
 título da bênção(580, 2027-11-02) → Bênção Solene — Paixão do Senhor
 título da bênção(580, 2027-08-06) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-07-04) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-11-18) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-11-07) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-11-09) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-08-15) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-10-12) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-12-25) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-03-21) → Bênção Solene — Paixão do Senhor
+título da bênção(580, 2027-05-23) → Bênção Solene — Paixão do Senhor
 título da bênção(581, 2027-06-06) → Bênção Solene — Tempo Pascal
 título da bênção(581, 2027-12-05) → Bênção Solene — Tempo Pascal
 título da bênção(581, 2027-02-21) → Bênção Solene — Tempo Pascal
@@ -1069,6 +1985,15 @@ título da bênção(581, 2027-01-01) → Bênção Solene — Tempo Pascal
 título da bênção(581, 2027-01-03) → Bênção Solene — Tempo Pascal
 título da bênção(581, 2027-11-02) → Bênção Solene — Tempo Pascal
 título da bênção(581, 2027-08-06) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-07-04) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-11-18) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-11-07) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-11-09) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-08-15) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-10-12) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-12-25) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-03-21) → Bênção Solene — Tempo Pascal
+título da bênção(581, 2027-05-23) → Bênção Solene — Tempo Pascal
 título da bênção(582, 2027-06-06) → Bênção Solene — Espírito Santo
 título da bênção(582, 2027-12-05) → Bênção Solene — Espírito Santo
 título da bênção(582, 2027-02-21) → Bênção Solene — Espírito Santo
@@ -1079,6 +2004,15 @@ título da bênção(582, 2027-01-01) → Bênção Solene — Espírito Santo
 título da bênção(582, 2027-01-03) → Bênção Solene — Espírito Santo
 título da bênção(582, 2027-11-02) → Bênção Solene — Espírito Santo
 título da bênção(582, 2027-08-06) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-07-04) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-11-18) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-11-07) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-11-09) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-08-15) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-10-12) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-12-25) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-03-21) → Bênção Solene — Espírito Santo
+título da bênção(582, 2027-05-23) → Bênção Solene — Espírito Santo
 título da bênção(583, 2027-06-06) → Bênção Solene — Tempo Comum I, II ou III
 título da bênção(583, 2027-12-05) → Bênção Solene — Tempo Comum I, II ou III
 título da bênção(583, 2027-02-21) → Bênção Solene — Tempo Comum I, II ou III
@@ -1089,6 +2023,15 @@ título da bênção(583, 2027-01-01) → Bênção Solene — Tempo Comum I, II
 título da bênção(583, 2027-01-03) → Bênção Solene — Tempo Comum I, II ou III
 título da bênção(583, 2027-11-02) → Bênção Solene — Tempo Comum I, II ou III
 título da bênção(583, 2027-08-06) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-07-04) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-11-18) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-11-07) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-11-09) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-08-15) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-10-12) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-12-25) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-03-21) → Bênção Solene — Tempo Comum I, II ou III
+título da bênção(583, 2027-05-23) → Bênção Solene — Tempo Comum I, II ou III
 título da bênção(584, 2027-06-06) → Bênção Solene — Tempo Comum IV ou V
 título da bênção(584, 2027-12-05) → Bênção Solene — Tempo Comum IV ou V
 título da bênção(584, 2027-02-21) → Bênção Solene — Tempo Comum IV ou V
@@ -1099,6 +2042,15 @@ título da bênção(584, 2027-01-01) → Bênção Solene — Tempo Comum IV ou
 título da bênção(584, 2027-01-03) → Bênção Solene — Tempo Comum IV ou V
 título da bênção(584, 2027-11-02) → Bênção Solene — Tempo Comum IV ou V
 título da bênção(584, 2027-08-06) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-07-04) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-11-18) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-11-07) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-11-09) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-08-15) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-10-12) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-12-25) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-03-21) → Bênção Solene — Tempo Comum IV ou V
+título da bênção(584, 2027-05-23) → Bênção Solene — Tempo Comum IV ou V
 título da bênção(585, 2027-06-06) → Bênção Solene — Tempo Comum VI
 título da bênção(585, 2027-12-05) → Bênção Solene — Tempo Comum VI
 título da bênção(585, 2027-02-21) → Bênção Solene — Tempo Comum VI
@@ -1109,6 +2061,15 @@ título da bênção(585, 2027-01-01) → Bênção Solene — Bem-aventurada Vi
 título da bênção(585, 2027-01-03) → Bênção Solene — Tempo Comum VI
 título da bênção(585, 2027-11-02) → Bênção Solene — Tempo Comum VI
 título da bênção(585, 2027-08-06) → Bênção Solene — Tempo Comum VI
+título da bênção(585, 2027-07-04) → Bênção Solene — Tempo Comum VI
+título da bênção(585, 2027-11-18) → Bênção Solene — Tempo Comum VI
+título da bênção(585, 2027-11-07) → Bênção Solene — Tempo Comum VI
+título da bênção(585, 2027-11-09) → Bênção Solene — Tempo Comum VI
+título da bênção(585, 2027-08-15) → Bênção Solene — Bem-aventurada Virgem Maria
+título da bênção(585, 2027-10-12) → Bênção Solene — Bem-aventurada Virgem Maria
+título da bênção(585, 2027-12-25) → Bênção Solene — Tempo Comum VI
+título da bênção(585, 2027-03-21) → Bênção Solene — Tempo Comum VI
+título da bênção(585, 2027-05-23) → Bênção Solene — Tempo Comum VI
 título da bênção(586, 2027-06-06) → Bênção Solene — Santos Apóstolos
 título da bênção(586, 2027-12-05) → Bênção Solene — Santos Apóstolos
 título da bênção(586, 2027-02-21) → Bênção Solene — Santos Apóstolos
@@ -1119,6 +2080,15 @@ título da bênção(586, 2027-01-01) → Bênção Solene — Santos Apóstolos
 título da bênção(586, 2027-01-03) → Bênção Solene — Santos Apóstolos
 título da bênção(586, 2027-11-02) → Bênção Solene — Santos Apóstolos
 título da bênção(586, 2027-08-06) → Bênção Solene — Santos Apóstolos
+título da bênção(586, 2027-07-04) → Bênção Solene — Santos Pedro e Paulo
+título da bênção(586, 2027-11-18) → Bênção Solene — Santos Apóstolos
+título da bênção(586, 2027-11-07) → Bênção Solene — Santos Apóstolos
+título da bênção(586, 2027-11-09) → Bênção Solene — Santos Apóstolos
+título da bênção(586, 2027-08-15) → Bênção Solene — Santos Apóstolos
+título da bênção(586, 2027-10-12) → Bênção Solene — Santos Apóstolos
+título da bênção(586, 2027-12-25) → Bênção Solene — Santos Apóstolos
+título da bênção(586, 2027-03-21) → Bênção Solene — Santos Apóstolos
+título da bênção(586, 2027-05-23) → Bênção Solene — Santos Apóstolos
 título da bênção(587, 2027-06-06) → Bênção Solene — Na festa de um Santo
 título da bênção(587, 2027-12-05) → Bênção Solene — Na festa de um Santo
 título da bênção(587, 2027-02-21) → Bênção Solene — Na festa de um Santo
@@ -1129,6 +2099,15 @@ título da bênção(587, 2027-01-01) → Bênção Solene — Na festa de um Sa
 título da bênção(587, 2027-01-03) → Bênção Solene — Na festa de um Santo
 título da bênção(587, 2027-11-02) → Bênção Solene — Na festa de um Santo
 título da bênção(587, 2027-08-06) → Bênção Solene — Na festa de um Santo
+título da bênção(587, 2027-07-04) → Bênção Solene — Na festa de um Santo
+título da bênção(587, 2027-11-18) → Bênção Solene — Na festa de um Santo
+título da bênção(587, 2027-11-07) → Bênção Solene — Todos os Santos
+título da bênção(587, 2027-11-09) → Bênção Solene — Na festa de um Santo
+título da bênção(587, 2027-08-15) → Bênção Solene — Na festa de um Santo
+título da bênção(587, 2027-10-12) → Bênção Solene — Na festa de um Santo
+título da bênção(587, 2027-12-25) → Bênção Solene — Na festa de um Santo
+título da bênção(587, 2027-03-21) → Bênção Solene — Na festa de um Santo
+título da bênção(587, 2027-05-23) → Bênção Solene — Na festa de um Santo
 título da bênção(588, 2027-06-06) → Bênção Solene — Celebração pelos Fiéis Defuntos
 título da bênção(588, 2027-12-05) → Bênção Solene — Celebração pelos Fiéis Defuntos
 título da bênção(588, 2027-02-21) → Bênção Solene — Celebração pelos Fiéis Defuntos
@@ -1139,6 +2118,15 @@ título da bênção(588, 2027-01-01) → Bênção Solene — Celebração pelo
 título da bênção(588, 2027-01-03) → Bênção Solene — Celebração pelos Fiéis Defuntos
 título da bênção(588, 2027-11-02) → Bênção Solene — Celebração pelos Fiéis Defuntos
 título da bênção(588, 2027-08-06) → Bênção Solene — Celebração pelos Fiéis Defuntos
+título da bênção(588, 2027-07-04) → Bênção Solene — Celebração pelos Fiéis Defuntos
+título da bênção(588, 2027-11-18) → Bênção Solene — Celebração pelos Fiéis Defuntos
+título da bênção(588, 2027-11-07) → Bênção Solene — Celebração pelos Fiéis Defuntos
+título da bênção(588, 2027-11-09) → Bênção Solene — Dedicação de Igreja
+título da bênção(588, 2027-08-15) → Bênção Solene — Celebração pelos Fiéis Defuntos
+título da bênção(588, 2027-10-12) → Bênção Solene — Celebração pelos Fiéis Defuntos
+título da bênção(588, 2027-12-25) → Bênção Solene — Celebração pelos Fiéis Defuntos
+título da bênção(588, 2027-03-21) → Bênção Solene — Celebração pelos Fiéis Defuntos
+título da bênção(588, 2027-05-23) → Bênção Solene — Celebração pelos Fiéis Defuntos
 título da bênção(589, 2027-06-06) → Bênção: Oração sobre o povo — à escolha
 título da bênção(589, 2027-12-05) → Bênção: Oração sobre o povo — à escolha
 título da bênção(589, 2027-02-21) → Bênção: Oração sobre o povo — à escolha
@@ -1149,6 +2137,15 @@ título da bênção(589, 2027-01-01) → Bênção: Oração sobre o povo — �
 título da bênção(589, 2027-01-03) → Bênção: Oração sobre o povo — à escolha
 título da bênção(589, 2027-11-02) → Bênção: Oração sobre o povo — à escolha
 título da bênção(589, 2027-08-06) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-07-04) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-11-18) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-11-07) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-11-09) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-08-15) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-10-12) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-12-25) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-03-21) → Bênção: Oração sobre o povo — à escolha
+título da bênção(589, 2027-05-23) → Bênção: Oração sobre o povo — à escolha
 título da bênção(590, 2027-06-06) → Bênção: Oração sobre o povo — à escolha
 título da bênção(590, 2027-12-05) → Bênção: Oração sobre o povo — à escolha
 título da bênção(590, 2027-02-21) → Bênção: Oração sobre o povo — à escolha
@@ -1159,6 +2156,15 @@ título da bênção(590, 2027-01-01) → Bênção: Oração sobre o povo — �
 título da bênção(590, 2027-01-03) → Bênção: Oração sobre o povo — à escolha
 título da bênção(590, 2027-11-02) → Bênção: Oração sobre o povo — à escolha
 título da bênção(590, 2027-08-06) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-07-04) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-11-18) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-11-07) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-11-09) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-08-15) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-10-12) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-12-25) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-03-21) → Bênção: Oração sobre o povo — à escolha
+título da bênção(590, 2027-05-23) → Bênção: Oração sobre o povo — à escolha
 título da bênção(591, 2027-06-06) → Bênção: Oração sobre o povo — à escolha
 título da bênção(591, 2027-12-05) → Bênção: Oração sobre o povo — à escolha
 título da bênção(591, 2027-02-21) → Bênção: Oração sobre o povo — à escolha
@@ -1169,6 +2175,15 @@ título da bênção(591, 2027-01-01) → Bênção: Oração sobre o povo — �
 título da bênção(591, 2027-01-03) → Bênção: Oração sobre o povo — à escolha
 título da bênção(591, 2027-11-02) → Bênção: Oração sobre o povo — à escolha
 título da bênção(591, 2027-08-06) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-07-04) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-11-18) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-11-07) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-11-09) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-08-15) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-10-12) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-12-25) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-03-21) → Bênção: Oração sobre o povo — à escolha
+título da bênção(591, 2027-05-23) → Bênção: Oração sobre o povo — à escolha
 título da bênção(592, 2027-06-06) → Bênção: Oração sobre o povo — à escolha
 título da bênção(592, 2027-12-05) → Bênção: Oração sobre o povo — à escolha
 título da bênção(592, 2027-02-21) → Bênção: Oração sobre o povo — à escolha
@@ -1179,6 +2194,15 @@ título da bênção(592, 2027-01-01) → Bênção: Oração sobre o povo — �
 título da bênção(592, 2027-01-03) → Bênção: Oração sobre o povo — à escolha
 título da bênção(592, 2027-11-02) → Bênção: Oração sobre o povo — à escolha
 título da bênção(592, 2027-08-06) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-07-04) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-11-18) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-11-07) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-11-09) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-08-15) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-10-12) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-12-25) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-03-21) → Bênção: Oração sobre o povo — à escolha
+título da bênção(592, 2027-05-23) → Bênção: Oração sobre o povo — à escolha
 título da bênção(593, 2027-06-06) → Bênção: Oração sobre o povo — à escolha
 título da bênção(593, 2027-12-05) → Bênção: Oração sobre o povo — à escolha
 título da bênção(593, 2027-02-21) → Bênção: Oração sobre o povo — à escolha
@@ -1189,11 +2213,20 @@ título da bênção(593, 2027-01-01) → Bênção: Oração sobre o povo — �
 título da bênção(593, 2027-01-03) → Bênção: Oração sobre o povo — à escolha
 título da bênção(593, 2027-11-02) → Bênção: Oração sobre o povo — à escolha
 título da bênção(593, 2027-08-06) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-07-04) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-11-18) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-11-07) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-11-09) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-08-15) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-10-12) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-12-25) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-03-21) → Bênção: Oração sobre o povo — à escolha
+título da bênção(593, 2027-05-23) → Bênção: Oração sobre o povo — à escolha
 título da bênção(139, 2027-06-06) → Bênção Solene — conforme o folheto
 título da bênção(166, 2027-06-06) → Bênção Solene — conforme o folheto
 título da bênção(273, 2027-06-06) → Bênção Solene — conforme o folheto
 título da bênção(129, 2027-06-06) → Bênção Solene — conforme o folheto
-(164 linhas, 59c8157c)
+(308 linhas, 40999b12)
 == data do folheto
 data do folheto(https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf) → 2026-12-24
 data do folheto(https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf) → 2026-12-25
@@ -1285,6 +2318,28 @@ domingo da semana(2027-06-05) → "2027-06-06"
 domingo da semana(2027-06-06) → "2027-06-06"
 domingo da semana(2027-06-07) → "2027-06-13"
 (7 linhas, 1f9d852a)
+== ordem dos arquivos
+ordem dos arquivos(["https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06-Versao-Celular.pdf", "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06.pdf", "https://arqbrasil) → ["https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06-Prova-Final-3.pdf", "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06.pdf", "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06-Versao-Celular.pdf"]
+ordem dos arquivos(["https://arqbrasilia.com.br/wp-content/uploads/2027/06/40-Povo-Deus-62-06_06-Prova-Final.pdf", "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06-Prova-Final-3.pdf"]) → ["https://arqbrasilia.com.br/wp-content/uploads/2027/06/40-Povo-Deus-62-06_06-Prova-Final.pdf"]
+(2 linhas, e54c2ab3)
+== parecido
+parecido(quaresma, quaresma) → true
+parecido(quaresm, quaresma) → true
+parecido(quar, quaresma) → false
+parecido(dosdomingosdotempo, dosdomingosdotempocomum) → true
+parecido(tempocomum, dosdomingosdotempocomum) → false
+parecido(, quaresma) → false
+parecido(abcdef, abcdeg) → true
+parecido(natal, natal) → true
+(8 linhas, 63e8047b)
+== data escrita no folheto
+data escrita no folheto(Brasília, 1º de janeiro de 2027) → 2027-01-01
+data escrita no folheto(Brasilia 06 de junho de 2027) → 2027-06-06
+data escrita no folheto(Brasília, 6 de junho) → null
+data escrita no folheto(Brasília, 31 de brumário de 2027) → null
+data escrita no folheto() → null
+data escrita no folheto(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) → null
+(6 linhas, 61ca355a)
 == meses procurados em 05/10/2026
 meses procurados em 05/10/2026() → [[2026, 9], [2026, 10], [2026, 11], [2026, 12]]
 (1 linhas, 5c426bf3)
@@ -1341,13 +2396,29 @@ prefácio escrito(da Quaresma I, 459) → ["Prefácio da Quaresma I", "459", "O 
 prefácio escrito(da Quaresma, 459) → ["Prefácio da Quaresma I", "459", "O sentido espiritual da Quaresma", false]
 prefácio escrito(dos Domingos do Tempo Comum I - O mistério pascal e o povo de Deus, 475) → ["Prefácio dos Domingos do Tempo Comum I", "474", "O mistério pascal e o povo de Deus", false]
 prefácio escrito(dos Domingos do Tempo Comum VIII, 481) → ["Prefácio dos Domingos do Tempo Comum VIII", "481", "A Igreja reunida na unidade da Santíssima Trindade", false]
-prefácio escrito(do Advento I A - Cristo, 452) → null
+prefácio escrito(do Advento I A - Cristo, 452) → ["Prefácio do Advento IA", "452", "Cristo, Senhor e Juiz da história", false]
 prefácio escrito(do Advento IA, 452) → ["Prefácio do Advento IA", "452", "Cristo, Senhor e Juiz da história", false]
 prefácio escrito(do Advento I, 451) → ["Prefácio do Advento I", "451", "As duas vindas de Cristo", false]
 prefácio escrito(da Bem-aventurada Virgem Maria II, 494) → ["Prefácio da Bem-aventurada Virgem Maria II", "494", "A Igreja louva a Deus com as palavras de Maria", false]
 prefácio escrito(de Nossa Senhora II, 494) → null
 prefácio escrito(dos Apóstolos I, null) → null
 prefácio escrito(dos Defuntos IV, 521) → ["Prefácio dos Defuntos IV", "521", "Da vida terrena à glória do céu", false]
+prefácio escrito(do Advento I - As duas vindas de Cristo, null) → ["Prefácio do Advento I", "451", "As duas vindas de Cristo", false]
+prefácio escrito(do Advento, 451) → ["Prefácio do Advento I", "451", "As duas vindas de Cristo", false]
+prefácio escrito(Paixão, 464) → ["Prefácio da Paixão do Senhor I", "464", "O poder da cruz", false]
+prefácio escrito(da Paixão do Senhor II - A vitória da Paixão, 465) → ["Prefácio da Paixão do Senhor II", "465", "A vitória da Paixão", false]
+prefácio escrito(dos Santos Pastores, 504) → ["Prefácio dos Santos Pastores I", "504", "A presença dos Santos Pastores na Igreja", false]
+prefácio escrito(dos Santos Pastores I, 505) → null
+prefácio escrito(próprio - A Samaritana, 187) → ["Prefácio próprio", "187", "A Samaritana", true]
+prefácio escrito(próprio - A Samaritana, null) → null
+prefácio escrito(próprio, 187, ["Prefácio próprio — A Samaritana", "187"]) → ["Prefácio próprio", "187", "A Samaritana", true]
+prefácio escrito(A Transfiguração do Senhor, null, ["Prefácio próprio — A Transfiguração do Senhor", "178"]) → ["Prefácio próprio", "178", "A Transfiguração do Senhor", true]
+prefácio escrito(próprio - Lázaro, 187) → null
+prefácio escrito(dos Domingos do Tempo Comum I, 476) → null
+prefácio escrito(dos Domingos do Tempo Comum, null) → null
+prefácio escrito(O mistério pascal e o povo de Deus, null) → ["Prefácio dos Domingos do Tempo Comum I", "474", "O mistério pascal e o povo de Deus", false]
+prefácio escrito(O mistério, null) → null
+prefácio escrito(de Nossa Senhora - A maternidade da Bem-aventurada Virgem Maria, null) → ["Prefácio da Bem-aventurada Virgem Maria I", "493", "A maternidade da Bem-aventurada Virgem Maria", false]
 prefácio escrito(próprio, 138) → null
 prefácio escrito(próprio, 138, ["Prefácio próprio — X", "138"]) → null
 prefácio escrito(, 509) → null
@@ -1355,7 +2426,7 @@ prefácio escrito(palavras perdidas, null) → null
 prefácio escrito(palavras perdidas, 509) → null
 prefácio escrito(da Páscoa I - O mistério pascal, 464) → ["Prefácio da Páscoa I", "466", "O mistério pascal", false]
 prefácio escrito(da Páscoa V, 468) → null
-(25 linhas, 1dac84fe)
+(41 linhas, a7278669)
 == Oração e prefácio
 Oração e prefácio(completo) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(vazio) → [null, null]
@@ -1389,27 +2460,51 @@ Oração e prefácio(bênção com o texto de uma e o número de outra) → [["P
 Oração e prefácio(bênção ilegível) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(oração sobre o povo) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(bênção simples) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
-Oração e prefácio(2027-01-01, p. 138-139) → [["Prefácio da Bem-aventurada Virgem Maria I — A maternidade da Bem-aventurada Virgem Maria", "493"], ["Oração Eucarística I", "523"]]
-Oração e prefácio(2027-01-01, p. 138) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(2027-01-03, p. 144) → [["Prefácio da Epifania do Senhor — Cristo, luz dos povos", "458"], ["Oração Eucarística I", "523"]]
-Oração e prefácio(2027-02-10, p. 163-166) → [["Prefácio da Quaresma IV — Os frutos do jejum", "462"], ["Oração Eucarística II", "536"]]
-Oração e prefácio(2027-02-14, p. 170-171) → [["Prefácio da Quaresma I — O sentido espiritual da Quaresma", "459"], ["Oração Eucarística III", "545"]]
-Oração e prefácio(2027-03-21, p. 216-223) → [null, ["Oração Eucarística II", "536"]]
-Oração e prefácio(2027-03-21, p. 223) → [null, ["Oração Eucarística II", "536"]]
-Oração e prefácio(2027-03-25, p. 246) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(2027-03-26, p. 257-273) → [null, null]
-Oração e prefácio(2027-03-27, p. 275) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(2027-03-28, p. 313) → [["Prefácio da Páscoa I — O mistério pascal", "466", "O folheto indica p. 464; no Missal Romano 2023 este prefácio está na p. 466."], ["Oração Eucarística I", "523"]]
-Oração e prefácio(2027-05-09, p. 365) → [null, ["Oração Eucarística III", "545"]]
-Oração e prefácio(2027-05-16, p. 378) → [null, ["Oração Eucarística III", "545"]]
-Oração e prefácio(2027-06-29, p. 740) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(2027-10-12, p. 827) → [null, ["Oração Eucarística III", "545"]]
-Oração e prefácio(2027-11-02, p. 848) → [["Prefácio dos Defuntos IV — Da vida terrena à glória do céu", "521"], ["Oração Eucarística II", "536"]]
-Oração e prefácio(2027-11-28, p. 96) → [["Prefácio do Advento I — As duas vindas de Cristo", "451"], ["Oração Eucarística II", "536"]]
-Oração e prefácio(2027-12-25, p. 132-133) → [["Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo", "457"], ["Oração Eucarística I", "523"]]
-Oração e prefácio(2027-12-26, p. 134) → [["Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo", "457"], ["Oração Eucarística II", "536"]]
-Oração e prefácio(2031-02-02, p. 671-675) → [null, ["Oração Eucarística III", "545"]]
-(52 linhas, fef59642)
+Oração e prefácio(sem os títulos dos ritos) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(sem os títulos e sem o Glória) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(só o título do ato) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(Kyrie com invocações) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(Confesso a Deus) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(Tende compaixão) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(aspersão permitida) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(Oração com "MR" mal lido) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(Oração com a página de outra) → [null, ["Oração Eucarística III", "545", "O folheto indica p. 523; no Missal Romano 2023 esta Oração está na p. 545."]]
+Oração e prefácio(Oração só pelo texto) → [null, ["Oração Eucarística II", "536"]]
+Oração e prefácio(duas Orações no mesmo folheto) → [null, ["Oração Eucarística II", "536"]]
+Oração e prefácio(Diversas Circunstâncias sem o número) → [["Prefácio próprio — Jesus que passa fazendo o bem", "632"], ["Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem", "632"]]
+Oração e prefácio(Diversas Circunstâncias sem o nome) → [null, null]
+Oração e prefácio(prefácio repetido no texto) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(resposta de outra aclamação) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(aclamação só pela resposta) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(bênção com página de Diversas) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(bênção com a página ao lado do cabeçalho) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(bênção em intervalo) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(Missa em intervalo ao contrário) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(Missa em intervalo enorme) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 1, de 2027-01-01, p. 138-139) → [["Prefácio da Bem-aventurada Virgem Maria I — A maternidade da Bem-aventurada Virgem Maria", "493"], ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 2, de 2027-01-01, p. 138) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 3, de 2027-01-03, p. 144) → [["Prefácio da Epifania do Senhor — Cristo, luz dos povos", "458"], ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 4, de 2027-02-10, p. 163-166) → [["Prefácio da Quaresma IV — Os frutos do jejum", "462"], ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 5, de 2027-02-14, p. 170-171) → [["Prefácio da Quaresma I — O sentido espiritual da Quaresma", "459"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 6, de 2027-03-21, p. 216-223) → [null, ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 7, de 2027-03-21, p. 223) → [null, ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 8, de 2027-03-25, p. 246) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 9, de 2027-03-26, p. 257-273) → [null, null]
+Oração e prefácio(especial 10, de 2027-03-27, p. 275) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 11, de 2027-03-28, p. 313) → [["Prefácio da Páscoa I — O mistério pascal", "466", "O folheto indica p. 464; no Missal Romano 2023 este prefácio está na p. 466."], ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 12, de 2027-03-28, p. 313) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 13, de 2027-03-28, p. 313) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 14, de 2027-04-04, p. 321) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 15, de 2027-05-09, p. 365) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 16, de 2027-05-16, p. 378) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 17, de 2027-06-29, p. 740) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 18, de 2027-10-12, p. 827) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 19, de 2027-11-02, p. 848) → [["Prefácio dos Defuntos IV — Da vida terrena à glória do céu", "521"], ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 20, de 2027-11-28, p. 96) → [["Prefácio do Advento I — As duas vindas de Cristo", "451"], ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 21, de 2027-12-25, p. 132-133) → [["Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo", "457"], ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 22, de 2027-12-26, p. 134) → [["Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo", "457"], ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 23, de 2031-02-02, p. 671-675) → [null, ["Oração Eucarística III", "545"]]
+(76 linhas, 110f585e)
 == aclamação
 aclamação(completo) → Mistério da fé!
 aclamação(vazio) → null
@@ -1443,27 +2538,51 @@ aclamação(bênção com o texto de uma e o número de outra) → Mistério da 
 aclamação(bênção ilegível) → Mistério da fé!
 aclamação(oração sobre o povo) → Mistério da fé!
 aclamação(bênção simples) → Mistério da fé!
-aclamação(2027-01-01, p. 138-139) → Mistério da fé e do amor!
-aclamação(2027-01-01, p. 138) → null
-aclamação(2027-01-03, p. 144) → Mistério da fé!
-aclamação(2027-02-10, p. 163-166) → Mistério da fé!
-aclamação(2027-02-14, p. 170-171) → Mistério da fé para a salvação do mundo!
-aclamação(2027-03-21, p. 216-223) → Mistério da fé!
-aclamação(2027-03-21, p. 223) → Mistério da fé!
-aclamação(2027-03-25, p. 246) → Mistério da fé!
-aclamação(2027-03-26, p. 257-273) → null
-aclamação(2027-03-27, p. 275) → Mistério da fé!
-aclamação(2027-03-28, p. 313) → Mistério da fé!
-aclamação(2027-05-09, p. 365) → Mistério da fé!
-aclamação(2027-05-16, p. 378) → Mistério da fé!
-aclamação(2027-06-29, p. 740) → Mistério da fé!
-aclamação(2027-10-12, p. 827) → Mistério da fé!
-aclamação(2027-11-02, p. 848) → Mistério da fé!
-aclamação(2027-11-28, p. 96) → Mistério da fé!
-aclamação(2027-12-25, p. 132-133) → Mistério da fé e do amor!
-aclamação(2027-12-26, p. 134) → Mistério da fé!
-aclamação(2031-02-02, p. 671-675) → Mistério da fé!
-(52 linhas, ad18ab7e)
+aclamação(sem os títulos dos ritos) → Mistério da fé!
+aclamação(sem os títulos e sem o Glória) → Mistério da fé!
+aclamação(só o título do ato) → Mistério da fé!
+aclamação(Kyrie com invocações) → Mistério da fé!
+aclamação(Confesso a Deus) → Mistério da fé!
+aclamação(Tende compaixão) → Mistério da fé!
+aclamação(aspersão permitida) → Mistério da fé!
+aclamação(Oração com "MR" mal lido) → Mistério da fé!
+aclamação(Oração com a página de outra) → Mistério da fé!
+aclamação(Oração só pelo texto) → Mistério da fé!
+aclamação(duas Orações no mesmo folheto) → Mistério da fé!
+aclamação(Diversas Circunstâncias sem o número) → Mistério da fé!
+aclamação(Diversas Circunstâncias sem o nome) → Mistério da fé!
+aclamação(prefácio repetido no texto) → Mistério da fé!
+aclamação(resposta de outra aclamação) → Mistério da fé para a salvação do mundo!
+aclamação(aclamação só pela resposta) → Mistério da fé e do amor!
+aclamação(bênção com página de Diversas) → Mistério da fé!
+aclamação(bênção com a página ao lado do cabeçalho) → Mistério da fé!
+aclamação(bênção em intervalo) → Mistério da fé!
+aclamação(Missa em intervalo ao contrário) → Mistério da fé!
+aclamação(Missa em intervalo enorme) → Mistério da fé!
+aclamação(especial 1, de 2027-01-01, p. 138-139) → Mistério da fé e do amor!
+aclamação(especial 2, de 2027-01-01, p. 138) → null
+aclamação(especial 3, de 2027-01-03, p. 144) → Mistério da fé!
+aclamação(especial 4, de 2027-02-10, p. 163-166) → Mistério da fé!
+aclamação(especial 5, de 2027-02-14, p. 170-171) → Mistério da fé para a salvação do mundo!
+aclamação(especial 6, de 2027-03-21, p. 216-223) → Mistério da fé!
+aclamação(especial 7, de 2027-03-21, p. 223) → Mistério da fé!
+aclamação(especial 8, de 2027-03-25, p. 246) → Mistério da fé!
+aclamação(especial 9, de 2027-03-26, p. 257-273) → null
+aclamação(especial 10, de 2027-03-27, p. 275) → Mistério da fé!
+aclamação(especial 11, de 2027-03-28, p. 313) → Mistério da fé!
+aclamação(especial 12, de 2027-03-28, p. 313) → null
+aclamação(especial 13, de 2027-03-28, p. 313) → null
+aclamação(especial 14, de 2027-04-04, p. 321) → null
+aclamação(especial 15, de 2027-05-09, p. 365) → Mistério da fé!
+aclamação(especial 16, de 2027-05-16, p. 378) → Mistério da fé!
+aclamação(especial 17, de 2027-06-29, p. 740) → Mistério da fé!
+aclamação(especial 18, de 2027-10-12, p. 827) → Mistério da fé!
+aclamação(especial 19, de 2027-11-02, p. 848) → Mistério da fé!
+aclamação(especial 20, de 2027-11-28, p. 96) → Mistério da fé!
+aclamação(especial 21, de 2027-12-25, p. 132-133) → Mistério da fé e do amor!
+aclamação(especial 22, de 2027-12-26, p. 134) → Mistério da fé!
+aclamação(especial 23, de 2031-02-02, p. 671-675) → Mistério da fé!
+(76 linhas, 7307d642)
 == bênção lida
 bênção lida(completo) → {"page": "585", "text": ["585", "Tempo Comum VI"], "wrong": null}
 bênção lida(vazio) → null
@@ -1497,27 +2616,51 @@ bênção lida(bênção com o texto de uma e o número de outra) → {"page": "
 bênção lida(bênção ilegível) → null
 bênção lida(oração sobre o povo) → {"page": "591", "text": null, "wrong": null}
 bênção lida(bênção simples) → null
-bênção lida(2027-01-01, p. 138-139) → {"page": "139", "text": null, "wrong": null}
-bênção lida(2027-01-01, p. 138) → {"page": null, "text": ["579", "Início do ano"], "wrong": null}
-bênção lida(2027-01-03, p. 144) → {"page": "580", "text": null, "wrong": null}
-bênção lida(2027-02-10, p. 163-166) → {"page": "166", "text": null, "wrong": null}
-bênção lida(2027-02-14, p. 170-171) → {"page": "171", "text": null, "wrong": null}
-bênção lida(2027-03-21, p. 216-223) → {"page": "580", "text": null, "wrong": null}
-bênção lida(2027-03-21, p. 223) → null
-bênção lida(2027-03-25, p. 246) → null
-bênção lida(2027-03-26, p. 257-273) → {"page": null, "text": null, "wrong": "273"}
-bênção lida(2027-03-27, p. 275) → {"page": null, "text": null, "wrong": "310"}
-bênção lida(2027-03-28, p. 313) → {"page": "581", "text": null, "wrong": null}
-bênção lida(2027-05-09, p. 365) → {"page": "581", "text": null, "wrong": null}
-bênção lida(2027-05-16, p. 378) → {"page": "582", "text": null, "wrong": null}
-bênção lida(2027-06-29, p. 740) → {"page": "586", "text": null, "wrong": null}
-bênção lida(2027-10-12, p. 827) → {"page": "586", "text": null, "wrong": null}
-bênção lida(2027-11-02, p. 848) → {"page": "588", "text": null, "wrong": null}
-bênção lida(2027-11-28, p. 96) → {"page": "578", "text": null, "wrong": null}
-bênção lida(2027-12-25, p. 132-133) → {"page": "133", "text": null, "wrong": null}
-bênção lida(2027-12-26, p. 134) → {"page": "579", "text": null, "wrong": null}
-bênção lida(2031-02-02, p. 671-675) → {"page": "585", "text": null, "wrong": null}
-(52 linhas, 373eb855)
+bênção lida(sem os títulos dos ritos) → null
+bênção lida(sem os títulos e sem o Glória) → null
+bênção lida(só o título do ato) → null
+bênção lida(Kyrie com invocações) → null
+bênção lida(Confesso a Deus) → null
+bênção lida(Tende compaixão) → null
+bênção lida(aspersão permitida) → null
+bênção lida(Oração com "MR" mal lido) → null
+bênção lida(Oração com a página de outra) → null
+bênção lida(Oração só pelo texto) → null
+bênção lida(duas Orações no mesmo folheto) → null
+bênção lida(Diversas Circunstâncias sem o número) → null
+bênção lida(Diversas Circunstâncias sem o nome) → null
+bênção lida(prefácio repetido no texto) → null
+bênção lida(resposta de outra aclamação) → null
+bênção lida(aclamação só pela resposta) → null
+bênção lida(bênção com página de Diversas) → {"page": null, "text": ["585", "Tempo Comum VI"], "wrong": "614"}
+bênção lida(bênção com a página ao lado do cabeçalho) → null
+bênção lida(bênção em intervalo) → {"page": "584", "text": ["585", "Tempo Comum VI"], "wrong": null}
+bênção lida(Missa em intervalo ao contrário) → null
+bênção lida(Missa em intervalo enorme) → null
+bênção lida(especial 1, de 2027-01-01, p. 138-139) → {"page": "139", "text": null, "wrong": null}
+bênção lida(especial 2, de 2027-01-01, p. 138) → {"page": null, "text": ["579", "Início do ano"], "wrong": null}
+bênção lida(especial 3, de 2027-01-03, p. 144) → {"page": "580", "text": null, "wrong": null}
+bênção lida(especial 4, de 2027-02-10, p. 163-166) → {"page": "166", "text": null, "wrong": null}
+bênção lida(especial 5, de 2027-02-14, p. 170-171) → {"page": "171", "text": null, "wrong": null}
+bênção lida(especial 6, de 2027-03-21, p. 216-223) → {"page": "580", "text": null, "wrong": null}
+bênção lida(especial 7, de 2027-03-21, p. 223) → null
+bênção lida(especial 8, de 2027-03-25, p. 246) → null
+bênção lida(especial 9, de 2027-03-26, p. 257-273) → {"page": null, "text": null, "wrong": "273"}
+bênção lida(especial 10, de 2027-03-27, p. 275) → {"page": "312", "text": null, "wrong": null}
+bênção lida(especial 11, de 2027-03-28, p. 313) → {"page": "581", "text": null, "wrong": null}
+bênção lida(especial 12, de 2027-03-28, p. 313) → {"page": null, "text": ["314", "Páscoa do Senhor"], "wrong": null}
+bênção lida(especial 13, de 2027-03-28, p. 313) → {"page": null, "text": ["581", "Tempo Pascal"], "wrong": null}
+bênção lida(especial 14, de 2027-04-04, p. 321) → {"page": "322", "text": ["314", "Páscoa do Senhor"], "wrong": null}
+bênção lida(especial 15, de 2027-05-09, p. 365) → {"page": "581", "text": null, "wrong": null}
+bênção lida(especial 16, de 2027-05-16, p. 378) → {"page": "582", "text": null, "wrong": null}
+bênção lida(especial 17, de 2027-06-29, p. 740) → {"page": "586", "text": null, "wrong": null}
+bênção lida(especial 18, de 2027-10-12, p. 827) → {"page": "586", "text": null, "wrong": null}
+bênção lida(especial 19, de 2027-11-02, p. 848) → {"page": "588", "text": null, "wrong": null}
+bênção lida(especial 20, de 2027-11-28, p. 96) → {"page": "578", "text": null, "wrong": null}
+bênção lida(especial 21, de 2027-12-25, p. 132-133) → {"page": "133", "text": null, "wrong": null}
+bênção lida(especial 22, de 2027-12-26, p. 134) → {"page": "579", "text": null, "wrong": null}
+bênção lida(especial 23, de 2031-02-02, p. 671-675) → {"page": "585", "text": null, "wrong": null}
+(76 linhas, be4cba98)
 == páginas da Missa
 páginas da Missa(completo) → [392, 392]
 páginas da Missa(vazio) → null
@@ -1551,27 +2694,51 @@ páginas da Missa(bênção com o texto de uma e o número de outra) → [392, 3
 páginas da Missa(bênção ilegível) → [392, 392]
 páginas da Missa(oração sobre o povo) → [392, 392]
 páginas da Missa(bênção simples) → [392, 392]
-páginas da Missa(2027-01-01, p. 138-139) → [138, 139]
-páginas da Missa(2027-01-01, p. 138) → [138, 138]
-páginas da Missa(2027-01-03, p. 144) → [144, 144]
-páginas da Missa(2027-02-10, p. 163-166) → [163, 166]
-páginas da Missa(2027-02-14, p. 170-171) → [170, 171]
-páginas da Missa(2027-03-21, p. 216-223) → [216, 223]
-páginas da Missa(2027-03-21, p. 223) → [223, 223]
-páginas da Missa(2027-03-25, p. 246) → [246, 246]
-páginas da Missa(2027-03-26, p. 257-273) → [257, 273]
-páginas da Missa(2027-03-27, p. 275) → [275, 275]
-páginas da Missa(2027-03-28, p. 313) → [313, 313]
-páginas da Missa(2027-05-09, p. 365) → [365, 365]
-páginas da Missa(2027-05-16, p. 378) → [378, 378]
-páginas da Missa(2027-06-29, p. 740) → [740, 740]
-páginas da Missa(2027-10-12, p. 827) → [827, 827]
-páginas da Missa(2027-11-02, p. 848) → [848, 848]
-páginas da Missa(2027-11-28, p. 96) → [96, 96]
-páginas da Missa(2027-12-25, p. 132-133) → [132, 133]
-páginas da Missa(2027-12-26, p. 134) → [134, 134]
-páginas da Missa(2031-02-02, p. 671-675) → [671, 675]
-(52 linhas, 3de10c08)
+páginas da Missa(sem os títulos dos ritos) → [392, 392]
+páginas da Missa(sem os títulos e sem o Glória) → [392, 392]
+páginas da Missa(só o título do ato) → [392, 392]
+páginas da Missa(Kyrie com invocações) → [392, 392]
+páginas da Missa(Confesso a Deus) → [392, 392]
+páginas da Missa(Tende compaixão) → [392, 392]
+páginas da Missa(aspersão permitida) → [392, 392]
+páginas da Missa(Oração com "MR" mal lido) → [392, 392]
+páginas da Missa(Oração com a página de outra) → [392, 392]
+páginas da Missa(Oração só pelo texto) → [392, 392]
+páginas da Missa(duas Orações no mesmo folheto) → [392, 392]
+páginas da Missa(Diversas Circunstâncias sem o número) → [392, 392]
+páginas da Missa(Diversas Circunstâncias sem o nome) → [392, 392]
+páginas da Missa(prefácio repetido no texto) → [392, 392]
+páginas da Missa(resposta de outra aclamação) → [392, 392]
+páginas da Missa(aclamação só pela resposta) → [392, 392]
+páginas da Missa(bênção com página de Diversas) → [392, 392]
+páginas da Missa(bênção com a página ao lado do cabeçalho) → [392, 392]
+páginas da Missa(bênção em intervalo) → [392, 392]
+páginas da Missa(Missa em intervalo ao contrário) → [392, 392]
+páginas da Missa(Missa em intervalo enorme) → [392, 392]
+páginas da Missa(especial 1, de 2027-01-01, p. 138-139) → [138, 139]
+páginas da Missa(especial 2, de 2027-01-01, p. 138) → [138, 138]
+páginas da Missa(especial 3, de 2027-01-03, p. 144) → [144, 144]
+páginas da Missa(especial 4, de 2027-02-10, p. 163-166) → [163, 166]
+páginas da Missa(especial 5, de 2027-02-14, p. 170-171) → [170, 171]
+páginas da Missa(especial 6, de 2027-03-21, p. 216-223) → [216, 223]
+páginas da Missa(especial 7, de 2027-03-21, p. 223) → [223, 223]
+páginas da Missa(especial 8, de 2027-03-25, p. 246) → [246, 246]
+páginas da Missa(especial 9, de 2027-03-26, p. 257-273) → [257, 273]
+páginas da Missa(especial 10, de 2027-03-27, p. 275) → [275, 275]
+páginas da Missa(especial 11, de 2027-03-28, p. 313) → [313, 313]
+páginas da Missa(especial 12, de 2027-03-28, p. 313) → [313, 313]
+páginas da Missa(especial 13, de 2027-03-28, p. 313) → [313, 313]
+páginas da Missa(especial 14, de 2027-04-04, p. 321) → [321, 321]
+páginas da Missa(especial 15, de 2027-05-09, p. 365) → [365, 365]
+páginas da Missa(especial 16, de 2027-05-16, p. 378) → [378, 378]
+páginas da Missa(especial 17, de 2027-06-29, p. 740) → [740, 740]
+páginas da Missa(especial 18, de 2027-10-12, p. 827) → [827, 827]
+páginas da Missa(especial 19, de 2027-11-02, p. 848) → [848, 848]
+páginas da Missa(especial 20, de 2027-11-28, p. 96) → [96, 96]
+páginas da Missa(especial 21, de 2027-12-25, p. 132-133) → [132, 133]
+páginas da Missa(especial 22, de 2027-12-26, p. 134) → [134, 134]
+páginas da Missa(especial 23, de 2031-02-02, p. 671-675) → [671, 675]
+(76 linhas, f7de56e3)
 == página no jeito antigo
 página no jeito antigo(completo) → 392
 página no jeito antigo(vazio) → null
@@ -1605,27 +2772,51 @@ página no jeito antigo(bênção com o texto de uma e o número de outra) → 3
 página no jeito antigo(bênção ilegível) → 392
 página no jeito antigo(oração sobre o povo) → 392
 página no jeito antigo(bênção simples) → 392
-página no jeito antigo(2027-01-01, p. 138-139) → 138-139
-página no jeito antigo(2027-01-01, p. 138) → 138
-página no jeito antigo(2027-01-03, p. 144) → 144
-página no jeito antigo(2027-02-10, p. 163-166) → 163-166
-página no jeito antigo(2027-02-14, p. 170-171) → 170-171
-página no jeito antigo(2027-03-21, p. 216-223) → 216-223
-página no jeito antigo(2027-03-21, p. 223) → 223
-página no jeito antigo(2027-03-25, p. 246) → 246
-página no jeito antigo(2027-03-26, p. 257-273) → 257-273
-página no jeito antigo(2027-03-27, p. 275) → 275
-página no jeito antigo(2027-03-28, p. 313) → 313
-página no jeito antigo(2027-05-09, p. 365) → 365
-página no jeito antigo(2027-05-16, p. 378) → 378
-página no jeito antigo(2027-06-29, p. 740) → 740
-página no jeito antigo(2027-10-12, p. 827) → 827
-página no jeito antigo(2027-11-02, p. 848) → 848
-página no jeito antigo(2027-11-28, p. 96) → 96
-página no jeito antigo(2027-12-25, p. 132-133) → 132-133
-página no jeito antigo(2027-12-26, p. 134) → 134
-página no jeito antigo(2031-02-02, p. 671-675) → 671-675
-(52 linhas, 3235a304)
+página no jeito antigo(sem os títulos dos ritos) → 392
+página no jeito antigo(sem os títulos e sem o Glória) → 392
+página no jeito antigo(só o título do ato) → 392
+página no jeito antigo(Kyrie com invocações) → 392
+página no jeito antigo(Confesso a Deus) → 392
+página no jeito antigo(Tende compaixão) → 392
+página no jeito antigo(aspersão permitida) → 392
+página no jeito antigo(Oração com "MR" mal lido) → 392
+página no jeito antigo(Oração com a página de outra) → 392
+página no jeito antigo(Oração só pelo texto) → 392
+página no jeito antigo(duas Orações no mesmo folheto) → 392
+página no jeito antigo(Diversas Circunstâncias sem o número) → 392
+página no jeito antigo(Diversas Circunstâncias sem o nome) → 392
+página no jeito antigo(prefácio repetido no texto) → 392
+página no jeito antigo(resposta de outra aclamação) → 392
+página no jeito antigo(aclamação só pela resposta) → 392
+página no jeito antigo(bênção com página de Diversas) → 392
+página no jeito antigo(bênção com a página ao lado do cabeçalho) → 392
+página no jeito antigo(bênção em intervalo) → 392
+página no jeito antigo(Missa em intervalo ao contrário) → 392-391
+página no jeito antigo(Missa em intervalo enorme) → 392-999
+página no jeito antigo(especial 1, de 2027-01-01, p. 138-139) → 138-139
+página no jeito antigo(especial 2, de 2027-01-01, p. 138) → 138
+página no jeito antigo(especial 3, de 2027-01-03, p. 144) → 144
+página no jeito antigo(especial 4, de 2027-02-10, p. 163-166) → 163-166
+página no jeito antigo(especial 5, de 2027-02-14, p. 170-171) → 170-171
+página no jeito antigo(especial 6, de 2027-03-21, p. 216-223) → 216-223
+página no jeito antigo(especial 7, de 2027-03-21, p. 223) → 223
+página no jeito antigo(especial 8, de 2027-03-25, p. 246) → 246
+página no jeito antigo(especial 9, de 2027-03-26, p. 257-273) → 257-273
+página no jeito antigo(especial 10, de 2027-03-27, p. 275) → 275
+página no jeito antigo(especial 11, de 2027-03-28, p. 313) → 313
+página no jeito antigo(especial 12, de 2027-03-28, p. 313) → 313
+página no jeito antigo(especial 13, de 2027-03-28, p. 313) → 313
+página no jeito antigo(especial 14, de 2027-04-04, p. 321) → 321
+página no jeito antigo(especial 15, de 2027-05-09, p. 365) → 365
+página no jeito antigo(especial 16, de 2027-05-16, p. 378) → 378
+página no jeito antigo(especial 17, de 2027-06-29, p. 740) → 740
+página no jeito antigo(especial 18, de 2027-10-12, p. 827) → 827
+página no jeito antigo(especial 19, de 2027-11-02, p. 848) → 848
+página no jeito antigo(especial 20, de 2027-11-28, p. 96) → 96
+página no jeito antigo(especial 21, de 2027-12-25, p. 132-133) → 132-133
+página no jeito antigo(especial 22, de 2027-12-26, p. 134) → 134
+página no jeito antigo(especial 23, de 2031-02-02, p. 671-675) → 671-675
+(76 linhas, 92245009)
 == ritos iniciais
 ritos iniciais(completo) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(vazio) → [null, null]
@@ -1659,27 +2850,51 @@ ritos iniciais(bênção com o texto de uma e o número de outra) → ["B", "Ter
 ritos iniciais(bênção ilegível) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(oração sobre o povo) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(bênção simples) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-01-01, p. 138-139) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-01-01, p. 138) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-01-03, p. 144) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-02-10, p. 163-166) → ["B", null]
-ritos iniciais(2027-02-14, p. 170-171) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-03-21, p. 216-223) → ["B", null]
-ritos iniciais(2027-03-21, p. 223) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-03-25, p. 246) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-03-26, p. 257-273) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-03-27, p. 275) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-03-28, p. 313) → ["B", null]
-ritos iniciais(2027-05-09, p. 365) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-05-16, p. 378) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-06-29, p. 740) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-10-12, p. 827) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-11-02, p. 848) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-11-28, p. 96) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-12-25, p. 132-133) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2027-12-26, p. 134) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(2031-02-02, p. 671-675) → ["B", "Terceira fórmula, 2ª opção"]
-(52 linhas, 3b1f11b3)
+ritos iniciais(sem os títulos dos ritos) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(sem os títulos e sem o Glória) → ["H", "Segunda fórmula, 3ª opção"]
+ritos iniciais(só o título do ato) → [null, "Primeira fórmula, 2ª opção"]
+ritos iniciais(Kyrie com invocações) → ["B", "Terceira fórmula, 1ª opção"]
+ritos iniciais(Confesso a Deus) → ["B", "Primeira fórmula, 1ª opção"]
+ritos iniciais(Tende compaixão) → ["B", "Segunda fórmula, 1ª opção"]
+ritos iniciais(aspersão permitida) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(Oração com "MR" mal lido) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(Oração com a página de outra) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(Oração só pelo texto) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(duas Orações no mesmo folheto) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(Diversas Circunstâncias sem o número) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(Diversas Circunstâncias sem o nome) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(prefácio repetido no texto) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(resposta de outra aclamação) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(aclamação só pela resposta) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(bênção com página de Diversas) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(bênção com a página ao lado do cabeçalho) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(bênção em intervalo) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(Missa em intervalo ao contrário) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(Missa em intervalo enorme) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 1, de 2027-01-01, p. 138-139) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 2, de 2027-01-01, p. 138) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 3, de 2027-01-03, p. 144) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 4, de 2027-02-10, p. 163-166) → ["B", null]
+ritos iniciais(especial 5, de 2027-02-14, p. 170-171) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 6, de 2027-03-21, p. 216-223) → ["B", null]
+ritos iniciais(especial 7, de 2027-03-21, p. 223) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 8, de 2027-03-25, p. 246) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 9, de 2027-03-26, p. 257-273) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 10, de 2027-03-27, p. 275) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 11, de 2027-03-28, p. 313) → ["B", null]
+ritos iniciais(especial 12, de 2027-03-28, p. 313) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 13, de 2027-03-28, p. 313) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 14, de 2027-04-04, p. 321) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 15, de 2027-05-09, p. 365) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 16, de 2027-05-16, p. 378) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 17, de 2027-06-29, p. 740) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 18, de 2027-10-12, p. 827) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 19, de 2027-11-02, p. 848) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 20, de 2027-11-28, p. 96) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 21, de 2027-12-25, p. 132-133) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 22, de 2027-12-26, p. 134) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 23, de 2031-02-02, p. 671-675) → ["B", "Terceira fórmula, 2ª opção"]
+(76 linhas, b9a6e52f)
 == resposta
 resposta(Mistério da fé!) → Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
 resposta(Mistério da fé e do amor!) → Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!
@@ -2402,7 +3617,6 @@ saiu: saint = Outra  coisa
 (3 linhas, aa237f74)
 == corretor: dia note errado
 note = Outra coisa
-saiu: note = Outra  coisa 
 (3 linhas, c0d3bf7a)
 == revisor: dia note errado
 (2 linhas, d7394b01)
@@ -2428,7 +3642,6 @@ saiu: liturgicalNote = Outra  coisa
 (4 linhas, 6b7974ec)
 == corretor: dia sem quick
 disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 477 → 545 → 585"]
-quick = 430 → 392 → 477 → 545 → 585
 (2 linhas, 2736a55b)
 == revisor: dia sem quick
 (3 linhas, be4eb089)
@@ -2436,7 +3649,6 @@ quick = 430 → 392 → 477 → 545 → 585
 (5 linhas, a12e0c20)
 == corretor: dia quick errado
 disse ["2027-06-06: espaço sobrando corrigido em “Outra coisa”", "2027-06-06: resumo rápido refeito → 430 → 392 → 477 → 545 → 585"]
-saiu: quick = Outra  coisa 
 (3 linhas, 4c35ad3c)
 == revisor: dia quick errado
 (4 linhas, 928e48a1)
@@ -2444,14 +3656,11 @@ saiu: quick = Outra  coisa
 (6 linhas, bdc7fe29)
 == corretor: dia fita 1 sem page
 disse ["2027-06-06: resumo rápido refeito → 392 → 477 → 545 → 585"]
-quick = 392 → 477 → 545 → 585
 (3 linhas, 6673d4b0)
 == revisor: dia fita 1 sem page
 disse ERRO RuntimeError: Página dos Ritos Iniciais ausente ou inválida.
 (1 linhas, 01927b6e)
 == lacunas do folheto: dia fita 1 sem page
-fita 1 · — · Ritos Iniciais — a conferir no folheto
-fita 1 · – Conferência | Saudação e Ato Penitencial não identificados com segurança no folheto.
 saiu: fita 1 · None · Ritos Iniciais [suggestion=true]
 (11 linhas, bca17d7d)
 == corretor: dia fita 1 sem title
@@ -2470,25 +3679,21 @@ disse ERRO RuntimeError: Saudação não identificada: conferir a fórmula indic
 (4 linhas, 6b7974ec)
 == corretor: dia fita 1 com página errada
 disse ["2027-06-06: resumo rápido refeito → 999 → 392 → 477 → 545 → 585"]
-quick = 999 → 392 → 477 → 545 → 585
 (3 linhas, b58cc251)
 == revisor: dia fita 1 com página errada
 (4 linhas, 8679391d)
 == lacunas do folheto: dia fita 1 com página errada
 (6 linhas, 7bd66f76)
 == corretor: dia fita 1 com página errada, com folheto
-disse ["2027-06-06: resumo rápido refeito → 999 → 392 → 509 → 545 → 585"]
-quick = 999 → 392 → 509 → 545 → 585
-(3 linhas, b0b224b7)
+disse ["2027-06-06: fita 1 p. 999 (Ritos Iniciais) → p. 430 (Ritos Iniciais) (Missal)"]
+saiu: fita 1 · 999 · Ritos Iniciais [verifiedByFolheto=true]
+(3 linhas, 9201b4dd)
 == revisor: dia fita 1 com página errada, com folheto
 (4 linhas, 23cd2733)
 == lacunas do folheto: dia fita 1 com página errada, com folheto
 (3 linhas, f5854891)
 == corretor: dia fita 1 a menos
 disse ["2027-06-06: fitas reorganizadas na ordem 1 a 5"]
-fita 1 · 430 · Ritos Iniciais [suggestion=true]
-fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
-fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
 (4 linhas, d37421dc)
 == revisor: dia fita 1 a menos
 disse ERRO RuntimeError: Cinco fitas numeradas de 1 a 5 devem estar cadastradas e revisadas.
@@ -2500,7 +3705,6 @@ disse ERRO RuntimeError: Cinco fitas numeradas de 1 a 5 devem estar cadastradas 
 == revisor: dia fita 1 não indicada
 (4 linhas, db87f2aa)
 == lacunas do folheto: dia fita 1 não indicada
-saiu: fita 1 · — · Ritos Iniciais [notIndicated=true, suggestion=true]
 (11 linhas, 658500a8)
 == corretor: dia fita 2 sem page
 disse ["2027-06-06: fita 2 p. None → p. 392 (Missal)"]
@@ -2519,7 +3723,6 @@ quick = 430 → 477 → 545 → 585
 disse ["Título da Fita 2 corrigido."]
 autoReview = {"reviewed": true, "corrections": ["Título da Fita 2 corrigido."]}
 note = Conferência automática registrada. Título da Fita 2 corrigido.
-saiu: fita 2 · 392 · None
 (6 linhas, 2250a459)
 == lacunas do folheto: dia fita 2 sem title
 (4 linhas, 6b7974ec)
@@ -2531,7 +3734,6 @@ saiu: fita 2 · 392 · None
 (4 linhas, 6b7974ec)
 == corretor: dia fita 2 com página errada
 disse ["2027-06-06: fita 2 p. 999 → p. 392 (Missal)"]
-saiu: fita 2 · 999 · 10º Domingo do Tempo Comum
 (3 linhas, 5d7f8e06)
 == revisor: dia fita 2 com página errada
 quick = 430 → 999 → 477 → 545 → 585
@@ -2540,13 +3742,11 @@ quick = 430 → 999 → 477 → 545 → 585
 (6 linhas, d24d9306)
 == corretor: dia fita 2 com página errada, com folheto
 disse ["2027-06-06: Missa p. 999 (10º Domingo do Tempo Comum) → p. 392 (10º Domingo do Tempo Comum) (Missal)"]
-officialVerifiedParts = [1, 3, 4, 5]
 fita 2 · – Formulário | Missa do dia
 saiu: officialVerifiedParts = [1, 2, 3, 4, 5]
 saiu: fita 2 · 999 · 10º Domingo do Tempo Comum [verifiedByFolheto=true]
 (7 linhas, 8c4d46d2)
 == revisor: dia fita 2 com página errada, com folheto
-quick = 430 → 999 → 509 → 545 → 585
 (4 linhas, a6b9bdf8)
 == lacunas do folheto: dia fita 2 com página errada, com folheto
 (3 linhas, 6e74458c)
@@ -2558,7 +3758,6 @@ quick = 430 → 999 → 509 → 545 → 585
 (6 linhas, 20a6c490)
 == corretor: dia fita 2 não indicada
 disse ["2027-06-06: fita 2 p. — → p. 392 (Missal)"]
-saiu: fita 2 · — · 10º Domingo do Tempo Comum [notIndicated=true]
 (3 linhas, 92446aa5)
 == revisor: dia fita 2 não indicada
 (1 linhas, ae6fd1d2)
@@ -2566,16 +3765,12 @@ saiu: fita 2 · — · 10º Domingo do Tempo Comum [notIndicated=true]
 (6 linhas, 20a6c490)
 == corretor: dia fita 3 sem page
 disse ["2027-06-06: fita 3 p. None → p. 477 (Missal)"]
-fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
 saiu: fita 3 · None · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
 (3 linhas, 0e94cd14)
 == revisor: dia fita 3 sem page
 disse ERRO RuntimeError: Prefácio ausente/inválido: conferir o Missal ou folheto antes de publicar.
 (1 linhas, 947b2d1e)
 == lacunas do folheto: dia fita 3 sem page
-quick = 430 → 392 → 545 → 585
-fita 3 · — · Prefácio — a conferir no folheto
-fita 3 · – Conferência | Prefácio não identificado com segurança no folheto.
 (11 linhas, 655d3f91)
 == corretor: dia fita 3 sem title
 (1 linhas, 5da69fde)
@@ -2591,10 +3786,8 @@ fita 3 · – Conferência | Prefácio não identificado com segurança no folhe
 (4 linhas, 6b7974ec)
 == corretor: dia fita 3 com página errada
 disse ["2027-06-06: fita 3 p. 999 → p. 477 (Missal)"]
-saiu: fita 3 · 999 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
 (3 linhas, cec50e3b)
 == revisor: dia fita 3 com página errada
-quick = 430 → 392 → 999 → 545 → 585
 (4 linhas, 1cdd0249)
 == lacunas do folheto: dia fita 3 com página errada
 (6 linhas, 41a79083)
@@ -2615,7 +3808,6 @@ fita 3 · – Uso | Sugestão
 (6 linhas, ec3da59c)
 == corretor: dia fita 3 não indicada
 disse ["2027-06-06: fita 3 p. — → p. 477 (Missal)"]
-saiu: fita 3 · — · Prefácio dos Domingos do Tempo Comum IV [notIndicated=true, suggestion=true]
 (3 linhas, 48a5f3ef)
 == revisor: dia fita 3 não indicada
 (4 linhas, dcecd5d8)
@@ -2623,14 +3815,11 @@ saiu: fita 3 · — · Prefácio dos Domingos do Tempo Comum IV [notIndicated=tr
 (11 linhas, 6a4fa886)
 == corretor: dia fita 4 sem page
 disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 477 → 585"]
-quick = 430 → 392 → 477 → 585
 (3 linhas, 1462c499)
 == revisor: dia fita 4 sem page
 disse ERRO RuntimeError: Oração Eucarística ausente/inválida: conferir o folheto.
 (1 linhas, 698baa0d)
 == lacunas do folheto: dia fita 4 sem page
-fita 4 · — · Oração Eucarística — a conferir no folheto
-fita 4 · – Conferência | Oração Eucarística/aclamação não identificada com segurança no folheto.
 saiu: fita 4 · None · Oração Eucarística III [suggestion=true]
 (12 linhas, b5f2389d)
 == corretor: dia fita 4 sem title
@@ -2642,13 +3831,11 @@ saiu: fita 4 · None · Oração Eucarística III [suggestion=true]
 == corretor: dia fita 4 sem details
 (1 linhas, 5da69fde)
 == revisor: dia fita 4 sem details
-fita 4 · – Aclamação | Mistério da fé! • sugestão
 (3 linhas, b398f8cc)
 == lacunas do folheto: dia fita 4 sem details
 (4 linhas, 6b7974ec)
 == corretor: dia fita 4 com página errada
 disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 477 → 999 → 585"]
-quick = 430 → 392 → 477 → 999 → 585
 (3 linhas, 6eead51e)
 == revisor: dia fita 4 com página errada
 (1 linhas, 698baa0d)
@@ -2656,15 +3843,12 @@ quick = 430 → 392 → 477 → 999 → 585
 (6 linhas, d3dc4818)
 == corretor: dia fita 4 com página errada, com folheto
 disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 509 → 999 → 585"]
-quick = 430 → 392 → 509 → 999 → 585
 (3 linhas, 75309520)
 == revisor: dia fita 4 com página errada, com folheto
 (1 linhas, 698baa0d)
 == lacunas do folheto: dia fita 4 com página errada, com folheto
 (3 linhas, 13ceda69)
 == corretor: dia fita 4 a menos
-fita 4 · 545 · Oração Eucarística III [suggestion=true]
-fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
 fita 4 · – Uso | Sugestão enquanto não houver indicação do folheto
 (5 linhas, f8016ba7)
 == revisor: dia fita 4 a menos
@@ -2676,7 +3860,6 @@ fita 4 · – Uso | Sugestão enquanto não houver indicação do folheto
 == revisor: dia fita 4 não indicada
 (4 linhas, b1142316)
 == lacunas do folheto: dia fita 4 não indicada
-saiu: fita 4 · — · Oração Eucarística III [notIndicated=true, suggestion=true]
 (12 linhas, 3a978fa2)
 == corretor: dia fita 5 sem page
 disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 477 → 545"]
@@ -2709,14 +3892,12 @@ quick = 430 → 392 → 477 → 545 → 999
 (6 linhas, bb953406)
 == corretor: dia fita 5 com página errada, com folheto
 disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 509 → 545 → 999"]
-quick = 430 → 392 → 509 → 545 → 999
 (3 linhas, b33e24ce)
 == revisor: dia fita 5 com página errada, com folheto
 (4 linhas, af97f6aa)
 == lacunas do folheto: dia fita 5 com página errada, com folheto
 (3 linhas, 6b4ea43d)
 == corretor: dia fita 5 a menos
-fita 5 · 585 · Bênção Solene — Tempo Comum VI [suggestion=true]
 fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
 (3 linhas, cab3da93)
 == revisor: dia fita 5 a menos
@@ -2729,6 +3910,221 @@ fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
 (4 linhas, c4143ff9)
 == lacunas do folheto: dia fita 5 não indicada
 (6 linhas, 1e41f6bc)
+== corretor: dia fita 1 não indicada, mas com página
+(1 linhas, 5da69fde)
+== revisor: dia fita 1 não indicada, mas com página
+disse ["Fita 1: página 430 passa a aparecer (era 'sem página')."]
+autoReview = {"reviewed": true, "corrections": ["Fita 1: página 430 passa a aparecer (era 'sem página')."]}
+note = Conferência automática registrada. Fita 1: página 430 passa a aparecer (era 'sem página').
+(6 linhas, 51825399)
+== lacunas do folheto: dia fita 1 não indicada, mas com página
+(4 linhas, 6b7974ec)
+== corretor: dia fita 1 não indicada, mas com página, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 1 não indicada, mas com página, com folheto
+saiu: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+(6 linhas, 396664f1)
+== lacunas do folheto: dia fita 1 não indicada, mas com página, com folheto
+(1 linhas, 582355bd)
+== corretor: dia fita 1 que deixou de ser conferida, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 1 que deixou de ser conferida, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 1 que deixou de ser conferida, com folheto
+(7 linhas, e4537baa)
+== corretor: dia fita 1 marcada como conferida, mas fora da lista, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 1 marcada como conferida, mas fora da lista, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 1 marcada como conferida, mas fora da lista, com folheto
+(7 linhas, 3671e0c4)
+== corretor: dia fita 1 a conferir no folheto
+disse ["2027-06-06: fita 1 p. — (Ritos Iniciais — a conferir no folheto) → p. 430 (Ritos Iniciais) (Missal)"]
+saiu: fita 1 · — · Ritos Iniciais — a conferir no folheto [verifiedByFolheto=true]
+(3 linhas, b8b1ca3d)
+== revisor: dia fita 1 a conferir no folheto
+(1 linhas, 01927b6e)
+== lacunas do folheto: dia fita 1 a conferir no folheto
+(3 linhas, 68ad1c83)
+== corretor: dia fita 1 sem a marca de sugestão
+(1 linhas, 5da69fde)
+== revisor: dia fita 1 sem a marca de sugestão
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 1 sem a marca de sugestão
+(10 linhas, cb63a4fd)
+== corretor: dia fita 2 não indicada, mas com página
+(1 linhas, 5da69fde)
+== revisor: dia fita 2 não indicada, mas com página
+disse ["Fita 2: página 392 passa a aparecer (era 'sem página')."]
+autoReview = {"reviewed": true, "corrections": ["Fita 2: página 392 passa a aparecer (era 'sem página')."]}
+note = Conferência automática registrada. Fita 2: página 392 passa a aparecer (era 'sem página').
+(6 linhas, 990c1e88)
+== lacunas do folheto: dia fita 2 não indicada, mas com página
+(4 linhas, 6b7974ec)
+== corretor: dia fita 2 não indicada, mas com página, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 2 não indicada, mas com página, com folheto
+saiu: fita 2 · 392 · 10º Domingo do Tempo Comum [notIndicated=true, verifiedByFolheto=true]
+(6 linhas, debd8f50)
+== lacunas do folheto: dia fita 2 não indicada, mas com página, com folheto
+(1 linhas, 582355bd)
+== corretor: dia fita 2 que deixou de ser conferida, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 2 que deixou de ser conferida, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 2 que deixou de ser conferida, com folheto
+(1 linhas, 582355bd)
+== corretor: dia fita 2 marcada como conferida, mas fora da lista, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 2 marcada como conferida, mas fora da lista, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 2 marcada como conferida, mas fora da lista, com folheto
+(1 linhas, 582355bd)
+== corretor: dia fita 2 a conferir no folheto
+disse ["2027-06-06: Missa p. — (10º Domingo do Tempo Comum — a conferir no folheto) → p. 392 (10º Domingo do Tempo Comum) (Missal)"]
+saiu: fita 2 · — · 10º Domingo do Tempo Comum — a conferir no folheto [verifiedByFolheto=true]
+(7 linhas, d1956541)
+== revisor: dia fita 2 a conferir no folheto
+(1 linhas, ae6fd1d2)
+== lacunas do folheto: dia fita 2 a conferir no folheto
+(3 linhas, 3d95ba78)
+== corretor: dia fita 2 sem a marca de sugestão
+(1 linhas, 5da69fde)
+== revisor: dia fita 2 sem a marca de sugestão
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 2 sem a marca de sugestão
+(4 linhas, 6b7974ec)
+== corretor: dia fita 3 não indicada, mas com página
+(1 linhas, 5da69fde)
+== revisor: dia fita 3 não indicada, mas com página
+disse ["Fita 3: página 477 passa a aparecer (era 'sem página')."]
+autoReview = {"reviewed": true, "corrections": ["Fita 3: página 477 passa a aparecer (era 'sem página')."]}
+note = Conferência automática registrada. Fita 3: página 477 passa a aparecer (era 'sem página').
+(6 linhas, c51aba78)
+== lacunas do folheto: dia fita 3 não indicada, mas com página
+(4 linhas, 6b7974ec)
+== corretor: dia fita 3 não indicada, mas com página, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 3 não indicada, mas com página, com folheto
+disse ["Fita 3: página 509 passa a aparecer (era 'sem página')."]
+autoReview = {"reviewed": true, "corrections": ["Fita 3: página 509 passa a aparecer (era 'sem página')."]}
+note = Conferência automática registrada. Fita 3: página 509 passa a aparecer (era 'sem página').
+(6 linhas, 4395712a)
+== lacunas do folheto: dia fita 3 não indicada, mas com página, com folheto
+(1 linhas, 582355bd)
+== corretor: dia fita 3 que deixou de ser conferida, com folheto
+disse ["2027-06-06: fita 3 p. 509 → p. 477 (Missal)", "2027-06-06: resumo rápido refeito → 430 → 392 → 477 → 545 → 585"]
+saiu: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+(8 linhas, 5c25c8fa)
+== revisor: dia fita 3 que deixou de ser conferida, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 3 que deixou de ser conferida, com folheto
+(3 linhas, 80f65575)
+== corretor: dia fita 3 marcada como conferida, mas fora da lista, com folheto
+(8 linhas, def9a97e)
+== revisor: dia fita 3 marcada como conferida, mas fora da lista, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 3 marcada como conferida, mas fora da lista, com folheto
+(3 linhas, 9328d500)
+== corretor: dia fita 3 a conferir no folheto
+disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 545 → 585"]
+(3 linhas, 79bdfc4d)
+== revisor: dia fita 3 a conferir no folheto
+(1 linhas, 947b2d1e)
+== lacunas do folheto: dia fita 3 a conferir no folheto
+(3 linhas, eaeab3b2)
+== corretor: dia fita 3 sem a marca de sugestão
+(1 linhas, 5da69fde)
+== revisor: dia fita 3 sem a marca de sugestão
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 3 sem a marca de sugestão
+(6 linhas, 9f33d9dc)
+== corretor: dia fita 4 não indicada, mas com página
+(1 linhas, 5da69fde)
+== revisor: dia fita 4 não indicada, mas com página
+disse ["Fita 4: página 545 passa a aparecer (era 'sem página')."]
+autoReview = {"reviewed": true, "corrections": ["Fita 4: página 545 passa a aparecer (era 'sem página')."]}
+note = Conferência automática registrada. Fita 4: página 545 passa a aparecer (era 'sem página').
+(6 linhas, e62aa652)
+== lacunas do folheto: dia fita 4 não indicada, mas com página
+(4 linhas, 6b7974ec)
+== corretor: dia fita 4 não indicada, mas com página, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 4 não indicada, mas com página, com folheto
+(6 linhas, 9fb464a8)
+== lacunas do folheto: dia fita 4 não indicada, mas com página, com folheto
+(1 linhas, 582355bd)
+== corretor: dia fita 4 que deixou de ser conferida, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 4 que deixou de ser conferida, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 4 que deixou de ser conferida, com folheto
+(3 linhas, e03d213c)
+== corretor: dia fita 4 marcada como conferida, mas fora da lista, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 4 marcada como conferida, mas fora da lista, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 4 marcada como conferida, mas fora da lista, com folheto
+(3 linhas, 3092e9e9)
+== corretor: dia fita 4 a conferir no folheto
+disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 509 → 585"]
+(3 linhas, aee4503d)
+== revisor: dia fita 4 a conferir no folheto
+(1 linhas, 698baa0d)
+== lacunas do folheto: dia fita 4 a conferir no folheto
+(3 linhas, 749055af)
+== corretor: dia fita 4 sem a marca de sugestão
+(1 linhas, 5da69fde)
+== revisor: dia fita 4 sem a marca de sugestão
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 4 sem a marca de sugestão
+(6 linhas, d7ff6f06)
+== corretor: dia fita 5 não indicada, mas com página
+(1 linhas, 5da69fde)
+== revisor: dia fita 5 não indicada, mas com página
+disse ["Fita 5: página 585 passa a aparecer (era 'sem página')."]
+autoReview = {"reviewed": true, "corrections": ["Fita 5: página 585 passa a aparecer (era 'sem página')."]}
+note = Conferência automática registrada. Fita 5: página 585 passa a aparecer (era 'sem página').
+(6 linhas, 15d549b4)
+== lacunas do folheto: dia fita 5 não indicada, mas com página
+(4 linhas, 6b7974ec)
+== corretor: dia fita 5 não indicada, mas com página, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 5 não indicada, mas com página, com folheto
+(6 linhas, 0909c138)
+== lacunas do folheto: dia fita 5 não indicada, mas com página, com folheto
+(1 linhas, 582355bd)
+== corretor: dia fita 5 que deixou de ser conferida, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 5 que deixou de ser conferida, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 5 que deixou de ser conferida, com folheto
+(7 linhas, 4493766b)
+== corretor: dia fita 5 marcada como conferida, mas fora da lista, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia fita 5 marcada como conferida, mas fora da lista, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 5 marcada como conferida, mas fora da lista, com folheto
+(7 linhas, d62c6455)
+== corretor: dia fita 5 a conferir no folheto
+disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 509 → 545"]
+(3 linhas, 57a52adf)
+== revisor: dia fita 5 a conferir no folheto
+(1 linhas, 8fc223a5)
+== lacunas do folheto: dia fita 5 a conferir no folheto
+(3 linhas, 95ce4a8a)
+== corretor: dia fita 5 sem a marca de sugestão
+(1 linhas, 5da69fde)
+== revisor: dia fita 5 sem a marca de sugestão
+(2 linhas, d7394b01)
+== lacunas do folheto: dia fita 5 sem a marca de sugestão
+(10 linhas, 9b1dbed8)
+== corretor: dia sem a lista do que foi conferido, com folheto
+(8 linhas, def9a97e)
+== revisor: dia sem a lista do que foi conferido, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia sem a lista do que foi conferido, com folheto
+(1 linhas, 582355bd)
 == corretor: dia fitas fora de ordem
 (1 linhas, 2871f499)
 == revisor: dia fitas fora de ordem
@@ -2744,7 +4140,6 @@ quick =
 (6 linhas, b5ce4bbd)
 == corretor: dia fita a conferir, com folheto
 disse ["2027-06-06: resumo rápido refeito → 430 → ? → 509 → 545 → 585"]
-quick = 430 → ? → 509 → 545 → 585
 (3 linhas, c74c1298)
 == revisor: dia fita a conferir, com folheto
 (4 linhas, cc175a84)

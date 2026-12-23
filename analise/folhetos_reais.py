@@ -20,7 +20,7 @@ import check_quality as cq  # noqa: E402
 import liturgical_calendar as lc  # noqa: E402
 import requests  # noqa: E402
 import update_folheto as uf  # noqa: E402
-from ritos_texts import leaflet_complete, quick_from_tapes  # noqa: E402
+from ritos_texts import OWN_BLESSINGS, leaflet_complete, quick_from_tapes  # noqa: E402
 from test_special_days import problems_of  # noqa: E402
 
 ARGS = sys.argv[1:] if __name__ == "__main__" else []
@@ -140,8 +140,9 @@ def decisoes(e):
         if acl and "sugestão" not in acl:
             out["aclamação"] = acl
     if t[5].get("verifiedByFolheto"):
-        # O Missal repete a mesma bênção do Natal em três páginas: trocar uma pela outra não é erro.
-        out["bênção"] = "Natal" if str(t[5]["page"]) in ("131", "133", "579") else str(t[5]["page"])
+        # O Missal repete a mesma bênção em mais de uma página (a do Natal, a da Páscoa…): trocar uma pela outra não é erro.
+        pagina, nome = str(t[5]["page"]), str(t[5]["title"]).partition(" — ")[2]
+        out["bênção"] = OWN_BLESSINGS.get(pagina) or (nome if nome in OWN_BLESSINGS.values() else pagina)
     return out
 
 

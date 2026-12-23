@@ -45,9 +45,13 @@ class Portrait:
     def __init__(self):
         self.lines: list[str] = []
         self.seen: set[str] = set()
+        self.titles: set[str] = set()
 
     def photo(self, title: str, lines: list[str], shown: list[str] | None = None) -> None:
         """``shown``: o que escrever quando a foto inteira é grande demais (o código vale para tudo)."""
+        if title in self.titles:
+            raise ValueError(f"duas fotos com o mesmo título: {title}")       # a comparação é pelo título: uma esconderia a outra
+        self.titles.add(title)
         code = hashlib.sha256("\n".join(lines).encode()).hexdigest()[:8]
         lines = [x.replace("\n", " ⏎ ") for x in lines]
         fresh = [x for x in dict.fromkeys(lines if shown is None else shown) if x not in self.seen]
@@ -129,6 +133,25 @@ def leaflets_of_a_plain_sunday() -> list[tuple[str, str]]:
         ("bênção com o texto de uma e o número de outra", leaflet(MASS + "392", blessing="BÊNÇÃO FINAL - MR., p.585\nO Deus onipotente e misericordioso vos santifique")),
         ("bênção ilegível", leaflet(MASS + "392", blessing="BÊNÇÃO FINAL - MR., p.S8\nilegível")), ("oração sobre o povo", leaflet(MASS + "392", blessing="ORAÇÃO SOBRE O POVO - MR., p.591")),
         ("bênção simples", leaflet(MASS + "392", blessing="BÊNÇÃO FINAL\nO Senhor esteja convosco.\nAbençoe-vos Deus todo-poderoso")),
+        # Títulos perdidos na leitura: vale o trecho entre o sinal da cruz e o Glória.
+        ("sem os títulos dos ritos", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nA graça e a paz de Deus, nosso Pai\nEm Jesus Cristo, o justo, que intercede por nós\nGLÓRIA A DEUS NAS ALTURAS\nDe coração contrito e humilde\n{OE3}"),
+        ("sem os títulos e sem o Glória", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nO Senhor esteja convosco.\nDe coração contrito e humilde, aproximemo-nos\n" + "palavras " * 400 + f"A graça e a paz de Deus, nosso Pai\n{OE3}"),
+        ("só o título do ato", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nIrmãos e irmãs, paz e fé da parte de Deus, o Pai\nATO PENITENCIAL\nO Senhor Jesus, que nos convida à mesa da Palavra\nCOLETA\n{OE3}"),
+        ("Kyrie com invocações", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.\nSenhor, que viestes salvar os corações arrependidos, tende piedade de nós.")),
+        ("Confesso a Deus", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados.\nConfesso a Deus todo-poderoso\nSenhor, que viestes salvar os arrependidos, tende piedade de nós.")),
+        ("Tende compaixão", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados.\nTende compaixão de nós, Senhor.\nPorque somos pecadores.\nSenhor, que viestes salvar os arrependidos, tende piedade de nós.")),
+        ("aspersão permitida", leaflet(MASS + "392", ato="Em Jesus Cristo, o justo, que intercede por nós\nO Ato Penitencial pode ser substituído pelo rito da aspersão da água.")),
+        ("Oração com \"MR\" mal lido", leaflet(MASS + "392", body="0RAÇÃ0 EUCARÍSTICA Ill - UR.; p. 545 - Prefácio Comum l - VR.; p. 509\nna noite em que ia ser entregue, Jesus\nMistério da fé!")),
+        ("Oração com a página de outra", leaflet(MASS + "392", body=f"{oe} III - MR., p.523\nna noite em que ia ser entregue, Jesus\nMistério da fé!")),
+        ("Oração só pelo texto", leaflet(MASS + "392", body="Estando para ser entregue e abraçando livremente a paixão\nMistério da fé!")),
+        ("duas Orações no mesmo folheto", leaflet(MASS + "392", body=f"{oe} II - MR., p.536\nEstando para ser entregue\nna noite em que ia ser entregue, Jesus\nMistério da fé!")),
+        ("Diversas Circunstâncias sem o número", leaflet(MASS + "392", body=f"{oe} PARA DIVERSAS CIRCUNSTÂNCIAS - Jesus que passa fazendo o bem - MR., p.632\nna noite da última Ceia\nMistério da fé!")),
+        ("Diversas Circunstâncias sem o nome", leaflet(MASS + "392", body=f"{oe} PARA DIVERSAS CIRCUNSTÂNCIAS\nna noite da última Ceia\nMistério da fé!")),
+        ("prefácio repetido no texto", leaflet(MASS + "392", body=f"{oe} III - MR., p.545\nPrefácio dos Domingos do Tempo Comum VI\nNa verdade, é digno e justo\nMistério da fé!")),
+        ("resposta de outra aclamação", leaflet(MASS + "392", body=f"{oe} III - MR., p.545 - Prefácio Comum I - MR., p.509\nMistério da fé!\nT.: Salvador do mundo, salvai-nos")),
+        ("aclamação só pela resposta", leaflet(MASS + "392", body=f"{oe} III - MR., p.545 - Prefácio Comum I - MR., p.509\nTodas as vezes que comemos deste pão e bebemos deste cálice")),
+        ("bênção com página de Diversas", leaflet(MASS + "392", blessing="BÊNÇÃO FINAL - MR., p.614\nvos abençoe com toda bênção celeste")), ("bênção com a página ao lado do cabeçalho", leaflet(MASS + "392", blessing="BÊNÇÃO FINAL\nFormulário de Missa p.585\nCor litúrgica: verde")),
+        ("bênção em intervalo", leaflet(MASS + "392", blessing="BÊNÇÃO FINAL - MR., p.584-585\nvos abençoe com toda bênção celeste")), ("Missa em intervalo ao contrário", leaflet(MASS + "392-391")), ("Missa em intervalo enorme", leaflet(MASS + "392-999")),
     ]
 
 
@@ -142,8 +165,11 @@ SPECIAL_DAYS = [  # (dia, página impressa da Missa, ato, corpo, bênção)
     (date(2027, 3, 21), "223", "", "ORAÇÃO EUCARÍSTICA II - MR., p.536\nMistério da fé!", ""),
     (date(2027, 3, 25), "246", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523\nMistério da fé!", ""),
     (date(2027, 3, 26), "257-273", "", "Não há Oração Eucarística.", "ORAÇÃO SOBRE O POVO - MR., p.273"),
-    (date(2027, 3, 27), "275", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523 - Prefácio da Páscoa I - MR., p.464\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.310"),
+    (date(2027, 3, 27), "275", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523 - Prefácio da Páscoa I - MR., p.464\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.312"),
     (date(2027, 3, 28), "313", "ASPERSÃO DA ÁGUA BENTA", "ORAÇÃO EUCARÍSTICA I - MR., p.523 - Prefácio da Páscoa I - O mistério pascal - MR., p.464\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.581"),
+    (date(2027, 3, 28), "313", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523", "BÊNÇÃO FINAL - MR., p.S14\nDeus todo-poderoso vos abençoe nesta solenidade pascal"),
+    (date(2027, 3, 28), "313", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523", "BÊNÇÃO SOLENE\nDeus, que pela ressurreição do seu Filho único, vos deu a graça da redenção"),
+    (date(2027, 4, 4), "321", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523", "BÊNÇÃO FINAL - MR., p.322\nDeus todo-poderoso vos abençoe nesta solenidade pascal"),
     (date(2027, 5, 9), "365", "", "ORAÇÃO EUCARÍSTICA III - MR., p.545 - Prefácio da Ascensão do Senhor I - MR., p.469\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.581"),
     (date(2027, 5, 16), "378", "", "ORAÇÃO EUCARÍSTICA III - MR., p.545\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.582"),
     (date(2027, 6, 29), "740", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.586"),
@@ -185,15 +211,20 @@ def leaflet_photos(p: Portrait) -> None:
         whole = whole or copy.deepcopy(entry)
         p.photo(f"folheto {title}", changed_lines(new_entry(sunday), entry))
     # Relido: o que já estava conferido no mesmo folheto não se perde numa leitura pior; folheto trocado começa de novo.
-    for title, text in leaflets_of_a_plain_sunday()[1:14:3]:
+    for title, text in leaflets_of_a_plain_sunday()[1:36:3]:
         for name, where in (("2027/05/06_06-Prova-Final.pdf", "o mesmo, relido"), ("2027/05/06_06-Prova-Final-2.pdf", "outro no lugar")):
             p.photo(f"{where}: {title}", changed_lines(whole, with_leaflet(sunday, text, name, copy.deepcopy(whole))))
-    for day, page, ato, body, blessing in SPECIAL_DAYS:
-        p.photo(f"folheto de {day}, p. {page}", changed_lines(new_entry(day), with_leaflet(day, leaflet(MASS + page, ato=ato, body=body, blessing=blessing), f"{day:%Y/%m}/{day:%d_%m}-Prova-Final.pdf")))
+    for n, (day, page, ato, body, blessing) in enumerate(SPECIAL_DAYS, 1):
+        p.photo(f"folheto especial {n}, de {day}, p. {page}", changed_lines(new_entry(day), with_leaflet(day, leaflet(MASS + page, ato=ato, body=body, blessing=blessing), f"{day:%Y/%m}/{day:%d_%m}-Prova-Final.pdf")))
     for title, day, name, text in CHRISTMAS_EVES:
         entry = with_leaflet(day, text, f"{day:%Y}/12/05-Povo-Deus-62-{name}-Prova-Final.pdf")
         p.photo(f"24/12/{day.year}, folheto: {title}", changed_lines(new_entry(day), entry))
         p.photo(f"24/12/{day.year}, folheto: {title} (relido)", changed_lines(entry, with_leaflet(day, text, f"{day:%Y}/12/05-Povo-Deus-62-{name}-Prova-Final.pdf", copy.deepcopy(entry))))
+    texts = dict(leaflets_of_a_plain_sunday())
+    for title, entry in damaged("2027-06-06"):
+        if len(entry["tapes"]) == 5 and all("page" in t for t in entry["tapes"]):
+            for name in ("completo", "vazio", "só a saudação", "Oração sem aclamação"):
+                p.photo(f"folheto {name} num dia {title}", changed_lines(entry, with_leaflet(sunday, texts[name], "2027/05/06_06-Prova-Final-2.pdf", copy.deepcopy(entry))))
     # Um folheto completo, com escolhas sorteadas (sempre as mesmas), em cada quinzena do ano.
     for n in range(26):
         day = date(2027, 1, 10) + timedelta(days=14 * n)
@@ -360,11 +391,13 @@ def decision_photos(p: Portrait) -> None:
     plain, advent, lent, easter_day = date(2027, 6, 6), date(2027, 12, 5), date(2027, 2, 21), date(2027, 4, 4)
     own = {"page": "139", "title": "Bênção do formulário", "fromMissal": True}
     guess = {"page": "578 / 129", "title": "Bênção Solene — Advento / Natal"}
-    texts = [None, ("578", "Advento"), ("585", "Tempo Comum I"), ("579", "Natal")]
-    table(p, "página da bênção", lambda printed, text, mine, day: uf.blessing_page({"page": printed, "text": text}, mine, day),
-          [(a, b, c, d) for a in (None, "139", "159", "578", "585", "129", "999") for b in texts for c in (own, guess) for d in (plain, advent, date(2027, 12, 24), None)])
+    texts = [None, ("578", "Advento"), ("585", "Tempo Comum VI"), ("579", "Natal"), ("579", "Início do ano"), ("581", "Tempo Pascal"), ("314", "Páscoa do Senhor")]
+    easter_own, christmas_own = dict(own, page="314"), dict(own, page="579")
+    table(p, "página da bênção", lambda printed, text, mine, wrong=None: uf.blessing_page({"page": printed, "text": text, "wrong": wrong}, mine),
+          [(a, b, c) for a in (None, "139", "159", "578", "585", "129", "314", "581") for b in texts for c in (own, guess, easter_own, christmas_own)] + [(None, b, c, w) for b in texts[:2] for c in (own, guess, easter_own) for w in ("999", "814", "539", "081")])
     table(p, "título da bênção", lc.blessing_title, [(str(n), day) for n in range(578, 594) for day in (
-        plain, advent, lent, easter_day, date(2027, 5, 9), date(2027, 5, 16), date(2027, 1, 1), date(2027, 1, 3), date(2027, 11, 2), date(2027, 8, 6))]
+        plain, advent, lent, easter_day, date(2027, 5, 9), date(2027, 5, 16), date(2027, 1, 1), date(2027, 1, 3), date(2027, 11, 2), date(2027, 8, 6),
+        date(2027, 7, 4), date(2027, 11, 18), date(2027, 11, 7), date(2027, 11, 9), date(2027, 8, 15), date(2027, 10, 12), date(2027, 12, 25), date(2027, 3, 21), date(2027, 5, 23))]
         + [(x, plain) for x in ("139", "166", "273", "129")])
     names = ["2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf", "2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf", "2026/12/08-Povo-Deus-62-01_01_MARIA-Prova-Final.pdf",
              "2027/01/09-Povo-Deus-62-03_01_EPIFANIA-Versao-Celular.pdf", "2027/01/50-Povo-Deus-61-28_11_Domingo-Prova-Final.pdf", "2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf",
@@ -377,6 +410,9 @@ def decision_photos(p: Portrait) -> None:
     table(p, "Missa do arquivo", uf.leaflet_kind, [(u, d) for u in urls[:7] + urls[9:10] for d in (date(2027, 12, 24), date(2028, 12, 24), plain)])
     table(p, "mais novos", uf.newest_leaflets, [(urls,), (urls[5:7] + [UPLOADS + "2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final.pdf"],), ([],)])
     table(p, "domingo da semana", uf.target_sunday, [(date(2027, 6, d),) for d in range(1, 8)])
+    table(p, "ordem dos arquivos", uf.newest_leaflets, [([UPLOADS + f"2027/05/40-Povo-Deus-62-06_06{x}.pdf" for x in ("-Versao-Celular", "", "-Prova-Final", "-Prova-Final-1", "-Prova-Final-3")],), ([UPLOADS + f"2027/{m}/40-Povo-Deus-62-06_06-Prova-Final{x}.pdf" for m, x in (("06", ""), ("05", "-3"))],)])
+    table(p, "parecido", uf._similar, [("quaresma", "quaresma"), ("quaresm", "quaresma"), ("quar", "quaresma"), ("dosdomingosdotempo", "dosdomingosdotempocomum"), ("tempocomum", "dosdomingosdotempocomum"), ("", "quaresma"), ("abcdef", "abcdeg"), ("natal", "natal")])
+    table(p, "data escrita no folheto", uf.parse_date, ["Brasília, 1º de janeiro de 2027", "Brasilia 06 de junho de 2027", "Brasília, 6 de junho", "Brasília, 31 de brumário de 2027", "", "x" * 6000 + "Brasília, 6 de junho de 2027"])
     before = uf.datetime
     try:
         for moment in (datetime(2026, 10, 5), datetime(2027, 1, 2), datetime(2027, 6, 30), datetime(2027, 12, 26)):
@@ -391,8 +427,10 @@ def decision_photos(p: Portrait) -> None:
         ("do Natal do Senhor III - Intercâmbio no mistério da Encarnação do Verbo", "457"), ("do Natal do Senhor III", "456"), ("da Quaresma I - A tentação do Senhor", None),
         ("da Quaresma I", "459"), ("da Quaresma", "459"), ("dos Domingos do Tempo Comum I - O mistério pascal e o povo de Deus", "475"), ("dos Domingos do Tempo Comum VIII", "481"),
         ("do Advento I A - Cristo", "452"), ("do Advento IA", "452"), ("do Advento I", "451"), ("da Bem-aventurada Virgem Maria II", "494"), ("de Nossa Senhora II", "494"), ("dos Apóstolos I", None),
-        ("dos Defuntos IV", "521"), ("próprio", "138"), ("próprio", "138", ("Prefácio próprio — X", "138")), ("", "509"), ("palavras perdidas", None), ("palavras perdidas", "509"), ("da Páscoa I - O mistério pascal", "464"), ("da Páscoa V", "468")])
-    texts = dict(leaflets_of_a_plain_sunday(), **{f"{x[0]}, p. {x[1]}": leaflet(MASS + x[1], ato=x[2], body=x[3], blessing=x[4]) for x in SPECIAL_DAYS})
+        ("dos Defuntos IV", "521"), ("do Advento I - As duas vindas de Cristo", None), ("do Advento", "451"), ("Paixão", "464"), ("da Paixão do Senhor II - A vitória da Paixão", "465"), ("dos Santos Pastores", "504"), ("dos Santos Pastores I", "505"),
+        ("próprio - A Samaritana", "187"), ("próprio - A Samaritana", None), ("próprio", "187", ("Prefácio próprio — A Samaritana", "187")), ("A Transfiguração do Senhor", None, ("Prefácio próprio — A Transfiguração do Senhor", "178")), ("próprio - Lázaro", "187"),
+        ("dos Domingos do Tempo Comum I", "476"), ("dos Domingos do Tempo Comum", None), ("O mistério pascal e o povo de Deus", None), ("O mistério", None), ("de Nossa Senhora - A maternidade da Bem-aventurada Virgem Maria", None), ("próprio", "138"), ("próprio", "138", ("Prefácio próprio — X", "138")), ("", "509"), ("palavras perdidas", None), ("palavras perdidas", "509"), ("da Páscoa I - O mistério pascal", "464"), ("da Páscoa V", "468")])
+    texts = dict(leaflets_of_a_plain_sunday(), **{f"especial {n}, de {x[0]}, p. {x[1]}": leaflet(MASS + x[1], ato=x[2], body=x[3], blessing=x[4]) for n, x in enumerate(SPECIAL_DAYS, 1)})
     for title, work in (("Oração e prefácio", uf.leaflet_oe_prefacio), ("aclamação", uf.detect_acclamation), ("bênção lida", uf.read_blessing), ("páginas da Missa", uf.leaflet_mass_pages),
                         ("página no jeito antigo", uf.detect_missal_page), ("ritos iniciais", uf.leaflet_initial_choices)):
         table(p, title, lambda name, work=work: work(texts[name]), list(texts))
@@ -459,6 +497,14 @@ def damaged(key: str) -> list[tuple[str, dict]]:
         damage(f"fita {n + 1} com página errada, com folheto", lambda e, n=n: e["tapes"][n].update(page="999"))
         damage(f"fita {n + 1} a menos", lambda e, n=n: e["tapes"].pop(n))
         damage(f"fita {n + 1} não indicada", lambda e, n=n: e["tapes"][n].update(page="—", notIndicated=True))
+    for n in range(5):
+        damage(f"fita {n + 1} não indicada, mas com página", lambda e, n=n: e["tapes"][n].update(notIndicated=True))
+        damage(f"fita {n + 1} não indicada, mas com página, com folheto", lambda e, n=n: e["tapes"][n].update(notIndicated=True))
+        damage(f"fita {n + 1} que deixou de ser conferida, com folheto", lambda e, n=n: (e["tapes"][n].pop("verifiedByFolheto"), e.update(officialVerifiedParts=[x for x in (1, 2, 3, 4, 5) if x != n + 1])))
+        damage(f"fita {n + 1} marcada como conferida, mas fora da lista, com folheto", lambda e, n=n: e.update(officialVerifiedParts=[x for x in (1, 2, 3, 4, 5) if x != n + 1]))
+        damage(f"fita {n + 1} a conferir no folheto", lambda e, n=n: e["tapes"][n].update(page="—", title=e["tapes"][n]["title"].split(" — ")[0] + " — a conferir no folheto"))
+        damage(f"fita {n + 1} sem a marca de sugestão", lambda e, n=n: (e["tapes"][n].pop("suggestion", None), e["tapes"][n].update(details=[[a.replace(" • sugestão", ""), b.replace(" • sugestão", "")] for a, b in e["tapes"][n]["details"]])))
+    damage("sem a lista do que foi conferido, com folheto", lambda e: e.pop("officialVerifiedParts"))
     damage("fitas fora de ordem", lambda e: e["tapes"].reverse())
     damage("sem fitas", lambda e: e.update(tapes=[]))
     damage("fita a conferir, com folheto", lambda e: e["tapes"][1].update(pageUnverified=True))

@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: teste-temporario-3
+  group: teste-temporario-4
   cancel-in-progress: false
 jobs:
   testes:
@@ -23,20 +23,75 @@ jobs:
           python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 --version
           (python3 scripts/test_regressions.py 2>&1 | tail -12) || true
           python3 scripts/retrato_robos.py | tail -5 || true
-  grupo:
-    name: grupo ${{ matrix.g }}
+          python3 analise/leituras_cortadas.py | tail -12 || true
+  folhetos:
+    name: folhetos ${{ matrix.p }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 4
-      matrix: {g: ["folhetos 1/4", "folhetos 4/4", "porteiro 2/2", "futuro 1/4", "folhetos 2/4", "folhetos 3/4", "futuro 2/4", "futuro 3/4", "futuro 4/4", "codigo 1/1"]}
+      max-parallel: 2
+      matrix: {p: ["4/4", "1/4", "2/4", "3/4"]}
     steps:
       - uses: actions/checkout@v5
-        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: VERSOES=440 bash analise/rodar.sh folhetos ${{ matrix.p }} || true
+  outros:
+    name: ${{ matrix.g }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {g: ["porteiro 3/3", "futuro 1/4", "futuro 2/4", "futuro 3/4", "futuro 4/4"]}
+    steps:
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: {node-version: "22"}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: bash analise/rodar.sh ${{ matrix.g }} || true
+  robos:
+    name: robos ${{ matrix.p }}
+    needs: [testes]
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: {p: ["1/10", "2/10", "3/10", "4/10", "5/10", "6/10", "7/10", "8/10", "9/10", "10/10"]}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: bash analise/rodar.sh robos ${{ matrix.p }} || true
+  pagina:
+    name: pagina ${{ matrix.p }}
+    needs: [testes]
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: {p: ["1/8", "2/8", "3/8", "4/8", "5/8", "6/8", "7/8", "8/8"]}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          npm install --no-save playwright@latest acorn@8 >/dev/null 2>&1; for i in 1 2 3; do timeout 900 npx playwright install --with-deps chromium >/dev/null 2>&1 && break; sleep 20; done
+          python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 scripts/build_app_icons.py >/dev/null; python3 scripts/build_brand_logo.py >/dev/null; python3 scripts/build_standalone.py >/dev/null
+          export SO=retrato-audit,behavior-audit,today-public-audit
+          SEM_COBERTURA=1 SO=retrato-audit node analise/mutantes_pagina.cjs lista mudancas.json || true
+          echo "===== RESULTADO pagina ${{ matrix.p }}"
+          MINUTOS=75 SO_ESTES=teste_leitor/so_estes.txt timeout 5100 node analise/mutantes_pagina.cjs roda mudancas.json ${{ matrix.p }} 9999 4 || true
+          echo "Post job"

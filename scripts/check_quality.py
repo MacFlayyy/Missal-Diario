@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import liturgical_calendar as lc  # noqa: E402
 from ritos_texts import (ACLAMACOES, ATO_PENITENCIAL, BLESSING_OPENINGS, OE_BY_PAGE, SAUDACOES,  # noqa: E402
-                         christmas_night, has_leaflet, leaflet_verified_parts)
+                         christmas_night, has_leaflet, leaflet_verified_parts, link_of_day)
 
 WEEKDAYS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira",
             "Sexta-feira", "Sábado", "Domingo"]
@@ -51,6 +51,7 @@ problems: list[str] = []
 
 # Como começa o título de cada fita (a da Missa leva o nome do dia) e o tipo de cada campo dela.
 TITLE_STARTS = {1: "Ritos Iniciais", 3: "Prefácio", 4: "Oração Eucarística", 5: ("Bênção Solene", "Bênção: Oração")}
+MUST_SAY = {1: ("Saudação", "Ato Penitencial"), 4: ("Aclamação",)}      # linhas que não podem faltar na explicação da fita
 TAPE_KINDS = {"page": str, "title": str, "details": list, "verifiedByFolheto": bool, "suggestion": bool, "notIndicated": bool, "pageUnverified": bool}
 
 
@@ -126,6 +127,11 @@ def check_data(data: dict, status: dict) -> None:
                     fail(key, f"fita {t.get('n')}: {field} com valor inesperado: {t[field]!r}")
             if not t.get("details"):
                 fail(key, f"fita {t.get('n')} sem explicação nenhuma")
+            else:
+                labels = [str(row[0]) for row in t["details"] if isinstance(row, list) and row]
+                for needed in MUST_SAY.get(t.get("n"), ()) if t.get("page") not in ("—", None) else ():
+                    if not any(x.startswith(needed) for x in labels):
+                        fail(key, f"fita {t.get('n')} sem a linha “{needed}”")
             for row in t.get("details", []):
                 if not (isinstance(row, list) and len(row) == 2 and all(isinstance(x, str) and re.search(r"[A-Za-zÀ-ÿ]{2}", x) for x in row)):
                     fail(key, f"fita {t.get('n')} com detalhe malformado: {row!r}")
@@ -157,8 +163,14 @@ def check_data(data: dict, status: dict) -> None:
         for field in ("folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl"):
             if d.get(field) and not str(d[field]).startswith("https://"):
                 fail(key, f"endereço do folheto estranho em {field}: {d[field]!r}")
+            elif d.get(field) and not link_of_day(d[field], day):
+                fail(key, f"folheto de outro dia em {field}: {d[field]}")
         walk_text(d, key)
 
+    sunday = status.get("sundayLeafletDate")
+    for field in ("sundayLeafletDesktopUrl", "sundayLeafletMobileUrl", "sundayLeafletUrl"):
+        if sunday and status.get(field) and (date.fromisoformat(sunday).weekday() != 6 or not link_of_day(status[field], date.fromisoformat(sunday))):
+            fail("status.js", f"folheto do domingo {sunday} com o arquivo de outro dia: {status[field]}")
     through = status.get("availableThrough", "")
     if through not in data:
         fail("status.js", f"availableThrough {through} não existe em data.js")

@@ -3913,6 +3913,24 @@ mostra 2026-12-23, início, 24/12: null
 recarregou 1 vez(es)
 mostra 2026-12-24, início, 24/12: null
 
+#### Meia-noite no Natal, com internet
+== vira o dia
+recarregou 1 vez(es)
+rola para [{"top":0,"behavior":"instant"}]
+mostra 2026-12-25
+
+#### Meia-noite no Natal, sem internet
+== vira o dia
+recarregou 0 vez(es)
+pergunta sw.js?app-refresh=…
+mostra 2026-12-25
+
+#### Meia-noite no dia de hoje, sem internet
+== vira o dia
+recarregou 0 vez(es)
+pergunta sw.js?app-refresh=…
+mostra 2026-12-24
+
 #### Aberta antes de o robô publicar o dia
 == abre
 #v3TodayPending.v3-pill.v3-pending › p “A atualização de hoje ainda não chegou. A Missa de hoje (23/12) já estava preparada pelo Missal; se houver folheto, confira por ele.”

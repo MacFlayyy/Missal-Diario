@@ -8423,13 +8423,13 @@ window.MISSAL_DATA = {
     "label": "Domingo • 27/12/2026",
     "celebration": "Sagrada Família de Jesus, Maria e José",
     "subtitle": "Ano B • Natal",
-    "saint": "São João, Apóstolo e Evangelista",
+    "saint": "São João, Apóstolo e Evangelista — festa omitida",
     "grade": "Festa",
     "season": "Natal",
     "color": "Branca",
     "colorHex": "#f7f1df",
     "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
-    "liturgicalNote": "São João, Apóstolo e Evangelista — festa omitida neste ano pelo domingo da Sagrada Família",
+    "liturgicalNote": "São João, Apóstolo e Evangelista — festa omitida neste ano.",
     "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "tapes": [
       {

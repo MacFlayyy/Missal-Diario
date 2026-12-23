@@ -22,13 +22,14 @@ from io import BytesIO
 from urllib.parse import unquote, urljoin
 import copy, difflib, json, os, re, unicodedata
 from collections import Counter
+from functools import lru_cache
 import subprocess, tempfile, shutil
 
 import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 import liturgical_calendar as lc
-from ritos_texts import (ATO_PENITENCIAL as LEAFLET_ATO_OPENINGS, BLESSING_OPENINGS, OE_BY_PAGE, SAUDACOES as LEAFLET_OPENINGS,
+from ritos_texts import (ATO_PENITENCIAL as LEAFLET_ATO_OPENINGS, BLESSING_OPENINGS, OE_BY_PAGE, OWN_BLESSINGS, SAUDACOES as LEAFLET_OPENINGS,
                          absent_part, fill_folheto_gaps, leaflet_complete, leaflet_required_parts, quick_from_tapes)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -422,15 +423,20 @@ def response_for_acclamation(label):
         return "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
     return None
 
-def leaflet_mass_pages(text):
-    """(primeira, última) página da Missa impressa no cabeçalho do folheto:
+def leaflet_mass_numbers(text):
+    """Os números de página da Missa impressos no cabeçalho do folheto, como estão:
     "Cor litúrgica: roxo — Formulário de Missa — Missal Romano, p.170-171"."""
     m = re.search(r"formul[a-z]{2,7}\s+d[aeo]\s+missa\s*[-–—]*\s*(?:missal\s+romano|m\.?\s?r\.?)[\s.,;:]*"
                   r"p(?:ag)?\.?\s*(\d{3,4}|\d{2}(?!\s\d))(?![a-z\d])(?:\s*[-–—]\s*(\d{2,4}))?", _plain(_flat_leaflet_text(text)))
-    if not m:
+    return [int(x) for x in m.groups() if x] if m else []
+
+
+def leaflet_mass_pages(text):
+    """(primeira, última) página da Missa impressa no cabeçalho do folheto, ou None."""
+    numbers = leaflet_mass_numbers(text)
+    if not numbers:
         return None
-    first = int(m.group(1))
-    last = int(m.group(2) or first)
+    first, last = numbers[0], numbers[-1]
     return (first, last) if first <= last <= first + 80 else (first, first)
 
 
@@ -571,14 +577,46 @@ def _words(value):
     return [w for w in re.split(r"[^a-z0-9]+", norm(value)) if w and w != "prefacio"]
 
 
-def _similar(a, b, least=.82):
-    """Dois nomes curtos são o mesmo, apesar de algumas letras trocadas pelo OCR?"""
+def _alike(a, b, least=.82):
+    """As mesmas letras, apesar de algumas trocadas pelo OCR?"""
+    return difflib.SequenceMatcher(None, *sorted((a, b), key=len), autojunk=False).ratio() >= least
+
+
+def _similar(a, b):
+    """Dois nomes curtos são o mesmo, inteiros ou com um deles cortado?"""
     a, b = sorted((leaflet_compact(a), leaflet_compact(b)), key=len)
     if len(a) < 6:
         return bool(a) and a == b
-    if b.startswith(a) and len(a) >= 10 or a in b and len(a) >= .6 * len(b):
-        return True
-    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= least
+    return b.startswith(a) and len(a) >= 10 or a in b and len(a) >= .6 * len(b) or _alike(a, b)
+
+
+@lru_cache(maxsize=None)
+def _word_starts(value):
+    """O nome só com as letras, e onde começa cada palavra dele."""
+    words = _words(value)
+    return "".join(words), tuple(len("".join(words[:n])) for n in range(len(words)))
+
+
+def _subtitle_weight(text, subtitle, every):
+    """Quanto um subtítulo escrito no folheto aponta para o deste prefácio.
+
+    3: é ele, inteiro ou num pedaço que só ele tem. 2: é ele inteiro, mas outro começa igual ("Cristo luz" e
+    "Cristo, luz dos povos"). 1: um pedaço que vários têm ("O mistério…", que sozinho valia como "O mistério
+    pascal", da Páscoa I, até 23/12/2026). 0: não é. ``every``: nomes e subtítulos de todos os prefácios, e quais
+    deles têm cada texto escrito."""
+    text, (own, starts), (every, holders) = leaflet_compact(text), _word_starts(subtitle), every
+    if len(text) < 6 or not own:
+        return 3 if text and text == own else 0
+    holders = holders[text]
+    if text == own:
+        return 3 if len(holders) == 1 else 2
+    if any(own.startswith(text, n) for n in starts):
+        return 3 if len(holders) == 1 and (len(text) >= 10 or len(text) >= .6 * len(own)) else 1
+    if text.startswith(own) and len(own) >= 10:        # depois do subtítulo, sobrou texto da Missa
+        return 1 if any(text.startswith(x) and len(x) > len(own) for x in every) else 3
+    if holders or not _alike(text, own):
+        return 0
+    return 2 if any(x != own and _alike(text, x) for x in every) else 3
 
 
 # Algarismos romanos dos prefácios e palavras que o folheto às vezes omite
@@ -606,9 +644,9 @@ def _preface_rows():
     return rows + [("Prefácio próprio", page, name, True) for page, name in lc.PROPER_PREFACE_NAMES.items()]
 
 
-def _preface_signals(row, name, sub, printed, own_page):
-    """Força das indicações do folheto a favor deste prefácio: subtítulo 3, nome 2 (3 se
-    não tem número), página 2, só o grupo ("Tempo Comum", sem o número) 1."""
+def _preface_signals(row, name, sub, printed, own_page, every):
+    """Força das indicações do folheto a favor deste prefácio: subtítulo 3 (menos, se outros têm o mesmo
+    pedaço), nome 2 (3 se não tem número), página 2, só o grupo ("Tempo Comum", sem o número) 1."""
     title, page, subtitle, proper = row
     signals = 0
     if proper and page not in (own_page, printed):
@@ -616,19 +654,16 @@ def _preface_signals(row, name, sub, printed, own_page):
     if proper:
         said = {w for w in _words(name + " " + sub) if len(w) > 3 and w != "proprio"}
         real = {w for w in _words(subtitle) if len(w) > 3}
-        if (_similar(name, subtitle) or _similar(sub, subtitle)
-                or len(said & real) >= max(min(2, len(real)), .7 * len(said))):
-            signals += 3
+        signals += 3 if len(said & real) >= max(min(2, len(real)), .7 * len(said)) \
+            else max(_subtitle_weight(name, subtitle, every), _subtitle_weight(sub, subtitle, every))
     else:
         (want, want_number, said), (key, key_number, full) = _name_and_number(name), _name_and_number(title)
-        same_group = _similar(want, key) or _similar(said, full, .93)
+        same_group = _similar(want, key) or _alike(said, full, .93)
         if same_group and want_number == key_number:
             signals += 2 if key_number else 3
-        elif (same_group or len(want) >= 5 and key.startswith(want)) \
-                and (not want_number or {want_number, key_number} in ({"i", "ia"}, {"ii", "iia"})):
-            signals += 1         # número ilegível, nome cortado ou "Advento I A" sem o "A"
-        if subtitle and (_similar(sub, subtitle) or not same_group and _similar(name, subtitle)):
-            signals += 3
+        elif (same_group or len(want) >= 5 and key.startswith(want)) and not want_number:
+            signals += 1         # número ilegível ou nome cortado
+        signals += max(_subtitle_weight(sub, subtitle, every), 0 if same_group else _subtitle_weight(name, subtitle, every))
     if printed == page:
         signals += 2
     if signals and proper and own_page == page:          # é o prefácio próprio deste dia
@@ -645,8 +680,10 @@ def _choose_preface(written, printed=None, own=None):
     como "II" e a p. 457 como 456, o número e a página diziam Natal II, e o subtítulo, Natal III."""
     parts = [x.strip(" .,") for x in re.split(r"\s*(?:\s[-–—=]+|[-–—=]+\s|:)\s*", written) if x.strip(" .,")]
     name, sub = (parts + ["", ""])[0], " ".join(parts[1:])
-    own_page = str(own[1]) if own else None
-    ranked = sorted(((_preface_signals(row, name, sub, printed, own_page), row) for row in _preface_rows()),
+    own_page, rows = str(own[1]) if own else None, _preface_rows()
+    every = dict(_word_starts(x) for row in rows for x in (row[2], "" if row[3] else re.sub(r" [IVX]+A?$", "", row[0])) if x)
+    every = every, {text: {x for x, at in every.items() if any(x.startswith(text, n) for n in at)} for text in map(leaflet_compact, (name, sub))}
+    ranked = sorted(((_preface_signals(row, name, sub, printed, own_page, every), row) for row in rows),
                     key=lambda x: x[0], reverse=True)
     (best, row), (second, other) = ranked[0], ranked[1]
     return row if best >= 3 and (second < 3 or best - second >= 2 or row[1] == other[1]) else None
@@ -862,32 +899,26 @@ def read_blessing(text):
     return None
 
 
-# Bênçãos gerais de cada tempo: o formulário do dia, quando traz a sua, repete o texto de uma destas.
-SEASON_BLESSINGS = {"Advento": {"578"}, "Natal": {"579", "580"}, "Quaresma": {"580"},
-                    "Páscoa": {"581", "582"}, "Tríduo Pascal": {"581"}}
-CHRISTMAS_BLESSINGS = {"127", "129", "131", "133"}         # a mesma, no fim de cada Missa do Natal
+def blessing_page(blessing, own):
+    """Página da bênção que o folheto traz, ou None na dúvida. ``own``: a do dia, no Missal.
 
-
-def blessing_page(blessing, own, day):
-    """Página da bênção que o folheto traz, ou None na dúvida.
-
-    Vale a impressa quando é a do próprio formulário do dia ou a do texto lido. Se o
-    número não bate com nenhum dos dois, está errado (no folheto ou na leitura)."""
+    O texto lido decide qual é a bênção; o número, em qual das páginas que a trazem. Sem o texto, o número só
+    vale se for o do dia. (Até 23/12/2026, com o número ilegível, a do Tempo Pascal, p. 581, lida no domingo de
+    Páscoa saía como a do formulário, p. 314, que é outra.)"""
     printed, by_text = blessing["page"], blessing["text"]
     own_page = str(own.get("page")) if own.get("fromMissal") else None
-    christmas = CHRISTMAS_BLESSINGS if day and (day.month, day.day) in ((12, 24), (12, 25)) else set()
-    of_season = SEASON_BLESSINGS.get(lc.temporal(day)["season"] if day else "", set())
-    if by_text and by_text[0] not in of_season:
-        return by_text[0]                 # o texto é de outra bênção, não a do formulário
-    if printed and (printed == own_page or printed in christmas or by_text and printed == by_text[0]):
-        return printed
-    if own_page and (by_text or not printed or misread_page(printed, own_page) or printed not in VALID_BLESSING_PAGES):
-        return own_page                   # mesmo texto, impresso no próprio formulário do dia
     if by_text:
-        return by_text[0]
-    # Só o número, sem o texto da bênção: vale se for a que o Missal sugere para o dia. Nem número nem
-    # texto: o folheto tem uma bênção, mas não se sabe qual, e a do site continua como sugestão.
-    return printed if printed and printed in str(own.get("page")).split(" / ") else None
+        page, name = by_text
+        if printed and (printed == page or OWN_BLESSINGS.get(printed) == name):
+            return printed
+        return own_page if OWN_BLESSINGS.get(own_page) == name else page
+    number = printed or blessing.get("wrong")
+    if own_page and (not number or number == own_page or misread_page(number, own_page)):
+        return own_page
+    of_day = str(own.get("page")).split(" / ")
+    christmas = "579" in of_day and OWN_BLESSINGS.get(printed) == "Natal"         # a mesma, no fim de cada Missa do Natal
+    # Nem número nem texto: o folheto tem uma bênção, mas não se sabe qual, e a do site continua como sugestão.
+    return printed if printed and (christmas or printed in of_day) else None
 
 
 def missing_blessing_note(text, blessing):
@@ -1099,9 +1130,9 @@ def update_entry_verified(entry, text, url):
     own = cal.get(5) or {}
     if 5 in absent:
         pass
-    elif blessing and blessing_page(blessing, own, entry_day(entry)):
+    elif blessing and blessing_page(blessing, own):
         by_text = blessing["text"]
-        page = blessing_page(blessing, own, entry_day(entry))
+        page = blessing_page(blessing, own)
         title = lc.blessing_title(page, entry_day(entry)) if cal else "Bênção Solene — conforme o folheto"
         if by_text and by_text[0] == page:
             title = "Bênção Solene — " + by_text[1]
@@ -1148,15 +1179,18 @@ def christmas_eve_merge(entry, url, text=""):
     ("NATAL Noite", pág. 128, e não a da Vigília, pág. 126); quando 24/12 cai no
     domingo, a do 4º Domingo do Advento. Sem este ajuste, o prefácio e a bênção
     do folheto apagavam os da outra Missa. Aqui o dia continua mostrando as duas
-    lado a lado, e a que tem folheto segue o folheto. De qual Missa ele é, dizem a
-    página impressa no cabeçalho ou, sem ela, o nome do arquivo."""
+    lado a lado, e a que tem folheto segue o folheto. De qual Missa ele é, dizem o
+    nome do arquivo, as páginas do cabeçalho, a da bênção e o título, juntos: um
+    128 lido como 126 não pode trocar a Missa da Noite pela da Vigília."""
     day = entry_day(entry)
     if not day or (day.month, day.day) != (12, 24):
         return False
-    name = norm(unquote(url).rsplit("/", 1)[-1])
-    mass = (leaflet_mass_pages(text) or (0, 0))[0]
-    natal = "natal" in name or mass in (126, 127, 128, 129)
-    night = natal and "vigilia" not in name and mass not in (126, 127)
+    name, plain = norm(unquote(url).rsplit("/", 1)[-1]), norm(text)
+    pages = leaflet_mass_numbers(text) + [int(x) for x in re.findall(r"bencao final.{0,40}?\bp(?:ag)?\.?\s*(\d{3})\b", plain)]
+    of_vigil = ("vigilia" in name) + sum(x in (126, 127) for x in pages) + bool(re.search(r"missa da vigilia|vigilia d[eo] natal", plain))
+    of_night = ("noite" in name) + sum(x in (128, 129) for x in pages) + bool(re.search(r"missa da noite|noite d[eo] natal", plain))
+    natal = "natal" in name or max(of_vigil, of_night) >= 2        # (um 124 lido como 126, sozinho, não basta)
+    night = natal and of_night >= of_vigil           # na dúvida, a da Noite: é a que a Arquidiocese publica
     motor = lc.build_entry(day)
     tapes = {t.get("n"): t for t in entry.get("tapes", [])}
     t2, t3, t4, t5 = tapes[2], tapes[3], tapes[4], tapes[5]

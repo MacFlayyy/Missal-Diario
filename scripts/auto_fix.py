@@ -34,8 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import liturgical_calendar as lc  # noqa: E402
-from ritos_texts import (christmas_night, fill_folheto_gaps, has_leaflet,  # noqa: E402
-                         leaflet_verified_parts, quick_from_tapes)
+from ritos_texts import (LEAFLET_LINKS, absent_part, christmas_night, fill_folheto_gaps, has_leaflet,  # noqa: E402
+                         leaflet_verified_parts, link_of_day, quick_from_tapes)
 from validate_daily import load_js_object, save_data  # noqa: E402
 
 DATA_FILE = ROOT / "data.js"
@@ -90,6 +90,12 @@ def refresh_day(key: str, old: dict) -> tuple[dict, list[str]]:
     return new, [f"{key}: dia sem folheto igualado ao calendário do Missal ({', '.join(changed)})"]
 
 
+def drop_wrong_links(key: str, d: dict) -> list[str]:
+    """O botão "Folheto" nunca pode abrir o folheto de outro dia."""
+    wrong = [f for f in LEAFLET_LINKS if d.get(f) and not link_of_day(d[f], date.fromisoformat(key))]
+    return [f"{key}: tirado o folheto de outro dia: {d.pop(f)}" for f in wrong]
+
+
 def fix_entry(key: str, d: dict) -> list[str]:
     day = date.fromisoformat(key)
     e = lc.build_entry(day)
@@ -133,6 +139,14 @@ def fix_entry(key: str, d: dict) -> list[str]:
             if d.get(field) != kept[field]:
                 fixes.append(f"{key}: {field} '{d.get(field)}' → '{kept[field]}'")
                 d[field] = kept[field]
+        rites = e["tapes"][0]
+        if (tapes[0].get("page"), tapes[0].get("title")) != (rites["page"], rites["title"]):
+            fixes.append(f"{key}: fita 1 p. {tapes[0].get('page')} ({tapes[0].get('title')}) → p. {rites['page']} ({rites['title']}) (Missal)")
+            if absent_part(rites):           # Sexta-feira Santa e Vigília Pascal: o dia não tem essa parte
+                tapes[0] = rites
+            else:                            # a saudação e o ato penitencial do folheto ficam
+                tapes[0].update(page=rites["page"], title=rites["title"])
+                tapes[0].pop("notIndicated", None)
         if (tapes[1].get("page"), tapes[1].get("title")) != (kept["page"], kept["title"]):
             fixes.append(f"{key}: Missa p. {tapes[1].get('page')} ({tapes[1].get('title')}) → p. {kept['page']} ({kept['title']}) (Missal)")
             if night or tapes[1].get("page") == kept["page"]:
@@ -190,6 +204,7 @@ def main() -> int:
     fixes: list[str] = []
 
     for key in sorted(k for k in data if k >= today):
+        fixes += drop_wrong_links(key, data[key])
         if not has_leaflet(data[key]):
             data[key], changed = refresh_day(key, data[key])
             fixes += changed

@@ -32,7 +32,7 @@ Cada análise escreve linhas `PROBLEMA: …` ou `PONTO CEGO: …` e termina com 
 | `toques` | Milhares de toques, teclas, voltar, girar a tela e recarregar, ao acaso |
 | `antigas` | Quem tem salva qualquer versão já publicada recebe a de hoje? |
 | `porteiro` | Dado estragado de propósito consegue ser publicado? |
-| `folhetos` | Todos os folhetos reais do último ano, lidos de novo; e milhares de leituras ruins: alguma parte errada sai como "Conferido no folheto"? |
+| `folhetos` | Todos os folhetos reais do último ano, lidos de novo; milhares de leituras ruins ao acaso; e cada nome, subtítulo, aclamação e saudação do Missal cortado em cada palavra: alguma parte errada sai como "Conferido no folheto"? |
 | `futuro` | O robô e a página, um dia depois do outro, nos próximos doze meses, com folhetos inventados; e a meia-noite no meio da execução |
 | `robos` | Estragar o código dos robôs, um ponto de cada vez (mais de 3 mil): os testes percebem? |
 | `mutacao` | Estragar o JavaScript da página, um ponto de cada vez (mais de 5 mil): o retrato e as auditorias percebem? |

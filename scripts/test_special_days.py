@@ -65,9 +65,9 @@ def leaflet(header="", rites="", ato="", body="", blessing=""):
         body or "ORAÇÃO EUCARÍSTICA III - MR., p.545 - Prefácio Comum I - MR., p.509\nMistério da fé!", blessing) if x)
 
 
-def apply(day, text, name="folheto-Prova-Final.pdf"):
+def apply(day, text, name=""):
     """O dia montado pelo Missal, com o folheto aplicado como o robô faz."""
-    entry = new_entry(day)
+    entry, name = new_entry(day), name or f"{day:%Y/%m}/{day:%d_%m}-Prova-Final.pdf"
     entry["folhetoDesktopUrl"] = UPLOADS + name
     uf.update_entry(entry, text, UPLOADS + name)
     entry["quick"] = rt.quick_from_tapes(entry["tapes"])
@@ -344,6 +344,12 @@ def check_leaflet_notices():
     assert uf.leaflet_oe_prefacio("ORAÇÃO EUCARÍSTICA - MR., p.554")[1] is None
     natal = "Oração Eucarística I - MR., p.523 — Prefácio do Natal do Senhor ll - Intercâmbio no mistério da Encarnação do Verbo - MR., p."
     assert uf.leaflet_oe_prefacio(natal + "457")[0][1] == "457" and uf.leaflet_oe_prefacio(natal + "456")[0] is None
+    # Subtítulo cortado logo no começo: "O mistério…" serve a doze prefácios, e "Cristo…" a seis. Sozinho não decide; com o nome e o número, sim.
+    for written, printed, want in (("O mistério", None, None), ("Cristo, luz", None, None), ("do Senhor", "458", None), ("da Ascensão do Senhor", None, None), ("da Bem-aventurada Virgem", None, None),
+                                   ("dos Domingos do Tempo Comum I - O mistério", None, "474"), ("da Epifania do Senhor - Cristo, luz", None, "458"), ("do Natal do Senhor I - Cristo", None, "455"), ("Cristo, luz dos povos", None, "458"),
+                                   ("O mistério pascal e o povo de Deus", None, "474"), ("dos Domingos do Tempo Comum I - O mistério pascal e o povo de Deus", None, "474")):
+        got = uf._choose_preface(written, printed)
+        assert (got and got[1]) == want, (written, printed, got)
     # Folheto real de 21/6/2026: o título dizia "IV", mas a página (564) e o texto eram da V. Com a página lida 554, título e página combinam no erro.
     for page, want in (("554", None), ("564", "564")):
         got = uf.leaflet_oe_prefacio(f"ORAÇÃO EUCARÍSTICA IV - MR.; p. {page}\nÉ justo e nos faz todos ser mais santos")[1]
@@ -351,6 +357,17 @@ def check_leaflet_notices():
     for text, want in (("Mistério da fé\nAnuncia, Senhor", None), ("Mistério da fé\n\nPR.: Celebrando", None), ("Mistério da fé\nT.: vezes que comemos deste pão e bebemos deste cálice", None), ("Mistério da fé\nT.: Salvador do mundo, sal", None),
                        ("Mistério da fé!\nPR.: Celebrando, pois, a memória da morte e ressurreição do vosso Filho", "Mistério da fé!")):
         assert uf.detect_acclamation(text) == want, text
+    # Com o número ilegível, quem decide é o texto: no domingo de Páscoa, a do Tempo Pascal (p. 581) não é a do formulário (p. 314).
+    for day, blessing, want in ((date(2027, 3, 28), "BÊNÇÃO SOLENE\nDeus, que pela ressurreição do seu Filho único, vos deu a graça", "581"), (date(2027, 3, 28), "BÊNÇÃO FINAL - MR., p.S14\nDeus todo-poderoso vos abençoe nesta solenidade pascal", "314"),
+                                (date(2027, 4, 4), "BÊNÇÃO SOLENE\nDeus todo-poderoso vos abençoe nesta solenidade pascal", "322"), (date(2027, 5, 9), "BÊNÇÃO SOLENE\nAbençoe-vos o Deus todo-poderoso, cujo Filho Unigênito hoje subiu", "359"),
+                                (date(2027, 3, 28), "BÊNÇÃO FINAL - MR., p.081\nilegível", None), (date(2027, 1, 1), "BÊNÇÃO FINAL - MR., p.139", "139"), (date(2027, 12, 25), "BÊNÇÃO FINAL - MR., p.133", "133")):
+        read = tapes_of(apply(day, leaflet(blessing=blessing)))[5]
+        assert (read["page"] if read.get("verifiedByFolheto") else None) == want, (day, blessing, read)
+    # 24/12: um algarismo mal lido no cabeçalho não troca a Missa da Noite pela da Vigília, nem a da manhã pela do Natal.
+    for name, mass, blessing, want in (("24_12_NATAL-Noite", "128-129", "129", "124 / 128"), ("24_12_NATAL-Noite", "126-129", "129", "124 / 128"), ("24_12_NATAL-Noite", "126", "", "124 / 128"), ("24_12_NATAL", "126-127", "127", "124 / 126"),
+                                       ("24_12_NATAL", "128-127", "127", "124 / 126"), ("24_12_NATAL", "", "", "124 / 128"), ("24_12_ADVENTO", "126", "578", "124 / 126"), ("24_12_ADVENTO", "124", "578", "124 / 126"), ("24_12_Missa", "128-129", "129", "124 / 128")):
+        eve = apply(date(2027, 12, 24), leaflet(f"Formulário de Missa — Missal Romano, p.{mass}" if mass else "", blessing=f"BÊNÇÃO FINAL - MR., p.{blessing}" if blessing else ""), f"2027/12/05-Povo-Deus-63-{name}-Prova-Final.pdf")
+        assert tapes_of(eve)[2]["page"] == want and ("Noite de Natal" in eve["celebration"]) is want.endswith("128"), (name, mass, blessing, eve["quick"], eve["celebration"])
     # Bênção que ficou como sugestão: a frase não diz mais do que se leu.
     for blessing, note in (("BÊNÇÃO FINAL\nO Senhor esteja convosco.", "O folheto não indica bênção solene específica."), ("BÊN-\nÇÃO FINAL\nAbençoe-vos Deus", "O folheto não indica bênção solene específica."),
                            ("BÊNÇÃO FINAL - MR., p.S8\nilegível", "O folheto cita uma bênção, mas não deu para ler qual é."), ("BÊNÇÃO SOLENE\nilegível", "O folheto cita uma bênção, mas não deu para ler qual é."),
@@ -565,7 +582,7 @@ def check_safety_nets():
         def now(cls, tz=None):
             return datetime(2027, 6, 5, 10, 0, tzinfo=tz)
 
-    links = {"folhetoDesktopUrl": UPLOADS + "a-Prova-Final.pdf", "folhetoMobileUrl": UPLOADS + "a-Versao-Celular.pdf"}
+    links = {"folhetoDesktopUrl": UPLOADS + "06_06-Prova-Final.pdf", "folhetoMobileUrl": UPLOADS + "06_06-Versao-Celular.pdf"}
     good = apply(date(2027, 6, 13), leaflet("Formulário de Missa — Missal Romano, p.393"))
     broken = dict(apply(date(2027, 6, 6), leaflet("Formulário de Missa — Missal Romano, p.392")), **links)
     tapes_of(broken)[4].update(page="999", title="Oração Eucarística que não existe")
@@ -620,6 +637,11 @@ def check_leaflet_day_gate():
                 wrong = dict(copy.deepcopy(good), **{field: other[field]})
                 assert refused(key, wrong), (key, field)
                 assert auto_fix.fix_entry(key, wrong) and wrong == good, (key, field, wrong[field])
+            for change in ({"page": "999"}, {"title": "Ritos da Comunhão"}, {"page": "—", "notIndicated": True}):       # Ritos Iniciais: a página e o título são sempre os mesmos
+                wrong = copy.deepcopy(good)
+                wrong["tapes"][0].update(change)
+                wrong["quick"] = rt.quick_from_tapes(wrong["tapes"])
+                assert refused(key, wrong) and auto_fix.fix_entry(key, wrong) and wrong == good, (key, change)
             for change in ({"page": "781"}, {"title": other["tapes"][1]["title"]}, {"page": "781", "title": other["tapes"][1]["title"]}):
                 wrong = copy.deepcopy(good)
                 wrong["tapes"][1].update(change)
@@ -646,7 +668,24 @@ def check_leaflet_day_gate():
             assert cq.known_pair(3, page, uf.leaflet_oe_prefacio(f"{title.split(' — ')[0].upper()} - {title.partition(' — ')[2]} - MR., p.{page}\n" + " ".join(x for pages, phrases in uf.OE_PHRASES if page in pages for x in phrases))[0][0], plain, own[2]), page
     for page, name, _ in rt.BLESSING_OPENINGS:
         assert cq.known_pair(5, page, "Bênção Solene — " + name, plain, own[4]) and not cq.known_pair(5, "999", "Bênção Solene — " + name, plain, own[4]), name
-    print(f"PASSOU porteiro nos dias com folheto: {len(days)} dias, nome, grau, santo, observação, Missa e pares de página e título")
+    # O botão "Folheto" nunca abre o folheto de outro dia.
+    for name in ("2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf", "2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Versao-celular.pdf", "2027/06/Povo%20de%20Deus%2006_06.pdf",
+                 "2027/05/OPD-06-06.pdf", "2027/05/40-1-06_06-Povo-Deus.pdf", "2027/06/33-1-Povo-Deus-6_6.pdf"):
+        assert rt.link_of_day(UPLOADS + name, date(2027, 6, 6)) and not rt.link_of_day(UPLOADS + name, date(2027, 6, 13)), name
+    good, other = days["2027-06-06"], UPLOADS + "2027/06/41-Povo-Deus-62-13_06_11o-Domingo-TC-Prova-Final.pdf"
+    for field in ("folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl"):
+        wrong = dict(copy.deepcopy(good), **{field: other})
+        cq.problems.clear()
+        cq.check_data({"2027-06-06": wrong}, {"availableThrough": "2027-06-06"})
+        assert any("folheto de outro dia" in x for x in cq.problems), (field, cq.problems)
+        assert auto_fix.drop_wrong_links("2027-06-06", wrong) and field not in wrong and not auto_fix.drop_wrong_links("2027-06-06", wrong), field
+    for status, ok in (({"sundayLeafletDate": "2027-06-06", "sundayLeafletUrl": good["folhetoUrl"]}, True), ({"sundayLeafletDate": "2027-06-06", "sundayLeafletMobileUrl": other}, False),
+                       ({"sundayLeafletDate": "2027-06-05", "sundayLeafletUrl": UPLOADS + "2027/06/05_06.pdf"}, False)):
+        cq.problems.clear()
+        cq.check_data({"2027-06-06": good}, dict(status, availableThrough="2027-06-06"))
+        assert (not cq.problems) is ok, (status, cq.problems)
+    cq.problems.clear()
+    print(f"PASSOU porteiro nos dias com folheto: {len(days)} dias, nome, grau, santo, observação, Missa, pares de página e título, e o link do próprio dia")
 
 
 def check_robot_portrait():
@@ -655,6 +694,13 @@ def check_robot_portrait():
     changed = retrato_robos.differences()
     assert not changed, "\n".join(changed[:6]) + "\nMudou de propósito? python scripts/retrato_robos.py --gravar, e ler a diferença no Git."
     print("PASSOU retrato dos robôs: folhetos, bênçãos, devoções, consertos e status como foram conferidos")
+
+
+def check_saved_copy():
+    """A cópia salva no aparelho (sw.js): rede, sinal fraco, servidor com erro, sem espaço, sem internet."""
+    run = subprocess.run(["node", str(ROOT / "scripts" / "test_sw.cjs")], capture_output=True, text=True, env={k: v for k, v in os.environ.items() if k != "AUDIT_ORIGIN"})
+    assert run.returncode == 0, "\n".join(x for x in (run.stdout + run.stderr).splitlines() if not x.startswith("OK "))[:1500]
+    print(run.stdout.strip().splitlines()[-1])
 
 
 def check_prayer_pages():
@@ -697,6 +743,10 @@ def check_rite_texts():
     wrong = {key: copy.deepcopy(stored[key])}
     wrong[key]["tapes"][2]["details"] = []
     assert problems_with(wrong), "fita sem explicação"
+    for n, row in ((0, 0), (0, 1), (3, 0)):                 # Saudação, Ato Penitencial e aclamação não podem sumir da explicação
+        wrong = {key: copy.deepcopy(stored[key])}
+        del wrong[key]["tapes"][n]["details"][row]
+        assert problems_with(wrong), (key, n, row, "linha perdida")
     print(f"PASSOU textos dos ritos: {len(stored)} dias iguais ao Missal, sem trecho cortado")
 
 
@@ -1039,6 +1089,7 @@ def run():
     check_safety_nets()
     check_leaflet_day_gate()
     check_robot_portrait()
+    check_saved_copy()
     check_prayer_pages()
     check_rite_texts()
     check_calendar_portrait()
