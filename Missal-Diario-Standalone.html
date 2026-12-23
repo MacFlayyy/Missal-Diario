@@ -4585,6 +4585,19 @@ body.v3-quebrou #v3{display:none}
   .v3-seg{grid-template-columns:1fr}#v3 .v3-acts button{font-size:13px}
   #v3 .v3-cal button,.v3-cal span.v3-cd{font-size:14px}.v3-cal small{font-size:9px}
 }
+/* iPhone com iOS até 14.4: o Safari não separa com "gap" os itens em linha (display:flex); lá o espaço vai por margem. */
+.v3-semgap #v3 .v3-tb .v3-brand{margin-left:10px}
+.v3-semgap #v3 .v3-mon svg{margin-left:4px}
+.v3-semgap #v3 .v3-info{margin:6px -8px -2px}.v3-semgap #v3 .v3-ii{margin:2px 8px}.v3-semgap #v3 .v3-ii>*+*{margin-left:7px}
+.v3-semgap .v3-dec24{margin:9px -3px -3px}.v3-semgap #v3 .v3-dec24 button{margin:3px}
+.v3-semgap .v3-pill i,.v3-semgap #v3 .v3-pix button svg,.v3-semgap #v3 .v3-cred a svg,.v3-semgap #v3 .v3-hb button svg{margin-right:8px}
+.v3-semgap #v3 .v3-vhoje svg{margin-left:10px}
+.v3-semgap .v3-cred div{margin:8px -4px 6px}.v3-semgap #v3 .v3-cred a{margin:4px}
+.v3-semgap #v3 .v3-gt span{margin-top:2px}
+.v3-semgap #v3 .v3-shh>*+*{margin-left:8px}.v3-semgap #v3 .v3-mnav>*+*{margin-left:6px}
+.v3-semgap #v3 .v3-cal button i,.v3-semgap .v3-cal span.v3-cd i{margin-top:3px}
+.v3-semgap .v3-leg{margin:9px -7px -3px}.v3-semgap .v3-leg span{margin:3px 7px}.v3-semgap .v3-leg i{margin-right:6px}
+.v3-semgap #v3 .v3-acts svg{margin-bottom:6px}
 /* Impressão: sem fundo vinho sobrando, sem barra flutuante nem janelas. */
 @media print{
   html.v3-html,html.theme-dark.v3-html{background:#fff!important}
@@ -4619,6 +4632,14 @@ body.v3-quebrou #v3{display:none}
 <!-- design-v3:início -->
   <script>
   document.body.classList.add("v3");document.documentElement.classList.add("v3-html");
+  /* Safari de iOS até 14.4: não conhece "gap" em itens em linha (ver .v3-semgap no estilo). */
+  (function(){
+    var box=document.createElement("div");
+    box.style.cssText="display:flex;flex-direction:column;row-gap:10px;position:absolute;visibility:hidden";
+    box.innerHTML="<i></i><i></i>"; document.body.appendChild(box);
+    if(box.scrollHeight<5) document.documentElement.classList.add("v3-semgap");
+    document.body.removeChild(box);
+  })();
   setTimeout(function(){document.body.classList.add("v3-ready");},4000);
   /* Se o site não conseguir abrir (navegador antigo demais, cópia salva pela metade),
      explica e oferece conserto, em vez de ficar em "Carregando celebração..." para sempre.
@@ -17972,6 +17993,8 @@ function devotionNamesFor(key){
 function renderSaintLine(d,key){
   const line=document.getElementById("v3Saint"); if(!line) return;
   let text=saintLineText(d);
+  // Sem a lista das devoções (não baixou), não dá para afirmar que o dia não tem santo.
+  if(!window.MISSAL_DEVOCOES && text==="Sem memória de santo hoje") text="";
   // (Santa Teresa de Calcutá e São João Henrique Newman estão nas duas listas: um nome só.)
   const devs=(d?devotionNamesFor(key):[]).filter(function(n){return String(d.saint||"").indexOf(n.split(",")[0])<0;});
   if(devs.length){
@@ -19125,7 +19148,8 @@ function updateTodayPending(){
   if(!dataLoaded){ box.hidden=true; return; }          // foi a internet, não o robô
   const today=brasiliaTodayKey();
   const pending=getVisibleDates().indexOf(today)<0;
-  const late=!pending && String(window.MISSAL_STATUS?.availableThrough || "")<today && !sundayLeafletReady(data[today]);
+  // (Sem o status.js, que não baixou, não dá para saber se o robô atrasou.)
+  const late=!pending && Boolean(window.MISSAL_STATUS) && String(window.MISSAL_STATUS.availableThrough || "")<today && !sundayLeafletReady(data[today]);
   box.hidden=!pending && !late;
   if(box.hidden) return;
   const current=window.currentDateKey;
@@ -19313,6 +19337,26 @@ updateTodayPending();
 formatLastUpdate();
 setupInstallButton();
 
+// Status e devoções que não baixaram (sinal que some por um instante): busca de novo, sem incomodar, e completa a tela.
+function fetchAgain(file,ready,tries=0){
+  const first=document.querySelector('script[src^="'+file+'"]');
+  if(ready() || !first || tries>5) return;
+  const again=document.createElement("script");
+  again.src=first.src;
+  again.onload=()=>{
+    if(!ready()) return;
+    render(window.currentDateKey); formatLastUpdate();
+    if(window.v3VotiveRefresh) window.v3VotiveRefresh();
+  };
+  again.onerror=()=>{ again.remove(); setTimeout(()=>fetchAgain(file,ready,tries+1),(tries+1)*5000); };
+  document.head.appendChild(again);
+}
+function completeFiles(){
+  fetchAgain("status.js",()=>Boolean(window.MISSAL_STATUS));
+  fetchAgain("devocoes.js",()=>Boolean(window.MISSAL_DEVOCOES));
+}
+if(dataLoaded){ setTimeout(completeFiles,1500); window.addEventListener("online",completeFiles); }
+
 // v53: o site funciona sem Service Worker para evitar HTML/JS antigo preso no PWA.
 if(false && "serviceWorker" in navigator){
   // Na primeira visita não havia Service Worker controlando a página: ele
@@ -19325,7 +19369,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-8ff11c7bf11b",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-69c10b6b3155",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);
@@ -19901,9 +19945,11 @@ updateBackToTop();
       return '<button type="button" data-vot-go="vot-'+esc(it.key)+'"><span>'+esc(it.v.t)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';}).join("")+"</div>":"";
     box.innerHTML=hoje+
       '<div class="v3-vg">Missas votivas do Missal</div>'+L.votive.map(votiveCard).join("")+
+      (window.MISSAL_DEVOCOES?"":'<p class="v3-vnote">A internet falhou ao baixar a lista completa de santos e devoções. O site tenta de novo sozinho.</p>')+
       '<div class="v3-vg">Santos e devoções por data</div>'+L.dated.map(votiveCard).join("")+
       '<div class="v3-vg">Sem data fixa</div>'+L.free.map(votiveCard).join("");
   }
+  window.v3VotiveRefresh=function(){ if(openSheetId==="v3VotSheet") buildVotive(); };
   document.addEventListener("click",function(e){
     var b=e.target.closest && e.target.closest("[data-vot-go]"); if(!b) return;
     var d=document.getElementById(b.getAttribute("data-vot-go")); if(!d) return;
