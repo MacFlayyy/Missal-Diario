@@ -840,13 +840,13 @@ window.MISSAL_DATA = {
     "label": "Sexta-feira • 09/10/2026",
     "celebration": "27ª Semana do Tempo Comum",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "São Dionísio e companheiros; São João Leonardi",
+    "saint": "São Dionísio e companheiros; São João Leonardi; São João Henrique Newman",
     "grade": "Memória facultativa",
     "season": "Tempo Comum",
     "color": "Verde",
     "colorHex": "#3b6f50",
-    "note": "São Dionísio e companheiros; São João Leonardi — memórias facultativas",
-    "liturgicalNote": "São Dionísio e companheiros; São João Leonardi — memórias facultativas",
+    "note": "São Dionísio e companheiros; São João Leonardi; São João Henrique Newman — memórias facultativas",
+    "liturgicalNote": "São Dionísio e companheiros; São João Leonardi; São João Henrique Newman — memórias facultativas",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
     "cycle": "Ano II",
     "tapes": [
@@ -4713,9 +4713,9 @@ window.MISSAL_DATA = {
   },
   "2026-11-19": {
     "label": "Quinta-feira • 19/11/2026",
-    "celebration": "Santos Roque González, Afonso Rodríguez e João de Castillo, presbíteros e mártires",
+    "celebration": "Santos Roque González, Afonso Rodríguez e João del Castillo, presbíteros e mártires",
     "subtitle": "Ano II • Tempo Comum",
-    "saint": "Santos Roque González, Afonso Rodríguez e João de Castillo",
+    "saint": "Santos Roque González, Afonso Rodríguez e João del Castillo",
     "grade": "Memória",
     "season": "Tempo Comum",
     "color": "Vermelha",
@@ -4744,7 +4744,7 @@ window.MISSAL_DATA = {
       {
         "n": 2,
         "page": "860",
-        "title": "Santos Roque González, Afonso Rodríguez e João de Castillo, presbíteros e mártires",
+        "title": "Santos Roque González, Afonso Rodríguez e João del Castillo, presbíteros e mártires",
         "details": [
           [
             "Formulário",

@@ -20,15 +20,16 @@ from datetime import date, timedelta, datetime
 from zoneinfo import ZoneInfo
 from io import BytesIO
 from urllib.parse import unquote, urljoin
-import copy, json, os, re, unicodedata
+import copy, difflib, json, os, re, unicodedata
+from collections import Counter
 import subprocess, tempfile, shutil
 
 import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 import liturgical_calendar as lc
-from ritos_texts import (absent_part, apply_rite_suggestions, fill_folheto_gaps, leaflet_complete,
-                         leaflet_required_parts, quick_from_tapes)
+from ritos_texts import (ATO_PENITENCIAL as LEAFLET_ATO_OPENINGS, SAUDACOES as LEAFLET_OPENINGS,
+                         absent_part, fill_folheto_gaps, leaflet_complete, leaflet_required_parts, quick_from_tapes)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data.js"
@@ -49,43 +50,6 @@ def norm(s: str) -> str:
     s = s.lower().replace("–","-").replace("—","-")
     s = re.sub(r"\s+", " ", s)
     return s.strip()
-
-SAUDACOES = [
-    ("A", "a graca de nosso senhor jesus cristo, o amor do pai e a comunhao do espirito santo"),
-    ("B", "a graca e a paz de deus, nosso pai, e de jesus cristo, nosso senhor"),
-    ("C", "o senhor, que encaminha os nossos coracoes para o amor de deus e a constancia de cristo"),
-    ("D", "o deus da esperanca, que nos cumula de toda alegria e paz em nossa fe"),
-    ("E", "a vos, irmaos, paz e fe da parte de deus, o pai, e do senhor jesus cristo"),
-    ("F", "irmaos eleitos segundo a presciencia de deus pai"),
-    ("G", "a graca e a paz daquele que e, que era e que vem"),
-    ("H", "o senhor esteja convosco"),
-]
-
-ATO_INTROS = [
-    ("Primeira fórmula — 1ª opção", "irmaos e irmas, reconhecamos os nossos pecados, para celebrarmos dignamente os santos misterios"),
-    ("Primeira fórmula — 2ª opção", "o senhor jesus, que nos convida a mesa da palavra e da eucaristia"),
-    ("Primeira fórmula — 3ª opção", "no dia em que celebramos a vitoria de cristo sobre o pecado e a morte"),
-    ("Segunda fórmula — 1ª opção", "irmaos e irmas, reconhecamos os nossos pecados, para celebrarmos dignamente os santos misterios"),
-    ("Segunda fórmula — 2ª opção", "no inicio desta celebracao eucaristica, pecamos a conversao do coracao"),
-    ("Segunda fórmula — 3ª opção", "de coracao contrito e humilde, aproximemo-nos do deus justo e santo"),
-    ("Terceira fórmula — 1ª opção", "irmaos e irmas, reconhecamos os nossos pecados, para celebrarmos dignamente os santos misterios"),
-    ("Terceira fórmula — 2ª opção", "em jesus cristo, o justo, que intercede por nos e nos reconcilia com o pai"),
-    ("Terceira fórmula — 3ª opção", "o senhor disse: quem dentre vos estiver sem pecado"),
-]
-
-PREFACIOS = [
-    ("Prefácio dos Domingos do Tempo Comum I", "474", "o misterio pascal e o povo de deus"),
-    ("Prefácio dos Domingos do Tempo Comum II", "475", "o misterio da salvacao"),
-    ("Prefácio dos Domingos do Tempo Comum III", "476", "a salvacao dos homens, pelo homem"),
-    ("Prefácio dos Domingos do Tempo Comum IV", "477", "a historia da salvacao"),
-    ("Prefácio dos Domingos do Tempo Comum V", "478", "a criacao"),
-    ("Prefácio do Advento I", "451", "as duas vindas de cristo"),
-    ("Prefácio do Advento II", "453", "a dupla espera de cristo"),
-    ("Prefácio dos Santos Mártires I", "502", "o testemunho do martirio"),
-    ("Prefácio dos Santos Mártires II", "503", "as maravilhas de deus na vitoria dos martires"),
-    ("Prefácio dos Santos Doutores da Igreja I", "506", "os doutores da igreja, reflexo da sabedoria"),
-    ("Prefácio das Santas Virgens e Religiosos", "508", "o sinal da vida consagrada a deus"),
-]
 
 def load_data():
     raw = DATA_FILE.read_text(encoding="utf-8")
@@ -422,84 +386,37 @@ def section(text, heading, next_headings):
     end = min(ends) if ends else min(len(nt), pos + 3500)
     return nt[pos:end]
 
-def classify_saudacao(text):
-    sec = section(text, "SAUDAÇÃO INICIAL", ["ATO PENITENCIAL", "COLETA", "HINO DO GLÓRIA"])
-    for label, sig in SAUDACOES:
-        if sig in sec:
-            return label
-    return None
+# O que o sacerdote diz e trechos da resposta do povo (qualquer um basta).
+ACCLAMATIONS = (
+    ("Mistério da fé para a salvação do mundo!", "misteriodafeparaasalvacaodomundo",
+     ("salvadordomundosalvai", "salvainosvosque", "libertastespelacruz")),
+    ("Mistério da fé e do amor!", "misteriodafeedoamor",
+     ("todasasvezesquecomemos", "enquantoesperamosavossavinda")),
+    ("Tudo isto é mistério da fé!", "tudoistoemisteriodafe",
+     ("todavezquecomemos", "ficamosesperandosuavinda")),
+    # ("Vinde, Senhor Jesus" sozinho não serve: no Advento aparece também nos cantos.)
+    ("Mistério da fé!", None, ("proclamamosavossaressurreicao", "anunciamossenhoravossamorteeproclamamos")),
+)
 
-def classify_ato(text):
-    sec = section(text, "ATO PENITENCIAL", ["HINO DO GLÓRIA", "COLETA"])
-    # Distinguish formula by body first.
-    if "confesso a deus todo-poderoso" in sec:
-        formula = "Primeira fórmula"
-    elif "tende compaixao de nos, senhor" in sec and "manifestai, senhor, a vossa misericordia" in sec:
-        formula = "Segunda fórmula"
-    elif ("senhor, que" in sec and "cristo, que" in sec) or "kyrie" in sec:
-        formula = "Terceira fórmula"
-    else:
-        formula = None
-
-    # Identify the introduction option. Same generic invitation appears in all three formulas.
-    intro_option = None
-    specific = [
-        ("1ª opção", "irmaos e irmas, reconhecamos os nossos pecados"),
-        ("2ª opção", "o senhor jesus, que nos convida a mesa da palavra e da eucaristia"),
-        ("3ª opção", "no dia em que celebramos a vitoria de cristo sobre o pecado e a morte"),
-    ] if formula == "Primeira fórmula" else [
-        ("1ª opção", "irmaos e irmas, reconhecamos os nossos pecados"),
-        ("2ª opção", "no inicio desta celebracao eucaristica, pecamos a conversao do coracao"),
-        ("3ª opção", "de coracao contrito e humilde, aproximemo-nos do deus justo e santo"),
-    ] if formula == "Segunda fórmula" else [
-        ("1ª opção", "irmaos e irmas, reconhecamos os nossos pecados"),
-        ("2ª opção", "em jesus cristo, o justo, que intercede por nos e nos reconcilia com o pai"),
-        ("3ª opção", "o senhor disse: quem dentre vos estiver sem pecado"),
-    ] if formula == "Terceira fórmula" else []
-
-    for opt, sig in specific:
-        if sig in sec:
-            intro_option = opt
-            # Prefer specific option over generic shared 1st option.
-            if opt != "1ª opção":
-                break
-
-    if formula and intro_option:
-        return f"{formula}, {intro_option}"
-    return formula
-
-def detect_prefacio(text):
-    n = norm(text)
-    for title, page, sig in PREFACIOS:
-        if norm(title) in n or sig in n:
-            return title, page
-    return None
-
-def detect_eucharistic(text):
-    n = norm(text)
-    for roman, page in [("v","564"),("iv","554"),("iii","545"),("ii","536"),("i","523")]:
-        patterns = [
-            f"oracao eucaristica {roman}",
-            f"oração eucarística {roman}",
-        ]
-        if any(norm(p) in n for p in patterns):
-            return f"Oração Eucarística {roman.upper()}", page
-    return None
 
 def detect_acclamation(text):
-    # junta palavras quebradas no fim da linha ("salvação do mun-\ndo")
-    n = norm(re.sub(r"-\s*\n\s*", "", text))
-    choices = [
-        ("Mistério da fé para a salvação do mundo!", "misterio da fe para a salvacao do mundo"),
-        ("Mistério da fé e do amor!", "misterio da fe e do amor"),
-        ("Tudo isto é mistério da fé!", "tudo isto e misterio da fe"),
-        ("Mistério da fé!", "misterio da fe"),
-    ]
-    # compara também sem espaços: o OCR às vezes separa ou junta palavras ("mun do", "dafé")
-    flat_n = n.replace(" ", "")
-    for label, sig in choices:
-        if sig in n or sig.replace(" ", "") in flat_n:
-            return label
+    """Aclamação do folheto. Quando o OCR estraga a frase ("para a salvação do mundo"),
+    decide a resposta do povo; na dúvida, None (fica como sugestão)."""
+    joined = re.sub(r"-\s*\n\s*", "", text)      # "salvação do mun-\ndo"
+    compact = leaflet_compact(joined)
+    whole = [label for label, words, _ in ACCLAMATIONS if words and words in compact]
+    if len(whole) == 1:
+        return whole[0]
+    starts = [m.end() for m in re.finditer("misteriodafe", compact)]
+    after = [compact[i:i + 300] for i in starts] or [compact]
+    answered = {label for label, _, answers in ACCLAMATIONS if any(a in part for a in answers for part in after)}
+    if len(answered) == 1:
+        return answered.pop()
+    # Sem a resposta, "Mistério da fé" só vale no lugar dela (começo de linha ou depois
+    # de "em memória de mim") e se a frase terminar ali mesmo.
+    plain = joined.translate(_ACCENT_MAP)
+    if not answered and re.search(r"(?:^|\n|(?i:\bmim)\W{1,5})[ \t]*(?:[PS]\.?:\s*)?(?i:misterio\s*da\s*fe)\s*(?:[!.:;]|\n\s*(?![a-z]))", plain):
+        return "Mistério da fé!"
     return None
 
 def response_for_acclamation(label):
@@ -519,12 +436,19 @@ def leaflet_mass_pages(text):
     """(primeira, última) página da Missa impressa no cabeçalho do folheto:
     "Cor litúrgica: roxo — Formulário de Missa — Missal Romano, p.170-171"."""
     m = re.search(r"formul[a-z]{2,7}\s+d[aeo]\s+missa\s*[-–—]*\s*(?:missal\s+romano|m\.?\s?r\.?)[\s.,;:]*"
-                  r"p(?:ag)?\.?\s*(\d{2,4})(?:\s*[-–—]\s*(\d{2,4}))?", _plain(_flat_leaflet_text(text)))
+                  r"p(?:ag)?\.?\s*(\d{3,4}|\d{2}(?!\s\d))(?![a-z\d])(?:\s*[-–—]\s*(\d{2,4}))?", _plain(_flat_leaflet_text(text)))
     if not m:
         return None
     first = int(m.group(1))
     last = int(m.group(2) or first)
     return (first, last) if first <= last <= first + 80 else (first, first)
+
+
+def misread_page(printed, page):
+    """O número impresso é este mesmo, com um algarismo mal lido (786 por 386)?
+    Só na centena ou na dezena: na unidade a diferença pode ser de verdade (827 e 826)."""
+    a, b = str(printed), str(page)
+    return len(a) == len(b) and a[-1] == b[-1] and sum(x != y for x, y in zip(a, b)) == 1
 
 
 def detect_missal_page(text):
@@ -534,108 +458,6 @@ def detect_missal_page(text):
         return None
     return m.group(1) if not m.group(2) else f"{m.group(1)}-{m.group(2)}"
 
-
-def extract_rites_from_leaflet(text):
-    """Extrai as falas P./T. mesmo quando o OCR aproxima títulos e colunas."""
-    lines = [re.sub(r"\s+", " ", s).strip() for s in text.splitlines()]
-    lines = [s for s in lines if s]
-    normalized = [norm(s) for s in lines]
-
-    def locate(phrases, start=0, limit=1000):
-        for i in range(start, min(len(lines), start+limit)):
-            if any(phrase in normalized[i] for phrase in phrases):
-                return i
-        return -1
-
-    greeting = locate(("saudacao inicial",), 0)
-    penitential = locate(("ato penitencial",), greeting+1, 170) if greeting >= 0 else -1
-    end = locate(("hino do gloria", "coleta", "hino de louvor",
-                  "liturgia da palavra", "canto do gloria"),
-                 penitential+1, 210) if penitential >= 0 else -1
-
-    if greeting < 0 or penitential < 0 or end < 0:
-        hints = [
-            (i, normalized[i][:38]) for i in range(len(lines))
-            if any(k in normalized[i] for k in
-                   ("saudacao", "penitencial", "gloria", "coleta"))
-        ][:8]
-        print(f"[ritos-ocr] Títulos não delimitados: início={greeting} ato={penitential} fim={end}, pistas={hints}")
-        return {}
-
-    def make_section(block):
-        paragraphs = []
-        for line in block:
-            # OCR lê tanto "P.:" quanto "P:" e pode adicionar espaços.
-            found = re.match(r"^([PT])\s*[.:;]\s*:?\s*(\S.*)$", line, re.I)
-            if found:
-                paragraphs.append(found.group(1).upper() + ".: " + found.group(2))
-            elif line.startswith("(") and line.endswith(")"):
-                paragraphs.append(line)
-            elif paragraphs:
-                paragraphs[-1] += " " + line
-        result = "\n".join(paragraphs).strip()
-        if not 55 <= len(result) <= 3000:
-            return ""
-        if "P.:" not in result or "T.:" not in result:
-            return ""
-        return result
-
-    result = {}
-    first = make_section(lines[greeting+1:penitential])
-    second = make_section(lines[penitential+1:end])
-    if first:
-        result["saudacao"] = first
-    if second:
-        result["ato"] = second
-    if not first or not second:
-        sample = [(i, repr(lines[i][:12])) for i in list(range(greeting+1, min(penitential,greeting+9))) + list(range(penitential+1,min(end,penitential+11)))]
-        print(f"[ritos-ocr] Marcadores das falas: {sample}")
-    print(f"[ritos-ocr] linhas=({greeting},{penitential},{end}) falas=({len(first)},{len(second)})")
-    return result
-
-
-def opening_from_folheto(block, field):
-    """Guarda só a fala inicial, sem respostas, aclamações ou rito completo.
-
-    A transcrição só é usada quando o folheto teve seções identificáveis.
-    A saudação não inclui o sinal da cruz, que pertence ao início anterior.
-    """
-    speeches = []
-    for line in str(block or "").splitlines():
-        if line.startswith("P.: "):
-            sentence = line[4:].strip()
-            if sentence:
-                speeches.append(sentence)
-    if field == "saudacao":
-        speeches = [s for s in speeches if not norm(s).startswith("em nome do pai")]
-    if not speeches:
-        return ""
-    opening = speeches[0]
-    return opening if 15 <= len(opening) <= 280 else ""
-
-
-LEAFLET_OPENINGS = {
-    "A": "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.",
-    "B": "A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.",
-    "C": "O Senhor, que encaminha os nossos corações para o amor de Deus e a constância de Cristo, esteja convosco.",
-    "D": "O Deus da esperança, que nos cumula de toda alegria e paz em nossa fé, pela ação do Espírito Santo, esteja convosco.",
-    "E": "A vós, irmãos, paz e fé da parte de Deus, o Pai, e do Senhor Jesus Cristo.",
-    "F": "Irmãos eleitos segundo a presciência de Deus Pai, pela santificação do Espírito para obedecer a Jesus Cristo e participar da bênção da aspersão do seu sangue, graça e paz vos sejam concedidas abundantemente.",
-    "G": "A graça e a paz daquele que é, que era e que vem, estejam convosco.",
-    "H": "O Senhor esteja convosco.",
-}
-_INTRO_1 = "Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
-LEAFLET_ATO_OPENINGS = {
-    "Primeira fórmula, 1ª opção": _INTRO_1,
-    "Primeira fórmula, 2ª opção": "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai.",
-    "Primeira fórmula, 3ª opção": "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova. Reconheçamo-nos necessitados da misericórdia do Pai.",
-    "Segunda fórmula, 1ª opção": _INTRO_1,
-    "Segunda fórmula, 2ª opção": "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.",
-    "Segunda fórmula, 3ª opção": "De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.",
-    "Terceira fórmula, 1ª opção": _INTRO_1,
-    "Terceira fórmula, 2ª opção": "Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.",
-    "Terceira fórmula, 3ª opção": "O Senhor disse: “Quem dentre vós estiver sem pecado, atire a primeira pedra”. Reconheçamo-nos todos pecadores e perdoemo-nos mutuamente do fundo do coração.",
-}
 
 # Páginas de início das Orações Eucarísticas conferidas no PDF do Missal 2023.
 OE_BY_PAGE = {
@@ -696,9 +518,13 @@ def leaflet_initial_choices(text):
     sa = leaflet_compact(sa_raw).replace("irmaoseirmas", "irmaos")
     at = leaflet_compact(at_raw)
     greeting = next(
-        (letter for letter, opening in SAUDACOES
-         if leaflet_compact(opening)[:18] in sa), None
+        (letter for letter, opening in LEAFLET_OPENINGS.items()
+         if letter != "H" and leaflet_compact(opening)[:18] in sa), None
     )
+    # "O Senhor esteja convosco" aparece na Missa toda: só é a saudação quando vem logo
+    # depois do sinal da cruz. Senão, é outra saudação que o OCR não deixou reconhecer.
+    if not greeting and re.search(r"espiritosanto(?:amem)?.{0,8}osenhorestejaconvosco|^.{0,8}osenhorestejaconvosco", sa):
+        greeting = "H"
     penitential = None
     if "osenhordissequemdentrevos" in at:
         penitential = "Terceira fórmula, 3ª opção"
@@ -714,11 +540,16 @@ def leaflet_initial_choices(text):
         penitential = "Primeira fórmula, 2ª opção"
     elif "irmaoseirmasreconhecamososnossospecados" in at:
         # A introdução da 1ª opção é comum às três fórmulas: o que vem depois decide.
-        if "confessemososnossospecados" in at or "confessoadeus" in at:
-            penitential = "Primeira fórmula, 1ª opção"
-        elif "tendecompaixaodenossenhor" in at:
-            penitential = "Segunda fórmula, 1ª opção"
-        elif "tendepiedadedenos" in at:
+        first = any(x in at for x in ("confessemososnossospecados", "confessoadeus", "pequeimuitasvezes",
+                                      "minhaculpa", "rogueispormim"))
+        second = any(x in at for x in ("tendecompaixaodenossenhor", "porquesomospecadores",
+                                       "manifestaisenhoravossamisericordia"))
+        # As invocações mudam com o tempo litúrgico ("Senhor, Filho de Deus, que, nascendo da
+        # Virgem Maria…, tende piedade de nós"); o Kyrie sozinho não basta.
+        third = bool(re.search(r"que.{8,120}?tendepiedadedenos", at))
+        if first != second:
+            penitential = "Primeira fórmula, 1ª opção" if first else "Segunda fórmula, 1ª opção"
+        elif third and not first:
             penitential = "Terceira fórmula, 1ª opção"
     return greeting, penitential
 
@@ -753,14 +584,6 @@ def _flat_leaflet_text(text):
     return re.sub(r"\s+", " ", flat)
 
 
-def _preface_by_page(page):
-    """Se o nome do prefácio veio truncado pelo OCR, a página do Missal identifica o prefácio."""
-    for title, info in _verified_prefaces().items():
-        if str(info.get("page")) == str(page):
-            return (title, info.get("page"), info.get("subtitle", ""))
-    return None
-
-
 def _verified_prefaces():
     path = ROOT / "missal-prefaces-verified.json"
     try:
@@ -773,41 +596,90 @@ def _words(value):
     return [w for w in re.split(r"[^a-z0-9]+", norm(value)) if w and w != "prefacio"]
 
 
-def _match_preface(folheto_title):
-    """Encontra o prefácio do Missal pelo nome/subtítulo escrito no folheto.
-    Retorna (título, página, subtítulo) do Missal ou None.
+def _similar(a, b, least=.82):
+    """Dois nomes curtos são o mesmo, apesar de algumas letras trocadas pelo OCR?"""
+    a, b = sorted((leaflet_compact(a), leaflet_compact(b)), key=len)
+    if len(a) < 6:
+        return bool(a) and a == b
+    if b.startswith(a) and len(a) >= 10 or a in b and len(a) >= .6 * len(b):
+        return True
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= least
 
-    O nome é comparado palavra por palavra (assim "Advento I — As duas
-    vindas" não vira "Advento IA", nem "Defuntos I" vira "Defuntos IV"), e o
-    subtítulo escrito no folheto vale mais que o nome."""
-    name, _, rest = folheto_title.partition(" — ")
-    # Algarismos romanos lidos errado pelo OCR: "Il"/"ll" = II, "Ill" = III, "lV" = IV
-    name = re.sub(r"\b[Il1]{1,3}[Vv]?\b", lambda m: m.group(0).replace("l", "I").replace("1", "I").replace("v", "V")
-                  if re.fullmatch(r"[Il1]{1,3}[Vv]?", m.group(0)) and m.group(0) not in ("l",) else m.group(0), name)
-    # "Advento I A" / "Advento I-A" = "Advento IA" (só dentro do nome)
-    name = re.sub(r"\b([IVX]+)[\s-]+A\b", r"\1A", name)
-    want_words = _words(name.replace("Fiéis", "").replace("fiéis", ""))
-    want_all = leaflet_compact(folheto_title)
-    if not want_words:
-        return None
-    best, best_score = None, None
-    for title, info in _verified_prefaces().items():
-        key_words = _words(title)
-        sub = leaflet_compact(info.get("subtitle", ""))
-        name_ok = key_words and want_words[:len(key_words)] == key_words
-        sub_ok = bool(sub) and len(sub) >= 12 and sub in want_all
-        if not (name_ok or sub_ok):
-            continue
-        score = (2 if sub_ok else 0) + (1 if name_ok else 0), len(key_words)
-        if best_score is None or score > best_score:
-            best, best_score = (title, info.get("page"), info.get("subtitle", "")), score
-    return best
+
+# Algarismos romanos dos prefácios e palavras que o folheto às vezes omite
+# ("Prefácio da Virgem Maria I", "Prefácio da Ascensão I", "Prefácio do Natal II").
+_ROMANS = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "ia", "iia"}
+_FILLER = {"do", "da", "dos", "das", "de", "o", "a", "os", "as", "e", "bem", "aventurada",
+           "santissima", "senhor", "fieis"}
+
+
+def _name_and_number(name):
+    """("Prefácio da Quaresma, lV") -> ("quaresma", "iv", "daquaresma"), corrigindo os erros de OCR
+    nos romanos. O último é o nome com todas as palavras, para quando o OCR come os espaços."""
+    name = re.sub(r"[|!]", "I", name)
+    name = re.sub(r"\b[IVXl1]{1,5}\b", lambda m: m.group(0).replace("l", "I").replace("1", "I"), name)
+    name = re.sub(r"\b([IVX]+)[\s-]+A\b(?!\s+[a-zà-ÿ])", r"\1A", name)       # "Advento II A" = "Advento IIA"
+    every = _words(name)
+    at = next((k for k, w in enumerate(every) if k and w in _ROMANS), None)
+    return "".join(w for w in every[:at] if w not in _FILLER), every[at] if at else None, "".join(every[:at])
+
+
+def _preface_rows():
+    """Todos os prefácios do Missal: (título, página, subtítulo, é próprio de um formulário?)."""
+    rows = [(title, str(info.get("page")), info.get("subtitle", ""), False)
+            for title, info in _verified_prefaces().items()]
+    return rows + [("Prefácio próprio", page, name, True) for page, name in lc.PROPER_PREFACE_NAMES.items()]
+
+
+def _preface_signals(row, name, sub, printed, own_page):
+    """Força das indicações do folheto a favor deste prefácio: subtítulo 3, nome 2 (3 se
+    não tem número), página 2, só o grupo ("Tempo Comum", sem o número) 1."""
+    title, page, subtitle, proper = row
+    signals = 0
+    if proper and page not in (own_page, printed):
+        return 0                 # prefácio próprio de outro dia, sem a página: não é ele
+    if proper:
+        said = {w for w in _words(name + " " + sub) if len(w) > 3 and w != "proprio"}
+        real = {w for w in _words(subtitle) if len(w) > 3}
+        if (_similar(name, subtitle) or _similar(sub, subtitle)
+                or len(said & real) >= max(min(2, len(real)), .7 * len(said))):
+            signals += 3
+    else:
+        (want, want_number, said), (key, key_number, full) = _name_and_number(name), _name_and_number(title)
+        same_group = _similar(want, key) or _similar(said, full, .93)
+        if same_group and want_number == key_number:
+            signals += 2 if key_number else 3
+        elif (same_group or len(want) >= 5 and key.startswith(want)) \
+                and (not want_number or {want_number, key_number} in ({"i", "ia"}, {"ii", "iia"})):
+            signals += 1         # número ilegível, nome cortado ou "Advento I A" sem o "A"
+        if subtitle and (_similar(sub, subtitle) or not same_group and _similar(name, subtitle)):
+            signals += 3
+    if printed == page:
+        signals += 2
+    if signals and proper and own_page == page:          # é o prefácio próprio deste dia
+        signals += 2
+    return signals
+
+
+def _choose_preface(written, printed=None, own=None):
+    """O prefácio do Missal que o folheto indica, ou None na dúvida (fica como sugestão).
+
+    ``written``: o que vem depois da palavra "Prefácio"; ``printed``: página impressa.
+    Uma pista só não basta: o OCR come um "I" ("III" vira "II") e troca algarismos."""
+    parts = [x.strip(" .,") for x in re.split(r"\s*(?:\s[-–—=]+|[-–—=]+\s|:)\s*", written) if x.strip(" .,")]
+    name, sub = (parts + ["", ""])[0], " ".join(parts[1:])
+    own_page = str(own[1]) if own else None
+    ranked = sorted(((_preface_signals(row, name, sub, printed, own_page), row) for row in _preface_rows()),
+                    key=lambda x: x[0], reverse=True)
+    (best, row), (second, other) = ranked[0], ranked[1]
+    return row if best >= 3 and (best > second or row[1] == other[1]) else None
 
 
 _ACCENT_MAP = str.maketrans("ÁÀÂÃÄáàâãäÉÈÊËéèêëÍÌÎÏíìîïÓÒÔÕÖóòôõöÚÙÛÜúùûüÇç",
                              "AAAAAaaaaaEEEEeeeeIIIIiiiiOOOOOoooooUUUUuuuuCc")
-# "MR" como o OCR costuma ler: MR, M.R., M R, UR, MN, M., Mr.
-_MR = r"(?:\b[MU]\.?\s?[RN]\b\.?|\bM\.)"
+# "MR" como o OCR costuma ler: MR, M.R., M R, UR, VR, MN, M., Mr.
+_MR = r"(?:\b[MUV]\.?\s?[RN]\b\.?|\bM\.)"
+_OE_TITLE = r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica"
 
 
 def _plain(s):
@@ -815,23 +687,30 @@ def _plain(s):
     return s.translate(_ACCENT_MAP).lower()
 
 
-# Começo da narrativa da instituição em cada Oração Eucarística (conferido no
-# Missal): identifica a Oração quando o folheto não imprime a página.
-OE_NARRATIVE = (
-    ("554", "chegou a hora em que por vos"),
-    ("536", "estando para ser entregue"),
-    ("564", "na noite em que ia ser entregue, ceando com seus apostolos"),
-    ("545", "na noite em que ia ser entregue"),
-    ("523", "na vespera de sua paixao"),
+# Frases que só existem em uma Oração Eucarística (conferido no Missal, uma a uma):
+# identificam a Oração mesmo com o título ou a página mal lidos.
+OE_PHRASES = (
+    (("523",), ("navesperadesuapaixaoeletomou", "santasevener", "aquemsobemnossoslouvores")),
+    (("536",), ("estandoparaserentregue", "abracandolivremente", "fontedetodasantidade")),
+    (("545",), ("nanoiteemqueiaserentreguejesus", "naocessaisdereunir", "soissantoodeusdouniverso")),
+    (("554",), ("chegouahoraemqueporvos", "asabedoriaeoamor")),
+    (("564",), ("ceandocomseusapostolos", "ficarmuitopertodenos")),
+    (("602",), ("quiscelebrarapascoacomseusdiscipulos",)),
+    (("608",), ("antesdedaravidaparanoslibertar",)),
+    (("614", "620", "626", "632"), ("nanoitedaultimaceia",)),        # Diversas Circunstâncias: igual nas quatro
+    (("639", "645"), ("antesdesuamortenacruz",)),
+    (("651",), ("antesdemorrerpornos",)),
 )
+OE_SUBTITLES = (("614", "caminhodaunidade"), ("620", "conduzsuaigreja"),
+                ("626", "jesuscaminhoparaopai"), ("632", "passafazendoobem"))
 
 
-def _oe_by_text(text):
-    """(página da Oração, ou None) pela narrativa impressa no folheto."""
-    compact = leaflet_compact(_flat_leaflet_text(text))
-    if "nanoitedaultimaceia" in compact:
-        return None                       # Diversas Circunstâncias: só pelo título ou página
-    return next((page for page, words in OE_NARRATIVE if leaflet_compact(words) in compact), None)
+def _oe_by_text(compact):
+    """Páginas possíveis pela frase própria de cada Oração; () se nenhuma ou se houver dúvida."""
+    found = [(sum(x in compact for x in phrases), pages) for pages, phrases in OE_PHRASES]
+    best = max(found)[0]
+    winners = [pages for hits, pages in found if hits == best]
+    return winners[0] if best and len(winners) == 1 else ()
 
 
 def _oe_by_numeral(plain):
@@ -841,35 +720,63 @@ def _oe_by_numeral(plain):
         (r"\s*sobre\s+a\s+reconcilia[a-z]{2,6}\s*", ("602", "608")),
         (r"\s*", ("523", "536", "545", "554", "564")),
     ):
-        m = re.search(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica" + kind + r"([ivl|1!]{1,4})(?![a-z0-9])", plain)
+        m = re.search(_OE_TITLE + kind + r"([ivl|1!]{1,4})(?![a-z0-9])", plain)
         if m:
             roman = re.sub(r"[l|1!]", "i", m.group(1))
             return dict(zip(("i", "ii", "iii", "iv", "v"), pages)).get(roman)
     return None
 
 
-def _preface_without_page(flat, plain, own=None):
-    """Prefácio citado logo depois do título da Oração Eucarística, sem a página."""
-    title = re.search(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica", plain)
-    if not title:
+def _read_oe(plain, compact):
+    """(Oração Eucarística, página[, aviso]) ou None.
+
+    Quatro pistas, com pesos: frase própria da Oração (3) e nome da de Diversas
+    Circunstâncias (3), página impressa (2) e número romano (1, o OCR come "I" com
+    facilidade). Vale a que vencer com folga; na dúvida, None (fica como sugestão)."""
+    votes, printed = Counter(), None
+    for m in re.finditer(_OE_TITLE + r".{0,120}?\bp(?:ag)?\.?\s*(\d{3})\b", plain):
+        if m.group(1) in OE_BY_PAGE:
+            printed = m.group(1)
+            votes["536" if printed == "537" else printed] += 2
+            break
+    numeral = _oe_by_numeral(plain)
+    if numeral:
+        votes[numeral] += 1
+    by_text = _oe_by_text(compact)
+    several = len(by_text) > 1
+    if several or re.search(r"diversas\s+circ|circun[a-z]{0,3}ancias", plain):
+        for page, words in OE_SUBTITLES:
+            if words in compact:
+                votes[page] += 3
+    if several:
+        votes = Counter({page: n for page, n in votes.items() if page in by_text})
+    elif by_text:
+        votes[by_text[0]] += 3
+    ranked = votes.most_common(2) + [(None, 0), (None, 0)]
+    (page, best), (_, second) = ranked[0], ranked[1]
+    if best < 2 or best - second < 2:
         return None
-    m = re.search(r"pref[a-z]{0,2}cio\s*:?\s*", plain[title.start():title.start() + 260])
+    if page == "536" and printed == "537":           # com outro prefácio, a Oração II segue na p. 537
+        page = "537"
+    wrong = re.search(_OE_TITLE + r"\s*[ivl|1!]{0,4}\s*[-–—]*\s*" + _MR + r"[\s.,;:]*p(?:ag)?\.?\s*(\d{3})\b", plain, re.I)
+    if wrong and wrong.group(1) != page:
+        return OE_BY_PAGE[page], page, ("O folheto indica p. " + wrong.group(1)
+                                        + "; no Missal Romano 2023 esta Oração está na p. " + page + ".")
+    return OE_BY_PAGE[page], page
+
+
+def _written_preface(flat, plain):
+    """(o que vem depois da palavra "Prefácio" no título da Oração, página impressa ou None) ou None."""
+    m = re.search(r"pref[a-z]{0,2}cio\s*:?\s*(.{3,140}?)\s*[-–—=]+\s*" + _MR + r"[\s.,;:]*p(?:ag)?\.?\s*(\d{3})\b", plain, re.I)
+    if m:
+        return flat[m.start(1):m.end(1)], m.group(2)
+    # Sem a página: logo depois do título da Oração Eucarística.
+    title = re.search(_OE_TITLE, plain)
+    m = title and re.search(r"pref[a-z]{0,2}cio\s*:?\s*", plain[title.start():title.start() + 260])
     if not m:
         return None
     start = title.start() + m.end()
-    name = flat[start:start + 95].replace("|", "I")
-    name = re.split(r"\.\s|\s[-–—]\s*(?=M\.?\s?R)", name)[0]
-    name = re.sub(r"\s*(?:[-–—]+|:)\s*", " — ", name).strip(" .,-—")
-    matched = _match_preface("Prefácio " + name)
-    if matched:
-        return matched[0] + (" — " + matched[2] if matched[2] else ""), matched[1]
-    if own:
-        # Prefácio próprio do dia escrito de outro jeito ("A Glória de Maria").
-        small = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "na", "no", "proprio"}
-        said, real = set(_words(name)) - small, set(_words(own[0])) - small
-        if len(said & real) >= min(2, len(real)):
-            return own
-    return None
+    return re.split(r"\.\s|\s[-–—]\s*(?=[MUV]\.?\s?R)|\s[-–—]*\s*(?=Na verdade|O Senhor esteja)", flat[start:start + 95])[0], None
 
 
 def leaflet_oe_prefacio(text, own=None):
@@ -878,108 +785,20 @@ def leaflet_oe_prefacio(text, own=None):
     ``own``: (título, página) do prefácio próprio do dia, se o Missal tiver um."""
     flat = _flat_leaflet_text(text)
     plain = _plain(flat)
-    oe = None
-    # Tolerante a erros de OCR ("EUCARIÍSTICA", "Ill" no lugar de "III", "M." no lugar de "MR"):
-    # o que decide é o número da página logo depois do título, conferido com as páginas
-    # das Orações Eucarísticas no Missal.
-    for m in re.finditer(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica.{0,120}?\bp(?:ag)?\.?\s*(\d{3})\b", plain):
-        if m.group(1) in OE_BY_PAGE:
-            oe = (OE_BY_PAGE[m.group(1)], m.group(1))
-            break
-    if not oe:
-        # Página ausente ou com erro de impressão ("II - MR., p.535"): vale o texto
-        # da própria Oração ou, na falta dele, o número romano do título.
-        special = "diversas circ" in plain or "sobre a reconcilia" in plain
-        page = (None if special else _oe_by_text(text)) or _oe_by_numeral(plain)
-        if page:
-            printed = re.search(r"ora[cç]?[a-z]{0,2}o\s+eu[cg]ar[a-z]{1,4}stica\s*[ivl|1!]{0,4}\s*[-–—]*\s*" + _MR
-                                + r"[\s.,;:]*p(?:ag)?\.?\s*(\d{3})\b", plain, re.I)
-            oe = (OE_BY_PAGE[page], page) + ((
-                "O folheto indica p. " + printed.group(1) + "; no Missal Romano 2023 esta Oração está na p. " + page + ".",)
-                if printed else ())
-    pref = None
-    pm = re.search(r"pref[a-z]{0,2}cio\s*:?\s*(.{3,140}?)\s*[-–—]+\s*" + _MR + r"[\s.,;:]*p(?:ag)?\.?\s*(\d{3})\b", plain, re.I)
-    if pm:
-        folheto_title = re.sub(r"\s*[-–—]+\s*", " — ", flat[pm.start(1):pm.end(1)]).strip(" .,-—")
-        folheto_page = pm.group(2)
-        matched = _match_preface("Prefácio " + folheto_title) or _preface_by_page(folheto_page)
-        by_page = _preface_by_page(folheto_page)
-        sub_confirmed = bool(matched and matched[2]) and \
-            leaflet_compact(matched[2]) in leaflet_compact(folheto_title)
-        if matched and by_page and matched[1] != folheto_page and not sub_confirmed \
-                and _words(matched[0])[:-1] == _words(by_page[0])[:-1]:
-            # Mesmo grupo de prefácios (ex.: Advento I x Advento IA) e o folheto
-            # não traz o subtítulo: a página escrita no folheto decide qual é.
-            # (Se o subtítulo confirma o nome, vale o nome: ex. 02/11, folheto
-            # com "Defuntos IV — Da vida terrena…" e página errada.)
-            matched = by_page
-        if matched:
-            title, page, subtitle = matched
+    oe = _read_oe(plain, leaflet_compact(flat))
+    pref, written = None, _written_preface(flat, plain)
+    if written:
+        row = _choose_preface(written[0], written[1], own)
+        if row:
+            title, page, subtitle, _ = row
             pref = (title + (" — " + subtitle if subtitle else ""), page)
-            if page != folheto_page:
-                pref = pref + ("O folheto indica p. " + folheto_page + "; no Missal Romano 2023 este prefácio está na p. " + page + ".",)
-        elif folheto_page in lc.PROPER_PREFACE_NAMES:
-            pref = ("Prefácio próprio — " + lc.PROPER_PREFACE_NAMES[folheto_page], folheto_page)
-        else:
-            nice = folheto_title[:1].upper() + folheto_title[1:]
-            try:
-                anchors = json.loads((ROOT / "missal-reference-index.json").read_text(encoding="utf-8")).get("anchors", {})
-            except (OSError, ValueError):
-                anchors = {}
-            anchor = str(anchors.get(folheto_page, ""))
-            if "prefácio" in anchor.lower():
-                pref = (anchor + " — " + nice, folheto_page)
-            else:
-                pref = ("Prefácio — " + nice, folheto_page)
-    if not pref:
-        pref = _preface_without_page(flat, plain, own)
-    if oe and not pref and oe[1] in OE_OWN_PREFACE:
-        if " — " in oe[0]:
-            # Diversas Circunstâncias: o prefácio leva o nome da própria Oração.
-            pref = ("Prefácio próprio — " + oe[0].split(" — ", 1)[1], oe[1])
-        else:
-            pref = ("Prefácio próprio da " + oe[0], oe[1])
-    if oe or pref:
-        if not oe or not pref:
-            legacy_pref, legacy_oe = _legacy_leaflet_oe_prefacio(text)
-            oe = oe or legacy_oe
-            pref = pref or legacy_pref
-        return pref, oe
-    return _legacy_leaflet_oe_prefacio(text)
-
-
-def _legacy_leaflet_oe_prefacio(text):
-    c = leaflet_compact(text)
-    # No folheto de 18/10/2026, o OCR lê "circuntancias" e
-    # "je- sus, caminho para o Pai". O prefácio é parte da própria OE III.
-    if ("oracaoeucaristicaparadiversas" in c
-            and "jesuscaminhoparaopai" in c):
-        return (
-            ("Prefácio próprio — Jesus, caminho para o Pai", "626"),
-            ("Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai", "626"),
-        )
-    if "oracaoeucaristicaparadi" in c and "caminhodaunidade" in c and "p614" in c:
-        return (
-            ("Prefácio próprio — A Igreja a caminho da unidade", "614"),
-            ("Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade", "614"),
-        )
-    if "oracaoeucaristicaiii" in c and "p545" in c:
-        oe = ("Oração Eucarística III", "545")
-    elif "oracaoeucaristicai" in c and "p523" in c:
-        oe = ("Oração Eucarística I", "523")
-    elif "oracaoeucaristicaii" in c and "p536" in c:
-        oe = ("Oração Eucarística II", "536")
-    else:
-        oe = None
-
-    if "prefaciodosdomingosdotempo" in c and "p477" in c:
-        pref = ("Prefácio dos Domingos do Tempo Comum IV", "477")
-    elif "domisteriodemariaedaigreja" in c and "p828" in c:
-        pref = ("Prefácio próprio — Do mistério de Maria e da Igreja", "828")
-    else:
-        detected = detect_prefacio(text)
-        pref = detected if detected and leaflet_compact(detected[0]) in c else None
+            if written[1] and written[1] != page:
+                pref += ("O folheto indica p. " + written[1] + "; no Missal Romano 2023 este prefácio está na p. " + page + ".",)
+    elif oe and oe[1] in OE_OWN_PREFACE:
+        # A Oração tem prefácio próprio e o folheto não cita outro.
+        pref = (("Prefácio próprio — " + oe[0].split(" — ", 1)[1]) if " — " in oe[0] else "Prefácio próprio da " + oe[0], oe[1])
     return pref, oe
+
 
 def formulary_page_confirmed_in_missal(entry, page):
     """Página independente do PDF do folheto, conferida no índice do Missal 2023.
@@ -1076,7 +895,10 @@ def read_blessing(text):
         final = bool(re.search(r"\bbencao final\b", line))
         if not (named or final) or len(line) > 160:
             continue
-        excerpt = " ".join(lines[idx:idx+3])
+        near = lines[idx:idx+3]
+        # (com as colunas fora de ordem, a linha seguinte pode ser o cabeçalho da Missa)
+        near = near[:next((k for k, l in enumerate(near) if k and re.search(r"formulario|cor liturgica", l)), len(near))]
+        excerpt = " ".join(near)
         numbered = re.search(r"\bp(?:ag)?\.?\s*\d{3}\b", excerpt)
         spoken = leaflet_compact(" ".join(lines[idx:idx+14]))
         by_text = next(((page, name) for page, name, words in BLESSING_OPENINGS
@@ -1085,6 +907,35 @@ def read_blessing(text):
             continue
         return {"page": _valid_blessing_page(excerpt) if numbered else None, "text": by_text}
     return None
+
+
+# Bênçãos gerais de cada tempo: o formulário do dia, quando traz a sua, repete o texto de uma destas.
+SEASON_BLESSINGS = {"Advento": {"578"}, "Natal": {"579", "580"}, "Quaresma": {"580"},
+                    "Páscoa": {"581", "582"}, "Tríduo Pascal": {"581"}}
+CHRISTMAS_BLESSINGS = {"127", "129", "131", "133"}         # a mesma, no fim de cada Missa do Natal
+
+
+def blessing_page(blessing, own, day):
+    """Página da bênção que o folheto traz, ou None na dúvida.
+
+    Vale a impressa quando é a do próprio formulário do dia ou a do texto lido. Se o
+    número não bate com nenhum dos dois, está errado (no folheto ou na leitura)."""
+    printed, by_text = blessing["page"], blessing["text"]
+    own_page = str(own.get("page")) if own.get("fromMissal") else None
+    christmas = CHRISTMAS_BLESSINGS if day and (day.month, day.day) in ((12, 24), (12, 25)) else set()
+    of_season = SEASON_BLESSINGS.get(lc.temporal(day)["season"] if day else "", set())
+    if by_text and by_text[0] not in of_season:
+        return by_text[0]                 # o texto é de outra bênção, não a do formulário
+    if printed and (printed == own_page or printed in christmas or by_text and printed == by_text[0]):
+        return printed
+    if own_page and (by_text or not printed or misread_page(printed, own_page) or printed not in VALID_BLESSING_PAGES):
+        return own_page                   # mesmo texto, impresso no próprio formulário do dia
+    if by_text:
+        return by_text[0]
+    if not printed:
+        return own.get("page")
+    # Só o número, sem o texto da bênção: vale se for a que o Missal sugere para o dia.
+    return printed if printed in str(own.get("page")).split(" / ") else None
 
 
 def ato_replacement(text, cal):
@@ -1195,6 +1046,8 @@ def update_entry_verified(entry, text, url):
     if hit is None and options and detect_missal_page(text) == registered_page:
         hit = options[0]
     span = "" if not printed else str(printed[0]) if printed[0] == printed[1] else f"{printed[0]} a {printed[1]}"
+    if hit is None and printed and any(misread_page(printed[0], x) for x in options + own_mass):
+        hit, span = printed[0], ""        # 786 por 386: algarismo mal lido, não é outra página
     t2.pop("folhetoPageMismatch", None)
     if hit is not None:
         t2["details"] = masses + [["Formulário", "Página da Missa indicada e conferida no folheto oficial"
@@ -1280,10 +1133,9 @@ def update_entry_verified(entry, text, url):
     own = cal.get(5) or {}
     if 5 in absent:
         pass
-    elif blessing:
+    elif blessing and blessing_page(blessing, own, entry_day(entry)):
         by_text = blessing["text"]
-        page = blessing["page"] or (own.get("page") if own.get("fromMissal") else None) \
-            or (by_text and by_text[0]) or own.get("page") or t5.get("page")
+        page = blessing_page(blessing, own, entry_day(entry))
         title = lc.blessing_title(page, entry_day(entry)) if cal else "Bênção Solene — conforme o folheto"
         if by_text and by_text[0] == page:
             title = "Bênção Solene — " + by_text[1]
@@ -1294,6 +1146,8 @@ def update_entry_verified(entry, text, url):
             t5.pop(flag, None)
         if page == "133":                 # Natal: cada Missa traz a mesma bênção no fim do seu formulário
             t5["details"].append(["Missas da Noite e da Aurora", "A mesma bênção está nas págs. 129 e 131."])
+        if blessing["page"] and blessing["page"] != page:
+            t5["details"].append(["Atenção", f"O folheto indica p. {blessing['page']}; no Missal Romano 2023 esta bênção está na p. {page}."])
         if not blessing["page"]:
             t5["details"].append(["Página", "O folheto não imprime o número; esta é a página do Missal para esta bênção."
                                   if by_text or own.get("fromMissal") else
@@ -1452,8 +1306,6 @@ def main():
     for key, entry in data.items():
         if only and key not in only:
             continue
-        if apply_rite_suggestions(entry):
-            changed_any = True
         # Reaplica sugestões nas lacunas mesmo em folhetos já cadastrados.
         if fill_folheto_gaps(entry):
             changed_any = True
@@ -1500,8 +1352,7 @@ def main():
                 if date.fromisoformat(filename_key).weekday() == 6:
                     discovered_leaflets.setdefault(filename_key, {})["mobile"] = url
                 continue
-            already_verified = bool(entry.get("tapes", [{}])[0].get("ritesOfficialUrl"))
-            text = pdf_text(url, allow_ocr=not already_verified)
+            text = pdf_text(url, allow_ocr=True)
             text_key = parse_date(text)
             key = filename_key
             if text_key and text_key != filename_key:
@@ -1546,7 +1397,10 @@ def main():
             if update_entry(entry, text, url):
                 changed_any = True
         except Exception as e:
+            # O folheto saiu, mas não deu para ler: a linha seguinte faz a conferência final
+            # avisar "folheto incompleto", e não "folheto não encontrado".
             print(f"[aviso] Falha em {url}: {e}")
+            print(f"[folheto] {filename_key} ({leaflet_variant(url)}): {url}")
 
     # Reconstrói a separação rápida a partir das páginas finais das fitas.
     # A validação dos ritos considera também verifiedByFolheto da Fita 1,

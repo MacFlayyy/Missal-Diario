@@ -299,8 +299,9 @@ def check_devotions_forever() -> None:
             bad(where, f"{name}: falta o Tempo ou o dia da semana")
 
     for year in forever_years():
-        # A lista que o robô monta para este ano (já com o corretor automático).
-        tab = [x["n"] for x in bd.compute_saints(date(year, 1, 1))] + ["Santa Maria no Sábado"]
+        # A lista que o robô monta para este ano (já com o corretor automático) e as devoções,
+        # onde estão as memórias inscritas depois da impressão do Missal.
+        tab = [x["n"] for x in bd.compute_saints(date(year, 1, 1))] + ["Santa Maria no Sábado"] + [d[1] for d in vd.DEVOTIONS]
         tab_names = set(tab) | {lc.short_name(n) for n in tab}
         today = date(year, 1, 1)
         while today.year == year:

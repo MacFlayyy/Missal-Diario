@@ -1,46 +1,30 @@
 #!/usr/bin/env python3
-"""Ritos Iniciais: exibir só a saudação ou a introdução do Ato Penitencial."""
-SAUDACOES = {"A": "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."}
+"""Textos dos Ritos Iniciais e regras do que conta como conferido no folheto."""
+# Textos do Missal Romano 2023 (p. 431 a 435), inteiros: usados na sugestão do
+# calendário e no que o leitor reconhece nos folhetos.
+SAUDACOES = {
+    "A": "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.",
+    "B": "A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.",
+    "C": "O Senhor, que encaminha os nossos corações para o amor de Deus e a constância de Cristo, esteja convosco.",
+    "D": "O Deus da esperança, que nos cumula de toda alegria e paz em nossa fé, pela ação do Espírito Santo, esteja convosco.",
+    "E": "A vós, irmãos, paz e fé da parte de Deus, o Pai, e do Senhor Jesus Cristo.",
+    "F": "Irmãos eleitos segundo a presciência de Deus Pai, pela santificação do Espírito para obedecer a Jesus Cristo e participar da bênção da aspersão do seu sangue, graça e paz vos sejam concedidas abundantemente.",
+    "G": "A graça e a paz daquele que é, que era e que vem, estejam convosco.",
+    "H": "O Senhor esteja convosco.",
+}
+_INTRO_1 = "Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
 ATO_PENITENCIAL = {
+    "Primeira fórmula, 1ª opção": _INTRO_1,
+    "Primeira fórmula, 2ª opção": "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai.",
+    "Primeira fórmula, 3ª opção": "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova. Reconheçamo-nos necessitados da misericórdia do Pai.",
+    "Segunda fórmula, 1ª opção": _INTRO_1,
     "Segunda fórmula, 2ª opção": "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.",
     "Segunda fórmula, 3ª opção": "De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.",
+    "Terceira fórmula, 1ª opção": _INTRO_1,
+    "Terceira fórmula, 2ª opção": "Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.",
+    "Terceira fórmula, 3ª opção": "O Senhor disse: “Quem dentre vós estiver sem pecado, atire a primeira pedra”. Reconheçamo-nos todos pecadores e perdoemo-nos mutuamente do fundo do coração.",
 }
 
-def apply_rite_suggestions(entry):
-    fita = next((t for t in entry.get("tapes", []) if t.get("n") == 1), None)
-    if fita is None:
-        return False
-    changed = False
-    for row in fita.get("details", []):
-        if not isinstance(row, list) or len(row) < 2:
-            continue
-        label = str(row[0]).split(" • ")[0].strip()
-        if label.startswith("Saudação "):
-            opening = SAUDACOES.get(label.removeprefix("Saudação "))
-        elif label.startswith("Ato Penitencial — "):
-            opening = ATO_PENITENCIAL.get(label.removeprefix("Ato Penitencial — "))
-        else:
-            continue
-        if not opening:
-            continue
-        prior = str(row[1] or "")
-        previously_generated = (
-            "T.: Porque somos pecadores" in prior
-            or "T.: Bendito seja Deus, que nos reuniu no amor de Cristo" in prior
-            or "consultar o texto integral" in prior.lower()
-            or "texto da oração não transcrito" in prior.lower()
-        )
-        if not previously_generated:
-            continue
-        row[1] = opening
-        if " • sugestão" not in row[0]:
-            row[0] = label + " • sugestão"
-        changed = True
-    if changed:
-        fita["suggestion"] = True
-        if "folheto oficial" in str(entry.get("source", "")).lower():
-            entry["ritesPendingOfficial"] = True
-    return changed
 
 # Partes que NÃO existem em alguns dias (Quinta-feira Santa: bênção; Sexta-feira
 # Santa: ritos, prefácio, Oração Eucarística e bênção; Vigília Pascal: ritos).

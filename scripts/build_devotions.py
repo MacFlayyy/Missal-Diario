@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import liturgical_calendar as lc  # noqa: E402
 import votive_devotions as vd  # noqa: E402
+from generate_daily import DAYS_AHEAD  # noqa: E402
 
 OUT = ROOT / "devocoes.js"
 # Página da Missa de cada santo (onde começam as orações), conferida no PDF do
@@ -43,7 +44,8 @@ def _calendar():
         if key in ("01-01", "12-25"):
             continue                     # tratados no Próprio do Tempo
         for item in lc.SANCTORAL[key]:
-            yield key, dict(item, key=key)
+            if not item.get("after_missal"):     # fora do Missal impresso: já está nas devoções, com o Comum
+                yield key, dict(item, key=key)
     for mkey, label in MOVABLE_SAINTS:
         yield mkey, dict(lc.MOVABLE[mkey], rank="M", key=mkey, movable=label)
 
@@ -80,11 +82,13 @@ def _status(item, day, li, t):
     if item["rank"] in ("O", "M") and grade == "Memória facultativa" and t["season"] == "Tempo Comum":
         return "sim", "memória facultativa: pode celebrar"
     if "comemoração" in str(li.get("note", "")):
-        return "pastoral", "neste dia faz-se só a comemoração (coleta do santo); a Missa é a do dia"
+        # Quaresma, 17 a 24/12 e Oitava do Natal: "diz-se a Missa do dia litúrgico corrente"
+        # (Instrução Geral, n. 355a). A necessidade pastoral do n. 376 não vale para esses dias.
+        return "nao", "neste dia faz-se só a comemoração (coleta do santo); a Missa é a do dia"
     if item["rank"] == "O" and grade == "Memória facultativa":
         return "sim", "memória facultativa: pode celebrar"
-    if grade == "Memória":
-        return "nao", f"neste dia celebra-se outra memória ({li['celebration']})"
+    if grade == "Memória":              # como qualquer votiva em memória obrigatória (n. 376)
+        return "pastoral", f"neste dia celebra-se outra memória ({li['celebration']})"
     return "nao", "neste ano a memória é omitida"
 
 
@@ -152,7 +156,8 @@ def _auto_complete(today: date, have: list[dict]) -> list[dict]:
     """Robô corretor da aba: qualquer santo que a tela inicial vá mostrar no
     próximo ano e que ainda não esteja na lista entra sozinho, com as
     marcações daquele dia. Assim a aba nunca fica incompleta."""
-    known = {x["n"] for x in have} | {lc.short_name(x["n"]) for x in have}
+    listed = [x["n"] for x in have] + [name for _, name, _, _ in vd.DEVOTIONS]
+    known = set(listed) | {lc.short_name(n) for n in listed}
     extra, day = {}, today
     # 1) Todo santo do calendário do Missal precisa estar na aba.
     for key, item in _calendar():
@@ -226,9 +231,23 @@ def compute_saturday(today: date) -> dict:
     raise RuntimeError("Santa Maria no Sábado: nenhum sábado encontrado em 400 dias")
 
 
+def next_days(today: date) -> dict:
+    """{dia: [tempo, se a Missa votiva pode, motivo]} dos dias já prontos no data.js.
+
+    As devoções sem data valem para "hoje". Logo depois da meia-noite, ou no celular sem
+    internet, a página ainda está com o arquivo de ontem: com esta lista ela fala do dia certo."""
+    out = {}
+    for n in range(DAYS_AHEAD + 1):
+        day = today + timedelta(days=n)
+        entry = lc.build_entry(day)
+        out[day.isoformat()] = [entry["season"], *vd.votive_allowed(day, entry)]
+    return out
+
+
 def build(today: date) -> dict:
     return {"generated": today.isoformat(), "devotions": vd.compute(today),
-            "saints": compute_saints(today), "saturday": compute_saturday(today)}
+            "saints": compute_saints(today), "saturday": compute_saturday(today), "days": next_days(today),
+            "nsra": {season: vd.page_for("nsra", season) for season in ("Tempo Comum", *vd.NSRA_PAGE)}}
 
 
 def main() -> int:

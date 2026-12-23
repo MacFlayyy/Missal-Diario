@@ -439,54 +439,6 @@ def check_rites_texts():
     print(f"PASSOU: {len(data)} datas com textos escritos e legíveis no celular")
 
 
-def check_official_leaflet_extraction():
-    import ast
-    import unicodedata
-    source=(ROOT/"scripts"/"update_folheto.py").read_text(encoding="utf-8")
-    nodes=[node for node in ast.parse(source).body if isinstance(node,ast.FunctionDef)
-           and node.name == "extract_rites_from_leaflet"]
-    def normalized(value):
-        s=unicodedata.normalize("NFD", str(value))
-        s="".join(c for c in s if unicodedata.category(c)!="Mn")
-        return " ".join(s.replace("–","-").replace("—","-").lower().split())
-    ns={"re":re, "norm":normalized}
-    exec(compile(ast.Module(body=nodes,type_ignores=[]),"<pdf-sections>","exec"), ns)
-    sample=(
-        "RITOS INICIAIS\n"
-        "2 SAUDAÇÃO INICIAL\n"
-        "P.: Em nome do Pai e do Filho e do Espírito Santo.\n"
-        "T.: Amém.\n"
-        "P.: Que Deus acompanhe esta comunidade na celebração.\n"
-        "T.: Bendito seja Deus.\n"
-        "3 ATO PENITENCIAL\n"
-        "P.: Irmãos e irmãs, reconheçamos nossos pecados nesta celebração.\n"
-        "P.: Tende compaixão de nós, Senhor.\n"
-        "T.: Porque somos pecadores.\n"
-        "4 HINO DO GLÓRIA – canto próprio\n"
-        "P.: Este conteúdo pertence ao hino e não pode ser capturado.\n"
-    )
-    parsed=ns["extract_rites_from_leaflet"](sample)
-    assert "Que Deus acompanhe" in parsed.get("saudacao",""),parsed
-    assert "Porque somos pecadores" in parsed.get("ato",""),parsed
-    assert "Este conteúdo" not in parsed.get("ato",""),parsed
-    assert ns["extract_rites_from_leaflet"]("2 SAUDAÇÃO INICIAL\nP.: só uma linha")=={}
-    noisy=(
-        "27º Domingo - RITOS INICIAIS\\n"
-        "2 SAUDAÇÃO INICIAL - MR\\n"
-        "P: Celebrante cumprimenta a assembleia neste dia.\\n"
-        "T: Assembleia responde ao celebrante.\\n"
-        "3 ATO PENITENCIAL - MR\\n"
-        "P: Iniciamos juntos nossa celebração e pedimos o perdão.\\n"
-        "T: A comunidade faz sua resposta penitencial.\\n"
-        "4 HINO DO GLÓRIA - Canto\\n"
-        "P: Esta parte não pode entrar no texto anterior.\\n"
-    ).replace("\\n","\n")
-    noisy_result=ns["extract_rites_from_leaflet"](noisy)
-    assert "P.:" in noisy_result.get("saudacao",""),noisy_result
-    assert "T.:" in noisy_result.get("ato",""),noisy_result
-    print("PASSOU extração por seção: saudação, penitencial, limites e PDF incompleto")
-
-
 def check_filename_filter_and_ocr():
     import ast
     from datetime import date, datetime
@@ -504,37 +456,6 @@ def check_filename_filter_and_ocr():
     assert "allow_ocr=True" in source
     assert "ocr_scanned_folheto" in source
     print("PASSOU OCR seletivo: datas corretas e PDF sem data rejeitado")
-
-
-def check_only_openings_from_folheto():
-    import ast
-    import unicodedata
-    source=(ROOT/"scripts"/"update_folheto.py").read_text(encoding="utf-8")
-    helper=next(n for n in ast.parse(source).body
-                if isinstance(n, ast.FunctionDef) and n.name=="opening_from_folheto")
-    def norm(value):
-        source=unicodedata.normalize("NFD",str(value))
-        source="".join(c for c in source if unicodedata.category(c)!="Mn")
-        return source.lower().strip()
-    ns={"norm":norm}
-    exec(compile(ast.Module(body=[helper],type_ignores=[]),"<opening>","exec"),ns)
-    choose=ns["opening_from_folheto"]
-    greeting=(
-        "P.: Em nome do Pai e do Filho e do Espírito Santo.\n"
-        "T.: Amém.\n"
-        "P.: Saudação inicial para todos os participantes presentes hoje.\n"
-        "T.: Resposta da comunidade."
-    )
-    assert choose(greeting,"saudacao")=="Saudação inicial para todos os participantes presentes hoje."
-    act=(
-        "P.: No início da celebração, pedimos perdão e conversão.\n"
-        "T.: Resposta do povo.\n"
-        "P.: Continuação do rito que não deve aparecer."
-    )
-    assert choose(act,"ato")=="No início da celebração, pedimos perdão e conversão."
-    assert choose("T.: Só a assembleia","ato")==""
-    print("PASSOU: somente a frase inicial de cada rito")
-
 
 
 def check_verified_leaflet_days():
@@ -880,42 +801,23 @@ def check_corrective_audit_2026():
     """Regras do Missal conferidas e requisitos de acessibilidade/SEO."""
     import json
     data=read_js_json(DATA,"window.MISSAL_DATA")
-    seed=json.loads((ROOT/"calendar_seed.json").read_text(encoding="utf-8"))
     rubrics=json.loads((ROOT/"missal-rubrics-verified.json").read_text(encoding="utf-8"))
     assert len(rubrics["blessings"])==4
     for day,rule in rubrics["blessings"].items():
-        for entries in (data,seed):
-            tape=entries[day]["tapes"][4]
-            if not entries[day].get("officialLeafletApplied"):
-                assert tape["page"]==str(rule["blessing_page"]),day
-                assert tape["suggestion"] is True,day
-                assert str(rule["blessing_page"]) in entries[day]["quick"],day
-    # Contra erros de data civil, Advento e perda de dados do backup.
+        tape=data[day]["tapes"][4]
+        if not data[day].get("officialLeafletApplied"):
+            assert tape["page"]==str(rule["blessing_page"]),day
+            assert tape["suggestion"] is True,day
+            assert str(rule["blessing_page"]) in data[day]["quick"],day
+    # Contra erros de data civil e de Advento.
     assert data["2026-11-30"]["season"]=="Advento"
-    assert seed["2026-11-30"]["season"]=="Advento"
     assert data["2026-12-25"]["tapes"][1]["page"]=="128 / 130 / 132"
     assert data["2026-11-02"]["tapes"][1]["page"]=="846 / 847 / 848"
-    assert seed["2026-12-25"]["tapes"][1]["page"]=="128 / 130 / 132"
-    assert seed["2026-11-02"]["tapes"][1]["page"]=="846 / 847 / 848"
-    for date_key,backup in seed.items():
-        original = data[date_key]
-        # Os ritos podem vir do folheto mesmo quando outra parte dele não foi
-        # identificada (folheto parcial): nesse caso não precisam bater com o backup.
-        rites_from_leaflet = bool(original["tapes"][0].get("verifiedByFolheto")
-                                  or original["tapes"][0].get("ritesOfficialUrl"))
-        if (not original.get("officialLeafletApplied") and not original.get("ritesPendingOfficial")
-                and not rites_from_leaflet):
-            assert backup["tapes"][0]["details"]==original["tapes"][0]["details"], date_key
-        for line in backup["tapes"][0]["details"]:
-            assert "Consultar o texto integral no Missal Romano" not in str(line[1]), date_key
     assert "function scheduleNextFiveAMRelease()" in INDEX.read_text(encoding="utf-8")
     assert "dateChangeAnnouncement" in INDEX.read_text(encoding="utf-8")
     assert "aria-modal" in INDEX.read_text(encoding="utf-8")
     assert data["2026-11-02"]["tapes"][4]["page"]=="588"
-    for entries in (data, seed):
-        finados_blessing=entries["2026-11-02"]["tapes"][4]
-        assert finados_blessing["page"]=="588"
-        assert finados_blessing["title"]=="Bênção Solene — Celebração pelos Fiéis Defuntos"
+    assert data["2026-11-02"]["tapes"][4]["title"]=="Bênção Solene — Celebração pelos Fiéis Defuntos"
     if data["2026-11-02"].get("folhetoUrl"):
         # O folheto de Finados (02/11/2026) indica "BÊNÇÃO FINAL — MR, p. 588":
         # é indicação oficial, não sugestão.
@@ -957,8 +859,8 @@ def check_leaflet_ocr_tolerance():
         "ORAÇÃO EUCARÍSTICA II – MR, p. 536\nPrefácio Comum IV – MR, p. 512": ("536", "512"),
         "ORACAO EUCARISTICA I - M R p 523. Prefácio da Quaresma I - UR, p.459": ("523", "459"),
         "ORAÇÃO EUCARÍSTICA IV — MR, p. 554": ("554", "554"),
-        # nome do prefácio truncado: a página identifica
-        "ORAÇÃO EUCARÍSTICA III - MR, p. 545 - Prefácio dos domin - MR, p. 516": ("545", "516"),
+        # nome do prefácio cortado: o começo do nome e a página, juntos, identificam
+        "ORAÇÃO EUCARÍSTICA III - MR, p. 545 - Prefácio dos domin - MR, p. 477": ("545", "477"),
     }
     for texto, (oe_page, pref_page) in casos.items():
         pref, oe = u.leaflet_oe_prefacio(texto)
@@ -1109,8 +1011,14 @@ def check_leaflet_preface_names():
         "Prefácio dos Fiéis Defuntos IV": "521",
     }
     for title, page in cases.items():
-        got = U._match_preface(title)
+        got, _ = U.leaflet_oe_prefacio(f"Oração Eucarística II - MR., p.536 — {title} - MR., p.{page}")
         assert got and got[1] == page, (title, got)
+        # Só o nome, sem página nem subtítulo, não basta: o OCR come um "I" com facilidade.
+        got, _ = U.leaflet_oe_prefacio(f"Oração Eucarística II - MR., p.536 — {title}")
+        assert (got[1] if got else None) == (page if " — " in title else None), (title, got)
+    # Número do prefácio e página em conflito, sem subtítulo: dúvida, fica como sugestão.
+    for text in ("Prefácio da Santíssima Eucaristia II - MR., p.486", "Prefácio dos Domingos do Tempo Comum IV - MR., p.471"):
+        assert U.leaflet_oe_prefacio("Oração Eucarística II - MR., p.536 — " + text)[0] is None, text
     leaflets = {
         "Prefácio do Advento IA — Cristo, Se-\nnhor e Juiz da História - MR., p.452 Oração Eucarística III - MR, p.545": "452",
         "Oração Eucarística II - MR., p.536 — Prefácio do Advento Il - A\ndupla espera de Cristo - MR., p.453": "453",
@@ -1128,6 +1036,8 @@ def check_leaflet_preface_names():
         return _re.sub(r"\bIII\b", "Ill", _re.sub(r"\bII\b", "Il", _re.sub(r"\bIV\b", "lV", t)))
     verified = U._verified_prefaces()
     assert len(verified) >= 70, len(verified)
+    # (os dois da Ascensão têm o mesmo subtítulo: com número e página em conflito, fica a dúvida)
+    subs = [i.get("subtitle", "") for i in verified.values()]
     for title, info in verified.items():
         page, sub = str(info["page"]), info.get("subtitle", "")
         name = title.replace("Prefácio ", "", 1)
@@ -1135,8 +1045,9 @@ def check_leaflet_preface_names():
                  ocr(f"Prefácio {name} - MR., p.{page}")]
         if sub:
             forms += [f"Prefácio {name} — {sub} - MR., p.{page}",
-                      ocr(f"Prefácio {name} — {sub} - MR., p.{page}"),
-                      f"Prefácio {name} — {sub} - MR., p.{int(page) + 1}"]
+                      ocr(f"Prefácio {name} — {sub} - MR., p.{page}")]
+            if subs.count(sub) == 1:
+                forms.append(f"Prefácio {name} — {sub} - MR., p.{int(page) + 1}")
         for text in forms:
             pref, _ = U.leaflet_oe_prefacio(text + " Oração Eucarística II - MR., p.536")
             assert pref and str(pref[1]) == page, (text, pref)
@@ -1196,9 +1107,7 @@ def main():
     check_leaflet_ocr_tolerance()
     check_specific_missal_pages()
     check_rites_texts()
-    check_official_leaflet_extraction()
     check_filename_filter_and_ocr()
-    check_only_openings_from_folheto()
     check_verified_leaflet_days()
     check_folheto_gap_fallbacks()
     check_incomplete_leaflet_variant_protection()
