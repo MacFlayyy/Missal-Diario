@@ -18986,9 +18986,10 @@ let askingSite=false;
 function autoReload(target,returning,answered){
   if(reloadingNow) return;
   if(document.hidden || screenBusy() || (celebrating() && !returning)){ reloadPending=true; return; }
-  // Sem cópia salva no aparelho (ex.: navegador de dentro de outro aplicativo), recarregar sem internet daria a
-  // tela de erro do navegador. Mostra já o dia novo, com os dados que tem, e só recarrega se o site responder.
-  if(!answered && target.indexOf("dia ")===0 && !(navigator.serviceWorker && navigator.serviceWorker.controller)){
+  // Virou o dia: mostra já o dia novo, com os dados que tem, e só recarrega se o site responder. Recarregar direto
+  // deixava a tela em branco por alguns segundos com sinal fraco e, sem cópia salva (ex.: navegador de dentro de
+  // outro aplicativo), dava a tela de erro do navegador.
+  if(!answered && target.indexOf("dia ")===0){
     const today=brasiliaTodayKey();
     if(window.currentDateKey===loadedBrasiliaDay && today!==loadedBrasiliaDay && getVisibleDates().indexOf(today)>=0) render(today);
     if(askingSite) return;
@@ -19124,7 +19125,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-4605ad55b849",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-9e51d2584313",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{

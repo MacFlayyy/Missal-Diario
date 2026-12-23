@@ -583,6 +583,12 @@ async function weakSignal() {
     secs = (Date.now() - t0) / 1000;
   } catch (e) {}
   ok('sinal fraco: abre com a cópia salva em até 15 s (rede levando 20 s)', secs <= 15, secs.toFixed(1) + ' s');
+  // Voltou ao site em outro dia, com o mesmo sinal fraco: o dia novo aparece na hora, sem tela em branco.
+  await page.evaluate(() => { const next = addDaysKey(brasiliaTodayKey(), 1); window.brasiliaTodayKey = () => next; window.__mesma = next;
+    document.dispatchEvent(new Event('visibilitychange')); });
+  await page.waitForTimeout(900);
+  const next = await page.evaluate(() => [window.__mesma, window.currentDateKey, document.getElementById('v3Title').textContent === getDisplayEntry(window.__mesma).celebration]).catch(e => [String(e)]);
+  ok('sinal fraco: ao voltar em outro dia, mostra o dia novo na hora', !!next[0] && next[0] === next[1] && next[2] === true, JSON.stringify(next));
   await b.close();
 }
 

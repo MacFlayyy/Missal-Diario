@@ -37,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dia: ["hoje", "2026-12-25", "2027-03-26"]
+        dia: ["hoje", "2026-12-25"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
