@@ -336,6 +336,17 @@ def check_leaflet_notices():
     # Mês escrito errado ou folheto sem data: não derruba o robô.
     assert uf.parse_date("Brasília, 6 de xunho de 2027") is None and uf.parse_date("sem data") is None
     assert uf.parse_date("Brasília, 06 de junho de 2027") == "2027-06-06"
+    # Uma pista só nunca basta para "Conferido no folheto". Casos achados em 23/12/2026, estragando de propósito os
+    # folhetos reais: bênção citada sem número nem texto legíveis; Oração só com a página (564 lido 554); prefácio com o
+    # subtítulo contra o número e a página; e a aclamação cortada no meio, denunciada pela resposta do povo.
+    lost = tapes_of(apply(date(2027, 6, 6), leaflet(blessing="BÊNÇÃO FINAL - Tempo Comum,\nIII - MR., p.S83\nilegível")))[5]
+    assert lost.get("suggestion") and "verifiedByFolheto" not in lost, lost
+    assert uf.leaflet_oe_prefacio("ORAÇÃO EUCARÍSTICA - MR., p.554")[1] is None
+    natal = "Oração Eucarística I - MR., p.523 — Prefácio do Natal do Senhor ll - Intercâmbio no mistério da Encarnação do Verbo - MR., p."
+    assert uf.leaflet_oe_prefacio(natal + "457")[0][1] == "457" and uf.leaflet_oe_prefacio(natal + "456")[0] is None
+    for text, want in (("Mistério da fé\nT.: vezes que comemos deste pão e bebemos deste cálice", None), ("Mistério da fé\nT.: Salvador do mundo, sal", None),
+                       ("Mistério da fé!\nPR.: Celebrando, pois, a memória da morte e ressurreição do vosso Filho", "Mistério da fé!")):
+        assert uf.detect_acclamation(text) == want, text
     print("PASSOU avisos do folheto: página errada, bênção sem número e bênção ausente")
 
 

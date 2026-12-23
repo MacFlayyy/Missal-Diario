@@ -3829,7 +3829,7 @@ body.leaflet-reader-open .mobile-nav{z-index:145!important}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Crimson+Pro:wght@400;500;600;700;800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Crimson+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" /></noscript>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Crimson+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" /><style>.shell,.mobile-nav,#v3 .v3-lay,#v3 .v3-glass{display:none!important}</style></noscript>
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#651420" />
   <script>
     /* Tema: padrão é "claro"; "escuro" e "auto" (segue o aparelho) são escolhas do usuário (aba Mais) */
@@ -4661,8 +4661,7 @@ body.v3-quebrou #v3{display:none}
     }catch(_error){go();}
   }
   </script>
-  <noscript><style>.shell,.mobile-nav,#v3 .v3-lay,#v3 .v3-glass{display:none!important}</style>
-    <div class="v3-broken"><h2>Missal Diário</h2><p>Para mostrar as marcações do Missal, ligue o JavaScript nas configurações do navegador e abra o site de novo.</p></div></noscript>
+  <noscript><div class="v3-broken"><h2>Missal Diário</h2><p>Para mostrar as marcações do Missal, ligue o JavaScript nas configurações do navegador e abra o site de novo.</p></div></noscript>
   <div class="v3-broken" id="v3Broken" role="alert" hidden>
     <h2>O Missal Diário não abriu neste aparelho</h2>
     <p>Toque em “Tentar de novo”: isso apaga a cópia salva no aparelho e baixa o site outra vez. Se continuar assim, o navegador é antigo demais: atualize o aparelho ou abra missaldiario.com.br em outro.</p>
@@ -4823,12 +4822,12 @@ body.v3-quebrou #v3{display:none}
       <aside class="card side">
         <div class="eyebrow">Escolher data</div>
         <div class="date-control">
-          <button class="nav-btn" id="prevBtn" aria-label="Dia anterior">‹</button>
+          <button class="nav-btn" id="prevBtn" type="button" aria-label="Dia anterior">‹</button>
           <button class="date-picker-btn" id="datePickerBtn" type="button" aria-expanded="false" aria-controls="dateMenu" aria-haspopup="dialog">
             <span id="datePickerLabel">Hoje</span>
             <span class="calendar-icon">▾</span>
           </button>
-          <button class="nav-btn" id="nextBtn" aria-label="Próximo dia">›</button>
+          <button class="nav-btn" id="nextBtn" type="button" aria-label="Próximo dia">›</button>
         </div>
         <div class="date-menu" id="dateMenu" role="dialog" aria-label="Calendário para escolher a data" hidden></div>
         <div class="sunday-preview-note" id="sundayPreviewNote" hidden><span></span><strong>Domingo disponível</strong> — Missa dominical já preparada.</div>
@@ -4990,9 +4989,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261223-9be6344bf9db"></script>
-<script src="status.js?v=20261223-9be6344bf9db"></script>
-<script src="devocoes.js?v=20261223-9be6344bf9db"></script>
+<script src="data.js?v=20261223-3c4d81afa7ff"></script>
+<script src="status.js?v=20261223-3c4d81afa7ff"></script>
+<script src="devocoes.js?v=20261223-3c4d81afa7ff"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -5299,7 +5298,7 @@ function buildDetailedCopyText(dateKey){
   if(d.cycle && d.cycle!=="—") lines.push("**"+cycleLabelFor(dateKey,d)+":** "+d.cycle+"\\");
   if(d.liturgicalYear) lines.push("**Ano litúrgico:** "+d.liturgicalYear+"\\");
   if(d.liturgicalNote||d.note){
-    lines.push("**Observação:** "+(d.liturgicalNote||d.note)+"     ");
+    lines.push("**Observação:** "+withStop(d.liturgicalNote||d.note)+"     ");
   }
   lines.push("");
 
@@ -5441,6 +5440,8 @@ function drawInstagramMark(ctx,x,y,size,color){
   ctx.restore();
 }
 
+// A observação do dia termina sempre com ponto ("… — memória facultativa" vem sem).
+function withStop(text){ const t=String(text||"").trim(); return /[0-9A-Za-zÀ-ÿªº)]$/.test(t)?t+".":t; }
 // Avisos no estilo do site (sem a janela de alerta do navegador, que trava a página).
 function notifyUser(message){
   if(typeof window.v3Toast==="function"){ window.v3Toast(String(message)); return; }
@@ -6965,9 +6966,17 @@ function closeLeafletReader(restoreFocus=true,fromHistory=false){
   leafletReaderPreviousFocus=null;
 }
 const LEAFLET_OPENS_ORIGINAL_TAB=true;
+let leafletOfflineNotice=0;
 function openDominicalLeaflet(){
   const url=getDominicalLeafletUrl();
   if(!url){notifyUser("O folheto em PDF ainda não está disponível. Confira a publicação da Arquidiocese.");return false;}
+  // Sem internet, a outra aba abriria só a tela de erro do navegador: explica aqui. O segundo toque tenta
+  // assim mesmo (o aparelho pode ter o PDF guardado, ou estar enganado sobre a conexão).
+  if(navigator.onLine===false && Date.now()-leafletOfflineNotice>10000){
+    leafletOfflineNotice=Date.now();
+    notifyUser("Sem internet: o folheto é um PDF do site da Arquidiocese. Toque de novo para tentar assim mesmo.");
+    return false;
+  }
   // O folheto é da Arquidiocese de Brasília: o site só leva ao PDF oficial,
   // em outra aba, no celular e no computador (não mostra o arquivo dentro
   // do site). O clique é síncrono à ação do usuário para evitar bloqueadores
@@ -7422,7 +7431,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-9be6344bf9db",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-3c4d81afa7ff",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);
@@ -7596,7 +7605,7 @@ updateBackToTop();
       // Folheto com a Oração, mas sem a aclamação: só ela é sugestão, e isso aparece.
       acl=a?clean(a[1])+(t.verifiedByFolheto && /•\s*sugestão\s*$/i.test(String(a[1]))?" (sugestão)":""):"",
       ps=[m?cap(m[1].trim()):"",acl].filter(Boolean);return ps.join(" · ");}
-    if(t.n===5){var parts=String(t.title||"").split("—");return parts.length>1?parts.slice(1).join("—").trim():"";}
+    if(t.n===5){var parts=String(t.title||"").split("—");return parts.length>1?cap(parts.slice(1).join("—").trim()):"";}
     return "";
   }
   function numClass(p){return String(p).length>4?"v3-num sm":"v3-num";}
@@ -7642,7 +7651,7 @@ updateBackToTop();
 
   /* ---------- conteúdo do dia ---------- */
   function noteHtml(d){
-    var main=String(d.liturgicalNote||"").trim(), extra=[d.note,(window.MISSAL_STATUS||{}).calendarWarning].filter(Boolean).join(" ").trim();
+    var main=withStop(d.liturgicalNote), extra=[withStop(d.note),(window.MISSAL_STATUS||{}).calendarWarning].filter(Boolean).join(" ").trim();
     var h="";
     if(main && main!=="—") h+="<b>Observação litúrgica</b>"+esc(main);
     if(extra && extra!==main) h+=(h?'<span style="display:block;margin-top:6px">':"<span>")+esc(extra)+"</span>";
@@ -7679,13 +7688,13 @@ updateBackToTop();
     }else{
       quick.innerHTML=d.tapes.map(function(t){
         var p=pageText(t);
-        return '<button type="button" data-tape="'+t.n+'"><b'+(String(p).length>4?' class="sm"':"")+">"+esc(p)+"</b><small>"+esc(shortOf(t,d))+'</small><span class="v3-sr">: página da fita '+t.n+", "+esc(kindOf(t,d))+". Mostra a fita na lista</span></button>";
+        return '<button type="button" data-tape="'+esc(t.n)+'"><b'+(String(p).length>4?' class="sm"':"")+">"+esc(p)+"</b><small>"+esc(shortOf(t,d))+'</small><span class="v3-sr">: página da fita '+esc(t.n)+", "+esc(kindOf(t,d))+". Mostra a fita na lista</span></button>";
       }).join("");
       list.innerHTML=d.tapes.map(function(t){
         var o=origin(d,t), s=summary(t,d), p=pageText(t);
-        return '<div class="v3-r v3-r-static" data-tape="'+t.n+'" id="v3-row-'+t.n+'">'+
-          '<span class="v3-o" aria-hidden="true">'+t.n+"</span><span><h3>"+esc(rowTitle(t,d))+"</h3>"+(s?"<p>"+esc(s)+"</p>":"")+
-          (o?'<em class="'+(o[1]?"ok":"")+'">'+esc(o[0])+"</em>":"")+'</span><span class="'+numClass(p)+'">'+(/\d/.test(p)?"<small>PÁGINA</small>":'<span class="v3-sr">página </span>')+esc(p)+"</span></div>";
+        return '<div class="v3-r v3-r-static" data-tape="'+esc(t.n)+'" id="v3-row-'+esc(t.n)+'">'+
+          '<span class="v3-o" aria-hidden="true">'+esc(t.n)+"</span><div><h3>"+esc(rowTitle(t,d))+"</h3>"+(s?"<p>"+esc(s)+"</p>":"")+
+          (o?'<em class="'+(o[1]?"ok":"")+'">'+esc(o[0])+"</em>":"")+'</div><span class="'+numClass(p)+'">'+(/\d/.test(p)?"<small>PÁGINA</small>":'<span class="v3-sr">página </span>')+esc(p)+"</span></div>";
       }).join("");
       cardsFor=null; if(view==="cel") buildCards(key);
       return finishDay(d,key);
@@ -7700,7 +7709,7 @@ updateBackToTop();
     cardsFor=key;
       cards.innerHTML=d.tapes.map(function(t){
         var o=origin(d,t), p=pageText(t);
-        return '<article class="v3-f" id="v3-tape-'+t.n+'"><div class="v3-fh"><span class="v3-o" aria-hidden="true">'+t.n+"</span><div><small>"+esc(kindOf(t,d))+"</small><h3>"+esc(t.title)+"</h3></div>"+
+        return '<article class="v3-f" id="v3-tape-'+esc(t.n)+'"><div class="v3-fh"><span class="v3-o" aria-hidden="true">'+esc(t.n)+"</span><div><small>"+esc(kindOf(t,d))+"</small><h3>"+esc(t.title)+"</h3></div>"+
           '<div class="'+numClass(p)+'">'+(/\d/.test(p)?"<small>PÁGINA</small>":"")+esc(p)+"</div></div>"+
           (t.details||[]).map(function(r){return '<div class="v3-d"><b>'+formatDetailLabel(String(r[0]))+"</b><span>"+formatDetailValue(r[1])+"</span></div>";}).join("")+
           (o?'<span class="v3-tg'+(o[1]?" ok":"")+'">'+esc(o[0])+"</span>":"")+"</article>";
@@ -7907,8 +7916,8 @@ updateBackToTop();
     return v.tapes.map(function(t){
       var o=origin(d,t), sm=summary(t,d), p=pageText(t);
       return '<div class="v3-r v3-r-static">'+
-        '<span class="v3-o" aria-hidden="true">'+t.n+"</span><span><h3>"+esc(t.n===2?lab:rowTitle(t))+"</h3>"+(sm?"<p>"+esc(sm)+"</p>":"")+
-        (o?'<em class="'+(o[1]?"ok":"")+'">'+esc(o[0])+"</em>":"")+'</span><span class="'+numClass(p)+'">'+(/\d/.test(p)?"<small>PÁGINA</small>":"")+esc(p)+"</span></div>";
+        '<span class="v3-o" aria-hidden="true">'+esc(t.n)+"</span><div><h3>"+esc(t.n===2?lab:rowTitle(t))+"</h3>"+(sm?"<p>"+esc(sm)+"</p>":"")+
+        (o?'<em class="'+(o[1]?"ok":"")+'">'+esc(o[0])+"</em>":"")+'</div><span class="'+numClass(p)+'">'+(/\d/.test(p)?"<small>PÁGINA</small>":"")+esc(p)+"</span></div>";
     }).join("");
   }
   // Devoções: o robô (devocoes.js) informa a próxima data, o Tempo litúrgico,
@@ -7957,8 +7966,8 @@ updateBackToTop();
   function votiveItems(){
     var votive=[], dated=[], free=[];
     var devs=(window.MISSAL_DEVOCOES||{}).devotions||{};
-    VOTIVE.forEach(function(v0){
-      if(!v0.id){ votive.push({v:v0,line:null,key:"m-"+v0.n,num:v0.n}); return; }
+    VOTIVE.forEach(function(v0,i){
+      if(!v0.id){ votive.push({v:v0,line:null,key:"m-"+v0.n+"-"+i,num:v0.n}); return; }
       var dv=applyDevotion(v0), info=devs[v0.id];
       dv.v.f=v0.g==="santos"?"Santo fora do calendário do Missal":"Devoção fora do calendário do Missal";
       var it={v:dv.v,line:dv.line,key:"d-"+v0.id};

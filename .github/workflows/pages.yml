@@ -30,6 +30,7 @@ jobs:
           # Sempre a versão mais recente do main: evita publicar um commit
           # antigo por cima dos dados que a atualização diária já salvou.
           ref: main
+          persist-credentials: false   # aqui nada é enviado ao repositório
 
       - name: Instalar dependências para geração dos ícones
         run: |

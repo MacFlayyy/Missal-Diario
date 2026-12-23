@@ -186,7 +186,7 @@ def main() -> int:
             # O dia sai pelo Missal, mas o link do folheto continua, e o motivo
             # aparece no GitHub: descartar em silêncio já escondeu o de 1º/1/2027.
             for field in ("folhetoDesktopUrl", "folhetoMobileUrl"):
-                if old.get(field):
+                if str(old.get(field) or "").startswith("https://"):
                     data[key][field] = old[field]
             print(f"::warning title=Folheto de {key} descartado::O dia foi refeito pelo Missal porque: {why}")
         fixes.append(f"{key}: refeito pelo Missal por causa de: {why}")

@@ -16,6 +16,7 @@ Sai com código 1 e lista cada problema se encontrar qualquer erro.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -43,6 +44,11 @@ TEXT_RULES = [
 URL_KEYS = {"folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl", "colorHex", "source", "sourceUrl"}
 
 problems: list[str] = []
+
+
+# Como começa o título de cada fita (a da Missa leva o nome do dia) e o tipo de cada campo dela.
+TITLE_STARTS = {1: "Ritos Iniciais", 3: "Prefácio", 4: "Oração Eucarística", 5: ("Bênção Solene", "Bênção: Oração")}
+TAPE_KINDS = {"page": str, "title": str, "details": list, "verifiedByFolheto": bool, "suggestion": bool, "notIndicated": bool, "pageUnverified": bool}
 
 
 def fail(where: str, msg: str) -> None:
@@ -97,6 +103,11 @@ def check_data(data: dict, status: dict) -> None:
         for t in tapes:
             if not str(t.get("title", "")).strip():
                 fail(key, f"fita {t.get('n')} sem título")
+            elif not str(t["title"]).startswith(TITLE_STARTS.get(t.get("n"), "")):
+                fail(key, f"fita {t.get('n')} com o título de outra parte: {t['title']}")
+            for field, kind in TAPE_KINDS.items():
+                if field in t and not isinstance(t[field], kind):
+                    fail(key, f"fita {t.get('n')}: {field} com valor inesperado: {t[field]!r}")
             for row in t.get("details", []):
                 if not (isinstance(row, list) and len(row) == 2 and all(isinstance(x, str) and x.strip() for x in row)):
                     fail(key, f"fita {t.get('n')} com detalhe malformado: {row!r}")
@@ -119,6 +130,12 @@ def check_data(data: dict, status: dict) -> None:
         for field in ("celebration", "season", "grade", "cycle"):
             if not str(d.get(field, "")).strip():
                 fail(key, f"campo vazio: {field}")
+        for field in ("celebration", "season", "grade", "cycle", "saint", "note", "liturgicalNote", "subtitle"):
+            if not isinstance(d.get(field), str):
+                fail(key, f"{field} com valor inesperado: {d.get(field)!r}")
+        for field in ("folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl"):
+            if d.get(field) and not str(d[field]).startswith("https://"):
+                fail(key, f"endereço do folheto estranho em {field}: {d[field]!r}")
         walk_text(d, key)
 
     through = status.get("availableThrough", "")
@@ -145,6 +162,9 @@ def check_calendar(data: dict) -> None:
 
 
 VERIFIED_PAIRS = ROOT / "scripts" / "missal_pages_verified.json"
+# As Missas votivas e devoções ficam escritas na própria página e nenhum robô mexe nelas: foram conferidas uma
+# a uma no Missal em 22/12/2026. Se mudarem de propósito, conferir de novo no livro e atualizar este código.
+VOTIVE_CHECKED = "1ceccf77b27e699b07e47f6681c72869267ea2c2652578ba066d517654d2e201"
 
 
 def forever_years() -> list[int]:
@@ -370,6 +390,9 @@ def check_page() -> None:
     for ref in p.hrefs:
         if ref not in seen and ref not in dynamic:
             fail("index.html", f"link interno #{ref} sem destino")
+    votive = re.search(r"var VOTIVE=(\[.*?\]);\n", html, re.S)
+    if not votive or hashlib.sha256(votive.group(1).encode("utf-8")).hexdigest() != VOTIVE_CHECKED:
+        fail("index.html", "a lista de Missas votivas não é mais a que foi conferida no Missal")
 
 
 def main() -> int:

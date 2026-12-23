@@ -1,0 +1,54 @@
+# Análise completa
+
+Tudo o que dá para conferir no site, além do que os robôs já conferem sozinhos todo dia. É o que rodar quando o dono pedir
+"analise tudo", "procure erros" ou "teste mais fundo". **Tudo, e não só a parte que parece suspeita.** Nada aqui publica nem muda o site.
+
+## Como rodar
+
+- **No GitHub (o jeito normal, cerca de 1h30):** Actions → *Análise completa (a pedido)* → *Run workflow*. O resultado de todas as partes
+  fica no trabalho "resultado", no resumo da execução. Ela termina verde mesmo quando acha problema, para não mandar aviso ao celular do dono.
+- **Um grupo só, aqui ou lá:** `bash analise/rodar.sh GRUPO [parte/total]` (`SEM_INSTALAR=1` não instala nada; `MOTORES=chromium` para quando só ele existe; `ORIGEM=http://…/` para outro endereço).
+
+Cada análise escreve linhas `PROBLEMA: …` ou `PONTO CEGO: …` e termina com `FIM nome: n problema(s)`.
+**Se faltar o `FIM`, ela não terminou, e isso também precisa ser dito.**
+
+## Como ler
+
+1. Cada `PROBLEMA` é investigado até o fim: é defeito do site, do teste ou do navegador de teste? Na dúvida, repetir numa página de dez linhas.
+2. O que for do site: consertar, criar um teste que reprove sem o conserto, rodar o robô inteiro numa cópia, publicar e conferir no ar.
+3. O que for do teste: consertar o teste, para o próximo resultado sair limpo.
+4. No fim, contar o que foi conferido, o que **não** foi, e os próprios erros. Nunca dizer que "não tem mais erro".
+
+## Os grupos
+
+| Grupo | Pergunta que responde |
+|---|---|
+| `codigo` | Algum pacote com falha de segurança conhecida, senha no histórico, robô mal escrito? Domínio, HTTPS e redirecionamentos certos? O calendário, refeito do zero (2026 a 2066) e comparado com a liturgia diária de fora, é o mesmo? |
+| `regras` | Acessibilidade em todas as telas, contraste medido na foto da tela, HTML válido, nada que falte em celular antigo, notas do Google |
+| `textos` | Português de tudo o que se lê; toda celebração possível em toda largura de tela e na imagem |
+| `navegadores` | Chrome, Firefox e Safari, nas versões mais novas, mostram o mesmo? Temas e cores? E com o servidor fora do ar? |
+| `auditorias` | As cinco auditorias do dia a dia, nos motores mais novos (as diárias usam uma versão fixa) |
+| `uso` | Outros fusos e idiomas, horas de uso, dados estragados, armazenamento cheio, relógio errado, botões sem internet |
+| `toques` | Milhares de toques, teclas, voltar, girar a tela e recarregar, ao acaso |
+| `antigas` | Quem tem salva qualquer versão já publicada recebe a de hoje? |
+| `porteiro` | Dado estragado de propósito consegue ser publicado? |
+| `folhetos` | Todos os folhetos reais do último ano, lidos de novo; e milhares de leituras ruins: alguma parte errada sai como "Conferido no folheto"? |
+| `futuro` | O robô e a página, um dia depois do outro, nos próximos doze meses, com folhetos inventados; e a meia-noite no meio da execução |
+| `robos` | Estragar o código dos robôs: os testes percebem? |
+| `mutacao` | Estragar o JavaScript da página: as auditorias percebem? |
+
+Só à mão, porque é para olhar: `node analise/folha_de_fotos.cjs /tmp/fotos 41 inicio` (cada um dos próximos dias) e
+`node analise/antes_e_depois.cjs PASTA_ANTES PASTA_DEPOIS` (tudo o que mudou na tela entre duas versões; usar em todo conserto de página).
+
+## O que já se sabe (não é defeito)
+
+- **5/6/2027 e outros anos:** Imaculado Coração de Maria no mesmo dia de outra memória obrigatória: as duas ficam facultativas. **17/7:** o Beato Inácio de Azevedo é memória facultativa no Missal (p. 84 e 751).
+- **24/6/2038:** São João Batista em Corpus Christi; o site passa para 23/6, como a Igreja fez em 2022.
+- **`PONTO CEGO`** pode ser trecho que não faz diferença (nome de fonte, tempo de animação, proteção dupla). O que importa é o que mudaria a tela, uma página ou um aviso.
+- **WebKit do Linux:** cai ao recarregar com uma janela aberta e quando o servidor corta a conexão, até numa página de dez linhas. Safari de verdade não foi testado: tudo aqui é simulado.
+- **Chave Pix e código da Cloudflare** aparecem como "senha" no histórico; os dois são públicos.
+- O desenho antigo, que ninguém vê, ainda está no `index.html`: metade do JavaScript que nenhuma auditoria executa é dele.
+
+## O que depende do livro
+
+O PDF do Missal tem direitos autorais e não vem para cá. As conferências contra o texto (página, título, saudações, bênçãos) são feitas à parte, com o arquivo do dono.

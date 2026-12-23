@@ -382,6 +382,9 @@ ACCLAMATIONS = (
     ("Mistério da fé!", None, ("proclamamosavossaressurreicao", "anunciamossenhoravossamorteeproclamamos")),
 )
 
+# Pedaços da resposta das outras aclamações: perto deles, "Mistério da fé" sozinho é uma frase cortada na leitura.
+OTHER_ANSWERS = ("comemosdeste", "bebemosdeste", "vezesquecomemos", "salvadordomundo", "salvainos", "libertastes")
+
 
 def detect_acclamation(text):
     """Aclamação do folheto. Quando o OCR estraga a frase ("para a salvação do mundo"),
@@ -396,6 +399,8 @@ def detect_acclamation(text):
     answered = {label for label, _, answers in ACCLAMATIONS if any(a in part for a in answers for part in after)}
     if len(answered) == 1:
         return answered.pop()
+    if any(x in part for part in after for x in OTHER_ANSWERS):
+        return None
     # Sem a resposta, "Mistério da fé" só vale no lugar dela (começo de linha ou depois
     # de "em memória de mim") e se a frase terminar ali mesmo.
     plain = joined.translate(_ACCENT_MAP)
@@ -649,14 +654,16 @@ def _choose_preface(written, printed=None, own=None):
     """O prefácio do Missal que o folheto indica, ou None na dúvida (fica como sugestão).
 
     ``written``: o que vem depois da palavra "Prefácio"; ``printed``: página impressa.
-    Uma pista só não basta: o OCR come um "I" ("III" vira "II") e troca algarismos."""
+    Uma pista só não basta: o OCR come um "I" ("III" vira "II") e troca algarismos. E, se
+    dois prefácios têm força, um precisa ganhar com folga: com o "III" de 25/12/2026 lido
+    como "II" e a p. 457 como 456, o número e a página diziam Natal II, e o subtítulo, Natal III."""
     parts = [x.strip(" .,") for x in re.split(r"\s*(?:\s[-–—=]+|[-–—=]+\s|:)\s*", written) if x.strip(" .,")]
     name, sub = (parts + ["", ""])[0], " ".join(parts[1:])
     own_page = str(own[1]) if own else None
     ranked = sorted(((_preface_signals(row, name, sub, printed, own_page), row) for row in _preface_rows()),
                     key=lambda x: x[0], reverse=True)
     (best, row), (second, other) = ranked[0], ranked[1]
-    return row if best >= 3 and (best > second or row[1] == other[1]) else None
+    return row if best >= 3 and (second < 3 or best - second >= 2 or row[1] == other[1]) else None
 
 
 _ACCENT_MAP = str.maketrans("ÁÀÂÃÄáàâãäÉÈÊËéèêëÍÌÎÏíìîïÓÒÔÕÖóòôõöÚÙÛÜúùûüÇç",
@@ -702,6 +709,7 @@ def _oe_by_numeral(plain):
     for kind, pages in (
         (r"\s*(?:para\s+)?(?:as\s+)?diversas\s+circ[a-z]{4,12}\s*", ("614", "620", "626", "632")),
         (r"\s*sobre\s+a\s+reconcilia[a-z]{2,6}\s*", ("602", "608")),
+        (r"\s*(?:para\s+)?(?:as\s+)?missas\s+com\s+crian[a-z]{2,4}\s*", ("639", "645", "651")),
         (r"\s*", ("523", "536", "545", "554", "564")),
     ):
         m = re.search(_OE_TITLE + kind + r"([ivl|1!]{1,4})(?![a-z0-9])", plain)
@@ -716,7 +724,8 @@ def _read_oe(plain, compact):
 
     Quatro pistas, com pesos: frase própria da Oração (3) e nome da de Diversas
     Circunstâncias (3), página impressa (2) e número romano (1, o OCR come "I" com
-    facilidade). Vale a que vencer com folga; na dúvida, None (fica como sugestão)."""
+    facilidade). Vale a que tiver duas pistas, ou a frase, e vencer com folga; na
+    dúvida, None (fica como sugestão)."""
     votes, printed = Counter(), None
     for m in re.finditer(_OE_TITLE + r".{0,120}?\bp(?:ag)?\.?\s*(\d{3})\b", plain):
         if m.group(1) in OE_BY_PAGE:
@@ -738,7 +747,7 @@ def _read_oe(plain, compact):
         votes[by_text[0]] += 3
     ranked = votes.most_common(2) + [(None, 0), (None, 0)]
     (page, best), (_, second) = ranked[0], ranked[1]
-    if best < 2 or best - second < 2:
+    if best < 3 or best - second < 2:
         return None
     if page == "536" and printed == "537":           # com outro prefácio, a Oração II segue na p. 537
         page = "537"
@@ -916,10 +925,9 @@ def blessing_page(blessing, own, day):
         return own_page                   # mesmo texto, impresso no próprio formulário do dia
     if by_text:
         return by_text[0]
-    if not printed:
-        return own.get("page")
-    # Só o número, sem o texto da bênção: vale se for a que o Missal sugere para o dia.
-    return printed if printed in str(own.get("page")).split(" / ") else None
+    # Só o número, sem o texto da bênção: vale se for a que o Missal sugere para o dia. Nem número nem
+    # texto: o folheto tem uma bênção, mas não se sabe qual, e a do site continua como sugestão.
+    return printed if printed and printed in str(own.get("page")).split(" / ") else None
 
 
 def ato_replacement(text, cal):
@@ -1133,11 +1141,7 @@ def update_entry_verified(entry, text, url):
         if blessing["page"] and blessing["page"] != page:
             t5["details"].append(["Atenção", f"O folheto indica p. {blessing['page']}; no Missal Romano 2023 esta bênção está na p. {page}."])
         if not blessing["page"]:
-            t5["details"].append(["Página", "O folheto não imprime o número; esta é a página do Missal para esta bênção."
-                                  if by_text or own.get("fromMissal") else
-                                  "O folheto não imprime o número; página sugerida pelo tempo litúrgico."])
-            if not (by_text or own.get("fromMissal")):
-                t5["pageSuggestion"] = True
+            t5["details"].append(["Página", "O folheto não imprime o número; esta é a página do Missal para esta bênção."])
     elif not keep(5):
         # O folheto pode omitir a bênção, mas a Fita 5 continua: fica a do Missal, como sugestão.
         if own:

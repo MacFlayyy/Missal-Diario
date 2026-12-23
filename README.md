@@ -279,3 +279,16 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
 - **iPhone antigo (iOS 13 a 14.4):** esse Safari não separa com `gap` os itens em linha, e textos, ícones e botões saíam colados. O site percebe isso e usa margens (`.v3-semgap`); tudo fica no mesmo lugar.
 - **Impressão:** a folha saía sem a data (a faixa da semana não é impressa), com a fitinha em cima do nome da celebração e uma segunda folha só com o Pix. Agora a data vem por extenso e as marcações do dia cabem em uma folha (duas ou três no modo Celebração).
 - **Toques rápidos:** com o celular lento, tocar em "Celebração" e logo em "Início" terminava na Celebração; e fechar uma janela abrindo outra no mesmo instante fazia o "voltar" do celular sair do site com ela aberta.
+
+## Análise completa, a pedido (23/12/2026)
+
+`analise/` guarda tudo o que serve para procurar defeitos além do que os robôs conferem sozinhos todo dia: pacotes e código, domínio, calendário refeito do zero e comparado com a liturgia diária de fora, folhetos reais relidos e estragados de propósito, robô e página nos próximos doze meses, aparelhos antigos, três navegadores, toques ao acaso e "os testes percebem quando algo quebra?". Rodar em **Actions → Análise completa (a pedido) → Run workflow**; o que cada parte faz, e como ler o resultado, está em `analise/LEIA-ME.md`. Não publica nem muda nada.
+
+O que ela achou na primeira vez, e foi consertado:
+
+- **Pacotes dos robôs com falhas de segurança conhecidas** (o que abre os PDFs tinha mais de cem; um PDF estragado podia travar o robô): `requirements.txt` e as auditorias usam as versões novas. Os folhetos reais do último ano, lidos com as antigas e com as novas, dão o mesmo texto, letra por letra.
+- **Leitor de folhetos, uma pista só nunca basta:** em leituras muito ruins, quatro casos ainda saíam como "Conferido no folheto" sem certeza (bênção citada sem número nem texto legíveis; Oração Eucarística só com a página; prefácio com o subtítulo contra o número; "Mistério da fé" cortado no meio). Agora ficam como sugestão.
+- **Folheto sem internet:** explica, em vez de abrir a tela de erro do navegador; o segundo toque tenta assim mesmo.
+- **Textos:** toda observação termina com ponto, e "Própria desta celebração" e "À escolha" começam com maiúscula, como os outros.
+- **Conferências novas antes de publicar:** título de cada fita, tipo de cada campo, endereço do folheto e a lista das Missas votivas, conferida no Missal, que não pode mudar sem querer. As cores da imagem gerada são comparadas com as da tela.
+- **HTML:** endereços repetidos na lista das votivas, título dentro de `<span>` e estilo fora do `<head>`.
