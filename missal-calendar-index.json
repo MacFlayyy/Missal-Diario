@@ -2249,7 +2249,7 @@
   "07-08": [
    {
     "rank": "O",
-    "name": "Santo Agostinho Zhao Rong, presbítero, e companheiros, mártires."
+    "name": "Santos Agostinho Zhao Rong, presbítero, e companheiros, mártires"
    }
   ],
   "07-09": [
@@ -2625,6 +2625,13 @@
     "page": "795"
    }
   ],
+  "09-05": [
+   {
+    "rank": "O",
+    "name": "Santa Teresa de Calcutá, virgem",
+    "after_missal": "calcuta"
+   }
+  ],
   "09-08": [
    {
     "rank": "F",
@@ -2846,6 +2853,11 @@
    {
     "rank": "O",
     "name": "São João Leonardi, presbítero"
+   },
+   {
+    "rank": "O",
+    "name": "São João Henrique Newman, presbítero e doutor da Igreja",
+    "after_missal": "newman"
    }
   ],
   "10-11": [
@@ -3079,7 +3091,7 @@
   "11-19": [
    {
     "rank": "M",
-    "name": "Santos Roque González, Afonso Rodríguez e João de Castillo, presbíteros e mártires",
+    "name": "Santos Roque González, Afonso Rodríguez e João del Castillo, presbíteros e mártires",
     "page": "860"
    }
   ],

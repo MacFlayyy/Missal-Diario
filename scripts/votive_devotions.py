@@ -28,7 +28,8 @@ WEEKDAYS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
 # (conferido no PDF do Missal). id, nome, mês/dia (ou None), tipo.
 # Santa Teresa de Calcutá (decreto de 24/12/2024) e São João Henrique Newman
 # (decreto de 9/11/2025) já são memórias facultativas do Calendário Romano
-# Geral, mas entraram depois da impressão do Missal de 2023: usam o Comum.
+# Geral, mas entraram depois da impressão do Missal de 2023: usam o Comum. O
+# calendário do dia também as conhece ("after_missal" no missal-calendar-index.json).
 DEVOTIONS = [
     ("gracas", "Nossa Senhora das Graças (Medalha Milagrosa)", (11, 27), "nsra"),
     ("socorro", "Nossa Senhora do Perpétuo Socorro", (6, 27), "nsra"),
@@ -60,7 +61,7 @@ DEVOTIONS = [
     ("onofre", "Santo Onofre, eremita", (6, 12), "monge"),
     ("amaro", "Santo Amaro (São Mauro), abade", (1, 15), "abade"),
     ("roque", "São Roque", (8, 16), "misericordia"),
-    ("calcuta", "Santa Teresa de Calcutá, religiosa", (9, 5), "misericordia_religiosa"),
+    ("calcuta", "Santa Teresa de Calcutá, virgem", (9, 5), "misericordia_religiosa"),
     ("newman", "São João Henrique Newman, presbítero e doutor da Igreja", (10, 9), "doutor"),
     ("gianna", "Santa Gianna Beretta Molla", (4, 28), "santa_mulher"),
     ("josemaria", "São Josemaria Escrivá, presbítero", (6, 26), "pastor"),
@@ -150,7 +151,9 @@ def page_for(kind: str, season: str) -> tuple[str, str]:
         return "949", "Comum dos santos — para um abade"
     if kind == "monge":
         return "950", "Comum dos santos — para um monge"
-    if kind in ("misericordia", "misericordia_religiosa"):
+    if kind == "misericordia_religiosa":
+        return "954", "Comum dos santos — para os que praticaram obras de misericórdia (ou Comum das virgens, pág. 939)"
+    if kind == "misericordia":
         return "954", "Comum dos santos — para os que praticaram obras de misericórdia"
     if kind == "santa_mulher":
         return "957", "Comum dos santos — para santas mulheres"

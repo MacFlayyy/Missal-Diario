@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import auto_fix  # noqa: E402
+import build_devotions  # noqa: E402
 import check_domain  # noqa: E402
 import check_folheto_completo as cfc  # noqa: E402
 import check_missal_references as cmr  # noqa: E402
@@ -41,6 +42,15 @@ UPLOADS = "https://arqbrasilia.com.br/wp-content/uploads/"
 
 def tapes_of(entry):
     return {t["n"]: t for t in entry["tapes"]}
+
+
+def run_node(program):
+    """Roda no Node um trecho do JavaScript da página; erro lá reprova aqui."""
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as fh:
+        fh.write(program)
+        fh.flush()
+        run = subprocess.run(["node", fh.name], capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr[-1200:]
 
 
 def leaflet(header="", rites="", ato="", body="", blessing=""):
@@ -155,8 +165,11 @@ def check_leaflet_reading():
         ("ORAÇÃO EUCARÍSTICA PARA MISSAS COM CRIANÇAS I - MR., p.639", "639", "639"),
         # página ausente ou impressa errada: decide o texto da Oração ou o número do título
         ("ORAÇÃO EUCARÍSTICA II - MR., p.535\nEstando para ser entregue e abraçando", "536", None),
-        ("ORAÇÃO EUCARÍSTICA |\nNa véspera de sua paixão", "523", None),
-        ("ORAÇÃO EUCARÍSTICA SOBRE A RECONCILIAÇÃO I", "602", "602"),
+        ("ORAÇÃO EUCARÍSTICA |\nNa véspera de sua paixão, ele tomou o pão", "523", None),
+        ("ORAÇÃO EUCARÍSTICA SOBRE A RECONCILIAÇÃO I\nJesus quis celebrar a Páscoa com seus discípulos", "602", "602"),
+        # folheto real de 30/08/2026: o OCR leu "II", mas a página e o texto são da III
+        ("ORAÇÃO EUCARÍSTICA II - MR, p.545\nNa noite em que ia ser entregue, Jesus tomou o pão", "545", None),
+        ("ORAÇÃO EUCARÍSTICA IV - MR., p.564\nNa noite em que ia ser entregue, ceando com seus Apóstolos", "564", "564"),
         # travessão no fim da linha não é palavra quebrada
         ("ORAÇÃO EUCARÍSTICA III - MR., p.545\nPrefácio da Quaresma I - A tentação do Senhor -\nMR., p.459", "545", "459"),
     ):
@@ -311,6 +324,33 @@ def check_rite_texts():
             want = uf.response_for_acclamation(rows.get("Aclamação", ""))
             assert rows["Resposta"] == want and "“" not in want, (key, rows)
     print(f"PASSOU textos dos ritos: {len(stored)} dias iguais ao Missal, sem trecho cortado")
+
+
+def check_new_memorials():
+    """Memórias inscritas depois da impressão do Missal de 2023: no dia, na aba e uma vez só."""
+    for day, name, ident in ((date(2028, 9, 5), "Santa Teresa de Calcutá", "calcuta"),
+                             (date(2028, 10, 9), "São João Henrique Newman", "newman")):
+        entry = new_entry(day)
+        assert name in entry["saint"].split("; ") and entry["grade"] == "Memória facultativa", entry["saint"]
+        assert next(d for d in votive.DEVOTIONS if d[0] == ident)[1].startswith(name + ",")
+    with contextlib.redirect_stdout(io.StringIO()):
+        tab = build_devotions.build(date(2028, 1, 1))
+    twice = {lc.short_name(d["name"]) for d in tab["devotions"].values()} & {lc.short_name(x["n"]) for x in tab["saints"]}
+    assert not twice, twice
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    code = html[html.index("function saintLineText(d){"):html.index("function saintDisplayName(d){")]
+    program = """const nodes={v3Saint:{},v3SaintName:{}};const document={getElementById:k=>nodes[k]};const window={MISSAL_DEVOCOES:TAB};
+""" + code + """
+const line=(k,d)=>{renderSaintLine(d,k);return nodes.v3SaintName.textContent;};
+const same=(a,b)=>{if(a!==b) throw Error("veio: "+a+" | era: "+b);};
+same(line("2028-09-05",A),"Santa Teresa de Calcutá");
+same(line("2028-10-09",B),B.saint);
+same(line("2028-11-27",{celebration:"x",saint:"—"}),"Nossa Senhora das Graças (Medalha Milagrosa)");
+"""
+    data = "".join(f"const {n}={json.dumps(v, ensure_ascii=False)};" for n, v in
+                   (("TAB", tab), ("A", new_entry(date(2028, 9, 5))), ("B", new_entry(date(2028, 10, 9)))))
+    run_node(data + program)
+    print("PASSOU memórias novas: Santa Teresa de Calcutá e São João Henrique Newman no dia certo, sem nome repetido")
 
 
 def check_refresh():
@@ -511,11 +551,7 @@ if(sundayLeafletReady(data["2027-06-06"])) throw Error("Folheto incompleto liber
 for(const k in data) if(noMass(data[k])!==(k==="2027-03-26")) throw Error(k+": só a Sexta-feira Santa não tem Missa");
 """
     program = ("const data=" + json.dumps(data, ensure_ascii=False) + ";\nlet december24Choice=null;\n" + code + "\n" + ready + "\n" + checks)
-    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as fh:
-        fh.write(program)
-        fh.flush()
-        run = subprocess.run(["node", fh.name], capture_output=True, text=True)
-    assert run.returncode == 0, run.stderr[-1200:]
+    run_node(program)
     # Python e página concordam sobre quando o folheto está completo.
     for key in ("2027-03-26", "2027-03-27"):
         assert rt.leaflet_complete(data[key]), key
@@ -530,6 +566,7 @@ def run():
     check_leaflet_on_special_days()
     check_prayer_pages()
     check_rite_texts()
+    check_new_memorials()
     check_refresh()
     check_christmas_leaflets()
     check_leaflet_alert()

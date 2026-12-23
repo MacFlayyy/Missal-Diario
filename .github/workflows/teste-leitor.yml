@@ -26,4 +26,5 @@ jobs:
           key: textos-leitor-v2-${{ matrix.parte }}
           fail-on-cache-miss: true
       - run: pip install -q -r requirements.txt
-      - run: python teste_leitor/titulos.py
+      - run: python teste_leitor/compara.py
+      - run: python teste_leitor/ruido.py

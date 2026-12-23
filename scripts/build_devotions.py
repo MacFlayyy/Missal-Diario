@@ -43,7 +43,8 @@ def _calendar():
         if key in ("01-01", "12-25"):
             continue                     # tratados no Próprio do Tempo
         for item in lc.SANCTORAL[key]:
-            yield key, dict(item, key=key)
+            if not item.get("after_missal"):     # fora do Missal impresso: já está nas devoções, com o Comum
+                yield key, dict(item, key=key)
     for mkey, label in MOVABLE_SAINTS:
         yield mkey, dict(lc.MOVABLE[mkey], rank="M", key=mkey, movable=label)
 
@@ -152,7 +153,8 @@ def _auto_complete(today: date, have: list[dict]) -> list[dict]:
     """Robô corretor da aba: qualquer santo que a tela inicial vá mostrar no
     próximo ano e que ainda não esteja na lista entra sozinho, com as
     marcações daquele dia. Assim a aba nunca fica incompleta."""
-    known = {x["n"] for x in have} | {lc.short_name(x["n"]) for x in have}
+    listed = [x["n"] for x in have] + [name for _, name, _, _ in vd.DEVOTIONS]
+    known = set(listed) | {lc.short_name(n) for n in listed}
     extra, day = {}, today
     # 1) Todo santo do calendário do Missal precisa estar na aba.
     for key, item in _calendar():
