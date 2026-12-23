@@ -30,6 +30,7 @@
   16. Com o site salvo: servidor fora do ar, um arquivo que falha ou aparelho sem espaço não
       escondem o site nem prendem a pessoa numa versão antiga.
   17. Celular deitado: a barra de baixo não esconde botão nenhum, e os nomes dela dão para ler.
+  18. Impressão: a data por extenso, o nome livre da fitinha e as marcações em uma folha.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -620,6 +621,30 @@ async function keepsPlace() {
   await b.close();
 }
 
+async function printedSheet() {
+  // No papel (a faixa da semana não é impressa): a data aparece por extenso, o nome da celebração não passa por
+  // baixo da fitinha, o que só serve na tela fica de fora e ninguém gasta folha à toa.
+  const b = await chromium.launch();
+  const ctx = await b.newContext({viewport: {width: 718, height: 1000}, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', reducedMotion: 'reduce'}); await blockBeacon(ctx);
+  const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(600);
+  await page.emulateMedia({media: 'print', reducedMotion: 'reduce'});
+  const bad = await page.evaluate(() => {
+    const out = [], seen = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+    for (const view of ['home', 'cel']) { window.v3SetView(view);
+      for (const k of Object.keys(window.MISSAL_DATA).sort()) { render(k);
+        const date = document.querySelector('#v3Kick .v3-nw'), title = document.createRange(); title.selectNodeContents(document.getElementById('v3Title'));
+        const rib = document.getElementById('v3Rib').getBoundingClientRect(), text = [...title.getClientRects()];
+        if (!date || !seen(date) || !date.textContent.includes(k.split('-').reverse().join('/')) || parseFloat(getComputedStyle(date).fontSize) < 10) out.push(`${view} ${k}: sem a data`);
+        if (text.some(r => r.right > rib.left && r.top < rib.bottom)) out.push(`${view} ${k}: nome por baixo da fitinha`);
+        if ([...document.querySelectorAll('.v3-pix,.v3-hint,#v3Glass,#v3Week,#v3MonthBtn')].some(seen)) out.push(`${view} ${k}: imprime o que só serve na tela`);
+      } }
+    window.v3SetView('home'); render(getVisibleDates().filter(k => k <= brasiliaTodayKey()).pop()); return out; });
+  ok('impressão: data, nome livre da fitinha e só o que interessa no papel', !bad.length, bad.length + ' → ' + bad.slice(0, 5).join(' | '));
+  const sheets = ((await page.pdf({format: 'A4', margin: {top: '10mm', bottom: '10mm', left: '10mm', right: '10mm'}})).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  ok('impressão: o dia de hoje não gasta folha à toa', sheets === 1 || sheets === 2, sheets + ' folhas');
+  await b.close();
+}
+
 async function brokenPage() {
   const b = await chromium.launch();
   const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block'});
@@ -746,6 +771,13 @@ async function tools(browserType, label) {
   await page.locator('#v3MonthBtn').click(); await page.waitForTimeout(400); await page.locator('#v3CalToday').click();
   ok(`${label} calendário: Ir para hoje`, await until(() => window.currentDateKey === getVisibleDates().filter(k => k <= brasiliaTodayKey()).pop()), await now());
 
+  // Celular lento, dois toques seguidos na barra: vale o último.
+  const twice = async (a, b) => { await page.evaluate(([x, y]) => { for (const t of [x, y]) document.querySelector(`.v3-gt[data-v3-tab="${t}"]`).click(); }, [a, b]); await page.waitForTimeout(500);
+    return page.evaluate(() => `${document.body.classList.contains('v3-cel') ? 'cel' : 'home'}/${document.querySelector('.v3-gt[aria-current="page"]').dataset.v3Tab}`); };
+  const taps = [await twice('cel', 'home'), await twice('home', 'cel'), await twice('cel', 'more')];
+  await page.locator('#v3MoreSheet [data-v3-close]').click(); await page.locator('.v3-gt[data-v3-tab="home"]').click(); await page.waitForTimeout(400);
+  ok(`${label} dois toques seguidos na barra: vale o último`, taps.join() === 'home/home,cel/cel,cel/more', taps.join());
+
   // Missas votivas: abrir uma, e o atalho "Hoje" leva até a certa.
   await tap('votive'); await page.waitForTimeout(500);
   await page.locator('#v3VotList details summary').first().click(); await page.waitForTimeout(200);
@@ -823,6 +855,7 @@ async function weakSignal() {
   await forcedDark();
   await insideApps();
   await phoneOnItsSide();
+  await printedSheet();
   await backButton();
   await release();
   await lateRobot();

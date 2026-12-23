@@ -5,13 +5,13 @@ on:
 permissions:
   contents: read
 jobs:
-  queda_safari:
+  recarga_safari:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        caso: [celular-novo, celular-noar, computador-novo, sem-internet, sem-recarregar, sem-voltar, sem-tela]
+        caso: [novo, noar, simples, semfontes]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -24,15 +24,15 @@ jobs:
           for i in 1 2 3; do python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0 && break; sleep 20; done
           git fetch -q --depth=1 origin main && git worktree add -f /tmp/velho FETCH_HEAD
           for d in . /tmp/velho; do (cd $d; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py); done
-          (python -m http.server 8791 --bind 127.0.0.1 >/dev/null 2>&1 &) ; (cd /tmp/velho && python -m http.server 8792 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
-          cp teste_leitor/ft/macaco2.cjs scripts/
-          N=http://127.0.0.1:8791/; V=http://127.0.0.1:8792/; S=21,22,23,24,25,26,27,28,29,30
+          mkdir -p /tmp/semfontes && cp -r ./* /tmp/semfontes/ && python - <<'P'
+          import re
+          from pathlib import Path
+          p=Path('/tmp/semfontes/index.html'); s=p.read_text(encoding='utf-8')
+          s=re.sub(r'<link[^>]+fonts\.g[^>]+>','',s); p.write_text(s,encoding='utf-8')
+          P
+          (python -m http.server 8791 --bind 127.0.0.1 >/dev/null 2>&1 &) ; (cd /tmp/velho && python -m http.server 8792 --bind 127.0.0.1 >/dev/null 2>&1 &) ; (cd teste_leitor/simples && python -m http.server 8793 --bind 127.0.0.1 >/dev/null 2>&1 &) ; (cd /tmp/semfontes && python -m http.server 8794 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          cp teste_leitor/ft/recarrega.cjs scripts/
           case "${{ matrix.caso }}" in
-            celular-novo) timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
-            celular-noar) timeout 1500 node scripts/macaco2.cjs $V 160 $S webkit 1 ;;
-            computador-novo) timeout 1500 node scripts/macaco2.cjs $N 160 43,44,45,46,47,48,49,50,51,52 webkit 0 ;;
-            sem-internet) SEM=internet timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
-            sem-recarregar) SEM=recarregar timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
-            sem-voltar) SEM=voltar,avancar timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
-            sem-tela) SEM=tela timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
-          esac || true
+            novo) P=8791 ;; noar) P=8792 ;; simples) P=8793 ;; semfontes) P=8794 ;;
+          esac
+          VOLTAS=2 timeout 1700 node scripts/recarrega.cjs http://127.0.0.1:$P/ webkit ${{ matrix.caso }} || true

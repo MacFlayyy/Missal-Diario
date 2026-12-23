@@ -4574,6 +4574,16 @@ body.v3-quebrou #v3{display:none}
   html:not(.theme-dark) #v3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .v3-f,.v3-note,#v3 .v3-r,.v3-cred,#v3 .v3-pix{break-inside:avoid}
   #v3 .v3-glass,#v3 .v3-sheet,#v3Dim,#v3 .v3-toast{display:none!important}
+  /* A faixa da semana não vai para o papel: a data vem escrita em cima do nome da celebração, que não passa por
+     baixo da fitinha. Doação, dicas e botões ficam só na tela: as marcações do dia cabem em uma folha. */
+  #v3{zoom:.85}
+  body:not(.v3-cel) #v3 .v3-kick{display:block;font-size:0;letter-spacing:0;margin-top:10px}
+  body:not(.v3-cel) #v3 .v3-kick .v3-nw{font-size:15px;letter-spacing:1.4px}
+  #v3 .v3-title{padding-right:56px}
+  #v3 .v3-pix,.v3-hint,#v3SundayNote{display:none!important}
+  .v3-cred{margin-top:12px;padding:0;background:none;box-shadow:none}
+  .v3-cred div{gap:16px;margin:2px 0}
+  #v3 .v3-cred a{min-height:0;padding:0;background:none;font-weight:400}
 }
 /* Alto contraste do Windows: a cor litúrgica é informação e não é trocada; botões e o dia escolhido ganham contorno. */
 @media (forced-colors:active){
@@ -7937,17 +7947,19 @@ updateBackToTop();
     b.dataset.bound="1";
     b.addEventListener("click",function(){ if(window.setMissalTheme) window.setMissalTheme(b.getAttribute("data-theme-choice")); });
   });
+  var asked="";   // último botão tocado na barra
   root.querySelectorAll(".v3-gt").forEach(function(b){
     b.addEventListener("click",function(){
-      var tab=b.dataset.v3Tab;
+      var tab=b.dataset.v3Tab; asked=tab;
       if((tab==="cal"||tab==="more") && readerOpen()) closeLeafletReader(false);
       if(tab==="cal"){ if(openSheetId==="v3CalSheet") closeSheet(); else {sheetOpener=b;openCalendar();} return; }
       if(tab==="more"){ if(openSheetId==="v3MoreSheet") closeSheet(); else {sheetOpener=b;openSheet("v3MoreSheet");} return; }
       closeSheet(false); sheetOpener=null;
       if(tab==="leaflet"){ if(readerOpen()) closeLeafletReader(false); else openDominicalLeaflet(); syncTab(); return; }
       if(readerOpen()) closeLeafletReader(false);
-      // Início é leve e troca na hora; a Celebração monta os cartões depois que a pílula começou a deslizar.
-      if(tab==="cel"){ setTab(tab); afterPaint(function(){setView(tab);}); } else setView(tab);
+      // Início é leve e troca na hora; a Celebração monta os cartões depois que a pílula começou a deslizar
+      // (se a pessoa tocou em Início nesse meio-tempo, vale o último toque).
+      if(tab==="cel"){ setTab(tab); afterPaint(function(){ if(asked!=="home") setView(tab); }); } else setView(tab);
     });
   });
   $("v3MonthBtn").addEventListener("click",openCalendar);

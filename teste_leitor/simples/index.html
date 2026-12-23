@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>simples</title></head><body style="height:3000px">
+<div id="v3Week"><button>dia</button></div><button id="v3MonthBtn">Calendário</button><div id="v3CalSheet" hidden><button data-v3-close>×</button></div><h1 id="v3Title">Página simples</h1>
+<script>var s=document.getElementById("v3CalSheet"),aberta=false;function v3SetView(){}
+document.getElementById("v3MonthBtn").onclick=function(){aberta=true;s.hidden=false;history.pushState({v3sheet:1},"");};
+s.querySelector("button").onclick=function(){aberta=false;s.hidden=true;history.back();};addEventListener("popstate",function(){if(aberta){aberta=false;s.hidden=true;}});</script></body></html>
