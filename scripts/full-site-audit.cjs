@@ -400,10 +400,10 @@ async function run(config){
    const state=await missingPage.evaluate(()=>({
      ready:document.body.classList.contains('is-ready'),
      note:document.querySelector('#v3Quick .v3-empty')?.textContent||'',
-     pages:document.querySelectorAll('#v3Quick button').length,rows:document.querySelectorAll('#v3List .v3-r').length,
+     pages:document.querySelectorAll('#v3Quick button[data-tape]').length,rows:document.querySelectorAll('#v3List .v3-r').length,
      cards:document.querySelectorAll('#v3Cards .v3-f').length,selected:window.currentDateKey}));
    mark(missing,'data-script-failure-does-not-crash',response?.status()===200&&state.ready&&missingErrors.length===0,{state,errors:missingErrors});
-   mark(missing,'no-fabricated-missal-pages',state.pages===0&&state.rows===0&&state.cards===0&&/Não foi possível carregar/.test(state.note),state);
+   mark(missing,'no-fabricated-missal-pages',state.pages===0&&state.rows===0&&state.cards===0&&/A internet falhou/.test(state.note),state);
  }catch(e){mark(missing,'data-script-failure-test-completed',false,{error:String(e.message).slice(0,500)});}
  finally{await missingContext.close();await missingBrowser.close();}
 

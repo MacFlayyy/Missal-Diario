@@ -251,6 +251,7 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
 - **Tamanho dos dados:** o `data.js` crescia cerca de 1 MB por ano, para sempre. O robô agora guarda os últimos 400 dias (e outubro a dezembro de 2026, usados nos testes).
 - **Main mudou durante uma execução do robô:** ele refaz o dia sobre a versão nova, com todas as verificações, em vez de juntar dados feitos com o código antigo. Mudança em qualquer script ou índice do Missal já dispara o robô.
 - **Recarga automática sem perder o lugar:** ao sair versão nova ou mudar o dia, o site volta ao mesmo dia, tela e altura. No modo Celebração em uso, ou com calendário, menu ou folheto aberto, espera. Sem toque por 3 horas, volta para hoje.
+- **Quando a página abre, mas as marcações não baixam** (internet falhou no meio): o site diz isso e mostra "Tentar de novo". Antes dizia "Celebração ainda não cadastrada" e que o robô não tinha conferido o dia.
 - **Quando o site não consegue abrir** (navegador antigo demais, cópia salva pela metade, JavaScript desligado), aparece uma explicação e o botão "Tentar de novo", que apaga a cópia salva e baixa tudo outra vez.
 - **Telas pequenas e zoom do celular:** com zoom de 150% ou 200% (tela de 260 ou 195 px) nada passa da borda; `behavior-audit.cjs` confere isso em toda publicação. Nas Missas votivas, "846 / 847 / 848" passava da borda em celulares de até 359 px.
 - **Impressão:** sai sempre com as cores do tema claro, sem fita partida entre duas folhas e sem página em branco no fim.

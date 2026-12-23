@@ -4275,6 +4275,8 @@ html.theme-dark .v3-q{box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .v3-q b.sm{font-size:17px;white-space:normal;line-height:1.05}
 .v3-q small{font-size:12px;font-weight:600;color:var(--v-soft);display:block;line-height:1.3}
 .v3-q .v3-empty{grid-column:1/-1;color:var(--v-soft);padding:8px 6px;font-size:16.5px;text-align:center}
+#v3 .v3-q .v3-empty .v3-done{display:block;background:#7a1824;color:#fff;font-size:18px;font-weight:700;line-height:1.2;padding:0 16px}
+#v3 .v3-info[hidden]{display:none}
 html.theme-dark .v3-q b,html.theme-dark .v3-num{font-weight:800!important;letter-spacing:.2px}
 .v3-pill{margin:12px 12px 0;display:flex}
 .v3-pill[hidden]{display:none}
@@ -17889,10 +17891,10 @@ function render(dateKey){
   const previousRenderedDate = window.currentDateKey || null;
   const d = getDisplayEntry(dateKey) || {
     label:new Date(dateKey+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"}),
-    celebration:"Celebração ainda não cadastrada",
+    celebration:dataLoaded ? "Celebração ainda não cadastrada" : "As marcações não carregaram",
     subtitle:"Aguardando dados da celebração",
     saint:"—", grade:"—", season:"—", color:"—", colorHex:"#c8a96a", liturgicalNote:"—",
-    note:dataLoaded ? "Esta data ainda não está disponível." : "Não foi possível carregar as celebrações. Verifique sua conexão e atualize a página.",
+    note:dataLoaded ? "Esta data ainda não está disponível." : "A internet falhou ao baixar as marcações. Verifique a conexão e tente de novo.",
     source:"Data ainda não cadastrada",
     quick:"—",
     // Sem dados confirmados, não simular fitas nem páginas litúrgicas.
@@ -18927,6 +18929,7 @@ render=function(dateKey){
 function updateTodayPending(){
   const box=document.getElementById("v3TodayPending");
   if(!box) return;
+  if(!dataLoaded){ box.hidden=true; return; }          // foi a internet, não o robô
   const today=brasiliaTodayKey();
   const pending=getVisibleDates().indexOf(today)<0;
   const late=!pending && String(window.MISSAL_STATUS?.availableThrough || "")<today && !sundayLeafletReady(data[today]);
@@ -18979,9 +18982,22 @@ function screenBusy(){
 }
 // "returning": a pessoa acabou de voltar ao site com boa conexão; aí pode recarregar
 // também no modo Celebração, porque volta ao mesmo ponto em um instante.
-function autoReload(target,returning){
+let askingSite=false;
+function autoReload(target,returning,answered){
   if(reloadingNow) return;
   if(document.hidden || screenBusy() || (celebrating() && !returning)){ reloadPending=true; return; }
+  // Virou o dia: mostra já o dia novo, com os dados que tem, e só recarrega se o site responder. Recarregar direto
+  // deixava a tela em branco por alguns segundos com sinal fraco e, sem cópia salva (ex.: navegador de dentro de
+  // outro aplicativo), dava a tela de erro do navegador.
+  if(!answered && target.indexOf("dia ")===0){
+    const today=brasiliaTodayKey();
+    if(window.currentDateKey===loadedBrasiliaDay && today!==loadedBrasiliaDay && getVisibleDates().indexOf(today)>=0) render(today);
+    if(askingSite) return;
+    askingSite=true;
+    fetch("./sw.js?app-refresh="+Date.now(),{cache:"no-store"}).then(function(res){return res.ok;},function(){return false;})
+      .then(function(ok){ askingSite=false; if(ok) autoReload(target,returning,true); });
+    return;
+  }
   try{
     // A rede do GitHub pode entregar a página antiga por alguns minutos depois de
     // uma publicação: não insistir na mesma versão a cada minuto.
@@ -19109,7 +19125,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-673c9176c6b9",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-9e51d2584313",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{
@@ -19335,7 +19351,9 @@ updateBackToTop();
 
     var quick=$("v3Quick"), list=$("v3List"), cards=$("v3Cards");
     if(!has){
-      quick.innerHTML='<div class="v3-empty">'+esc($("note").textContent||"Esta data ainda não está disponível.")+"</div>";
+      quick.innerHTML='<div class="v3-empty">'+esc($("note").textContent||"Esta data ainda não está disponível.")+
+        (dataLoaded?"":'<button class="v3-done" type="button" onclick="location.reload()">Tentar de novo</button>')+"</div>";
+      $("v3Info").hidden=!dataLoaded;
       list.innerHTML=""; cards.innerHTML=""; cardsFor=key;
       $("v3Home").hidden=true; $("v3Cel").hidden=true;
     }else{

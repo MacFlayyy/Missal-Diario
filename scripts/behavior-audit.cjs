@@ -196,6 +196,22 @@ async function release() {
     ok(`página ${label} avança à meia-noite (${before} → ${after})`, before !== fri && after === fri, after);
     await ctx.close();
   }
+  {
+    // Meia-noite sem cópia salva: sem internet, ou com o celular dizendo que há internet mas sem o site responder,
+    // mostra o dia novo sem recarregar (daria a tela de erro); recarrega quando a conexão volta.
+    for (const how of ['sem internet', 'com sinal que não funciona']) {
+      const {ctx, page} = await open(thu + 'T23:59:50-03:00', fri); let dead = true;
+      if (how !== 'sem internet') await ctx.route('**/*', r => dead ? r.abort() : r.fallback());
+      const state = () => page.evaluate(() => [Boolean(window.__paginaAntiga), window.currentDateKey]).catch(() => ['erro']);
+      await page.evaluate(() => { window.__paginaAntiga = true; }); if (how === 'sem internet') await ctx.setOffline(true);
+      for (let i = 0; i < 6; i++) { await page.clock.runFor(30e3).catch(() => {}); await page.waitForTimeout(60); }
+      const off = await state(); let on;
+      dead = false; await ctx.setOffline(false);
+      for (let i = 0; i < 40; i++) { await page.clock.runFor(5000).catch(() => {}); await page.waitForTimeout(60); await page.waitForLoadState('load').catch(() => {}); on = await state(); if (on[0] === false) break; }
+      ok(`meia-noite ${how}: mostra o dia novo e recarrega quando a conexão volta`, off[0] === true && off[1] === fri && on[0] === false && on[1] === fri, JSON.stringify([fri, off, on]));
+      await ctx.close();
+    }
+  }
   await b.close();
 }
 
@@ -452,6 +468,15 @@ async function brokenPage() {
   await Promise.all([page.waitForNavigation({waitUntil: 'load', timeout: 15000}), page.locator('#v3Broken button').click()]); await page.waitForTimeout(2200);
   const fixed = await seen();
   ok('"Tentar de novo" abre o site', !fixed.notice && fixed.page, JSON.stringify(fixed));
+  // A página chegou, mas as marcações (data.js) não: foi a internet, não o robô nem o cadastro.
+  let lost = true; await ctx.route('**/data.js*', r => lost ? r.abort() : r.continue());
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(1500);
+  const empty = await page.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; };
+    return {title: document.getElementById('v3Title').textContent, button: v('.v3-empty button'), robot: v('#v3TodayPending'), info: v('#v3Info')}; });
+  ok('marcações que não baixaram: explica e oferece "Tentar de novo"', /não carregaram/.test(empty.title) && empty.button && !empty.robot && !empty.info, JSON.stringify(empty));
+  lost = false;
+  await Promise.all([page.waitForNavigation({waitUntil: 'load', timeout: 15000}), page.locator('.v3-empty button').click()]); await page.waitForTimeout(1200);
+  ok('"Tentar de novo" traz as marcações', await page.evaluate(() => document.querySelectorAll('#v3List .v3-r').length === 5 && !document.querySelector('.v3-empty')));
   await ctx.close();
   const plain = await b.newContext({viewport: {width: 390, height: 844}, javaScriptEnabled: false}); await blockBeacon(plain);
   const p2 = await plain.newPage(); await p2.goto(URL, {waitUntil: 'load'});
@@ -558,6 +583,12 @@ async function weakSignal() {
     secs = (Date.now() - t0) / 1000;
   } catch (e) {}
   ok('sinal fraco: abre com a cópia salva em até 15 s (rede levando 20 s)', secs <= 15, secs.toFixed(1) + ' s');
+  // Voltou ao site em outro dia, com o mesmo sinal fraco: o dia novo aparece na hora, sem tela em branco.
+  await page.evaluate(() => { const next = addDaysKey(brasiliaTodayKey(), 1); window.brasiliaTodayKey = () => next; window.__mesma = next;
+    document.dispatchEvent(new Event('visibilitychange')); });
+  await page.waitForTimeout(900);
+  const next = await page.evaluate(() => [window.__mesma, window.currentDateKey, document.getElementById('v3Title').textContent === getDisplayEntry(window.__mesma).celebration]).catch(e => [String(e)]);
+  ok('sinal fraco: ao voltar em outro dia, mostra o dia novo na hora', !!next[0] && next[0] === next[1] && next[2] === true, JSON.stringify(next));
   await b.close();
 }
 
