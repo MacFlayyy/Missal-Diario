@@ -366,6 +366,173 @@
 "tapes":[],
 "quick":"—"
 },
+"2026-10-09":{
+"label":"Sexta-feira • 09/10/2026",
+"celebration":"Dia com o mínimo",
+"subtitle":"",
+"saint":"São Dionísio",
+"grade":"Memória facultativa",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#2f6347",
+"liturgicalNote":"",
+"note":"Só a observação geral",
+"cycle":"Ano II",
+"source":"Exemplo",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Indicação",
+"Uma linha só"
+]
+]
+},
+{
+"n":2,
+"page":"410",
+"title":"Missa",
+"details":[
+[
+"Indicação",
+"Uma linha só"
+]
+]
+},
+{
+"n":3,
+"page":"509",
+"title":"Prefácio Comum I",
+"suggestion":true,
+"details":[
+[
+"Indicação",
+"Uma linha só"
+]
+]
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Indicação",
+"Uma linha só"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum I",
+"suggestion":true,
+"details":[
+[
+"Indicação",
+"Uma linha só"
+]
+]
+}
+],
+"quick":"430 → 410 → 509 → 536 → 585"
+},
+"2026-10-10":{
+"label":"Sábado • 10/10/2026",
+"celebration":"Dia com os textos mais compridos de todos: a Virgem Maria e os Santos Companheiros, com a Missa da Noite e a da Vigília de um domingo que ainda não é o de hoje nem é o de amanhã, e mais um pedaço que já não cabe",
+"subtitle":"",
+"saint":"São Daniel e companheiros, mártires; São Francisco de Borja, presbítero; e mais um nome para a linha ficar comprida",
+"grade":"Solenidade com oitava, como nunca houve no calendário do Missal",
+"season":"Tempo Comum",
+"color":"Roxa de manhã / Branca à tarde",
+"colorHex":"#6f35ad",
+"liturgicalNote":"Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida. ",
+"note":"",
+"cycle":"Ano II",
+"source":"Exemplo",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial • sugestão",
+"Um texto comprido o bastante para passar de três linhas na imagem de compartilhar, porque a imagem corta com reticências o que não cabe em três linhas, e aqui não cabe mesmo."
+]
+]
+},
+{
+"n":2,
+"page":"1036 / 1038",
+"title":"Dia com os textos mais compridos de todos: a Virgem Maria e os Santos Companheiros, com a Missa da Noite e a da Vigília",
+"details":[
+[
+"Formulário",
+"Um formulário de nome comprido, do Comum dos mártires, para vários mártires, no Tempo Comum, com a coleta própria"
+],
+[
+"Cor",
+"Roxa de manhã / Branca à tarde"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"489",
+"title":"Prefácio da Bem-aventurada Virgem Maria II, com um título que passa de duas linhas na imagem de compartilhar e por isso é cortado com reticências",
+"details":[
+[
+"Título",
+"A Igreja louva o Senhor, usando as palavras de Maria, e o título também é bem comprido"
+],
+[
+"Uso",
+"Sugestão. O Missal permite outro prefácio, conforme a Missa que for celebrada"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"details":[
+[
+"Aclamação",
+"Mistério da fé!"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+]
+],
+"suggestion":true
+},
+{
+"n":5,
+"page":"588",
+"title":"Bênção Solene — Bem-aventurada Virgem Maria, com o mesmo exagero de comprimento das outras fitas, para passar de duas linhas",
+"details":[
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 1036 / 1038 → 489 → 545 → 588"
+},
 "2026-10-11":{
 "label":"Domingo • 11/10/2026",
 "celebration":"28º Domingo do Tempo Comum",
@@ -3435,6 +3602,102 @@
 ],
 "quick":"430 → 734 → 735 → 545 → 587"
 },
+"2027-12-04":{
+"label":"Sábado • 04/12/2027",
+"celebration":"Sábado da 1ª Semana do Advento",
+"subtitle":"Advento",
+"saint":"São João Damasceno",
+"grade":"Memória facultativa",
+"season":"Advento",
+"color":"Roxa",
+"colorHex":"#6b4f7b",
+"note":"São João Damasceno — memória facultativa",
+"liturgicalNote":"São João Damasceno — memória facultativa",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"102",
+"title":"Sábado da 1ª Semana do Advento",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"451",
+"title":"Prefácio do Advento I",
+"details":[
+[
+"Título",
+"As duas vindas de Cristo"
+],
+[
+"Uso",
+"Sugestão"
+],
+[
+"Outra opção",
+"Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"578",
+"title":"Bênção Solene — Advento",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 102 → 451 → 536 → 578"
+},
 "2027-12-24":{
 "label":"Sexta-feira • 24/12/2027",
 "celebration":"24 de dezembro — Féria privilegiada do Advento / Vigília do Natal",
@@ -3848,7 +4111,7 @@
 "Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127"
 ]
 ],
-"verifiedByFolheto":true
+"suggestion":true
 }
 ],
 "quick":"430 → 124 / 126 → 453 / 455 → 545 → 578 / 579",
@@ -3859,8 +4122,7 @@
 1,
 2,
 3,
-4,
-5
+4
 ]
 },
 "2034-12-24":{

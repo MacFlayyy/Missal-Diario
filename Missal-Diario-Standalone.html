@@ -16960,7 +16960,7 @@ if(!dataLoaded){
   let tries=0;
   const retry=()=>fetch(source,{cache:"no-cache"}).then(res=>res.ok ? res.text() : "").catch(()=>"").then(text=>{
     if(text.includes("MISSAL_DATA")) location.reload();
-    else if(++tries<6) setTimeout(retry,tries*4000);
+    else setTimeout(retry,Math.min(++tries,15)*4000);   // cada vez mais espaçado, até uma vez por minuto
   });
   if(source && !reopened) setTimeout(retry,1500);
 }
@@ -18287,8 +18287,9 @@ function getSundayPreview(){
     // O domingo da semana é liberado assim que o folheto oficial dele foi
     // aplicado e conferido pelo robô (qualquer dia e hora); sem folheto,
     // continua sendo liberado no sábado, à meia-noite.
+    // (Um dia de atraso do robô não esconde o domingo que ontem já aparecia; é a mesma regra dos folhetos adiantados.)
     const sunday=addDaysKey(today,7-weekday);
-    if(configured!==sunday || published<today || !data[sunday]) return null;
+    if(configured!==sunday || published<addDaysKey(today,-1) || !data[sunday]) return null;
     if(sundayLeafletReady(data[sunday])) return sunday;
     return weekday===6 && hour>=DAILY_RELEASE_HOUR ? sunday : null;
   }
@@ -19380,7 +19381,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-3c4d81afa7ff",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-9fe5c16547c6",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);

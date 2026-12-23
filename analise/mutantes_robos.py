@@ -1,9 +1,9 @@
 """Os testes dos robôs percebem um defeito? Estraga o código Python de propósito, um ponto por vez, e roda os testes. O que ninguém percebe é PONTO CEGO:
-ou o trecho não faz diferença, ou falta um teste. Uso: mutantes_robos.py arquivo.py[:quantos] … [SEMENTE=n]   ex.: liturgical_calendar.py:60 update_folheto.py:60"""
+ou o trecho não faz diferença, ou falta um teste. Uso: mutantes_robos.py arquivo.py[:quantos] … [SEMENTE=n] [FUNCOES=uma,outra]   ex.: liturgical_calendar.py:60 update_folheto.py:60"""
 import ast,os,random,shutil,subprocess,sys,tempfile,threading,queue,time
 from pathlib import Path
-repo=Path(__file__).resolve().parents[1]; alvos=[a for a in sys.argv[1:] if not a.startswith('SEMENTE=')] or ['liturgical_calendar.py:40','update_folheto.py:40','ritos_texts.py:20','votive_devotions.py:20','build_devotions.py:20','validate_daily.py:20','auto_fix.py:20']
-random.seed(int(next((a[8:] for a in sys.argv if a.startswith('SEMENTE=')),'7')))
+repo=Path(__file__).resolve().parents[1]; alvos=[a for a in sys.argv[1:] if '=' not in a] or ['liturgical_calendar.py:40','update_folheto.py:40','ritos_texts.py:20','votive_devotions.py:20','build_devotions.py:20','validate_daily.py:20','auto_fix.py:20']
+random.seed(int(next((a[8:] for a in sys.argv if a.startswith('SEMENTE=')),'7'))); funcoes=set(filter(None,next((a[8:] for a in sys.argv if a.startswith('FUNCOES=')),'').split(',')))
 CMP={ast.Eq:ast.NotEq,ast.NotEq:ast.Eq,ast.Lt:ast.LtE,ast.LtE:ast.Lt,ast.Gt:ast.GtE,ast.GtE:ast.Gt,ast.In:ast.NotIn,ast.NotIn:ast.In,ast.Is:ast.IsNot,ast.IsNot:ast.Is}
 def pontos(tree):
     """(caminho do nó, tipo, descrição)"""
@@ -40,7 +40,7 @@ def muta(n,t):
         c=n.__class__; d=dict(n.__dict__); n.__class__=ast.Pass; return lambda:(setattr(n,'__class__',c),n.__dict__.update(d))
 jobs=[]
 for a in alvos:
-    nome,_,mx=a.partition(':'); src=(repo/'scripts'/nome).read_text(encoding='utf-8'); tree=ast.parse(src); ps=pontos(tree); linhas=src.split('\n')
+    nome,_,mx=a.partition(':'); src=(repo/'scripts'/nome).read_text(encoding='utf-8'); tree=ast.parse(src); ps=[x for x in pontos(tree) if not funcoes or x[2] in funcoes]; linhas=src.split('\n')
     esc=list(range(len(ps))); random.shuffle(esc); esc=sorted(esc[:int(mx)] if mx else esc)
     print(nome,len(ps),'pontos;',len(esc),'escolhidos',flush=True)
     for i in esc:

@@ -334,6 +334,7 @@ async function copyAndImageMatchScreen() {
         const got = [...paper.getImageData(x, y, 1, 1).data]; if (!color || color.some((v, i) => Math.abs(v - got[i]) > 3)) miss(`imagem: ${what} ${got.slice(0, 3)} e na tela ${color}`); }
       for (const id of ['v3Title', 'v3Chip', 'v3Grade']) { const v = join($(id).textContent);
         if (!text.includes(v)) miss('copiado sem ' + id); if (id !== 'v3Grade' && !drawn.includes(v)) miss('imagem sem ' + id); }
+      const saint = join($('v3SaintName').textContent); if (!$('v3Saint').hidden && saint !== join('Sem memória de santo hoje') && !text.includes(saint)) miss('copiado sem o santo ' + saint);   // (com as devoções do dia)
       for (const q of quick) for (const pg of q.split('/')) if (!drawn.includes(join(pg))) miss('imagem sem a página ' + q);
       document.querySelectorAll('#v3Cards .v3-f').forEach((c, i) => {
         const pg = [...c.querySelector('.v3-num').childNodes].filter(x => x.nodeName !== 'SMALL').map(x => x.textContent).join(' ');
