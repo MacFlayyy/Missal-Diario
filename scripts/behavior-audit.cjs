@@ -456,6 +456,12 @@ async function backButton() {
   await page.locator('#v3CalSheet [data-v3-close]').first().click(); await page.waitForTimeout(600);
   const after = await page.evaluate(() => ({len: history.length, state: history.state}));
   ok('fechar pelo X não deixa histórico sobrando', !(after.state && after.state.v3sheet), JSON.stringify(after));
+  // Toque duplo no X que cai em outro botão: a janela fecha e outra abre no mesmo instante.
+  await page.locator('.v3-gt[data-v3-tab="more"]').click(); await page.waitForTimeout(400);
+  await page.evaluate(() => { document.querySelector('#v3MoreSheet [data-v3-close]').click(); document.querySelector('.v3-gt[data-v3-tab="cal"]').click(); }); await page.waitForTimeout(600);
+  const second = await isOpen('v3CalSheet'); await page.goBack(); await page.waitForTimeout(500);
+  const stays = await page.evaluate(() => !!document.getElementById('v3Title') && !document.querySelector('.v3-sheet.open')).catch(() => false);
+  ok('fechar e abrir outra janela no mesmo instante: o voltar fecha a janela sem sair do site', second && stays, second + ' ' + page.url());
   await b.close();
   // No computador o folheto abre o PDF oficial em outra aba (não dentro do site).
   const b2 = await chromium.launch();

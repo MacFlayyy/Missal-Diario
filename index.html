@@ -7723,6 +7723,9 @@ updateBackToTop();
   // Botão "voltar" do celular (Android) fecha a janela aberta em vez de sair do site.
   var sheetHistory=false, ignorePop=false;
   function pushSheetState(id){
+    // A volta da janela que acabou de fechar ainda está a caminho: esta é registrada quando ela chegar (abaixo),
+    // senão o navegador desfaria o registro da janela nova, e o "voltar" sairia do site com ela aberta.
+    if(ignorePop) return;
     try{
       if(sheetHistory) history.replaceState({v3sheet:id},"");
       else { history.pushState({v3sheet:id},""); sheetHistory=true; }
@@ -7734,7 +7737,7 @@ updateBackToTop();
     try{ if(history.state && history.state.v3sheet){ ignorePop=true; history.back(); } }catch(e){}
   }
   window.addEventListener("popstate",function(){
-    if(ignorePop){ ignorePop=false; return; }
+    if(ignorePop){ ignorePop=false; if(openSheetId) pushSheetState(openSheetId); return; }
     if(sheetHistory){ sheetHistory=false; if(openSheetId) closeSheet(true,true); }
   });
   function openSheet(id){

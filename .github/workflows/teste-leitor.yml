@@ -5,13 +5,13 @@ on:
 permissions:
   contents: read
 jobs:
-  recarga_safari:
+  toques_safari:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        caso: [novo, noar, simples, semfontes]
+        caso: [borda1, borda2, celular1, celular2, celular3, computador1, computador2]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -22,17 +22,16 @@ jobs:
           for i in 1 2 3; do npm install --no-save playwright@1.56.1 && break; sleep 20; done
           for i in 1 2 3; do timeout 600 npx playwright install --with-deps webkit && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
           for i in 1 2 3; do python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0 && break; sleep 20; done
-          git fetch -q --depth=1 origin main && git worktree add -f /tmp/velho FETCH_HEAD
-          for d in . /tmp/velho; do (cd $d; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py); done
-          mkdir -p /tmp/semfontes && cp -r ./* /tmp/semfontes/ && python - <<'P'
-          import re
-          from pathlib import Path
-          p=Path('/tmp/semfontes/index.html'); s=p.read_text(encoding='utf-8')
-          s=re.sub(r'<link[^>]+fonts\.g[^>]+>','',s); p.write_text(s,encoding='utf-8')
-          P
-          (python -m http.server 8791 --bind 127.0.0.1 >/dev/null 2>&1 &) ; (cd /tmp/velho && python -m http.server 8792 --bind 127.0.0.1 >/dev/null 2>&1 &) ; (cd teste_leitor/simples && python -m http.server 8793 --bind 127.0.0.1 >/dev/null 2>&1 &) ; (cd /tmp/semfontes && python -m http.server 8794 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
-          cp teste_leitor/ft/recarrega.cjs scripts/
+          python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
+          (python -m http.server 8791 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          cp teste_leitor/ft/macaco2.cjs scripts/
+          N=http://127.0.0.1:8791/
           case "${{ matrix.caso }}" in
-            novo) P=8791 ;; noar) P=8792 ;; simples) P=8793 ;; semfontes) P=8794 ;;
-          esac
-          VOLTAS=2 timeout 1700 node scripts/recarrega.cjs http://127.0.0.1:$P/ webkit ${{ matrix.caso }} || true
+            borda1) SEM=recarregar timeout 900 node scripts/macaco2.cjs $N 130 25 webkit 1 ;;
+            borda2) SEM=internet timeout 900 node scripts/macaco2.cjs $N 130 25 webkit 1 ;;
+            celular1) timeout 2100 node scripts/macaco2.cjs $N 350 21,22,23,24,26 webkit 1 ;;
+            celular2) timeout 2100 node scripts/macaco2.cjs $N 350 27,28,29,30,61 webkit 1 ;;
+            celular3) timeout 2100 node scripts/macaco2.cjs $N 350 62,63,64,65,66 webkit 1 ;;
+            computador1) timeout 2100 node scripts/macaco2.cjs $N 350 43,44,45,46,47 webkit 0 ;;
+            computador2) timeout 2100 node scripts/macaco2.cjs $N 350 48,49,50,51,52 webkit 0 ;;
+          esac || true
