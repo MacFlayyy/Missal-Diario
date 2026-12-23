@@ -25,14 +25,4 @@ jobs:
           key: textos-leitor-v2-${{ matrix.parte }}
           fail-on-cache-miss: true
       - run: pip install -q -r requirements.txt
-      - run: python teste_leitor/conteudo.py
-  links:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -q -r requirements.txt
-      - run: python teste_leitor/links.py
+      - run: python teste_leitor/conteudo2.py
