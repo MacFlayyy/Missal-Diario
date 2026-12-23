@@ -22,8 +22,9 @@ import update_folheto as uf  # noqa: E402
 from ritos_texts import leaflet_complete, quick_from_tapes  # noqa: E402
 from test_special_days import problems_of  # noqa: E402
 
-parte, total = map(int, (sys.argv[1] if len(sys.argv) > 1 else "1/1").split("/"))
-VERSOES, DIAS = int(sys.argv[2]) if len(sys.argv) > 2 else 110, int(sys.argv[3]) if len(sys.argv) > 3 else 400
+ARGS = sys.argv[1:] if __name__ == "__main__" else []
+parte, total = map(int, (ARGS[0] if ARGS else "1/1").split("/"))
+VERSOES, DIAS = int(ARGS[1]) if len(ARGS) > 1 else 110, int(ARGS[2]) if len(ARGS) > 2 else 400
 hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
 
 # ---------- leituras ruins ----------
@@ -138,54 +139,60 @@ def decisoes(e):
         if acl and "sugestão" not in acl:
             out["aclamação"] = acl
     if t[5].get("verifiedByFolheto"):
-        out["bênção"] = str(t[5]["page"])
+        # O Missal repete a mesma bênção do Natal em três páginas: trocar uma pela outra não é erro.
+        out["bênção"] = "Natal" if str(t[5]["page"]) in ("131", "133", "579") else str(t[5]["page"])
     return out
 
 
-s = (RAIZ / "data.js").read_text(encoding="utf-8")
-site = json.loads(s[s.index("{"):s.rindex("}") + 1])
-ruins = lidos = completos = versoes = 0
-errados, perdidas = Counter(), Counter()
-todos = lista()
-for url, dia in todos[parte - 1::total]:
-    nome = url.rsplit("/", 1)[-1][:70]
-    try:
-        with contextlib.redirect_stdout(io.StringIO()):
-            texto = uf.pdf_text(url, allow_ocr=True)
-        e = aplicar(dia, texto, url)
-    except Exception as erro:  # noqa: BLE001
-        ruins += 1
-        print(f"PROBLEMA: {dia} {nome}: não deu para ler ({str(erro)[:120]})", flush=True)
-        continue
-    lidos += 1
-    certo, completo = decisoes(e), leaflet_complete(e)
-    completos += completo
-    for p in problems_of(dia.isoformat(), e)[:3]:
-        ruins += 1
-        print(f"PROBLEMA: {dia} {nome}: {p}", flush=True)
-    no_site = site.get(dia.isoformat())
-    if no_site and url in (no_site.get("folhetoDesktopUrl"), no_site.get("folhetoMobileUrl"), no_site.get("folhetoUrl")) and no_site.get("officialLeafletApplied"):
-        dif = {k: (v, certo.get(k)) for k, v in decisoes(no_site).items() if k in certo and certo[k] != v}
-        if dif:
-            ruins += 1
-            print(f"PROBLEMA: {dia} {nome}: o site mostra uma coisa e o leitor lê outra: {dif}", flush=True)
-    print(f"{'completo ' if completo else 'em parte'} {dia} {nome}: {certo}", flush=True)
-    r = random.Random(nome)
-    base = copy.deepcopy(certo)
-    for i in range(VERSOES):
-        faz = RUINS[i % len(RUINS)]
+def main():
+    s = (RAIZ / "data.js").read_text(encoding="utf-8")
+    site = json.loads(s[s.index("{"):s.rindex("}") + 1])
+    ruins = lidos = completos = versoes = 0
+    errados, perdidas = Counter(), Counter()
+    todos = lista()
+    for url, dia in todos[parte - 1::total]:
+        nome = url.rsplit("/", 1)[-1][:70]
         try:
-            lido = decisoes(aplicar(dia, faz(texto, r), url))
+            with contextlib.redirect_stdout(io.StringIO()):
+                texto = uf.pdf_text(url, allow_ocr=True)
+            e = aplicar(dia, texto, url)
         except Exception as erro:  # noqa: BLE001
             ruins += 1
-            print(f"PROBLEMA: {dia} {nome}, {faz.__name__}: o leitor quebrou ({str(erro)[:120]})", flush=True)
+            print(f"PROBLEMA: {dia} {nome}: não deu para ler ({str(erro)[:120]})", flush=True)
             continue
-        versoes += 1
-        for k in set(lido) | set(base):
-            if k in lido and k in base and lido[k] != base[k]:
-                errados[f"{k}: {base[k][:50]} → {lido[k][:50]} ({faz.__name__})"] += 1
-            elif k in base and k not in lido:
-                perdidas[k] += 1
-for k, n in errados.most_common(30):
-    print(f"PROBLEMA: parte errada marcada como conferida, {n}×: {k}")
-print(f"FIM folhetos reais {parte}/{total}: {ruins + len(errados)} problema(s) — {lidos} folhetos lidos, {completos} completos; {versoes} versões estragadas, em que a parte vira sugestão: {dict(perdidas)}")
+        lidos += 1
+        certo, completo = decisoes(e), leaflet_complete(e)
+        completos += completo
+        for p in problems_of(dia.isoformat(), e)[:3]:
+            ruins += 1
+            print(f"PROBLEMA: {dia} {nome}: {p}", flush=True)
+        no_site = site.get(dia.isoformat())
+        if no_site and url in (no_site.get("folhetoDesktopUrl"), no_site.get("folhetoMobileUrl"), no_site.get("folhetoUrl")) and no_site.get("officialLeafletApplied"):
+            dif = {k: (v, certo.get(k)) for k, v in decisoes(no_site).items() if k in certo and certo[k] != v and "Invocações alternativas" not in v}   # (25/10/2026: completado à mão)
+            if dif:
+                ruins += 1
+                print(f"PROBLEMA: {dia} {nome}: o site mostra uma coisa e o leitor lê outra: {dif}", flush=True)
+        print(f"{'completo ' if completo else 'em parte'} {dia} {nome}: {certo}", flush=True)
+        r = random.Random(nome)
+        base = copy.deepcopy(certo)
+        for i in range(VERSOES):
+            faz = RUINS[i % len(RUINS)]
+            try:
+                lido = decisoes(aplicar(dia, faz(texto, r), url))
+            except Exception as erro:  # noqa: BLE001
+                ruins += 1
+                print(f"PROBLEMA: {dia} {nome}, {faz.__name__}: o leitor quebrou ({str(erro)[:120]})", flush=True)
+                continue
+            versoes += 1
+            for k in set(lido) | set(base):
+                if k in lido and k in base and lido[k] != base[k]:
+                    errados[f"{k}: {base[k][:50]} → {lido[k][:50]} ({faz.__name__})"] += 1
+                elif k in base and k not in lido:
+                    perdidas[k] += 1
+    for k, n in errados.most_common(30):
+        print(f"PROBLEMA: parte errada marcada como conferida, {n}×: {k}")
+    print(f"FIM folhetos reais {parte}/{total}: {ruins + len(errados)} problema(s) — {lidos} folhetos lidos, {completos} completos; {versoes} versões estragadas, em que a parte vira sugestão: {dict(perdidas)}")
+
+
+if __name__ == "__main__":
+    main()

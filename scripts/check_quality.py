@@ -131,8 +131,11 @@ def check_data(data: dict, status: dict) -> None:
             if not str(d.get(field, "")).strip():
                 fail(key, f"campo vazio: {field}")
         for field in ("celebration", "season", "grade", "cycle", "saint", "note", "liturgicalNote", "subtitle"):
-            if field in d and not isinstance(d[field], str):
-                fail(key, f"{field} com valor inesperado: {d[field]!r}")
+            if not isinstance(d.get(field), str):
+                fail(key, f"{field} com valor inesperado: {d.get(field)!r}")
+        for field in ("folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl"):
+            if d.get(field) and not str(d[field]).startswith("https://"):
+                fail(key, f"endereço do folheto estranho em {field}: {d[field]!r}")
         walk_text(d, key)
 
     through = status.get("availableThrough", "")
