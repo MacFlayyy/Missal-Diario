@@ -402,9 +402,10 @@ def detect_acclamation(text):
     if any(x in part for part in after for x in OTHER_ANSWERS):
         return None
     # Sem a resposta, "Mistério da fé" só vale no lugar dela (começo de linha ou depois
-    # de "em memória de mim") e se a frase terminar ali mesmo.
+    # de "em memória de mim") e com o ponto logo depois: no fim da linha, sem ele, a frase
+    # pode continuar em outra que se perdeu na leitura ("e do amor!").
     plain = joined.translate(_ACCENT_MAP)
-    if not answered and re.search(r"(?:^|\n|(?i:\bmim)\W{1,5})[ \t]*(?:[PS]\.?:\s*)?(?i:misterio\s*da\s*fe)\s*(?:[!.:;]|\n\s*(?![a-z]))", plain):
+    if not answered and re.search(r"(?:^|\n|(?i:\bmim)\W{1,5})[ \t]*(?:[PS]\.?:\s*)?(?i:misterio\s*da\s*fe)\s*[!.:;]", plain):
         return "Mistério da fé!"
     return None
 
@@ -685,7 +686,7 @@ OE_PHRASES = (
     (("536",), ("estandoparaserentregue", "abracandolivremente", "fontedetodasantidade")),
     (("545",), ("nanoiteemqueiaserentreguejesus", "naocessaisdereunir", "soissantoodeusdouniverso")),
     (("554",), ("chegouahoraemqueporvos", "asabedoriaeoamor")),
-    (("564",), ("ceandocomseusapostolos", "ficarmuitopertodenos")),
+    (("564",), ("ceandocomseusapostolos", "ficarmuitopertodenos", "nosfaztodossermaissantos")),   # (a última é do prefácio dela, ao lado do título)
     (("602",), ("quiscelebrarapascoacomseusdiscipulos",)),
     (("608",), ("antesdedaravidaparanoslibertar",)),
     (("614", "620", "626", "632"), ("nanoitedaultimaceia",)),        # Diversas Circunstâncias: igual nas quatro

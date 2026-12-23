@@ -344,7 +344,11 @@ def check_leaflet_notices():
     assert uf.leaflet_oe_prefacio("ORAÇÃO EUCARÍSTICA - MR., p.554")[1] is None
     natal = "Oração Eucarística I - MR., p.523 — Prefácio do Natal do Senhor ll - Intercâmbio no mistério da Encarnação do Verbo - MR., p."
     assert uf.leaflet_oe_prefacio(natal + "457")[0][1] == "457" and uf.leaflet_oe_prefacio(natal + "456")[0] is None
-    for text, want in (("Mistério da fé\nT.: vezes que comemos deste pão e bebemos deste cálice", None), ("Mistério da fé\nT.: Salvador do mundo, sal", None),
+    # Folheto real de 21/6/2026: o título dizia "IV", mas a página (564) e o texto eram da V. Com a página lida 554, título e página combinam no erro.
+    for page, want in (("554", None), ("564", "564")):
+        got = uf.leaflet_oe_prefacio(f"ORAÇÃO EUCARÍSTICA IV - MR.; p. {page}\nÉ justo e nos faz todos ser mais santos")[1]
+        assert (got and got[1]) == want, (page, got)
+    for text, want in (("Mistério da fé\nAnuncia, Senhor", None), ("Mistério da fé\n\nPR.: Celebrando", None), ("Mistério da fé\nT.: vezes que comemos deste pão e bebemos deste cálice", None), ("Mistério da fé\nT.: Salvador do mundo, sal", None),
                        ("Mistério da fé!\nPR.: Celebrando, pois, a memória da morte e ressurreição do vosso Filho", "Mistério da fé!")):
         assert uf.detect_acclamation(text) == want, text
     print("PASSOU avisos do folheto: página errada, bênção sem número e bênção ausente")

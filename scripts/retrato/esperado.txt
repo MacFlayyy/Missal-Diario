@@ -149,7 +149,7 @@ jeito de i.v3-rib {aria-hidden=true} fundo #7b3fb0
 jeito de i.v3-ribw {aria-hidden=true} fundo #ffffff·0.92
 jeito de i.v3-wi {aria-hidden=true} letra #7a1824; fundo #ffffff
 jeito de img {width=36 height=36 decoding=async}
-jeito de nav.v3-glass pintura linear-gradient(#ffffff·0.26, #ffffff·0.1)
+jeito de nav.v3-glass pintura linear-gradient(#ffffff·0.62, #ffffff·0.52)
 jeito de p letra #5f5550; 15.5px 400 Crimson Pro
 jeito de p letra #71665f; 15.5px 400 Crimson Pro
 jeito de p.v3-hint letra #71665f; 14.5px 400 Crimson Pro
@@ -164,7 +164,7 @@ jeito de source {type=image/webp}
 jeito de span.v3-num letra #7a1824; 30px 700 Crimson Pro
 jeito de span.v3-o {aria-hidden=true} letra #7a1824; 17px 800 Crimson Pro; fundo #f7eaea
 jeito de span.v3-pixkey 12.5px 400 Crimson Pro
-(foto inteira: 164 linhas, código 2kczsy; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 18mr7o8; data-theme-pref=claro)
 == toca em terça, 22
 #v3Week.v3-week {aria-label=Dias da semana --d: 1;}
 button {data-date=2026-12-22 aria-pressed=true} › small “ter” › b “22” › span.v3-sr “, terça-feira, 22 de dezembro”
@@ -177,7 +177,7 @@ span.v3-num “122” › small “PÁGINA”
 #v3NoteHome.v3-note “22 de dezembro — Féria privilegiada do Advento.” › b “Observação litúrgica”
 #v3Live.v3-sr “Terça-feira • 22/12/2026 — 22 de dezembro — Féria privilegiada do Advento”
 foco em button ter22, terça-feira, 22 de dezembro
-(foto inteira: 165 linhas, código ipqq3m; data-theme-pref=claro)
+(foto inteira: 165 linhas, código 1c1sh14; data-theme-pref=claro)
 == toca em quinta, 24
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #5a3f6d; --liturgical-soft: #5a3f6d·0.16; --liturgical-deep: #432f52; --liturgical-glow: #5a3f6d·0.3;
 body is-ready v3 v3-ready data-liturgical-color=roxo
@@ -212,7 +212,7 @@ jeito de div.v3-dec24 {role=group}
 jeito de i {aria-hidden=true} fundo #7b3fb0; pintura desenho(#7b3fb0 M0 0h50v100h-50z; #f4f1ea M50 0h50v100h-50z)
 jeito de i.v3-rib {aria-hidden=true} fundo #7b3fb0; pintura desenho(#7b3fb0 M0 0h50v100h-50z; #f4f1ea M50 0h50v100h-50z)
 jeito de span.v3-num.sm letra #7a1824; 16px 700 Crimson Pro
-(foto inteira: 170 linhas, código 1fs83im; data-theme-pref=claro)
+(foto inteira: 170 linhas, código 1jlgsmm; data-theme-pref=claro)
 == toca em domingo, 27
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #9a7325; --liturgical-soft: #9a7325·0.16; --liturgical-deep: #72541b; --liturgical-glow: #9a7325·0.3;
 body is-ready v3 v3-ready data-liturgical-color=branco
@@ -243,10 +243,10 @@ span.v3-num “579” › small “PÁGINA”
 foco em button dom27, domingo, 27 de dezembro
 jeito de i {aria-hidden=true} fundo #f4f1ea; pintura desenho(#f4f1ea M0 0h100v100h-100z)
 jeito de i.v3-rib.light {aria-hidden=true} fundo #f4f1ea; pintura desenho(#f4f1ea M0 0h100v100h-100z)
-(foto inteira: 164 linhas, código t2xakq; data-theme-pref=claro)
+(foto inteira: 164 linhas, código e8vtw0; data-theme-pref=claro)
 == toca no aviso do dia já preparado
 foco em #v3SundayBtn Missa de 25/12 disponível — Natal do Sen
-(foto inteira: 170 linhas, código 1oaz4er; data-theme-pref=claro)
+(foto inteira: 170 linhas, código zmaceh; data-theme-pref=claro)
 == 24 de dezembro: morning
 #v3Title.v3-title “24 de dezembro — Missa da manhã”
 #v3Dec24.v3-dec24 {aria-label=Escolher celebração de 24 de dezembro} › button {data-dec24-mass=combined aria-pressed=false} “Visão geral” › button {data-dec24-mass=morning aria-pressed=true} “Missa da manhã” › button {data-dec24-mass=vigil aria-pressed=false} “Noite de Natal”
@@ -257,7 +257,7 @@ span.v3-num “124” › small “PÁGINA”
 div › h3 “Oração Eucarística III” › p “Mistério da fé!” › em “Sugestão”
 #v3NoteHome.v3-note “Missa da manhã do dia 24, ainda no Advento. O folheto deste dia é o da Missa da Noite.” › b “Observação litúrgica”
 foco em button Missa da manhã
-(foto inteira: 169 linhas, código 1ba0x6i; data-theme-pref=claro)
+(foto inteira: 169 linhas, código a43uu8; data-theme-pref=claro)
 == 24 de dezembro: vigil
 #v3Title.v3-title “Natal do Senhor — Missa da Noite”
 #v3Grade “Solenidade”
@@ -275,10 +275,10 @@ div › h3 “Oração Eucarística I” › p “Mistério da fé!” › em.ok
 span.v3-num “129” › small “PÁGINA”
 #v3NoteHome.v3-note “Missa da Noite de Natal, a do folheto deste dia. Se à tarde for celebrada a Missa da Vigília: pág. 126.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
 foco em button Noite de Natal
-(foto inteira: 168 linhas, código 13o3gua; data-theme-pref=claro)
+(foto inteira: 168 linhas, código 1mcr07s; data-theme-pref=claro)
 == 24 de dezembro: combined
 foco em button Visão geral
-(foto inteira: 170 linhas, código 1djq8tl; data-theme-pref=claro)
+(foto inteira: 170 linhas, código 1lb7f1v; data-theme-pref=claro)
 == modo Celebração
 rola para [{"top":0,"behavior":"instant"}]
 body is-ready v3 v3-cel v3-ready data-liturgical-color=roxo
@@ -332,7 +332,7 @@ jeito de small letra #7a1824; 12px 700 Crimson Pro; uppercase
 jeito de span letra #5f5550
 jeito de span.v3-nw uppercase
 jeito de span.v3-tg.ok letra #2f6a37; 12.5px 700 Crimson Pro; fundo #e7f1e6
-(foto inteira: 156 linhas, código 8rb9ic; data-theme-pref=claro v3-cel)
+(foto inteira: 156 linhas, código 1evomza; data-theme-pref=claro v3-cel)
 == copiar outro dia
 copia: Data selecionada — 24/12/2026
        
@@ -368,14 +368,14 @@ copia: Data selecionada — 24/12/2026
 == volta ao início
 rola para [{"top":0,"behavior":"instant"}]
 foco em button.v3-gt.on Início
-(foto inteira: 170 linhas, código 141v8g1; data-theme-pref=claro)
+(foto inteira: 170 linhas, código 1b1yba3; data-theme-pref=claro)
 == Celebração e logo Início: vale o último toque
-(foto inteira: 170 linhas, código 141v8g1; data-theme-pref=claro)
+(foto inteira: 170 linhas, código 1b1yba3; data-theme-pref=claro)
 == toca na página do prefácio
 rola até #v3-row-3 {"behavior":"auto","block":"center"}
 #v3-row-3.v3-r.v3-r-static.v3-flash {data-tape=3}
 foco em button 453 / 455Prefácio: página da fita 3, Pre
-(foto inteira: 170 linhas, código 1ki0m7l; data-theme-pref=claro)
+(foto inteira: 170 linhas, código 1nqss6j; data-theme-pref=claro)
 == calendário
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #5a3f6d; --liturgical-soft: #5a3f6d·0.16; --liturgical-deep: #432f52; --liturgical-glow: #5a3f6d·0.3; overflow: hidden; overscroll-behavior: none;
 body is-ready v3 v3-ready data-liturgical-color=roxo position: fixed; top: 0px; left: 0px; right: 0px; width: 100%;
@@ -460,7 +460,7 @@ jeito de i pintura linear-gradient(90deg, #7b3fb0 50%, #e58fb0 50%)
 jeito de section.v3-sheet.open {role=dialog aria-modal=true aria-labelledby=v3CalTitle} fundo #ffffff
 jeito de small letra #71665f; 12px 700 Crimson Pro; uppercase
 jeito de span.v3-cd 17px 600 Crimson Pro; opacidade 0.35
-(foto inteira: 245 linhas, código 9ocrio; data-theme-pref=claro)
+(foto inteira: 245 linhas, código 1j2hl4o; data-theme-pref=claro)
 == mês anterior
 #v3CalTitle “Novembro de 2026”
 #v3CalNext.v3-xb {aria-label=Próximo mês} › svg 4pokf9
@@ -477,7 +477,7 @@ span.v3-cd “25”
 span.v3-cd “27”
 foco em #v3CalPrev.v3-xb Mês anterior
 jeito de i pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
-(foto inteira: 245 linhas, código 152s44t; data-theme-pref=claro)
+(foto inteira: 245 linhas, código y24ojf; data-theme-pref=claro)
 == primeiro mês
 #v3CalTitle “Outubro de 2026”
 #v3CalPrev.v3-xb {aria-label=Mês anterior disabled} › svg 10310wm
@@ -491,7 +491,7 @@ button {data-date=2026-10-10 aria-label=sábado, 10 de outubro — Dia com os te
 button {data-date=2026-10-11 aria-label=domingo, 11 de outubro — 28º Domingo do Tempo Comum} “11” › i {background: #2e9b57;}
 jeito de i fundo #d4af37
 jeito de i fundo #d92c3a; pintura desenho(#d92c3a M0 0h50v100h-50z; #f4f1ea M50 0h50v100h-50z)
-(foto inteira: 245 linhas, código g1cho0; data-theme-pref=claro)
+(foto inteira: 245 linhas, código 135wxso; data-theme-pref=claro)
 == escolhe 11 de outubro
 rola para [0,0]
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #2f6347; --liturgical-soft: #2f6347·0.16; --liturgical-deep: #244e38; --liturgical-glow: #2f6347·0.3;
@@ -534,28 +534,28 @@ span.v3-num “585” › small “PÁGINA”
 #v3Live.v3-sr “Domingo • 11/10/2026 — 28º Domingo do Tempo Comum”
 foco em button.v3-gt Calendário
 jeito de i.v3-rib {aria-hidden=true} fundo #2e9b57
-(foto inteira: 163 linhas, código 11z7fh3; data-theme-pref=claro)
+(foto inteira: 163 linhas, código 5x5tur; data-theme-pref=claro)
 == calendário pelo nome do mês
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #2f6347; --liturgical-soft: #2f6347·0.16; --liturgical-deep: #244e38; --liturgical-glow: #2f6347·0.3; overflow: hidden; overscroll-behavior: none;
 body is-ready v3 v3-ready data-liturgical-color=verde position: fixed; top: 0px; left: 0px; right: 0px; width: 100%;
 button.on {data-date=2026-10-11 aria-label=domingo, 11 de outubro — 28º Domingo do Tempo Comum aria-current=date} “11” › i {background: #2e9b57;}
-(foto inteira: 240 linhas, código 1a4fthg; data-theme-pref=claro)
+(foto inteira: 240 linhas, código yhvov6; data-theme-pref=claro)
 == toque fora não fecha o calendário
-(foto inteira: 240 linhas, código 1a4fthg; data-theme-pref=claro)
+(foto inteira: 240 linhas, código yhvov6; data-theme-pref=claro)
 == mês seguinte
 foco em #v3CalNext.v3-xb Próximo mês
-(foto inteira: 238 linhas, código 183f5sr; data-theme-pref=claro)
+(foto inteira: 238 linhas, código 16nfckr; data-theme-pref=claro)
 == Calendário de novo: fecha
 rola para [0,0]
 foco em #v3MonthBtn.v3-mon Outubro de 2026
-(foto inteira: 163 linhas, código 11cwr15; data-theme-pref=claro)
+(foto inteira: 163 linhas, código 1lr2u3l; data-theme-pref=claro)
 == ir para hoje
 rola para [0,0]
 rola para [{"top":0,"behavior":"instant"}]
 button {data-date=2026-12-26 aria-pressed=false disabled} › small “sáb” › b “26” › span.v3-sr “, sábado, 26 de dezembro (ainda não disponível)”
 #v3Live.v3-sr “Quarta-feira • 23/12/2026 — 23 de dezembro — Féria privilegiada do Advento”
 foco em #v3MonthBtn.v3-mon Dezembro de 2026
-(foto inteira: 165 linhas, código 19wijpl; data-theme-pref=claro)
+(foto inteira: 165 linhas, código 12ieb8x; data-theme-pref=claro)
 == troca de dia dentro do modo Celebração
 rola para [{"top":0,"behavior":"instant"}]
 rola para [0,0]
@@ -577,12 +577,12 @@ div.v3-d › b “Resposta” › span “Salvador do mundo, salvai-nos, vós qu
 div › small “Bênção” › h3 “Bênção Solene — Natal”
 div.v3-num “579” › small “PÁGINA”
 div.v3-d › b “Indicação” › span “Bênção Solene indicada no folheto oficial.”
-(foto inteira: 144 linhas, código 15gbc3a; data-theme-pref=claro v3-cel)
+(foto inteira: 144 linhas, código 1xz63d0; data-theme-pref=claro v3-cel)
 == Mais de novo: fecha
 rola para [{"top":0,"behavior":"instant"}]
 rola para [0,0]
 foco em button.v3-gt Mais
-(foto inteira: 165 linhas, código o70onx; data-theme-pref=claro)
+(foto inteira: 165 linhas, código 4u12l9; data-theme-pref=claro)
 == Celebração com o Mais aberto: fecha e entra
 rola para [0,0]
 rola para [{"top":0,"behavior":"instant"}]
@@ -614,11 +614,11 @@ div.v3-d › b “Uso” › span “Sugestão adequada ao tempo ou à celebraç
 jeito de em.inline-suggestion letra #71665f; 16px 500 Crimson Pro
 jeito de em.inline-suggestion letra #71665f; 17px 500 Crimson Pro
 jeito de span.v3-tg letra #5f5550; 12.5px 700 Crimson Pro; fundo #f1ebe3
-(foto inteira: 156 linhas, código demsmt; data-theme-pref=claro v3-cel)
+(foto inteira: 156 linhas, código vrr6dx; data-theme-pref=claro v3-cel)
 == Início com o calendário aberto: fecha e volta
 rola para [0,0]
 rola para [{"top":0,"behavior":"instant"}]
-(foto inteira: 165 linhas, código 4bm9ln; data-theme-pref=claro)
+(foto inteira: 165 linhas, código s2mlen; data-theme-pref=claro)
 == o dia muda com o calendário aberto
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #3f3646; --liturgical-soft: #c8a96a·0.14; --liturgical-deep: #7d1722; --liturgical-glow: #c8a96a·0.26; overflow: hidden; overscroll-behavior: none;
 body is-ready v3 v3-ready data-liturgical-color=outro position: fixed; top: 0px; left: 0px; right: 0px; width: 100%;
@@ -662,14 +662,14 @@ button.on {data-date=2026-11-02 aria-label=segunda-feira, 2 de novembro — Come
 #v3Live.v3-sr “Segunda-feira • 02/11/2026 — Comemoração de Todos os Fiéis Defuntos”
 jeito de i {aria-hidden=true} pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
 jeito de i.v3-rib {aria-hidden=true} pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
-(foto inteira: 242 linhas, código ysj57e; data-theme-pref=claro)
+(foto inteira: 242 linhas, código 1gbqrou; data-theme-pref=claro)
 == more, com um toque que não põe o foco no botão (iPhone): fecha e o foco volta para ele
 rola para [0,0]
 rola para [0,0]
-(foto inteira: 165 linhas, código o70onx; data-theme-pref=claro)
+(foto inteira: 165 linhas, código 4u12l9; data-theme-pref=claro)
 == cal, com um toque que não põe o foco no botão (iPhone): fecha e o foco volta para ele
 rola para [0,0]
-(foto inteira: 165 linhas, código 1go2kc7; data-theme-pref=claro)
+(foto inteira: 165 linhas, código z5aosj; data-theme-pref=claro)
 == mais opções
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #6b4f7b; --liturgical-soft: #c8a96a·0.14; --liturgical-deep: #7d1722; --liturgical-glow: #c8a96a·0.26; overflow: hidden; overscroll-behavior: none;
 #v3Glass.v3-glass {aria-label=Navegação principal --i: 4;}
@@ -695,7 +695,7 @@ jeito de button.v3-gt.on {type=button aria-haspopup=dialog aria-controls=v3MoreS
 jeito de div.v3-lab letra #71665f; 12px 700 Crimson Pro; uppercase
 jeito de div.v3-seg {role=group aria-labelledby=v3ThemeLab} fundo #f7eaea
 jeito de section.v3-sheet.open {role=dialog aria-modal=true aria-labelledby=v3MoreTitle} fundo #ffffff
-(foto inteira: 187 linhas, código 115ja5r; data-theme-pref=claro)
+(foto inteira: 187 linhas, código el5tv7; data-theme-pref=claro)
 == tema escuro
 html theme-dark v3-html lang=pt-BR data-theme-pref=escuro --liturgical: #6b4f7b; --liturgical-soft: #c8a96a·0.14; --liturgical-deep: #7d1722; --liturgical-glow: #c8a96a·0.26; overflow: hidden; overscroll-behavior: none;
 div.v3-seg › button {data-theme-choice=claro aria-pressed=false} “Claro” › button {data-theme-choice=escuro aria-pressed=true} “Escuro” › button {data-theme-choice=auto aria-pressed=false} “Automático”
@@ -734,21 +734,20 @@ jeito de section.v3-pix {aria-labelledby=v3PixT} fundo #1c1c1e
 jeito de section.v3-sheet.open {role=dialog aria-modal=true aria-labelledby=v3MoreTitle} fundo #1c1c1e
 jeito de small letra #c7c7cc; 11px 700 Crimson Pro
 jeito de small letra #c7c7cc; 12px 600 Crimson Pro
-jeito de small letra #c7c7cc; 12px 700 Crimson Pro; opacidade 0.82; uppercase
 jeito de small letra #c7c7cc; 12px 700 Crimson Pro; uppercase
 jeito de small letra #c7c7cc; 13.5px 400 Crimson Pro
 jeito de small.v3-copy letra #c7c7cc; 13.5px 400 Crimson Pro
 jeito de span.v3-num 30px 800 Crimson Pro
 jeito de span.v3-o {aria-hidden=true} 17px 800 Crimson Pro; fundo #2c2c2e
-(foto inteira: 187 linhas, código 1qa15m; theme-dark data-theme-pref=escuro)
+(foto inteira: 186 linhas, código kvl2vz; theme-dark data-theme-pref=escuro)
 == tema auto
 html v3-html lang=pt-BR data-theme-pref=auto --liturgical: #6b4f7b; --liturgical-soft: #c8a96a·0.14; --liturgical-deep: #7d1722; --liturgical-glow: #c8a96a·0.26; overflow: hidden; overscroll-behavior: none;
 div.v3-seg › button {data-theme-choice=claro aria-pressed=false} “Claro” › button {data-theme-choice=escuro aria-pressed=false} “Escuro” › button {data-theme-choice=auto aria-pressed=true} “Automático”
 foco em button Automático
-(foto inteira: 187 linhas, código 1yupd83; data-theme-pref=auto)
+(foto inteira: 187 linhas, código 1sttp7z; data-theme-pref=auto)
 == tema claro
 foco em button Claro
-(foto inteira: 187 linhas, código 1sncyfi; data-theme-pref=claro)
+(foto inteira: 187 linhas, código ekd2k4; data-theme-pref=claro)
 == copiar
 rola para [0,0]
 copia: Hoje — 23/12/2026
@@ -779,92 +778,92 @@ copia: Hoje — 23/12/2026
        Separação rápida: 430 → 123 → 453 → 536 → 578
 #v3Toast.v3-toast.open “Separação copiada”
 jeito de div.v3-toast.open {role=status aria-live=polite} letra #ffffff; 15.5px 600 Crimson Pro; fundo #241c1a·0.94
-(foto inteira: 164 linhas, código upoj4b; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 1suc6r3; data-theme-pref=claro)
 == o aviso some
 aviso ficou 2.2 s
 #v3Toast.v3-toast “Separação copiada”
-(foto inteira: 164 linhas, código dqu142; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 101v2d4; data-theme-pref=claro)
 == copiar, e o aparelho recusa
 rola para [0,0]
 comando copy: Hoje — 23/12/2026
 #v3Toast.v3-toast.open “Não foi possível copiar”
-(foto inteira: 164 linhas, código 12ijvd0; data-theme-pref=claro)
+(foto inteira: 164 linhas, código mkvic6; data-theme-pref=claro)
 == chave Pix, e o aparelho recusa
 comando copy: 0173246c-3438-4607-9bba-a1109f9501c3
 #v3Toast.v3-toast.open “Não foi possível copiar. A chave está escrita logo abaixo.”
-(foto inteira: 164 linhas, código e5mklb; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 1csfu7v; data-theme-pref=claro)
 == chave Pix
 copia: 0173246c-3438-4607-9bba-a1109f9501c3
 #v3Toast.v3-toast.open “Chave Pix copiada. Obrigado!”
 foco em #v3PixCopy Copiar chave Pix
-(foto inteira: 165 linhas, código 1yv091n; data-theme-pref=claro)
+(foto inteira: 165 linhas, código uveiwf; data-theme-pref=claro)
 == share aceito
 aviso ficou 2.8 s
 rola para [0,0]
 compartilha {"url":"https://missaldiario.com.br/"}
 #v3Toast.v3-toast “Chave Pix copiada. Obrigado!”
-(foto inteira: 164 linhas, código xc6a7b; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 45eedv; data-theme-pref=claro)
 == o aviso some
-(foto inteira: 164 linhas, código xc6a7b; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 45eedv; data-theme-pref=claro)
 == image aceito
 rola para [0,0]
 compartilha {"files":["missal-diario-2026-12-23.png image/png"]}
 #v3Toast.v3-toast.open “Gerando imagem…”
-(foto inteira: 164 linhas, código cyfxqd; data-theme-pref=claro)
+(foto inteira: 164 linhas, código blq5kl; data-theme-pref=claro)
 == o aviso some
 aviso ficou 2.2 s
 #v3Toast.v3-toast “Gerando imagem…”
-(foto inteira: 164 linhas, código 1yubfmk; data-theme-pref=claro)
+(foto inteira: 164 linhas, código ua16wu; data-theme-pref=claro)
 == share AbortError
 rola para [0,0]
 compartilha {"url":"https://missaldiario.com.br/"}
-(foto inteira: 164 linhas, código 1yubfmk; data-theme-pref=claro)
+(foto inteira: 164 linhas, código ua16wu; data-theme-pref=claro)
 == o aviso some
-(foto inteira: 164 linhas, código 1yubfmk; data-theme-pref=claro)
+(foto inteira: 164 linhas, código ua16wu; data-theme-pref=claro)
 == image AbortError
 rola para [0,0]
 compartilha {"files":["missal-diario-2026-12-23.png image/png"]}
-(foto inteira: 164 linhas, código cyfxqd; data-theme-pref=claro)
+(foto inteira: 164 linhas, código blq5kl; data-theme-pref=claro)
 == o aviso some
 aviso ficou 2.2 s
-(foto inteira: 164 linhas, código 1yubfmk; data-theme-pref=claro)
+(foto inteira: 164 linhas, código ua16wu; data-theme-pref=claro)
 == share NotAllowedError
 rola para [0,0]
 compartilha {"url":"https://missaldiario.com.br/"}
 copia: https://missaldiario.com.br/
 #v3Toast.v3-toast.open “Link do site/app copiado para compartilhar.”
-(foto inteira: 164 linhas, código 11jwcrs; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 1rrqk1e; data-theme-pref=claro)
 == o aviso some
 aviso ficou 2.8 s
 #v3Toast.v3-toast “Link do site/app copiado para compartilhar.”
-(foto inteira: 164 linhas, código 1o5ejnj; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 1hz9xmj; data-theme-pref=claro)
 == image NotAllowedError
 rola para [0,0]
 compartilha {"files":["missal-diario-2026-12-23.png image/png"]}
 abre blob | target= rel= download=missal-diario-2026-12-23.png
-(foto inteira: 164 linhas, código cyfxqd; data-theme-pref=claro)
+(foto inteira: 164 linhas, código blq5kl; data-theme-pref=claro)
 == o aviso some
 aviso ficou 2.2 s
-(foto inteira: 164 linhas, código 1yubfmk; data-theme-pref=claro)
+(foto inteira: 164 linhas, código ua16wu; data-theme-pref=claro)
 == instalar
 rola para [0,0]
 #v3Toast.v3-toast.open “Abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”, se disponível.”
-(foto inteira: 164 linhas, código 1lyhkzy; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 1l205ak; data-theme-pref=claro)
 == instalar com o convite
 aviso ficou 6.2 s
 convite guardado: true
 rola para [0,0]
 convite do navegador para instalar
 #v3Toast.v3-toast “Abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”, se disponível.”
-(foto inteira: 164 linhas, código 16ffld1; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 1tyset; data-theme-pref=claro)
 == de novo: o convite só vale uma vez
 rola para [0,0]
-(foto inteira: 164 linhas, código 1lyhkzy; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 1l205ak; data-theme-pref=claro)
 == folheto, com o do dia 27 publicado
 aviso ficou 6.2 s
 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf | target=_blank rel=noopener noreferrer download=
 foco em button.v3-gt Folheto
-(foto inteira: 165 linhas, código 1bx3vma; data-theme-pref=claro)
+(foto inteira: 165 linhas, código tznifc; data-theme-pref=claro)
 == Missas votivas
 rola para [0,0]
 small “Missal Romano · p. 1129”
@@ -1048,16 +1047,16 @@ vot-d-copacabana Nossa Senhora de Copacabana | Devoção fora do calendário do 
 vot-d-paieterno Divino Pai Eterno | Devoção fora do calendário do Missal | Branca url("data:image/sv | [v3-vwhen no] Não pode se celebrar | Hoje · Advento | Motivo: cai entre 17 e 24 de dezembro (Advento) | [v3-num] PÁGINA1131 | PÁGINA
 == fecha no X
 rola para [0,0]
-(foto inteira: 165 linhas, código 114dq7; data-theme-pref=claro)
+(foto inteira: 165 linhas, código 1w3g9a3; data-theme-pref=claro)
 == calendário pelo Mais
 rola para [0,0]
 button.on.td {data-date=2026-12-23 aria-label=quarta-feira, 23 de dezembro — 23 de dezembro — Féria privilegiada do Advento aria-current=date} “23” › i {background: #7b3fb0;}
 button {data-date=2026-12-24 aria-label=quinta-feira, 24 de dezembro — 24 de dezembro — Féria privilegiada do Advento / Noite de Natal} “24” › i {background: desenho(#7b3fb0 M0 0h50v100h-50z; #f4f1ea M50 0h50v100h-50z) 0px 0px / 100% 100% no-repeat #7b3fb0;}
 jeito de button.on.td {type=button} letra #ffffff; 17px 600 Crimson Pro; fundo #7a1824
-(foto inteira: 239 linhas, código z5v37j; data-theme-pref=claro)
+(foto inteira: 239 linhas, código 1dvlc7b; data-theme-pref=claro)
 == Esc fecha
 rola para [0,0]
-(foto inteira: 165 linhas, código 114dq7; data-theme-pref=claro)
+(foto inteira: 165 linhas, código 1w3g9a3; data-theme-pref=claro)
 
 #### Computador, tema automático no escuro
 == abre
@@ -1093,7 +1092,7 @@ jeito de p letra #c7c7cc; 16.5px 400 Crimson Pro
 jeito de small letra #c7c7cc; 15px 600 Crimson Pro
 jeito de span.v3-num 38px 800 Crimson Pro
 jeito de span.v3-num.sm 19px 800 Crimson Pro
-(foto inteira: 163 linhas, código b139vz; theme-dark data-theme-pref=auto)
+(foto inteira: 162 linhas, código tax72s; theme-dark data-theme-pref=auto)
 == Modo Celebração
 rola para [{"top":0,"behavior":"instant"}]
 #v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Sexta-feira • 25/12/2026”
@@ -1127,11 +1126,11 @@ jeito de span.v3-tg.ok letra #8fd19a; 12.5px 700 Crimson Pro; fundo #1f3323
 == volta
 rola para [{"top":0,"behavior":"instant"}]
 foco em #v3DeskCel.v3-p Modo Celebração
-(foto inteira: 164 linhas, código 90nlax; theme-dark data-theme-pref=auto)
+(foto inteira: 163 linhas, código fjhc9q; theme-dark data-theme-pref=auto)
 == botão leaflet
 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf | target=_blank rel=noopener noreferrer download=
 foco em button Folheto
-(foto inteira: 164 linhas, código 1cw6qtr; theme-dark data-theme-pref=auto)
+(foto inteira: 163 linhas, código 1mlut1w; theme-dark data-theme-pref=auto)
 == botão copy
 copia: Hoje — 25/12/2026
        
@@ -1164,7 +1163,7 @@ copia: Hoje — 25/12/2026
        Separação rápida: 430 → 128 / 130 / 132 → 457 → 523 → 133
 foco em button Copiar
 jeito de div.v3-toast.open {role=status aria-live=polite} 15.5px 600 Crimson Pro; fundo #48484c·0.98
-(foto inteira: 164 linhas, código 9chadq; theme-dark data-theme-pref=auto)
+(foto inteira: 163 linhas, código 4crhw3; theme-dark data-theme-pref=auto)
 == botão calendar
 html theme-dark v3-html lang=pt-BR data-theme-pref=auto --liturgical: #9a7325; --liturgical-soft: #9a7325·0.16; --liturgical-deep: #72541b; --liturgical-glow: #9a7325·0.3; overflow: hidden; overscroll-behavior: none;
 body is-ready v3 v3-ready data-liturgical-color=branco position: fixed; top: 0px; left: 0px; right: 0px; width: 100%;
@@ -1175,23 +1174,23 @@ jeito de button.v3-done {type=button} 18px 700 Crimson Pro; fundo #7a1824
 jeito de button.v3-xb {type=button} fundo #2c2c2e; opacidade 0.35
 jeito de div.v3-leg {aria-hidden=true} letra #b8b8bf; 13.5px 400 Crimson Pro
 jeito de section.v3-sheet.open {role=dialog aria-modal=true aria-labelledby=v3CalTitle} fundo #1c1c1e
-(foto inteira: 238 linhas, código tthwtx; theme-dark data-theme-pref=auto)
+(foto inteira: 237 linhas, código 1ny4w; theme-dark data-theme-pref=auto)
 == Shift+Tab dá a volta
 foco em button.on.td sexta-feira, 25 de dezembro — Natal do S
-(foto inteira: 238 linhas, código 1ghiwdo; theme-dark data-theme-pref=auto)
+(foto inteira: 237 linhas, código 1x059zb; theme-dark data-theme-pref=auto)
 == Tab segue
 foco em button domingo, 27 de dezembro — Sagrada Famíli
-(foto inteira: 238 linhas, código hojjv0; theme-dark data-theme-pref=auto)
+(foto inteira: 237 linhas, código 1qe0xif; theme-dark data-theme-pref=auto)
 == Esc
 rola para [0,0]
 foco em button Calendário
-(foto inteira: 164 linhas, código 17llh8g; theme-dark data-theme-pref=auto)
+(foto inteira: 163 linhas, código 153njwl; theme-dark data-theme-pref=auto)
 == mais
-(foto inteira: 187 linhas, código 19ai5cl; theme-dark data-theme-pref=auto)
+(foto inteira: 186 linhas, código 1h9nymy; theme-dark data-theme-pref=auto)
 == toque fora fecha
 rola para [0,0]
 foco em button Mais
-(foto inteira: 164 linhas, código dwnq3q; theme-dark data-theme-pref=auto)
+(foto inteira: 163 linhas, código kb9fmz; theme-dark data-theme-pref=auto)
 == o aparelho passa para o claro
 html v3-html lang=pt-BR data-theme-pref=auto --liturgical: #9a7325; --liturgical-soft: #9a7325·0.16; --liturgical-deep: #72541b; --liturgical-glow: #9a7325·0.3;
 jeito de b letra #7a1824; 40px 700 Crimson Pro
@@ -1202,19 +1201,19 @@ jeito de span.v3-num letra #7a1824; 38px 700 Crimson Pro
 jeito de span.v3-num.sm letra #7a1824; 19px 700 Crimson Pro
 (foto inteira: 163 linhas, código 9r559x; data-theme-pref=auto)
 == e volta para o escuro
-(foto inteira: 164 linhas, código dwnq3q; theme-dark data-theme-pref=auto)
+(foto inteira: 163 linhas, código kb9fmz; theme-dark data-theme-pref=auto)
 == imprimindo: cores do papel
 (foto inteira: 163 linhas, código 9r559x; data-theme-pref=auto)
 == depois de imprimir
-(foto inteira: 164 linhas, código dwnq3q; theme-dark data-theme-pref=auto)
+(foto inteira: 163 linhas, código kb9fmz; theme-dark data-theme-pref=auto)
 == tema claro continua ao abrir de novo
 (foto inteira: 162 linhas, código 1bpetd4; data-theme-pref=claro)
 
 #### Aparelho que não deixa guardar nada
 == abre
-(foto inteira: 164 linhas, código 2kczsy; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 18mr7o8; data-theme-pref=claro)
 == tema escuro vale enquanto a página está aberta
-(foto inteira: 187 linhas, código eiqjl7; theme-dark data-theme-pref=escuro)
+(foto inteira: 186 linhas, código pmqbqo; theme-dark data-theme-pref=escuro)
 
 #### Janela baixa no computador
 == abre
@@ -1308,15 +1307,15 @@ div › small “Prefácio” › h3 “Prefácio do Natal do Senhor I — Crist
 div.v3-num “455” › small “PÁGINA”
 div.v3-num “129” › small “PÁGINA”
 #v3Live.v3-sr “Quinta-feira • 24/12/2026 — Natal do Senhor — Missa da Noite”
-(foto inteira: 148 linhas, código 17pqz2c; data-theme-pref=claro v3-cel)
+(foto inteira: 148 linhas, código 1x2itkm; data-theme-pref=claro v3-cel)
 
 #### Lugar guardado há mais de um minuto não vale
 == abre
-(foto inteira: 164 linhas, código 2kczsy; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 18mr7o8; data-theme-pref=claro)
 
 #### Lugar guardado num dia que não está liberado não vale
 == abre
-(foto inteira: 164 linhas, código 2kczsy; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 18mr7o8; data-theme-pref=claro)
 
 #### Folheto no celular
 == os três
@@ -3919,7 +3918,7 @@ mostra 2026-12-24, início, 24/12: null
 #v3TodayPending.v3-pill.v3-pending › p “A atualização de hoje ainda não chegou. A Missa de hoje (23/12) já estava preparada pelo Missal; se houver folheto, confira por ele.”
 jeito de div.v3-pill.v3-pending {role=status}
 jeito de p letra #5a3d06; 15px 400 Crimson Pro; fundo #fff3dc
-(foto inteira: 167 linhas, código 455hn7; data-theme-pref=claro)
+(foto inteira: 167 linhas, código fyzci1; data-theme-pref=claro)
 recarregou 0 vez(es)
 pergunta status.js?daily-check=…
 recarregou 1 vez(es)
@@ -3927,13 +3926,13 @@ recarregou 1 vez(es)
 #### Domingo de madrugada, antes do robô
 == abre
 button {data-date=2026-12-26 aria-pressed=false} › small “sáb” › b “26” › span.v3-sr “, sábado, 26 de dezembro”
-(foto inteira: 158 linhas, código 1flbwfb; data-theme-pref=claro)
+(foto inteira: 158 linhas, código 1sc3gz; data-theme-pref=claro)
 == o folheto é o de hoje
 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf | target=_blank rel=noopener noreferrer download=
 
 #### Domingo, com o robô parado desde sexta
 == abre
-(foto inteira: 158 linhas, código 1flbwfb; data-theme-pref=claro)
+(foto inteira: 158 linhas, código 1sc3gz; data-theme-pref=claro)
 
 #### Quinta-feira Santa: a Celebração da Paixão já preparada
 == abre
@@ -3953,7 +3952,7 @@ button {data-date=2027-03-27 disabled aria-pressed=false} › small “sáb” �
 button {data-date=2027-03-28 disabled aria-pressed=false} › small “dom” › b “28” › span.v3-sr “, domingo, 28 de março (ainda não disponível)”
 #v3SundayBtn {data-target=2027-03-26} “Celebração de 26/03 disponível — Sexta-feira da Paixão do Senhor” › i
 small.v3-copy “© 2026–2027 Ronielly Macflay. Todos os direitos reservados.”
-(foto inteira: 164 linhas, código 1ii9e0u; data-theme-pref=claro)
+(foto inteira: 164 linhas, código l42718; data-theme-pref=claro)
 
 #### Sábado: domingo sem folheto já liberado
 == abre
@@ -3973,7 +3972,7 @@ button {data-date=2027-01-15 aria-pressed=false} › small “sex” › b “15
 button {data-date=2027-01-16 aria-pressed=true} › small “sáb” › b “16” › span.v3-sr “, sábado, 16 de janeiro”
 button {data-date=2027-01-17 aria-pressed=false} › small “dom” › b “17” › span.v3-sr “, domingo, 17 de janeiro”
 #v3SundayBtn {data-target=2027-01-17} “Domingo disponível — Missa dominical já preparada” › i
-(foto inteira: 162 linhas, código 1yzf3nj; data-theme-pref=claro)
+(foto inteira: 162 linhas, código yo6vqz; data-theme-pref=claro)
 
 #### Robô parado: hoje pronto só pelo Missal
 == abre
@@ -3997,7 +3996,7 @@ button {data-tape=2} › b “882” › small “Missa” › span.v3-sr “: p
 #v3TodayPending.v3-pill.v3-pending › p “A atualização de hoje ainda não chegou. A Missa de hoje (28/12) já estava preparada pelo Missal; se houver folheto, confira por ele.”
 div › h3 “Missa do dia” › p “Os Santos Inocentes, Mártires” › em.ok “Própria do dia”
 span.v3-num “882” › small “PÁGINA”
-(foto inteira: 159 linhas, código eodc3u; data-theme-pref=claro)
+(foto inteira: 159 linhas, código 1meacxe; data-theme-pref=claro)
 
 #### Robô parado: hoje nem existe
 == abre
@@ -4012,11 +4011,11 @@ button {data-tape=2} › b “880” › small “Missa” › span.v3-sr “: p
 #v3TodayPending.v3-pill.v3-pending › p “A Missa de hoje (28/12) ainda não foi conferida pelo robô. Você está vendo 26/12/2026. Atualize a página mais tarde.”
 div › h3 “Missa do dia” › p “Santo Estêvão, Protomártir” › em.ok “Própria do dia”
 span.v3-num “880” › small “PÁGINA”
-(foto inteira: 159 linhas, código 10ghb3e; data-theme-pref=claro)
+(foto inteira: 159 linhas, código nakxsi; data-theme-pref=claro)
 == vê outro dia: o aviso acompanha
 #v3TodayPending.v3-pill.v3-pending › p “A Missa de hoje (28/12) ainda não foi conferida pelo robô. Você está vendo 25/12/2026. Atualize a página mais tarde.”
 #v3Live.v3-sr “Sexta-feira • 25/12/2026 — Natal do Senhor”
-(foto inteira: 164 linhas, código 1e0hccd; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 8wq4jl; data-theme-pref=claro)
 
 #### Robô parado: hoje com página a conferir
 == abre
@@ -4032,16 +4031,16 @@ button {data-date=2026-10-02 disabled aria-pressed=false} › small “sex” �
 button {data-date=2026-10-03 disabled aria-pressed=false} › small “sáb” › b “3” › span.v3-sr “, sábado, 3 de outubro (ainda não disponível)”
 button {data-date=2026-10-04 aria-pressed=true} › small “dom” › b “4” › span.v3-sr “, domingo, 4 de outubro”
 #v3TodayPending.v3-pill.v3-pending › p “A Missa de hoje (05/10) ainda não foi conferida pelo robô. Você está vendo 04/10/2026. Atualize a página mais tarde.”
-(foto inteira: 162 linhas, código 1ocfykk; data-theme-pref=claro)
+(foto inteira: 162 linhas, código 1hialtk; data-theme-pref=claro)
 
 #### Véspera do Natal, com um aviso do calendário
 == abre
 #v3NoteHome.v3-note “Manhã: Missa do dia 24, Advento, cor roxa. Noite: Missa da Noite de Natal, a do folheto, cor branca. Se à tarde for celebrada a Missa da Vigília: pág. 126. Escolher o prefácio e a bênção adequados à celebração.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão. Aviso de exemplo sobre o calendário.”
-(foto inteira: 169 linhas, código 1nk6nqq; data-theme-pref=claro)
+(foto inteira: 169 linhas, código cjrzpm; data-theme-pref=claro)
 
 #### Folhetos adiantados: só os aplicados, e só da semana
 == abre
-(foto inteira: 164 linhas, código 1a5exkv; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 1a6a96j; data-theme-pref=claro)
 
 #### App instalado, no ano seguinte
 == abre
@@ -4053,14 +4052,14 @@ button {data-date=2027-01-17 aria-pressed=true} › small “dom” › b “17�
 div › h3 “Missa do dia” › p “2º Domingo do Tempo Comum” › em.ok “Própria do dia”
 div › h3 “Prefácio” › p “Domingos do Tempo Comum IV” › em “Sugestão”
 #v3NoteHome.v3-note “Santo Antão — memória omitida neste ano.” › b “Observação litúrgica”
-(foto inteira: 160 linhas, código 1cva16g; data-theme-pref=claro)
+(foto inteira: 160 linhas, código 1neyasi; data-theme-pref=claro)
 == rolando
 body is-ready v3 v3-ready v3-rolou data-liturgical-color=verde
-(foto inteira: 160 linhas, código 2qdb81; data-theme-pref=claro v3-rolou)
+(foto inteira: 160 linhas, código 1dt11nt; data-theme-pref=claro v3-rolou)
 == mais, sem Instalar
 body is-ready v3 v3-ready v3-rolou data-liturgical-color=verde position: fixed; top: -6px; left: 0px; right: 0px; width: 100%;
 button {data-v3-act=install hidden} “Instalar app” › svg 1slsi3f
-(foto inteira: 183 linhas, código mmaris; data-theme-pref=claro v3-rolou)
+(foto inteira: 183 linhas, código 1p8m5wu; data-theme-pref=claro v3-rolou)
 == imagem: baixa, sem mandar abrir o navegador
 rola para [0,6]
 abre blob | target= rel= download=missal-diario-2027-01-17.png
@@ -4071,7 +4070,7 @@ abre blob | target= rel= download=missal-diario-2027-01-17.png
 button {data-date=2027-01-15 aria-pressed=true} › small “sex” › b “15” › span.v3-sr “, sexta-feira, 15 de janeiro”
 button {data-date=2027-01-16 disabled aria-pressed=false} › small “sáb” › b “16” › span.v3-sr “, sábado, 16 de janeiro (ainda não disponível)”
 button {data-date=2027-01-17 disabled aria-pressed=false} › small “dom” › b “17” › span.v3-sr “, domingo, 17 de janeiro (ainda não disponível)”
-(foto inteira: 159 linhas, código 1xoema2; data-theme-pref=claro)
+(foto inteira: 159 linhas, código 1t7vz4g; data-theme-pref=claro)
 
 #### As marcações não baixaram
 == abre
@@ -4082,7 +4081,7 @@ button {data-date=2026-12-25 disabled aria-pressed=false} › small “sex” �
 #v3Title.v3-title “As marcações não carregaram”
 div.v3-empty “A internet falhou ao baixar as marcações. Verifique a conexão e tente de novo.” › button.v3-done {onclick=location.reload()} “Tentar de novo”
 jeito de i.v3-rib {aria-hidden=true} fundo #c8a96a
-(foto inteira: 88 linhas, código 19fimp4; data-theme-pref=claro)
+(foto inteira: 88 linhas, código f2y8bc; data-theme-pref=claro)
 recarregou 0 vez(es)
 == um minuto depois, ainda sem elas
 pergunta data.js?v=…
@@ -4091,14 +4090,14 @@ pergunta data.js?v=…
 pergunta data.js?v=…
 pergunta data.js?v=…
 pergunta status.js?daily-check=…
-(foto inteira: 88 linhas, código 19fimp4; data-theme-pref=claro)
+(foto inteira: 88 linhas, código f2y8bc; data-theme-pref=claro)
 recarregou 1 vez(es)
 == elas voltaram a responder: reabre sozinha
-(foto inteira: 164 linhas, código 2kczsy; data-theme-pref=claro)
+(foto inteira: 164 linhas, código 18mr7o8; data-theme-pref=claro)
 
 #### Sem a lista de devoções e sem o estado
 == abre
-(foto inteira: 156 linhas, código q30m9z; data-theme-pref=claro)
+(foto inteira: 156 linhas, código 1rdz0kz; data-theme-pref=claro)
 == Missas votivas
 rola para [0,0]
 p.v3-vnote “A internet falhou ao baixar a lista completa de santos e devoções. O site tenta de novo sozinho.”
@@ -4110,7 +4109,7 @@ pedidos sem resposta: 4
 (foto inteira: 4 linhas, código 16juacd)
 == tela completa
 rola para [0,0]
-(foto inteira: 165 linhas, código 1v7kc45; data-theme-pref=claro)
+(foto inteira: 165 linhas, código 1nqxa05; data-theme-pref=claro)
 
 #### A lista de devoções só baixa quando a internet volta
 == cansou de tentar
