@@ -33,6 +33,7 @@
   18. Impressão: a data por extenso, o nome livre da fitinha e as marcações em uma folha.
   19. iPhone que volta de outro site sem avisar os quadros da tela: tudo continua respondendo ao toque.
   20. App instalado no iPhone e no iPad: relógio e bateria legíveis por cima da página, e a câmera não cobre botões.
+  21. iPhone antigo (iOS até 14.4), que não separa com "gap" os itens em linha: tudo no mesmo lugar.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -685,6 +686,30 @@ async function installedOnIphone() {
   await b.close();
 }
 
+async function oldIphoneSpacing() {
+  // iPhone com iOS até 14.4 ignora "gap" nos itens em linha. Tirando o "gap" e ligando .v3-semgap, tudo tem de ficar no
+  // mesmo lugar; e nenhum navegador atual pode ser confundido com ele.
+  const b = await chromium.launch(), bad = [];
+  for (const [width, height] of [[390, 844], [320, 568], [1280, 800]]) {
+    const ctx = await b.newContext({viewport: {width, height}, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', reducedMotion: 'reduce'}); await blockBeacon(ctx);
+    const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(600);
+    bad.push(...await page.evaluate(() => {
+      const root = document.documentElement, out = [], all = [...document.querySelectorAll('#v3 *')].filter(e => !e.closest('svg:not(:scope)') && !e.matches('.v3-sr,.v3-info,.v3-leg,.v3-dec24,.v3-cred div'));
+      const places = () => all.map(e => { const r = e.getBoundingClientRect(); return r.width ? [r.left, r.top, r.right, r.bottom] : null; });
+      if (root.classList.contains('v3-semgap')) out.push(innerWidth + ' px: navegador atual tratado como antigo');
+      const eve = Object.keys(window.MISSAL_DATA).filter(k => k.endsWith('-12-24'));   // o dia com mais botões no topo
+      for (const day of [window.currentDateKey, ...eve]) { render(day); const right = places();
+        for (const e of all.concat(...document.querySelectorAll('.v3-info,.v3-leg,.v3-dec24,.v3-cred div'))) if (/flex/.test(getComputedStyle(e).display)) e.style.setProperty('gap', '0px', 'important');
+        root.classList.add('v3-semgap'); const old = places(); root.classList.remove('v3-semgap');
+        for (const e of document.querySelectorAll('#v3 *')) e.style.removeProperty('gap');
+        right.forEach((r, i) => { const off = r && old[i] ? Math.max(...r.map((v, k) => Math.abs(v - old[i][k]))) : 0; if (off > 4) out.push(`${innerWidth} px ${day}: ${(all[i].id || all[i].className || all[i].tagName).toString().slice(0, 24)} ${off.toFixed(0)} px fora do lugar`); }); }
+      return out; }));
+    await ctx.close();
+  }
+  ok('iPhone antigo (iOS até 14.4): os espaços entre os itens continuam iguais', !bad.length, bad.length + ' → ' + bad.slice(0, 5).join(' | '));
+  await b.close();
+}
+
 async function printedSheet() {
   // No papel (a faixa da semana não é impressa): a data aparece por extenso, o nome da celebração não passa por
   // baixo da fitinha, o que só serve na tela fica de fora e ninguém gasta folha à toa.
@@ -753,6 +778,16 @@ async function brokenPage() {
   half = true; opened = 0; await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(7000);
   const stuck = await notice();
   ok('arquivo de marcações estragado: não recarrega em círculo', opened === 2 && explains(stuck), opened + JSON.stringify(stuck));
+  // Só o status e as devoções não baixaram: nada de culpar o robô nem de dizer que o dia não tem santo, e a tela se completa sozinha.
+  half = false; let small = true; await ctx.route(/\/(status|devocoes)\.js/, r => small ? r.abort() : r.continue());
+  opened = 0; await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(700);
+  const partial = await page.evaluate(() => { const saint = Object.keys(window.MISSAL_DATA).filter(k => { render(k); return /Sem memória/.test(document.getElementById('v3Saint').textContent); });
+    render(getVisibleDates().pop()); document.querySelector('.v3-gt[data-v3-tab="more"]').click(); document.querySelector('#v3MoreSheet [data-v3-act="votive"]').click();
+    return {semSanto: saint.length, robo: !document.getElementById('v3TodayPending').hidden, explica: /tenta de novo sozinho/.test(document.getElementById('v3VotList').textContent)}; });
+  ok('só o status e as devoções não baixaram: a página não afirma o que não sabe', !partial.semSanto && !partial.robo && partial.explica, JSON.stringify(partial));
+  small = false;
+  const whole = await page.waitForFunction(() => window.MISSAL_STATUS && document.querySelectorAll('#v3VotList details').length > 280 && !/tenta de novo sozinho/.test(document.getElementById('v3VotList').textContent), null, {timeout: 15000}).then(() => true, () => false);
+  ok('status e devoções chegam depois: a tela se completa sem recarregar', whole && opened === 1, `${whole} ${opened}`);
   await ctx.close();
   const plain = await b.newContext({viewport: {width: 390, height: 844}, javaScriptEnabled: false}); await blockBeacon(plain);
   const p2 = await plain.newPage(); await p2.goto(URL, {waitUntil: 'load'});
@@ -921,6 +956,7 @@ async function weakSignal() {
   await insideApps();
   await phoneOnItsSide();
   await installedOnIphone();
+  await oldIphoneSpacing();
   await printedSheet();
   await backButton();
   await release();
