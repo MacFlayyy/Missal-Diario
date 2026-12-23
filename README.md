@@ -5,7 +5,7 @@ Site preparado para funcionar sem atualização manual.
 ## O que ele faz
 
 - abre automaticamente na data atual (fuso de Brasília);
-- preserva o histórico desde 30/09/2026 e gera novas datas automaticamente, com 40 dias de antecedência;
+- guarda os últimos 400 dias (e de 30/09 a 31/12/2026) e gera novas datas automaticamente, com 40 dias de antecedência;
 - usa o Missal Romano CNBB 2023 como base das páginas;
 - mantém marcações futuras como **sugestão** quando ainda não há folheto oficial;
 - prepara e confere o dia seguinte às 18h, 21h, 22h, 22h20, 22h40, 23h, 23h20 e 23h40, e confere de novo o dia já publicado às 04h, 04h30, 04h50, 05h, 05h10, 05h30 e 06h (horário de Brasília); o GitHub pode atrasar o início real;
@@ -251,7 +251,7 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
 - **Tamanho dos dados:** o `data.js` crescia cerca de 1 MB por ano, para sempre. O robô agora guarda os últimos 400 dias (e outubro a dezembro de 2026, usados nos testes).
 - **Main mudou durante uma execução do robô:** ele refaz o dia sobre a versão nova, com todas as verificações, em vez de juntar dados feitos com o código antigo. Mudança em qualquer script ou índice do Missal já dispara o robô.
 - **Recarga automática sem perder o lugar:** ao sair versão nova ou mudar o dia, o site volta ao mesmo dia, tela e altura. No modo Celebração em uso, ou com calendário, menu ou folheto aberto, espera. Sem toque por 3 horas, volta para hoje.
-- **Quando a página abre, mas as marcações não baixam** (internet falhou no meio): o site diz isso e mostra "Tentar de novo". Antes dizia "Celebração ainda não cadastrada" e que o robô não tinha conferido o dia.
+- **Quando a página abre, mas as marcações não baixam** (internet falhou no meio): o site diz isso, mostra "Tentar de novo" e, assim que o arquivo volta a responder, reabre sozinho (uma vez só). Antes dizia "Celebração ainda não cadastrada" e que o robô não tinha conferido o dia.
 - **Quando o site não consegue abrir** (navegador antigo demais, cópia salva pela metade, JavaScript desligado), aparece uma explicação e o botão "Tentar de novo", que apaga a cópia salva e baixa tudo outra vez.
 - **Telas pequenas e zoom do celular:** com zoom de 150% ou 200% (tela de 260 ou 195 px) nada passa da borda; `behavior-audit.cjs` confere isso em toda publicação. Nas Missas votivas, "846 / 847 / 848" passava da borda em celulares de até 359 px.
 - **Impressão:** sai sempre com as cores do tema claro, sem fita partida entre duas folhas e sem página em branco no fim.
@@ -269,3 +269,12 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
 - **"Reduzir movimento" ligado no aparelho:** a página aparecia por partes, de cima para baixo, porque uma regra dava uma transição mínima a tudo. Agora aparece de uma vez.
 - **Endereço errado:** `404.html` mostra "Página não encontrada" em português, com o botão para o Missal de hoje. Todos os caminhos dela partem da raiz (`/`).
 - **Quem instalou pelo endereço antigo (github.io, até 17/11/2026):** com internet, o ícone abre o site novo. Sem internet, abre a cópia de novembro, e isso não dá para corrigir daqui: é preciso apagar o ícone e instalar de novo pelo `missaldiario.com.br`.
+- **Servidor com problema, com o site já salvo no aparelho:** uma página de erro do GitHub (404, 500, 503) tomava o lugar do site, e um celular sem espaço ficava preso na versão antiga. Agora vale a cópia salva, e a versão nova entra mesmo sem espaço para guardar (`sw.js`).
+- **Celular deitado:** a barra de baixo escondia o botão "Noite de Natal" em 24/12, e "Celebração" e "Calendário" sumiam sobre o vinho (contraste 2,4). O painel ganhou espaço no fim e, em tela baixa, o vidro da barra é mais cheio.
+- **24/12:** na "Visão geral", a etiqueta diz de qual Missa é o folheto ("Conferido no folheto (Missa da Noite)"); na "Missa da manhã", nada manda conferir um folheto que não é o dela, e só aparecem as linhas da Missa escolhida. Em 25/12 e em Finados, a etiqueta traz a página que está no folheto.
+- **Instalar app:** se o Android recusa a janela de instalação, aparece a explicação de como fazer pelo menu.
+- **Voltar do folheto no iPhone:** em iPhones com iOS 13 a 15, o Safari pode parar de avisar os quadros da tela (`requestAnimationFrame`) quando a pessoa volta de outro site, como o PDF do folheto. O calendário não abria (e o fundo ficava preso), e o dia tocado não aparecia. Agora o site segue sem esse aviso.
+- **App instalado no iPhone e no iPad:** o relógio e a bateria, sempre brancos, ficavam por cima dos cartões claros ao rolar a página, e por cima da fitinha nos dias de cor branca. Agora uma faixa vinho fica atrás deles, e a fitinha começa abaixo.
+- **iPhone deitado:** o Safari aumentava parte das letras por conta própria; a janela do calendário, medida com a barra do navegador escondida, podia ficar com o X para fora da tela; e a câmera cobria a primeira coluna. Corrigidos. Também não há mais risco de o iPhone transformar números (páginas, chave Pix) em link de telefone.
+- **Impressão:** a folha saía sem a data (a faixa da semana não é impressa), com a fitinha em cima do nome da celebração e uma segunda folha só com o Pix. Agora a data vem por extenso e as marcações do dia cabem em uma folha (duas ou três no modo Celebração).
+- **Toques rápidos:** com o celular lento, tocar em "Celebração" e logo em "Início" terminava na Celebração; e fechar uma janela abrindo outra no mesmo instante fazia o "voltar" do celular sair do site com ela aberta.

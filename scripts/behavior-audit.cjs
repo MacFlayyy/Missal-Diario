@@ -18,6 +18,7 @@
       na Missa da Noite de Natal), e quem acabou de abrir não recarrega à toa.
   10. Site que não consegue abrir (navegador antigo demais, cópia salva pela metade):
       explica e oferece "Tentar de novo", em vez de ficar em "Carregando" para sempre.
+      Se foram só as marcações que não baixaram, a página reabre sozinha quando elas respondem.
   11. Cada botão, com o toque de verdade: Copiar, Gerar imagem (também com sinal fraco
       ou se o celular recusar o compartilhamento), Compartilhar, Instalar, chave Pix,
       calendário (meses, escolher dia, "Ir para hoje") e Missas votivas.
@@ -26,6 +27,12 @@
   13. Site aberto dentro do Instagram, do Facebook etc.: Gerar imagem e Instalar dizem o que fazer.
   14. Em todos os dias, o texto copiado e a imagem trazem o que a tela mostra.
   15. Com "Reduzir movimento" ligado no aparelho, a página aparece de uma vez.
+  16. Com o site salvo: servidor fora do ar, um arquivo que falha ou aparelho sem espaço não
+      escondem o site nem prendem a pessoa numa versão antiga.
+  17. Celular deitado: a barra de baixo não esconde botão nenhum, e os nomes dela dão para ler.
+  18. Impressão: a data por extenso, o nome livre da fitinha e as marcações em uma folha.
+  19. iPhone que volta de outro site sem avisar os quadros da tela: tudo continua respondendo ao toque.
+  20. App instalado no iPhone e no iPad: relógio e bateria legíveis por cima da página, e a câmera não cobre botões.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -143,6 +150,38 @@ async function serviceWorker() {
   await ctx.setOffline(true); await page.reload(); await page.waitForTimeout(1500);
   const title = await page.evaluate(() => (document.getElementById('v3Title') || {}).textContent || '');
   ok('offline: abre com o dia', title.trim().length > 3 && !/carregando/i.test(title), title);
+  await b.close();
+}
+
+async function savedCopyBeatsErrors() {
+  // Com o site salvo no aparelho, um problema no servidor (GitHub fora do ar, um arquivo que falha) não pode
+  // aparecer para a pessoa: vale a cópia salva. Antes, a página de erro do servidor tomava o lugar do site.
+  const b = await chromium.launch();
+  for (const [name, broken, sick] of [
+    ['servidor fora do ar (503)', () => true, null],
+    ['só as marcações falham (500)', u => /data\.js/.test(u), null],
+    ['aparelho sem espaço, versão nova do sw.js', () => false, 'const cheio=async()=>{throw new DOMException("sem espaço","QuotaExceededError");};Cache.prototype.put=cheio;Cache.prototype.addAll=cheio;']]) {
+    const ctx = await b.newContext({viewport: {width: 390, height: 844}, timezoneId: 'America/Sao_Paulo'}); await blockBeacon(ctx);
+    let on = false, newer = false;
+    await ctx.route(ORIGIN + '**', async r => {
+      const u = r.request().url();
+      if (on && broken(u)) return r.fulfill({status: 503, contentType: 'text/html', body: '<title>Erro</title><h1>Serviço indisponível</h1>'});
+      if (newer && /sw\.js/.test(u)) { const f = await r.fetch(); return r.fulfill({response: f, body: sick + (await f.text()).replace(/(missal-diario-)[^"]+/, '$1nova')}); }
+      if (newer && (/index\.html/.test(u) || u === ORIGIN)) { const f = await r.fetch(); return r.fulfill({response: f, body: (await f.text()).replace('<title>', '<title>NOVA ')}); }
+      return r.continue().catch(() => {});
+    });
+    const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(2500); await page.reload({waitUntil: 'load'}); await page.waitForTimeout(800);
+    if (sick) {   // o espaço acaba com o site já salvo, sai uma página nova e depois um sw.js novo
+      newer = true; await ctx.serviceWorkers()[0].evaluate(code => { (0, eval)(code); }, sick);
+      await page.goto(URL, {waitUntil: 'load'}).catch(() => {}); const first = await page.title();
+      ok('site salvo: aparelho sem espaço recebe a página nova', first.startsWith('NOVA'), first);
+      await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await page.waitForTimeout(2500);
+    } else on = true;
+    await page.goto(URL, {waitUntil: 'load'}).catch(() => {}); await page.waitForTimeout(1200);
+    const got = await page.evaluate(() => ({aba: document.title, titulo: (document.getElementById('v3Title') || {}).textContent, dias: Object.keys(window.MISSAL_DATA || {}).length}));
+    ok(`site salvo: ${name}`, !!got.titulo && got.dias > 30 && !/não carregaram|cadastrada|Carregando/.test(got.titulo) && (!sick || got.aba.startsWith('NOVA')), JSON.stringify(got));
+    await ctx.close();
+  }
   await b.close();
 }
 
@@ -346,6 +385,38 @@ async function forcedDark() {
   await b.close();
 }
 
+async function phoneOnItsSide() {
+  // Celular deitado: a barra de baixo passa por cima do painel vinho. Em 24/12 ela escondia o botão "Noite de Natal",
+  // e as palavras "Celebração" e "Calendário" sumiam no vinho (contraste 2,4; o mínimo é 4,5).
+  const b = await chromium.launch(), bad = [], weak = []; let screens = 0;
+  for (const [w, h] of [[568, 320], [667, 375], [740, 360], [844, 390], [390, 420]]) {
+    const ctx = await b.newContext({viewport: {width: w, height: h}, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/Sao_Paulo'});
+    await blockBeacon(ctx); const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(500);
+    const days = await page.evaluate(() => [Object.keys(data).filter(k => k.endsWith('-12-24')).pop(), window.currentDateKey].filter(Boolean));
+    for (const day of days) { screens++;
+      const hidden = await page.evaluate(async k => { render(k); const hero = document.getElementById('v3Hero'), out = []; await new Promise(r => setTimeout(r, 150));
+        for (const e of hero.querySelectorAll('button:not([disabled]),#v3Title,.v3-ii')) { if (!e.getClientRects().length) continue;
+          e.scrollIntoView({block: 'center', behavior: 'instant'}); await new Promise(r => requestAnimationFrame(r));
+          const q = e.getBoundingClientRect(), at = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+          if (!at || at.closest('.v3-glass') || !hero.contains(at)) out.push(k + ' ' + e.textContent.trim().slice(0, 24)); }
+        hero.scrollTop = 0; window.scrollTo(0, 0); return out; }, day);
+      bad.push(...hidden.map(x => `${w}x${h} ${x}`)); }
+    const tabs = await page.evaluate(() => [...document.querySelectorAll('.v3-gt')].map(t => { const q = (t.querySelector('span') || t).getBoundingClientRect(); return {n: t.textContent.trim(), x: q.left, y: q.top, w: q.width, h: q.height, c: getComputedStyle(t).color}; }));
+    const style = await page.addStyleTag({content: '.v3-gt,.v3-gt *{color:transparent!important;stroke:transparent!important;fill:transparent!important}'});
+    const shot = (await page.screenshot()).toString('base64'); await style.evaluate(e => e.remove());
+    weak.push(...(await page.evaluate(async ([d, tabs]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode();
+      const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+      const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, lum = a => .2126 * f(a[0]) + .7152 * f(a[1]) + .0722 * f(a[2]);
+      return tabs.map(t => { const ink = lum(t.c.match(/[\d.]+/g).map(Number)), px = g.getImageData(t.x, t.y, Math.max(1, t.w), Math.max(1, t.h)).data; let low = 99;
+        for (let k = 0; k < px.length; k += 16) { const back = lum([px[k], px[k + 1], px[k + 2]]); low = Math.min(low, (Math.max(ink, back) + .05) / (Math.min(ink, back) + .05)); }
+        return low < 4.5 ? t.n + ' ' + low.toFixed(1) : ''; }).filter(Boolean); }, [shot, tabs])).map(x => `${w}x${h} ${x}`));
+    await ctx.close();
+  }
+  ok(`celular deitado: a barra não esconde nada do painel (${screens} telas)`, screens > 5 && bad.length === 0, JSON.stringify(bad.slice(0, 6)));
+  ok('celular deitado: nomes da barra legíveis sobre o vinho', weak.length === 0, JSON.stringify(weak.slice(0, 8)));
+  await b.close();
+}
+
 async function insideApps() {
   const b = await chromium.launch(), safari = 'AppleWebKit/605.1.15 (KHTML, like Gecko)';
   for (const [name, userAgent, image, install] of [
@@ -387,6 +458,12 @@ async function backButton() {
   await page.locator('#v3CalSheet [data-v3-close]').first().click(); await page.waitForTimeout(600);
   const after = await page.evaluate(() => ({len: history.length, state: history.state}));
   ok('fechar pelo X não deixa histórico sobrando', !(after.state && after.state.v3sheet), JSON.stringify(after));
+  // Toque duplo no X que cai em outro botão: a janela fecha e outra abre no mesmo instante.
+  await page.locator('.v3-gt[data-v3-tab="more"]').click(); await page.waitForTimeout(400);
+  await page.evaluate(() => { document.querySelector('#v3MoreSheet [data-v3-close]').click(); document.querySelector('.v3-gt[data-v3-tab="cal"]').click(); }); await page.waitForTimeout(600);
+  const second = await isOpen('v3CalSheet'); await page.goBack(); await page.waitForTimeout(500);
+  const stays = await page.evaluate(() => !!document.getElementById('v3Title') && !document.querySelector('.v3-sheet.open')).catch(() => false);
+  ok('fechar e abrir outra janela no mesmo instante: o voltar fecha a janela sem sair do site', second && stays, second + ' ' + page.url());
   await b.close();
   // No computador o folheto abre o PDF oficial em outra aba (não dentro do site).
   const b2 = await chromium.launch();
@@ -552,6 +629,86 @@ async function keepsPlace() {
   await b.close();
 }
 
+async function noFrames(browserType, label) {
+  // Em alguns iPhones, ao voltar de outro site (ex.: do PDF do folheto), o Safari para de chamar requestAnimationFrame.
+  // O calendário tem de abrir, o dia tocado tem de aparecer e as telas têm de trocar assim mesmo.
+  const b = await browserType.launch();
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block'}); await blockBeacon(ctx);
+  const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(600);
+  await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
+  const click = q => page.evaluate(s => document.querySelector(s).click(), q), until = f => page.waitForFunction(f, null, {timeout: 4000, polling: 100}).then(() => true, () => false);
+  await click('#v3MonthBtn'); const calendar = await until(() => document.getElementById('v3CalSheet').classList.contains('open'));
+  await page.evaluate(() => { const l = [...document.querySelectorAll('#v3CalGrid button[data-date]')].filter(x => x.dataset.date !== window.currentDateKey); window.T = l[l.length - 1].dataset.date; l[l.length - 1].click(); });
+  const picked = await until(() => window.currentDateKey === window.T && !document.querySelector('.v3-sheet.open') && document.body.style.position !== 'fixed');
+  await page.evaluate(() => { const l = [...document.querySelectorAll('#v3Week button:not([disabled])')].filter(x => x.dataset.date !== window.currentDateKey); window.T = l[0].dataset.date; l[0].click(); });
+  const week = await until(() => window.currentDateKey === window.T);
+  await click('.v3-gt[data-v3-tab="cel"]'); const cel = await until(() => document.body.classList.contains('v3-cel') && document.querySelectorAll('#v3Cards .v3-f').length === 5);
+  ok(`${label} de volta de outro site, sem o aviso de quadro: calendário, dia e telas funcionam`, calendar && picked && week && cel, JSON.stringify({calendar, picked, week, cel}));
+  await b.close();
+}
+
+async function installedOnIphone() {
+  // App instalado no iPhone: relógio e bateria (sempre brancos) ficam por cima da página, e a câmera cobre um lado quando
+  // o celular deita. Nenhum navegador de teste tem essas áreas: aqui elas entram no lugar de env(safe-area-inset-…).
+  const b = await chromium.launch();
+  const open = async (viewport, inset) => {
+    const ctx = await b.newContext({viewport, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', reducedMotion: 'reduce'}); await blockBeacon(ctx);
+    await ctx.addInitScript(() => Object.defineProperty(navigator, 'standalone', {get: () => true}));
+    await ctx.route('**/index.html*', async r => { const res = await r.fetch();
+      r.fulfill({response: res, body: (await res.text()).replace(/env\(safe-area-inset-(top|right|bottom|left)(?:,\s*0px)?\)/g, (_, side) => (inset[side] || 0) + 'px').replace(/\(display-mode:\s*standalone\)/g, '(min-width:1px)')}); });
+    const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(600); return page;
+  };
+  const bad = [];
+  for (const [name, viewport, top] of [['iPhone', {width: 393, height: 852}, 59], ['iPad em pé', {width: 820, height: 1180}, 24], ['iPad deitado', {width: 1180, height: 820}, 24]]) {
+    const page = await open(viewport, {top});
+    const days = await page.evaluate(() => { const white = Object.keys(window.MISSAL_DATA).sort().filter(k => /^branca/i.test(getDisplayEntry(k).color)); return [window.currentDateKey, white[white.length - 1]]; });
+    for (const day of days) for (const y of [0, 40, 350]) {
+      await page.evaluate(([k, top]) => { render(k); window.scrollTo({top, behavior: 'instant'}); }, [day, y]); await page.waitForTimeout(250);
+      const shot = (await page.screenshot({clip: {x: 0, y: 0, width: viewport.width, height: top - 2}})).toString('base64');
+      const contrast = await page.evaluate(async src => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+        const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let most = 0;
+        for (let k = 0; k < d.length; k += 4) { const [r, q, z] = [0, 1, 2].map(j => { const v = d[k + j] / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); most = Math.max(most, .2126 * r + .7152 * q + .0722 * z); }
+        return 1.05 / (most + .05); }, shot);
+      if (contrast < 4.5) bad.push(`${name} ${day} rolando ${y}: contraste ${contrast.toFixed(1)}`);
+    }
+    await page.context().close();
+  }
+  ok('app no iPhone e no iPad: relógio e bateria legíveis, parado, rolando e com a fitinha branca', !bad.length, bad.join(' | '));
+  const side = await open({width: 852, height: 393}, {left: 59, right: 59, bottom: 21}), hidden = [];
+  for (const [tab, sheet] of [['cal', 'v3CalSheet'], ['more', 'v3MoreSheet']]) {
+    await side.locator(`.v3-gt[data-v3-tab="${tab}"]`).click(); await side.waitForTimeout(500);
+    hidden.push(...await side.evaluate(id => { const box = document.getElementById(id), r = box.getBoundingClientRect(), out = [...box.querySelectorAll('button')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.left < 59 || q.right > innerWidth - 59); }).map(e => id + ' ' + (e.id || e.textContent.trim()).slice(0, 20));
+      if (r.top < 4) out.push(id + ' começa fora da tela'); return out; }, sheet));
+    await side.keyboard.press('Escape'); await side.waitForTimeout(400);
+  }
+  ok('app no iPhone deitado: a câmera não cobre os botões das janelas', !hidden.length, hidden.join(', '));
+  await b.close();
+}
+
+async function printedSheet() {
+  // No papel (a faixa da semana não é impressa): a data aparece por extenso, o nome da celebração não passa por
+  // baixo da fitinha, o que só serve na tela fica de fora e ninguém gasta folha à toa.
+  const b = await chromium.launch();
+  const ctx = await b.newContext({viewport: {width: 718, height: 1000}, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', reducedMotion: 'reduce'}); await blockBeacon(ctx);
+  const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(600);
+  await page.emulateMedia({media: 'print', reducedMotion: 'reduce'});
+  const bad = await page.evaluate(() => {
+    const out = [], seen = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+    for (const view of ['home', 'cel']) { window.v3SetView(view);
+      for (const k of Object.keys(window.MISSAL_DATA).sort()) { render(k);
+        const date = document.querySelector('#v3Kick .v3-nw'), title = document.createRange(); title.selectNodeContents(document.getElementById('v3Title'));
+        const rib = document.getElementById('v3Rib').getBoundingClientRect(), text = [...title.getClientRects()];
+        if (!date || !seen(date) || !date.textContent.includes(k.split('-').reverse().join('/')) || parseFloat(getComputedStyle(date).fontSize) < 10) out.push(`${view} ${k}: sem a data`);
+        if (text.some(r => r.right > rib.left && r.top < rib.bottom)) out.push(`${view} ${k}: nome por baixo da fitinha`);
+        if ([...document.querySelectorAll('.v3-pix,.v3-hint,#v3Glass,#v3Week,#v3MonthBtn')].some(seen)) out.push(`${view} ${k}: imprime o que só serve na tela`);
+      } }
+    window.v3SetView('home'); render(getVisibleDates().filter(k => k <= brasiliaTodayKey()).pop()); return out; });
+  ok('impressão: data, nome livre da fitinha e só o que interessa no papel', !bad.length, bad.length + ' → ' + bad.slice(0, 5).join(' | '));
+  const sheets = ((await page.pdf({format: 'A4', margin: {top: '10mm', bottom: '10mm', left: '10mm', right: '10mm'}})).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  ok('impressão: o dia de hoje não gasta folha à toa', sheets === 1 || sheets === 2, sheets + ' folhas');
+  await b.close();
+}
+
 async function brokenPage() {
   const b = await chromium.launch();
   const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block'});
@@ -574,14 +731,28 @@ async function brokenPage() {
   const fixed = await seen();
   ok('"Tentar de novo" abre o site', !fixed.notice && fixed.page, JSON.stringify(fixed));
   // A página chegou, mas as marcações (data.js) não: foi a internet, não o robô nem o cadastro.
-  let lost = true; await ctx.route('**/data.js*', r => lost ? r.abort() : r.continue());
-  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(1500);
-  const empty = await page.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; };
+  let lost = true, half = false, opened = 0; page.on('load', () => opened++);
+  await ctx.route('**/data.js*', r => lost ? r.abort() : half ? r.fulfill({contentType: 'application/javascript', body: 'window.MISSAL_DATA = {'}) : r.continue());
+  const rows = () => page.evaluate(() => document.querySelectorAll('#v3List .v3-r').length === 5 && !document.querySelector('.v3-empty')).catch(() => false);
+  const returns = async ms => { for (const end = Date.now() + ms; Date.now() < end; await page.waitForTimeout(200)) if (await rows()) return true; return false; };
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(700);
+  const notice = () => page.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; };
     return {title: document.getElementById('v3Title').textContent, button: v('.v3-empty button'), robot: v('#v3TodayPending'), info: v('#v3Info')}; });
-  ok('marcações que não baixaram: explica e oferece "Tentar de novo"', /não carregaram/.test(empty.title) && empty.button && !empty.robot && !empty.info, JSON.stringify(empty));
+  const explains = x => /não carregaram/.test(x.title) && x.button && !x.robot && !x.info;
+  const empty = await notice();
+  ok('marcações que não baixaram: explica e oferece "Tentar de novo"', explains(empty), JSON.stringify(empty));
   lost = false;
-  await Promise.all([page.waitForNavigation({waitUntil: 'load', timeout: 15000}), page.locator('.v3-empty button').click()]); await page.waitForTimeout(1200);
-  ok('"Tentar de novo" traz as marcações', await page.evaluate(() => document.querySelectorAll('#v3List .v3-r').length === 5 && !document.querySelector('.v3-empty')));
+  ok('marcações que não baixaram: quando o arquivo responde, a página reabre sozinha', await returns(12000));
+  // A página já foi recarregada uma vez: não recarrega mais sozinha, espera o toque da pessoa.
+  lost = true; await page.reload({waitUntil: 'load'}); lost = false; opened = 0; await page.waitForTimeout(4000);
+  const waiting = await notice();
+  ok('marcações que não baixaram de novo: espera o toque', opened === 0 && explains(waiting), opened + JSON.stringify(waiting));
+  await page.locator('.v3-empty button').click();
+  ok('"Tentar de novo" traz as marcações', await returns(12000));
+  // Arquivo estragado no servidor: reabre uma vez só, sem ficar em círculo.
+  half = true; opened = 0; await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(7000);
+  const stuck = await notice();
+  ok('arquivo de marcações estragado: não recarrega em círculo', opened === 2 && explains(stuck), opened + JSON.stringify(stuck));
   await ctx.close();
   const plain = await b.newContext({viewport: {width: 390, height: 844}, javaScriptEnabled: false}); await blockBeacon(plain);
   const p2 = await plain.newPage(); await p2.goto(URL, {waitUntil: 'load'});
@@ -631,6 +802,15 @@ async function tools(browserType, label) {
     && /Link do site/.test(document.getElementById('v3Toast').textContent)), await now());
   await set('ok'); await tap('install');
   ok(`${label} botão Instalar explica como`, await until(() => /Adicionar à/.test(document.getElementById('v3Toast').textContent)), await now());
+  // Android: o navegador oferece a própria janela de instalação, uma vez só; se ela for recusada, vale a explicação.
+  await set('ok'); await page.evaluate(() => { window.T.invite = no => { const e = new Event('beforeinstallprompt', {cancelable: true});
+    e.prompt = () => { window.T.opened = (window.T.opened || 0) + 1; return no ? Promise.reject(new DOMException('teste', 'NotAllowedError')) : Promise.resolve({outcome: 'dismissed'}); };
+    e.userChoice = Promise.resolve({outcome: 'dismissed'}); window.dispatchEvent(e); }; window.T.invite(false); });
+  await tap('install'); await page.waitForTimeout(300); const asked = await page.evaluate(() => [window.T.opened, document.getElementById('v3Toast').textContent]);
+  await tap('install'); const again = await until(() => /Adicionar à/.test(document.getElementById('v3Toast').textContent) && window.T.opened === 1);
+  await page.evaluate(() => { document.getElementById('v3Toast').textContent = ''; window.T.invite(true); }); await tap('install');
+  ok(`${label} Instalar abre a janela do Android uma vez e, se recusada, explica`, asked[0] === 1 && asked[1] === '' && again
+    && await until(() => window.T.opened === 2 && /Adicionar à/.test(document.getElementById('v3Toast').textContent)), JSON.stringify([asked, again]) + await now());
   await set('ok'); await page.locator('#v3PixCopy').click();
   ok(`${label} chave Pix copiada é a que está escrita`, await until(() => window.T.copied && window.T.copied === document.querySelector('.v3-pixkey').textContent.trim()
     && /Chave Pix copiada/.test(document.getElementById('v3Toast').textContent)), await now());
@@ -654,6 +834,13 @@ async function tools(browserType, label) {
   ok(`${label} calendário: escolher um dia`, chosen[0] === key && !chosen[1], JSON.stringify([key, chosen]));
   await page.locator('#v3MonthBtn').click(); await page.waitForTimeout(400); await page.locator('#v3CalToday').click();
   ok(`${label} calendário: Ir para hoje`, await until(() => window.currentDateKey === getVisibleDates().filter(k => k <= brasiliaTodayKey()).pop()), await now());
+
+  // Celular lento, dois toques seguidos na barra: vale o último.
+  const twice = async (a, b) => { await page.evaluate(([x, y]) => { for (const t of [x, y]) document.querySelector(`.v3-gt[data-v3-tab="${t}"]`).click(); }, [a, b]); await page.waitForTimeout(500);
+    return page.evaluate(() => `${document.body.classList.contains('v3-cel') ? 'cel' : 'home'}/${document.querySelector('.v3-gt[aria-current="page"]').dataset.v3Tab}`); };
+  const taps = [await twice('cel', 'home'), await twice('home', 'cel'), await twice('cel', 'more')];
+  await page.locator('#v3MoreSheet [data-v3-close]').click(); await page.locator('.v3-gt[data-v3-tab="home"]').click(); await page.waitForTimeout(400);
+  ok(`${label} dois toques seguidos na barra: vale o último`, taps.join() === 'home/home,cel/cel,cel/more', taps.join());
 
   // Missas votivas: abrir uma, e o atalho "Hoje" leva até a certa.
   await tap('votive'); await page.waitForTimeout(500);
@@ -721,15 +908,20 @@ async function weakSignal() {
     await phoneZoom(type, label);
     await tools(type, label);
     await reducedMotion(type, label);
+    await noFrames(type, label);
   }
   await layoutShift(chromium, 'Chromium', {width: 390, height: 844});
   await layoutShift(chromium, 'Chromium', {width: 1350, height: 940});
   await serviceWorker();
+  await savedCopyBeatsErrors();
   await leafletOfSelectedDay();
   await copiedText();
   await copyAndImageMatchScreen();
   await forcedDark();
   await insideApps();
+  await phoneOnItsSide();
+  await installedOnIphone();
+  await printedSheet();
   await backButton();
   await release();
   await lateRobot();

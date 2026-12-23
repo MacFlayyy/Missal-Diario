@@ -338,12 +338,19 @@ def check_cache_safety():
     html=INDEX.read_text(encoding="utf-8")
     sw=(ROOT/"sw.js").read_text(encoding="utf-8")
     assert 'k.startsWith("missal-diario-")' in sw
+    # Só um iPhone de verdade mostra estes: números que viram link de telefone, letras que crescem sozinhas com o celular
+    # deitado, e janela medida em vh (que conta com a barra do Safari escondida) com o X para fora da tela.
+    assert '<meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />' in html
+    assert "@supports (-webkit-touch-callout:none){html.v3-html{-webkit-text-size-adjust:100%}}" in html
+    assert "max-height:92vh;max-height:calc(100% - env(safe-area-inset-top) - 24px)" in html and ".v3-sheet{max-height:calc(100% - 12px)}" in html
     assert "prepareEscapeHtml(page)" in html
     assert "const statusDate=window.MISSAL_STATUS?.availableThrough || addDaysKey(today,-1);" in html
     # Recarga automática: compara a versão da tela com a publicada e guarda o lugar da pessoa.
     assert "if(remote && remote!==PAGE_VERSION) autoReload(" in html and "takeSavedPlace());" in html
-    # (As outras duas: site aberto sem internet, quando a conexão volta, e o botão "Tentar de novo", que a pessoa toca.)
-    assert html.count("location.reload()")==3 and html.count('onclick="location.reload()"')==1, "recarga automática só por autoReload"
+    # (As outras três: marcações que não baixaram, quando a conexão volta ou quando o arquivo volta a responder
+    # (uma vez só), e o botão "Tentar de novo", que a pessoa toca.)
+    assert html.count("location.reload()")==4 and html.count('onclick="location.reload()"')==1, "recarga automática só por autoReload"
+    assert "if(source && !reopened) setTimeout(retry,1500);" in html, "a página reaberta não pode reabrir de novo sozinha"
     assert re.search(r'const CACHE_NAME = "missal-diario-([^"]+)"', sw).group(1) in html, "sw.js e index.html com versões diferentes"
     assert 'const remoteVersion=raw.match(' in html
     assert 'const versionChanged=Boolean(remoteVersion && remoteVersion!==localVersion);' in html
@@ -355,7 +362,7 @@ def check_cache_safety():
             assert "\\\\s" not in line, "Regex de atualização com barras duplicadas"
     assert "tapes:[]" in html, "Fallback sem dados não deve inventar páginas do Missal"
     assert 'function cacheKey(url)' in sw and 'FILES.has(file)' in sw
-    assert 'await store.put(key,res.clone())' in sw
+    assert 'await store.put(key,copy);' in sw and 'if(res && res.status<400) return res;' in sw, "erro do servidor não pode tomar o lugar da cópia salva"
     assert 'missal-romano-2023-pdf-4' not in html
     assert ':focus-visible' in html
     for name in ("scripts/update_folheto.py","scripts/bump_daily_version.py",
