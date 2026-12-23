@@ -28,7 +28,7 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 import liturgical_calendar as lc
-from ritos_texts import (ATO_PENITENCIAL as LEAFLET_ATO_OPENINGS, SAUDACOES as LEAFLET_OPENINGS,
+from ritos_texts import (ATO_PENITENCIAL as LEAFLET_ATO_OPENINGS, BLESSING_OPENINGS, OE_BY_PAGE, SAUDACOES as LEAFLET_OPENINGS,
                          absent_part, fill_folheto_gaps, leaflet_complete, leaflet_required_parts, quick_from_tapes)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -449,21 +449,6 @@ def detect_missal_page(text):
     return m.group(1) if not m.group(2) else f"{m.group(1)}-{m.group(2)}"
 
 
-# Páginas de início das Orações Eucarísticas conferidas no PDF do Missal 2023.
-OE_BY_PAGE = {
-    "523": "Oração Eucarística I", "536": "Oração Eucarística II",
-    "537": "Oração Eucarística II", "545": "Oração Eucarística III",
-    "554": "Oração Eucarística IV", "564": "Oração Eucarística V",
-    "602": "Oração Eucarística sobre a Reconciliação I",
-    "608": "Oração Eucarística sobre a Reconciliação II",
-    "639": "Oração Eucarística para Missas com Crianças I",
-    "645": "Oração Eucarística para Missas com Crianças II",
-    "651": "Oração Eucarística para Missas com Crianças III",
-    "614": "Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade",
-    "620": "Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação",
-    "626": "Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai",
-    "632": "Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem",
-}
 # Estas Orações têm prefácio próprio: se o folheto não indicar outro, vale o dela.
 # (Nas da Reconciliação ele pode ser trocado por um da Quaresma — Missal, p. 601.)
 OE_OWN_PREFACE = {"554", "564", "602", "608", "614", "620", "626", "632", "639", "645", "651"}
@@ -849,33 +834,6 @@ def _keep_as_suggestion(tape):
     return True
 
 
-# Primeiras palavras de cada Bênção Solene do Missal (p. 578–588): identificam a
-# bênção quando o folheto traz o texto sem dizer o número da página.
-BLESSING_OPENINGS = (
-    ("578", "Advento", "deus onipotente e misericordioso vos santifique"),
-    ("579", "Natal", "de infinita bondade, que, pela encarnacao"),
-    ("579", "Início do ano", "deus, fonte e origem de toda bencao"),
-    ("580", "Epifania do Senhor", "que vos chamou das trevas"),
-    ("580", "Paixão do Senhor", "pai de misericordia, que vos deu um exemplo"),
-    ("581", "Tempo Pascal", "pela ressurreicao do seu filho unico, vos deu"),
-    ("581", "Ascensão do Senhor", "filho unigenito hoje subiu"),
-    ("582", "Espírito Santo", "deus, o pai das luzes"),
-    ("583", "Tempo Comum I", "ele vos mostre a sua face e se compadeca"),
-    ("583", "Tempo Comum II", "a paz de deus, que supera todo entendimento"),
-    ("583", "Tempo Comum III", "deus todo-poderoso vos abencoe na sua bondade"),
-    ("584", "Tempo Comum IV", "deus de toda consolacao disponha"),
-    ("584", "Tempo Comum V", "vos livre sempre de toda adversidade"),
-    ("585", "Tempo Comum VI", "vos abencoe com toda bencao celeste"),
-    ("585", "Bem-aventurada Virgem Maria", "pelo filho da virgem maria, quis salvar"),
-    ("586", "Santos Pedro e Paulo", "que vos deu por fundamento aquela fe"),
-    ("586", "Santos Apóstolos", "que vos firmou na fe apostolica"),
-    ("587", "Na festa de um Santo", "hoje nos reuniu para celebrar a festa"),
-    ("587", "Todos os Santos", "deus, gloria e exultacao dos santos"),
-    ("588", "Dedicação de Igreja", "hoje vos reuniu para a dedicacao"),
-    ("588", "Celebração pelos Fiéis Defuntos", "na ressurreicao do seu filho deu aos que creem"),
-)
-
-
 def read_blessing(text):
     """Bênção indicada no folheto: None ou {"page": impressa, "text": (página, nome), "wrong": número que não é de bênção}.
 
@@ -930,6 +888,20 @@ def blessing_page(blessing, own, day):
     # Só o número, sem o texto da bênção: vale se for a que o Missal sugere para o dia. Nem número nem
     # texto: o folheto tem uma bênção, mas não se sabe qual, e a do site continua como sugestão.
     return printed if printed and printed in str(own.get("page")).split(" / ") else None
+
+
+def missing_blessing_note(text, blessing):
+    """Por que a bênção ficou como sugestão, sem dizer mais do que se leu: o folheto pode
+    não ter bênção solene, ter uma que não deu para ler, ou ter o fim perdido na leitura."""
+    lines = [norm(line) for line in re.sub(r"(?<=[^\W\d_])-[ \t]*\n\s*", "", text).splitlines()]
+    final = [line for line in lines if re.search(r"\bbencao final\b", line) and len(line) <= 160]
+    if blessing and blessing["page"]:
+        return f"O folheto parece indicar a bênção da p. {blessing['page']}, mas a leitura não deu certeza. Conferir no folheto."
+    if blessing or any(re.search(r"\bmr\b|\bmissal\b|\bp(?:ag)?\.", line) for line in final):
+        return "O folheto cita uma bênção, mas não deu para ler qual é."
+    if final:
+        return "O folheto não indica bênção solene específica."
+    return "Nenhuma bênção solene foi encontrada na leitura do folheto."
 
 
 def ato_replacement(text, cal):
@@ -1151,7 +1123,7 @@ def update_entry_verified(entry, text, url):
         if own:
             t5["page"], t5["title"] = own["page"], own["title"]
         t5.update({"suggestion": True, "details": [
-            ["Indicação", "O folheto não indica bênção solene específica."],
+            ["Indicação", missing_blessing_note(text, blessing)],
             ["Sugestão", ("Bênção indicada pelo próprio Missal para este dia; uso facultativo." if own.get("fromMissal")
                           else "Bênção sugerida pelo tempo litúrgico ou pela celebração; uso facultativo.")]]})
         for flag in ("verifiedByFolheto", "pageSuggestion", "notIndicated"):
@@ -1194,11 +1166,12 @@ def christmas_eve_merge(entry, url, text=""):
     def has(tape, label):
         return any(isinstance(r, list) and r and str(r[0]) == label for r in tape.get("details", []))
 
+    kept = lc.kept_with_leaflet(day, night)
     if night:
-        both = motor["tapes"][1]             # a da manhã é a do dia 24 ou, no domingo, a do 4º Domingo do Advento
-        t2.update({"page": both["page"].replace("126", "128"), "title": both["title"].replace("Vigília do Natal", "Noite de Natal"),
+        # (a Missa da manhã é a do dia 24 ou, no domingo, a do 4º Domingo do Advento)
+        t2.update({"page": kept["page"], "title": kept["title"],
                    "verifiedByFolheto": True, "details": [
-                       next(r for r in both["details"] if r[0] == "Manhã"),
+                       next(r for r in motor["tapes"][1]["details"] if r[0] == "Manhã"),
                        [when, "Missa da Noite — pág. 128 (a do folheto deste dia)"],
                        ["Vigília do Natal", "Se à tarde for celebrada a Missa da Vigília: pág. 126"]]})
         for flag in ("folhetoPageNotSpecified", "folhetoPageMismatch", "pageUnverified", "suggestion"):
@@ -1206,14 +1179,7 @@ def christmas_eve_merge(entry, url, text=""):
         entry["officialVerifiedParts"] = sorted({2, *(entry.get("officialVerifiedParts") or [])})
     # Título e observação dizem a mesma coisa que as páginas: com o folheto da
     # Noite, "Vigília do Natal" ao lado da pág. 128 levaria à Missa errada.
-    if night:
-        entry["celebration"] = motor["celebration"].replace("Vigília do Natal", "Noite de Natal")
-        entry["liturgicalNote"] = motor["liturgicalNote"].replace(
-            "Tarde/noite: Vigília de Natal, cor branca.",
-            "Noite: Missa da Noite de Natal, a do folheto, cor branca. "
-            "Se à tarde for celebrada a Missa da Vigília: pág. 126.")
-    else:
-        entry["celebration"], entry["liturgicalNote"] = motor["celebration"], motor["liturgicalNote"]
+    entry["celebration"], entry["liturgicalNote"] = kept["celebration"], kept["liturgicalNote"]
     if "/" not in str(t3.get("page", "")):
         read = [str(t3.get("title", "")).strip(), str(t3.get("page", "")).strip()]
         morning = ["Prefácio do Advento II", "453"] if natal else read

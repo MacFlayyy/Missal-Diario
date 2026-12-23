@@ -1,6 +1,6 @@
 """Os folhetos de verdade, já publicados pela Arquidiocese, lidos de novo pelo leitor do site: todo folheto da Missa do dia é aceito, sem problema
 nas conferências, e o que o site mostra é o que o leitor lê hoje. Depois estraga cada texto (como faria uma leitura ruim) e confere se alguma parte
-ERRADA sai como "conferida no folheto". Mostra só decisões e números, nunca o texto. Precisa de internet, poppler-utils e tesseract (português).
+ERRADA sai como "conferida no folheto", e se o porteiro da publicação recusaria um dia que devia passar. Mostra só decisões e números, nunca o texto. Precisa de internet, poppler-utils e tesseract (português).
 Uso: python analise/folhetos_reais.py [parte/total] [versões estragadas por folheto] [dias para trás]"""
 import contextlib
 import copy
@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
+import check_quality as cq  # noqa: E402
 import liturgical_calendar as lc  # noqa: E402
 import requests  # noqa: E402
 import update_folheto as uf  # noqa: E402
@@ -144,6 +145,15 @@ def decisoes(e):
     return out
 
 
+def recusas(dia, e):
+    """O que o porteiro da publicação recusaria neste dia por causa do folheto (mesmo num dia que já passou)."""
+    cq.problems.clear()
+    cq.check_leaflet_day(dia.isoformat(), e, lc.build_entry(dia))
+    achados = list(cq.problems)
+    cq.problems.clear()
+    return achados
+
+
 def main():
     s = (RAIZ / "data.js").read_text(encoding="utf-8")
     site = json.loads(s[s.index("{"):s.rindex("}") + 1])
@@ -163,7 +173,7 @@ def main():
         lidos += 1
         certo, completo = decisoes(e), leaflet_complete(e)
         completos += completo
-        for p in problems_of(dia.isoformat(), e)[:3]:
+        for p in (problems_of(dia.isoformat(), e) + recusas(dia, e))[:3]:
             ruins += 1
             print(f"PROBLEMA: {dia} {nome}: {p}", flush=True)
         no_site = site.get(dia.isoformat())
@@ -178,19 +188,22 @@ def main():
         for i in range(VERSOES):
             faz = RUINS[i % len(RUINS)]
             try:
-                lido = decisoes(aplicar(dia, faz(texto, r), url))
+                estragado = aplicar(dia, faz(texto, r), url)
+                lido = decisoes(estragado)
             except Exception as erro:  # noqa: BLE001
                 ruins += 1
                 print(f"PROBLEMA: {dia} {nome}, {faz.__name__}: o leitor quebrou ({str(erro)[:120]})", flush=True)
                 continue
             versoes += 1
+            for p in recusas(dia, estragado)[:1]:
+                errados[f"o porteiro recusaria o dia: {p[:150]} ({faz.__name__})"] += 1
             for k in set(lido) | set(base):
                 if k in lido and k in base and lido[k] != base[k]:
                     errados[f"{k}: {base[k][:50]} → {lido[k][:50]} ({faz.__name__})"] += 1
                 elif k in base and k not in lido:
                     perdidas[k] += 1
     for k, n in errados.most_common(30):
-        print(f"PROBLEMA: parte errada marcada como conferida, {n}×: {k}")
+        print(f"PROBLEMA: {'' if k.startswith('o porteiro') else 'parte errada marcada como conferida, '}{n}×: {k}")
     print(f"FIM folhetos reais {parte}/{total}: {ruins + len(errados)} problema(s) — {lidos} folhetos lidos, {completos} completos; {versoes} versões estragadas, em que a parte vira sugestão: {dict(perdidas)}")
 
 

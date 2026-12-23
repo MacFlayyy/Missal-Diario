@@ -41,53 +41,53 @@ officialVerifiedParts = []
 ritesPendingOfficial = true
 fita 2 · 392 · 10º Domingo do Tempo Comum [folhetoPageNotSpecified=true]
 fita 2 · – Referência do Missal | Página 392 confirmada no índice do Missal Romano CNBB 2023.
-fita 5 · – Indicação | O folheto não indica bênção solene específica.
+fita 5 · – Indicação | Nenhuma bênção solene foi encontrada na leitura do folheto.
 fita 5 · – Sugestão | Bênção sugerida pelo tempo litúrgico ou pela celebração; uso facultativo.
-(16 linhas, a8fd57ef)
+(16 linhas, f8754d9c)
 == folheto só a saudação
-(16 linhas, a8fd57ef)
+(16 linhas, f8754d9c)
 == folheto Missa em outra página
 officialVerifiedParts = [1, 3, 4]
 fita 2 · 392 · 10º Domingo do Tempo Comum [folhetoPageMismatch=170 a 171, folhetoPageNotSpecified=true]
 fita 2 · – Atenção | O folheto imprime a pág. 170 a 171 para esta Missa. Conferir antes da celebração.
-(35 linhas, f633c0a4)
+(35 linhas, 163f0356)
 == folheto Missa com algarismo mal lido
 officialVerifiedParts = [1, 2, 3, 4]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial.
-(34 linhas, c4299148)
+(34 linhas, 139a9374)
 == folheto Missa com várias páginas
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 392 a 395).
-(34 linhas, a790d253)
+(34 linhas, 243f5d8e)
 == folheto página da Missa no jeito antigo
-(34 linhas, c4299148)
+(34 linhas, 139a9374)
 == folheto sem a página da Missa
-(34 linhas, 9c98f048)
+(34 linhas, c558d775)
 == folheto sem saudação reconhecida
 officialVerifiedParts = [2, 3, 4]
-(28 linhas, 3e14646f)
+(28 linhas, d389bf17)
 == folheto sem ato penitencial reconhecido
-(28 linhas, 3e14646f)
+(28 linhas, d389bf17)
 == folheto rito da aspersão
-(28 linhas, 3e14646f)
+(28 linhas, d389bf17)
 == folheto Oração sem prefácio
 officialVerifiedParts = [1, 2, 4]
-(27 linhas, 271d583d)
+(27 linhas, b7ab4a07)
 == folheto Oração sem aclamação
-(32 linhas, 1409466d)
+(32 linhas, 33f90493)
 == folheto Oração II na página 537
 quick = 430 → 392 → 509 → 537 → 585
 fita 4 · 537 · Oração Eucarística II [verifiedByFolheto=true]
-(34 linhas, 9dbfc056)
+(34 linhas, 979e82c8)
 == folheto Oração com a página errada
 quick = 430 → 392 → 477 → 536 → 585
 fita 4 · 536 · Oração Eucarística II [verifiedByFolheto=true]
 fita 4 · – Atenção | O folheto indica p. 535; no Missal Romano 2023 esta Oração está na p. 536.
-(30 linhas, 00fb1cfe)
+(30 linhas, b93ccb78)
 == folheto Oração só com a página
 officialVerifiedParts = [1, 2]
-(22 linhas, b66cf60b)
+(22 linhas, f46abd12)
 == folheto Oração só com o número
-(22 linhas, b66cf60b)
+(22 linhas, f46abd12)
 == folheto Oração V
 quick = 430 → 392 → 564 → 585
 fita 3 · 564 · Prefácio próprio da Oração Eucarística V [verifiedByFolheto=true]
@@ -95,41 +95,43 @@ fita 4 · 564 · Oração Eucarística V [verifiedByFolheto=true]
 fita 4 · – Aclamação | Tudo isto é mistério da fé!
 fita 4 · – Resposta | Toda vez que comemos deste Pão, toda vez que bebemos deste Vinho, recordamos a paixão de Jesus Cristo e ficamos esperando sua vinda.
 saiu: fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
-(36 linhas, 7642ee69)
+(36 linhas, a4eadd5e)
 == folheto Diversas Circunstâncias III
 quick = 430 → 392 → 626 → 585
 fita 3 · 626 · Prefácio próprio — Jesus, caminho para o Pai [verifiedByFolheto=true]
 fita 4 · 626 · Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai [verifiedByFolheto=true]
 fita 4 · – Aclamação | Mistério da fé para a salvação do mundo!
 fita 4 · – Resposta | Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição.
-(36 linhas, 3db918cd)
+(36 linhas, 15643d5a)
 == folheto Reconciliação I com outro prefácio
 quick = 430 → 392 → 459 → 602 → 585
 fita 3 · 459 · Prefácio da Quaresma I — O sentido espiritual da Quaresma [verifiedByFolheto=true]
 fita 4 · 602 · Oração Eucarística sobre a Reconciliação I [verifiedByFolheto=true]
 fita 4 · – Aclamação | Mistério da fé e do amor!
 fita 4 · – Resposta | Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!
-(36 linhas, e183bcc7)
+(36 linhas, f381216e)
 == folheto Missas com Crianças II
 quick = 430 → 392 → 645 → 585
 fita 3 · 645 · Prefácio próprio da Oração Eucarística para Missas com Crianças II [verifiedByFolheto=true]
 fita 4 · 645 · Oração Eucarística para Missas com Crianças II [verifiedByFolheto=true]
-(34 linhas, ae129ee4)
+(34 linhas, 986d4de5)
 == folheto prefácio com a página errada
 quick = 430 → 392 → 474 → 545 → 585
 fita 3 · 474 · Prefácio dos Domingos do Tempo Comum I — O mistério pascal e o povo de Deus [verifiedByFolheto=true]
 fita 3 · – Atenção | O folheto indica p. 475; no Missal Romano 2023 este prefácio está na p. 474.
-(35 linhas, c93ef8e2)
+(35 linhas, ce8a8a87)
 == folheto prefácio sem página
-(34 linhas, f860e2da)
+(34 linhas, 6586b3f8)
 == folheto prefácio que não existe
-(27 linhas, 271d583d)
+(27 linhas, b7ab4a07)
 == folheto aclamação do amor
-(36 linhas, 08855e4d)
+(36 linhas, e6b8f477)
 == folheto bênção só com o número
-(34 linhas, e3bd807a)
+fita 5 · – Indicação | O folheto parece indicar a bênção da p. 586, mas a leitura não deu certeza. Conferir no folheto.
+(34 linhas, b8460716)
 == folheto bênção com o número de outra estação
-(34 linhas, e3bd807a)
+fita 5 · – Indicação | O folheto parece indicar a bênção da p. 578, mas a leitura não deu certeza. Conferir no folheto.
+(34 linhas, 6bc5a907)
 == folheto bênção pelo texto, sem número
 quick = 430 → 392 → 509 → 545 → 584
 fita 5 · 584 · Bênção Solene — Tempo Comum IV [verifiedByFolheto=true]
@@ -141,10 +143,13 @@ fita 5 · 578 · Bênção Solene — Advento [verifiedByFolheto=true]
 fita 5 · – Atenção | O folheto indica p. 585; no Missal Romano 2023 esta bênção está na p. 578.
 (36 linhas, 8acc965c)
 == folheto bênção ilegível
-(34 linhas, e3bd807a)
+fita 5 · – Indicação | O folheto cita uma bênção, mas não deu para ler qual é.
+(34 linhas, fc78a080)
 == folheto oração sobre o povo
-(34 linhas, e3bd807a)
+fita 5 · – Indicação | O folheto parece indicar a bênção da p. 591, mas a leitura não deu certeza. Conferir no folheto.
+(34 linhas, a039ca10)
 == folheto bênção simples
+fita 5 · – Indicação | O folheto não indica bênção solene específica.
 (34 linhas, e3bd807a)
 == o mesmo, relido: vazio
 (0 linhas, e3b0c442)
@@ -204,13 +209,14 @@ quick = 430 → 144 → 458 → 523 → 145
 fita 2 · 144 · Epifania do Senhor [verifiedByFolheto=true]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 144).
 fita 3 · 458 · Prefácio da Epifania do Senhor — Cristo, luz dos povos [verifiedByFolheto=true]
+fita 5 · – Indicação | O folheto parece indicar a bênção da p. 580, mas a leitura não deu certeza. Conferir no folheto.
 fita 5 · – Sugestão | Bênção indicada pelo próprio Missal para este dia; uso facultativo.
 saiu: note = Santíssimo Nome de Jesus — memória facultativa omitida neste dia.
 saiu: quick = 430 → 144 → 458 → 545 → 145
 saiu: fita 2 · 144 · Epifania do Senhor
 saiu: fita 3 · 458 · Prefácio da Epifania do Senhor [fromMissal=true]
 saiu: fita 3 · – Título | Cristo, luz dos povos
-(33 linhas, 5e067e41)
+(33 linhas, 86ca4148)
 == folheto de 2027-02-10, p. 163-166
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/02/10_02-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/02/10_02-Prova-Final.pdf
@@ -251,13 +257,13 @@ saiu: note = Domingo de Ramos da Paixão do Senhor.
 saiu: quick = 430 → 216 → 226 → 545 → 226
 saiu: fita 2 · 216 · Domingo de Ramos da Paixão do Senhor
 saiu: fita 3 · 226 · Prefácio próprio — A Paixão do Senhor [fromMissal=true]
-(30 linhas, c60832e1)
+(30 linhas, a6a44bdd)
 == folheto de 2027-03-21, p. 223
 officialVerifiedParts = [1, 4]
 fita 2 · 216 · Domingo de Ramos da Paixão do Senhor [folhetoPageMismatch=223, folhetoPageNotSpecified=true]
 fita 2 · – Referência do Missal | Página 216 confirmada no índice do Missal Romano CNBB 2023.
 fita 2 · – Atenção | O folheto imprime a pág. 223 para esta Missa. Conferir antes da celebração.
-(31 linhas, 6c6dc51f)
+(31 linhas, 6362613e)
 == folheto de 2027-03-25, p. 246
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/25_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/25_03-Prova-Final.pdf
@@ -305,11 +311,12 @@ fita 2 · 313 · Domingo da Páscoa na Ressurreição do Senhor [verifiedByFolhe
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 313).
 fita 3 · 466 · Prefácio da Páscoa I — O mistério pascal [verifiedByFolheto=true]
 fita 3 · – Atenção | O folheto indica p. 464; no Missal Romano 2023 este prefácio está na p. 466.
+fita 5 · – Indicação | O folheto parece indicar a bênção da p. 581, mas a leitura não deu certeza. Conferir no folheto.
 saiu: note = Domingo da Páscoa na Ressurreição do Senhor.
 saiu: quick = 430 → 313 → 466 → 545 → 314
 saiu: fita 2 · 313 · Domingo da Páscoa na Ressurreição do Senhor
 saiu: fita 3 · – Título | O mistério pascal
-(29 linhas, a0b2c491)
+(29 linhas, 634aacc4)
 == folheto de 2027-05-09, p. 365
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/09_05-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/09_05-Prova-Final.pdf
@@ -318,17 +325,18 @@ fita 2 · – Referência do Missal | Página 358 confirmada no índice do Missa
 fita 2 · – Atenção | O folheto imprime a pág. 365 para esta Missa. Conferir antes da celebração.
 saiu: note = Ascensão do Senhor.
 saiu: fita 2 · 358 · Ascensão do Senhor
-(27 linhas, 77376bb2)
+(27 linhas, f39669de)
 == folheto de 2027-05-16, p. 378
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/16_05-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/16_05-Prova-Final.pdf
 fita 2 · 378 · Domingo de Pentecostes [verifiedByFolheto=true]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 378).
 fita 3 · 379 · Prefácio próprio — O mistério de Pentecostes [fromMissal=true, suggestion=true]
+fita 5 · – Indicação | O folheto parece indicar a bênção da p. 582, mas a leitura não deu certeza. Conferir no folheto.
 saiu: note = Domingo de Pentecostes.
 saiu: fita 2 · 378 · Domingo de Pentecostes
 saiu: fita 3 · 379 · Prefácio próprio — O mistério de Pentecostes [fromMissal=true]
-(28 linhas, b3f3fd2d)
+(28 linhas, c1c749f7)
 == folheto de 2027-06-29, p. 740
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/29_06-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/29_06-Prova-Final.pdf
@@ -340,7 +348,7 @@ saiu: note = Dia de semana — Tempo Comum: Missa do dia.
 saiu: quick = 430 → 395 → 509 → 536 → 585
 saiu: fita 2 · 395 · 13ª Semana do Tempo Comum
 saiu: fita 4 · 536 · Oração Eucarística II [suggestion=true]
-(30 linhas, 90d87f81)
+(30 linhas, a1837660)
 == folheto de 2027-10-12, p. 827
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/10/12_10-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/10/12_10-Prova-Final.pdf
@@ -350,7 +358,7 @@ fita 3 · 828 · Prefácio próprio — Do mistério de Maria e da Igreja [fromM
 saiu: note = Solenidade celebrada neste dia.
 saiu: fita 2 · 827 · Bem-aventurada Virgem Maria da Conceição Aparecida
 saiu: fita 3 · 828 · Prefácio próprio — Do mistério de Maria e da Igreja [fromMissal=true]
-(29 linhas, 63ff60c1)
+(29 linhas, f8c350a0)
 == folheto de 2027-11-02, p. 848
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/02_11-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/02_11-Prova-Final.pdf
@@ -2024,6 +2032,36 @@ sábado de Maria: {"date": "2035-01-13", "weekday": "sábado", "season": "Tempo 
 dia: Páscoa · pastoral · é memória obrigatória (Santo Atanásio, bispo e doutor da Igreja)
 sábado de Maria: {"date": "2035-05-19", "weekday": "sábado", "season": "Tempo Comum", "allowed": "sim", "reason": ""}
 (1 linhas, 2d3203bb)
+== aba das Missas votivas: faltam três santos
+Aba Missas votivas: 'São Barnabé, apóstolo' acrescentado automaticamente (2027-06-11).
+Aba Missas votivas: 'Natividade de São João Batista' acrescentado automaticamente (2027-06-24).
+Aba Missas votivas: 'Santa Mônica' acrescentado automaticamente (2027-08-27).
+{"k": "06-11", "n": "São Barnabé, apóstolo", "g": "Memória", "dm": "11/06", "date": "2027-06-11", "weekday": "sexta-feira", "season": "Tempo Comum", "allowed": "sim", "reason": "celebra-se neste dia (memória)", "c": "Vermelha", "p": "729", "pf": {"n": 3, "page": "498", "title": "Prefácio dos Apóstolos I", "details": [["Título", "Os Apóstolos, pastores do povo de Deus"], ["Uso", "Sugestão"]], "suggestion": true}, "oe": false, "b": {"n": 5, "page": "586", "title": "Bênção Solene — Santos Apóstolos", "details": [["Uso", "Sugestão adequada ao tempo ou à celebração"]], "suggestion": true}, "auto": true}
+{"k": "06-24", "n": "Natividade de São João Batista", "g": "Solenidade", "dm": "24/06", "date": "2027-06-24", "weekday": "quinta-feira", "season": "Tempo Comum", "allowed": "sim", "reason": "celebra-se neste dia (solenidade)", "c": "Branca", "p": "734", "pf": {"n": 3, "page": "735", "title": "Prefácio próprio — A missão do Precursor", "details": [["Uso", "No próprio formulário da celebração"]], "fromMissal": true}, "oe": true, "b": {"n": 5, "page": "587", "title": "Bênção Solene — Na festa de um Santo", "details": [["Uso", "Indicada no próprio formulário do Missal (facultativa)"]], "suggestion": true, "fromMissal": true}, "auto": true}
+{"k": "08-27", "n": "Santa Mônica", "g": "Memória", "dm": "27/08", "date": "2027-08-27", "weekday": "sexta-feira", "season": "Tempo Comum", "allowed": "sim", "reason": "celebra-se neste dia (memória)", "c": "Branca", "p": "790", "pf": {"n": 3, "page": "500", "title": "Prefácio dos Santos I", "details": [["Título", "A glória dos Santos"], ["Uso", "Sugestão"]], "suggestion": true}, "oe": false, "b": {"n": 5, "page": "587", "title": "Bênção Solene — Na festa de um Santo", "details": [["Uso", "Sugestão adequada ao tempo ou à celebração"]], "suggestion": true}, "auto": true}
+3 linhas
+(6 linhas, 60100b86)
+== aba das Missas votivas: falta a lista inteira
+Aba Missas votivas: 'Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores da Igreja' acrescentado automaticamente (2028-01-02).
+Aba Missas votivas: 'Santíssimo Nome de Jesus' acrescentado automaticamente (2028-01-03).
+Aba Missas votivas: 'São Raimundo de Penhaforte, presbítero' acrescentado automaticamente (2028-01-07).
+Aba Missas votivas: 'Santo Hilário, bispo e doutor da Igreja' acrescentado automaticamente (2028-01-13).
+{"k": "01-02", "n": "Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores da Igreja", "g": "Memória", "dm": "02/01", "date": "2028-01-02", "weekday": "domingo", "season": "Natal", "allowed": "nao", "reason": "cai num domingo", "c": "Branca", "p": "659", "pf": {"n": 3, "page": "455", "title": "Prefácio do Natal do Senhor I", "details": [["Título", "Cristo luz"], ["Uso", "Sugestão"]], "suggestion": true}, "oe": false, "b": {"n": 5, "page": "579", "title": "Bênção Solene — Natal", "details": [["Uso", "Sugestão adequada ao tempo ou à celebração"]], "suggestion": true}, "auto": true}
+{"k": "01-03", "n": "Santíssimo Nome de Jesus", "g": "Memória facultativa", "dm": "03/01", "date": "2028-01-03", "weekday": "segunda-feira", "season": "Natal", "allowed": "sim", "reason": "memória facultativa: pode celebrar", "c": "Branca", "p": "660", "pf": {"n": 3, "page": "458", "title": "Prefácio da Epifania do Senhor", "details": [["Título", "Cristo, luz dos povos"], ["Uso", "Indicado pela rubrica do Missal para estes dias"], ["Atenção", "Depois da Epifania: Prefácio da Epifania (p. 458) ou do Natal (p. 455–457)."]], "suggestion": true}, "oe": false, "b": {"n": 5, "page": "579", "title": "Bênção Solene — Natal", "details": [["Uso", "Sugestão adequada ao tempo ou à celebração"]], "suggestion": true}, "auto": true}
+{"k": "01-07", "n": "São Raimundo de Penhaforte, presbítero", "g": "Memória facultativa", "dm": "07/01", "date": "2028-01-07", "weekday": "sexta-feira", "season": "Natal", "allowed": "sim", "reason": "memória facultativa: pode celebrar", "c": "Branca", "p": "661", "pf": {"n": 3, "page": "458", "title": "Prefácio da Epifania do Senhor", "details": [["Título", "Cristo, luz dos povos"], ["Uso", "Indicado pela rubrica do Missal para estes dias"], ["Atenção", "Depois da Epifania: Prefácio da Epifania (p. 458) ou do Natal (p. 455–457)."]], "suggestion": true}, "oe": false, "b": {"n": 5, "page": "579", "title": "Bênção Solene — Natal", "details": [["Uso", "Sugestão adequada ao tempo ou à celebração"]], "suggestion": true}, "auto": true}
+{"k": "01-13", "n": "Santo Hilário, bispo e doutor da Igreja", "g": "Memória facultativa", "dm": "13/01", "date": "2028-01-13", "weekday": "quinta-feira", "season": "Tempo Comum", "allowed": "sim", "reason": "memória facultativa: pode celebrar", "c": "Branca", "p": "662", "pf": {"n": 3, "page": "506", "title": "Prefácio dos Santos Doutores da Igreja I", "details": [["Título", "Os Doutores da Igreja, reflexo da sabedoria"], ["Uso", "Sugestão"]], "suggestion": true}, "oe": false, "b": {"n": 5, "page": "587", "title": "Bênção Solene — Na festa de um Santo", "details": [["Uso", "Sugestão adequada ao tempo ou à celebração"]], "suggestion": true}, "auto": true}
+229 linhas
+(458 linhas, c7598e4e)
+== arquivo das Missas votivas: primeira vez
+devocoes.js atualizado (230 santos, 34 devoções).
+window.MISSAL_DEVOCOES = {"generated":"2027-06-01","devotion … 143692 letras
+(3 linhas, 3ce7ade0)
+== arquivo das Missas votivas: de novo no mesmo dia
+devocoes.js já estava atualizado.
+(3 linhas, 1c87dd0b)
+== arquivo das Missas votivas: no dia seguinte
+window.MISSAL_DEVOCOES = {"generated":"2027-06-02","devotion … 143183 letras
+(3 linhas, f161720a)
 == gerar em 01/06/2027 06h00
 devolveu null
 [geração diária] 40 dia(s): 2027-06-01 … 2027-07-11
@@ -2501,15 +2539,18 @@ quick = 430 → 999 → 477 → 545 → 585
 == lacunas do folheto: dia fita 2 com página errada
 (6 linhas, d24d9306)
 == corretor: dia fita 2 com página errada, com folheto
-disse ["2027-06-06: resumo rápido refeito → 430 → 999 → 509 → 545 → 585"]
-quick = 430 → 999 → 509 → 545 → 585
-(3 linhas, cb182782)
+disse ["2027-06-06: Missa p. 999 (10º Domingo do Tempo Comum) → p. 392 (10º Domingo do Tempo Comum) (Missal)"]
+officialVerifiedParts = [1, 3, 4, 5]
+fita 2 · – Formulário | Missa do dia
+saiu: officialVerifiedParts = [1, 2, 3, 4, 5]
+saiu: fita 2 · 999 · 10º Domingo do Tempo Comum [verifiedByFolheto=true]
+(7 linhas, 8c4d46d2)
 == revisor: dia fita 2 com página errada, com folheto
+quick = 430 → 999 → 509 → 545 → 585
 (4 linhas, a6b9bdf8)
 == lacunas do folheto: dia fita 2 com página errada, com folheto
 (3 linhas, 6e74458c)
 == corretor: dia fita 2 a menos
-fita 2 · – Formulário | Missa do dia
 (3 linhas, 75c02b9c)
 == revisor: dia fita 2 a menos
 (1 linhas, 1a327746)
@@ -2709,3 +2750,734 @@ quick = 430 → ? → 509 → 545 → 585
 (4 linhas, cc175a84)
 == lacunas do folheto: dia fita a conferir, com folheto
 (3 linhas, e44a9d57)
+== status: domingo sem folheto
+sem folheto, ter 01/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+sem folheto, ter 01/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+sem folheto, qui 03/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+sem folheto, qui 03/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+sem folheto, sex 04/06 23h30: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+sem folheto, sex 04/06 23h31: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+sem folheto, sáb 05/06 10h00: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+sem folheto, sáb 05/06 10h01: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+sem folheto, dom 06/06 04h59: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+sem folheto, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+sem folheto, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+sem folheto, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+sem folheto, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(179 linhas, d3b30397)
+== status: domingo com o folheto inteiro
+com o folheto inteiro, ter 01/06 10h00: domingo liberado; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com o folheto inteiro, ter 01/06 10h01: domingo liberado; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com o folheto inteiro, qui 03/06 10h00: domingo liberado; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com o folheto inteiro, qui 03/06 10h01: domingo liberado; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com o folheto inteiro, sex 04/06 23h30: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com o folheto inteiro, sex 04/06 23h31: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com o folheto inteiro, sáb 05/06 10h00: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com o folheto inteiro, sáb 05/06 10h01: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com o folheto inteiro, dom 06/06 04h59: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+com o folheto inteiro, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com o folheto inteiro, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com o folheto inteiro, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+com o folheto inteiro, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(183 linhas, 3352bb80)
+== status: domingo com o folheto pela metade
+com o folheto pela metade, ter 01/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com o folheto pela metade, ter 01/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com o folheto pela metade, qui 03/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com o folheto pela metade, qui 03/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com o folheto pela metade, sex 04/06 23h30: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com o folheto pela metade, sex 04/06 23h31: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com o folheto pela metade, sáb 05/06 10h00: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com o folheto pela metade, sáb 05/06 10h01: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com o folheto pela metade, dom 06/06 04h59: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+com o folheto pela metade, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com o folheto pela metade, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com o folheto pela metade, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+com o folheto pela metade, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(179 linhas, 60edb96c)
+== status: domingo com a bênção a conferir no folheto
+com a bênção a conferir no folheto, ter 01/06 10h00: domingo liberado; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, ter 01/06 10h01: domingo liberado; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, qui 03/06 10h00: domingo liberado; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com a bênção a conferir no folheto, qui 03/06 10h01: domingo liberado; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com a bênção a conferir no folheto, sex 04/06 23h30: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, sex 04/06 23h31: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, sáb 05/06 10h00: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, sáb 05/06 10h01: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, dom 06/06 04h59: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir no folheto, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(183 linhas, 16b6e880)
+== status: domingo com a bênção a conferir, sem folheto
+com a bênção a conferir, sem folheto, ter 01/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, ter 01/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, qui 03/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com a bênção a conferir, sem folheto, qui 03/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com a bênção a conferir, sem folheto, sex 04/06 23h30: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, sex 04/06 23h31: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, sáb 05/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, sáb 05/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, dom 06/06 04h59: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+com a bênção a conferir, sem folheto, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(175 linhas, 62957e02)
+== status: domingo com a página a conferir
+com a página a conferir, ter 01/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com a página a conferir, ter 01/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com a página a conferir, qui 03/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com a página a conferir, qui 03/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com a página a conferir, sex 04/06 23h30: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com a página a conferir, sex 04/06 23h31: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com a página a conferir, sáb 05/06 10h00: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; requires-missal-page-check [2]; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com a página a conferir, sáb 05/06 10h01: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; requires-missal-page-check [2]; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com a página a conferir, dom 06/06 04h59: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+com a página a conferir, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com a página a conferir, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com a página a conferir, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+com a página a conferir, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(179 linhas, ef0dec02)
+== status: domingo com a bênção que não existe no dia
+com a bênção que não existe no dia, ter 01/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, ter 01/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, qui 03/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com a bênção que não existe no dia, qui 03/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com a bênção que não existe no dia, sex 04/06 23h30: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, sex 04/06 23h31: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, sáb 05/06 10h00: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, sáb 05/06 10h01: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, dom 06/06 04h59: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+com a bênção que não existe no dia, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(179 linhas, 464c43ca)
+== status: domingo com quatro fitas
+com quatro fitas, ter 01/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com quatro fitas, ter 01/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+com quatro fitas, qui 03/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com quatro fitas, qui 03/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+com quatro fitas, sex 04/06 23h30: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com quatro fitas, sex 04/06 23h31: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+com quatro fitas, sáb 05/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com quatro fitas, sáb 05/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+com quatro fitas, dom 06/06 04h59: domingo liberado; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+com quatro fitas, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com quatro fitas, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+com quatro fitas, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+com quatro fitas, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(175 linhas, ae0de778)
+== status: domingo fora da lista
+fora da lista, ter 01/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+fora da lista, ter 01/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-01T10:00; folheto do domingo 2027-06-06
+fora da lista, qui 03/06 10h00: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+fora da lista, qui 03/06 10h01: domingo ainda não; com folheto ['2027-06-08']; technical-checks-passed []; atualizado 06-03T10:00; folheto do domingo None
+fora da lista, sex 04/06 23h30: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+fora da lista, sex 04/06 23h31: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-04T23:30; folheto do domingo 2027-06-06
+fora da lista, sáb 05/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+fora da lista, sáb 05/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-05T10:00; folheto do domingo 2027-06-06
+fora da lista, dom 06/06 04h59: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+fora da lista, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T04:59; folheto do domingo 2027-06-06
+fora da lista, dom 06/06 05h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+fora da lista, dom 06/06 05h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-06T05:00; folheto do domingo 2027-06-06
+fora da lista, seg 07/06 10h00: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+fora da lista, seg 07/06 10h01: domingo ainda não; com folheto ['2027-06-08', '2027-06-11']; technical-checks-passed []; atualizado 06-07T10:00; folheto do domingo 2027-06-06
+(174 linhas, c53f78d6)
+== conferência: quatro dias linha do título antiga
+Correções automáticas realizadas:
+- 2027-06-05: linha do título passa a ser 'Ano I • Tempo Comum'.
+- 2027-06-06: linha do título passa a ser 'Ano B • Tempo Comum'.
+2027-06-05: autoReview = {"reviewed": true, "corrections": []}
+2027-06-05: subtitle = Ano I • Tempo Comum
+2027-06-05: saiu: subtitle = Ano A
+2027-06-06: autoReview = {"reviewed": true, "corrections": []}
+2027-06-06: subtitle = Ano B • Tempo Comum
+2027-06-06: saiu: subtitle = Ano A
+(13 linhas, e3a07828)
+== corretor: quatro dias linha do título antiga
+ROBÔ CORRETOR — correções feitas:
+- 2027-06-05: dia sem folheto igualado ao calendário do Missal (subtitle)
+- 2027-06-06: subtitle 'Ano A' → 'Ano B • Tempo Comum'
+- 2027-06-07: dia sem folheto igualado ao calendário do Missal (subtitle)
+2027-06-07: subtitle = Ano I • Tempo Comum
+2027-06-07: saiu: subtitle = Ano A
+(11 linhas, f8a6ded3)
+== conferência: quatro dias prefácio com a explicação antiga
+- 2027-06-05: informações do prefácio atualizadas.
+2027-06-05: fita 3 · – Título | A restauração universal em Cristo
+2027-06-05: fita 3 · – Uso | Sugestão
+2027-06-05: saiu: fita 3 · – Uso | antigo
+(11 linhas, 70fcbb37)
+== corretor: quatro dias prefácio com a explicação antiga
+- 2027-06-05: dia sem folheto igualado ao calendário do Missal (fita 3)
+- 2027-06-07: dia sem folheto igualado ao calendário do Missal (fita 3)
+2027-06-07: fita 3 · – Título | A restauração universal em Cristo
+2027-06-07: fita 3 · – Uso | Sugestão
+2027-06-07: saiu: fita 3 · – Uso | antigo
+(10 linhas, fdb008df)
+== conferência: quatro dias sem o título da Missa
+- 2027-06-05: Título da Fita 2 corrigido.
+- 2027-06-06: Título da Fita 2 corrigido.
+2027-06-05: autoReview = {"reviewed": true, "corrections": ["Título da Fita 2 corrigido."]}
+2027-06-05: note = Conferência automática registrada. Título da Fita 2 corrigido.
+2027-06-05: fita 2 · 391 · 9ª Semana do Tempo Comum
+2027-06-05: saiu: note = São Bonifácio; Imaculado Coração da Bem-aventurada Virgem Maria; Santa Maria no Sábado — memórias facultativas
+2027-06-05: saiu: fita 2 · 391 · 
+2027-06-06: autoReview = {"reviewed": true, "corrections": ["Título da Fita 2 corrigido."]}
+2027-06-06: note = Conferência automática registrada. Título da Fita 2 corrigido.
+2027-06-06: fita 2 · 392 · 10º Domingo do Tempo Comum [verifiedByFolheto=true]
+2027-06-06: saiu: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-06-06: saiu: fita 2 · 392 ·  [verifiedByFolheto=true]
+(17 linhas, 33054fb7)
+== corretor: quatro dias sem o título da Missa
+- 2027-06-05: dia sem folheto igualado ao calendário do Missal (fita 2)
+- 2027-06-06: Missa p. 392 () → p. 392 (10º Domingo do Tempo Comum) (Missal)
+- 2027-06-07: dia sem folheto igualado ao calendário do Missal (fita 2)
+2027-06-07: fita 2 · 392 · 10ª Semana do Tempo Comum
+2027-06-07: saiu: fita 2 · 392 · 
+(11 linhas, 1944957e)
+== conferência: quatro dias sem a aclamação
+2027-06-05: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-06-05: saiu: fita 4 · – Aclamação |  
+(9 linhas, 210ff092)
+== corretor: quatro dias sem a aclamação
+::warning title=Folheto de 2027-06-06 descartado::O dia foi refeito pelo Missal porque: fita 4 com detalhe malformado: ['Aclamação', '']
+- 2027-06-05: dia sem folheto igualado ao calendário do Missal (fita 4)
+- 2027-06-06: espaço sobrando corrigido em “”
+- 2027-06-07: dia sem folheto igualado ao calendário do Missal (fita 4)
+- 2027-06-06: refeito pelo Missal por causa de: fita 4 com detalhe malformado: ['Aclamação', '']
+2027-06-05: fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
+2027-06-05: fita 4 · – Uso | Sugestão
+2027-06-06: note = São Norberto — memória facultativa omitida neste dia.
+2027-06-06: quick = 430 → 392 → 477 → 545 → 585
+2027-06-06: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-06-06: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-06-06: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-06-06: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-06-06: fita 2 · 392 · 10º Domingo do Tempo Comum
+2027-06-06: fita 2 · – Formulário | Missa do dia
+2027-06-06: fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
+2027-06-06: fita 3 · – Título | A história da salvação
+2027-06-06: fita 3 · – Uso | Sugestão
+2027-06-06: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-06-06: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-06-06: fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
+2027-06-06: fita 4 · – Uso | Sugestão enquanto não houver indicação do folheto
+2027-06-06: fita 5 · 585 · Bênção Solene — Tempo Comum VI [suggestion=true]
+2027-06-06: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
+2027-06-06: saiu: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/06_06-Prova-Final.pdf
+2027-06-06: saiu: officialLeafletApplied = true
+2027-06-06: saiu: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-06-06: saiu: quick = 430 → 392 → 509 → 545 → 585
+2027-06-06: saiu: ritesPendingOfficial = false
+2027-06-06: saiu: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-06-06: saiu: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-06-06: saiu: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+2027-06-06: saiu: fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção | Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.
+2027-06-06: saiu: fita 2 · 392 · 10º Domingo do Tempo Comum [verifiedByFolheto=true]
+2027-06-06: saiu: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 392).
+2027-06-06: saiu: fita 3 · 509 · Prefácio Comum I — A restauração universal em Cristo [verifiedByFolheto=true]
+2027-06-06: saiu: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2027-06-06: saiu: fita 4 · 545 · Oração Eucarística III [verifiedByFolheto=true]
+2027-06-06: saiu: fita 4 · – Aclamação |  
+2027-06-06: saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2027-06-06: saiu: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2027-06-07: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-06-07: fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
+2027-06-07: fita 4 · – Uso | Sugestão
+2027-06-07: saiu: fita 4 · – Aclamação |  
+(50 linhas, 9f7fae87)
+== conferência: quatro dias com a página da Missa errada
+2027-06-05: quick = 430 → 999 → 509 → 536 → 585
+2027-06-05: saiu: quick = 430 → 391 → 509 → 536 → 585
+2027-06-06: quick = 430 → 999 → 509 → 545 → 585
+(11 linhas, 82c729ff)
+== corretor: quatro dias com a página da Missa errada
+- 2027-06-06: Missa p. 999 (10º Domingo do Tempo Comum) → p. 392 (10º Domingo do Tempo Comum) (Missal)
+2027-06-05: saiu: fita 2 · 999 · 9ª Semana do Tempo Comum
+2027-06-06: officialVerifiedParts = [1, 3, 4, 5]
+2027-06-06: saiu: fita 2 · 999 · 10º Domingo do Tempo Comum [verifiedByFolheto=true]
+2027-06-07: saiu: fita 2 · 999 · 10ª Semana do Tempo Comum
+(15 linhas, bc16a214)
+== conferência: quatro dias com duas fitas 2
+devolveu ERRO RuntimeError: Cinco fitas numeradas de 1 a 5 devem estar cadastradas e revisadas.
+(2 linhas, 4a03e96d)
+== corretor: quatro dias com duas fitas 2
+- 2027-06-06: fitas reorganizadas na ordem 1 a 5
+- 2027-06-06: Missa p. 509 (Prefácio Comum I — A restauração universal em Cristo) → p. 392 (10º Domingo do Tempo Comum) (Missal)
+- 2027-06-06: resumo rápido refeito → 430 → 392 → 477 → 545 → 585
+2027-06-05: fita 3 · 509 · Prefácio Comum I [suggestion=true]
+2027-06-05: saiu: fita 2 · 509 · Prefácio Comum I [suggestion=true]
+2027-06-05: saiu: fita 2 · – Título | A restauração universal em Cristo
+2027-06-05: saiu: fita 2 · – Uso | Sugestão
+2027-06-06: saiu: fita 2 · 509 · Prefácio Comum I — A restauração universal em Cristo [verifiedByFolheto=true]
+2027-06-06: saiu: fita 2 · – Indicação | Prefácio indicado no folheto oficial
+2027-06-07: fita 3 · 509 · Prefácio Comum I [suggestion=true]
+2027-06-07: saiu: fita 2 · 509 · Prefácio Comum I [suggestion=true]
+2027-06-07: saiu: fita 2 · – Título | A restauração universal em Cristo
+2027-06-07: saiu: fita 2 · – Uso | Sugestão
+(32 linhas, 75dbad85)
+== robô dos folhetos: semana comum, pastas abertas
+[folheto] não é o da Missa do dia (esplanada); ignorado: https://arqbrasilia.com.br/wp-content/uploads/2027/05/39-Povo-Deus-62-27_05_CORPUS-CHRISTI-Esplanada-Prova-Final.pdf
+[folheto] não é o da Missa do dia (vigilia); ignorado: https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Vigilia-Prova-Final.pdf
+[pdf-extracao] paginas=2 bytes=1196 texto=993 layout=1 pontuacao=10 saudacao=True ato=True
+[folheto] 2027-05-27 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/05/39-Povo-Deus-62-27_05_CORPUS-CHRISTI-Prova-Final.pdf
+[pdf-extracao] paginas=2 bytes=1286 texto=1005 layout=1 pontuacao=10 saudacao=True ato=True
+[aviso] Dia lido no PDF (2027-06-08) difere do nome do arquivo; usando 2027-06-06: https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf
+[folheto] 2027-06-06 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf
+[folheto] versão de celular só como link; o PDF de impressão já confirmou o dia: 2027-06-06
+programa: pdftoppm -f 1 -l 15 -scale-to 2000 -gray -png folheto.pdf pagina
+programa: tesseract pagina-1.png stdout -l por --psm 3
+programa: tesseract pagina-2.png stdout -l por --psm 3
+[ocr-folheto] páginas=2 caracteres=904
+[pdf-extracao] paginas=2 bytes=1114 texto=1 layout=1 pontuacao=10 saudacao=True ato=True
+[folheto] 2027-06-13 (mobile): https://arqbrasilia.com.br/wp-content/uploads/2027/06/41-Povo-Deus-62-13_06_11o-Domingo-TC-Versao-Celular.pdf
+[pdf-extracao] paginas=2 bytes=1053 texto=12 layout=814 pontuacao=10 saudacao=True ato=True
+[folheto] 2027-06-20 (generic): https://arqbrasilia.com.br/wp-content/uploads/2027/06/OPD-42-20_06_12o-Domingo-TC.pdf
+[pdf-extracao] paginas=2 bytes=1151 texto=909 layout=0 pontuacao=10 saudacao=True ato=True
+[folheto] 2027-06-24 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Prova-Final.pdf
+[pdf-extracao] paginas=2 bytes=1272 texto=1022 layout=1 pontuacao=10 saudacao=True ato=True
+[aviso] Data do folheto (2027-09-26) não coincide com o nome do PDF: https://arqbrasilia.com.br/wp-content/uploads/2027/06/44-Povo-Deus-62-27_06_13o-Domingo-TC-Prova-Final.pdf
+[aviso] Falha em https://arqbrasilia.com.br/wp-content/uploads/2027/06/45-Povo-Deus-62-04_07_14o-Domingo-TC-Prova-Final.pdf: erro 500
+[folheto] 2027-07-04 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/06/45-Povo-Deus-62-04_07_14o-Domingo-TC-Prova-Final.pdf
+[ocr-folheto] páginas=2 caracteres=16
+[pdf-extracao] paginas=2 bytes=41 texto=13 layout=1 pontuacao=0 saudacao=False ato=False
+[folheto] 2027-07-05 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/06/46-Povo-Deus-62-05_07_Segunda-feira-Prova-Final.pdf
+Dados atualizados.
+[folheto-semanal] Folheto da semana disponível: 2027-06-06
+Atualização de dados concluída. Aguardando validação antes da publicação.
+2027-05-27: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/39-Povo-Deus-62-27_05_CORPUS-CHRISTI-Prova-Final.pdf
+2027-05-27: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/39-Povo-Deus-62-27_05_CORPUS-CHRISTI-Prova-Final.pdf
+2027-05-27: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-05-27: officialLeafletApplied = true
+2027-05-27: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-05-27: quick = 430 → 420 → 497 → 545 → 585
+2027-05-27: ritesPendingOfficial = false
+2027-05-27: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-05-27: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-05-27: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+2027-05-27: fita 1 · – Ato Penitencial — Primeira fórmula, 2ª opção | O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai.
+2027-05-27: fita 2 · 420 · Santíssimo Corpo e Sangue de Cristo [verifiedByFolheto=true]
+2027-05-27: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 420).
+2027-05-27: fita 3 · 497 · Prefácio da Bem-aventurada Virgem Maria V — Maria, imagem da nova humanidade [verifiedByFolheto=true]
+2027-05-27: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2027-05-27: fita 4 · 545 · Oração Eucarística III [verifiedByFolheto=true]
+2027-05-27: fita 4 · – Aclamação | Mistério da fé e do amor!
+2027-05-27: fita 4 · – Resposta | Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!
+2027-05-27: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2027-05-27: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2027-05-27: saiu: note = Santo Agostinho de Cantuária — memória facultativa omitida neste dia.
+2027-05-27: saiu: quick = 430 → 420 → 486 → 545 → 585
+2027-05-27: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-05-27: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-05-27: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-05-27: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-05-27: saiu: fita 2 · 420 · Santíssimo Corpo e Sangue de Cristo
+2027-05-27: saiu: fita 2 · – Formulário | Missa do dia
+2027-05-27: saiu: fita 3 · 486 · Prefácio da Santíssima Eucaristia I [suggestion=true]
+2027-05-27: saiu: fita 3 · – Título | Sacrifício e sacramento de Cristo
+2027-05-27: saiu: fita 3 · – Uso | Sugestão
+2027-05-27: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-05-27: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-05-27: saiu: fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
+2027-05-27: saiu: fita 4 · – Uso | Sugestão
+2027-05-27: saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [suggestion=true]
+2027-05-27: saiu: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
+2027-06-06: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf
+2027-06-06: folhetoMobileUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Versao-Celular.pdf
+2027-06-06: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf
+2027-06-06: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-06-06: officialLeafletApplied = true
+2027-06-06: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-06-06: quick = 430 → 392 → 519 → 523 → 585
+2027-06-06: ritesPendingOfficial = false
+2027-06-06: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-06-06: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-06-06: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+2027-06-06: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-06-06: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 392).
+2027-06-06: fita 3 · 519 · Prefácio dos Defuntos II — Morte de Cristo, vida do cristão [verifiedByFolheto=true]
+2027-06-06: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2027-06-06: fita 4 · 523 · Oração Eucarística I [verifiedByFolheto=true]
+2027-06-06: fita 4 · – Aclamação | Mistério da fé e do amor!
+2027-06-06: fita 4 · – Resposta | Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!
+2027-06-06: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2027-06-06: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2027-06-06: saiu: note = São Norberto — memória facultativa omitida neste dia.
+2027-06-06: saiu: quick = 430 → 392 → 477 → 545 → 585
+2027-06-06: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-06-06: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-06-06: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-06-06: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-06-06: saiu: fita 2 · 392 · 10º Domingo do Tempo Comum
+2027-06-06: saiu: fita 2 · – Formulário | Missa do dia
+2027-06-06: saiu: fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
+2027-06-06: saiu: fita 3 · – Título | A história da salvação
+2027-06-06: saiu: fita 3 · – Uso | Sugestão
+2027-06-06: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-06-06: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-06-06: saiu: fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
+2027-06-06: saiu: fita 4 · – Uso | Sugestão enquanto não houver indicação do folheto
+2027-06-06: saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [suggestion=true]
+2027-06-06: saiu: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
+2027-06-13: folhetoMobileUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/41-Povo-Deus-62-13_06_11o-Domingo-TC-Versao-Celular.pdf
+2027-06-13: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/41-Povo-Deus-62-13_06_11o-Domingo-TC-Versao-Celular.pdf
+2027-06-13: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-06-13: officialLeafletApplied = true
+2027-06-13: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-06-13: quick = 430 → 393 → 554 → 585
+2027-06-13: ritesPendingOfficial = false
+2027-06-13: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-06-13: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-06-13: fita 1 · – Saudação C | O Senhor, que encaminha os nossos corações para o amor de Deus e a constância de Cristo, esteja convosco.
+2027-06-13: fita 1 · – Ato Penitencial — Primeira fórmula, 3ª opção | No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova. Reconheçamo-nos necessitados da misericórdia do Pai.
+2027-06-13: fita 2 · 393 · 11º Domingo do Tempo Comum [verifiedByFolheto=true]
+2027-06-13: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 393).
+2027-06-13: fita 3 · 554 · Prefácio próprio da Oração Eucarística IV [verifiedByFolheto=true]
+2027-06-13: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2027-06-13: fita 4 · 554 · Oração Eucarística IV [verifiedByFolheto=true]
+2027-06-13: fita 4 · – Aclamação | Mistério da fé!
+2027-06-13: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2027-06-13: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2027-06-13: saiu: note = Santo Antônio de Pádua — memória omitida neste ano.
+2027-06-13: saiu: quick = 430 → 393 → 477 → 545 → 585
+2027-06-13: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-06-13: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-06-13: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-06-13: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-06-13: saiu: fita 2 · 393 · 11º Domingo do Tempo Comum
+2027-06-13: saiu: fita 2 · – Formulário | Missa do dia
+2027-06-13: saiu: fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
+2027-06-13: saiu: fita 3 · – Título | A história da salvação
+2027-06-13: saiu: fita 3 · – Uso | Sugestão
+2027-06-13: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-06-13: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-06-13: saiu: fita 4 · – Uso | Sugestão enquanto não houver indicação do folheto
+2027-06-13: saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [suggestion=true]
+2027-06-13: saiu: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
+2027-06-20: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/OPD-42-20_06_12o-Domingo-TC.pdf
+2027-06-20: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-06-20: officialLeafletApplied = true
+2027-06-20: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-06-20: quick = 430 → 394 → 554 → 585
+2027-06-20: ritesPendingOfficial = false
+2027-06-20: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-06-20: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-06-20: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+2027-06-20: fita 1 · – Ato Penitencial — Segunda fórmula, 3ª opção | De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.
+2027-06-20: fita 2 · 394 · 12º Domingo do Tempo Comum [verifiedByFolheto=true]
+2027-06-20: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 394).
+2027-06-20: fita 3 · 554 · Prefácio próprio da Oração Eucarística IV [verifiedByFolheto=true]
+2027-06-20: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2027-06-20: fita 4 · 554 · Oração Eucarística IV [verifiedByFolheto=true]
+2027-06-20: fita 4 · – Aclamação | Mistério da fé para a salvação do mundo!
+2027-06-20: fita 4 · – Resposta | Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição.
+2027-06-20: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2027-06-20: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2027-06-20: saiu: note = 12º Domingo do Tempo Comum.
+2027-06-20: saiu: quick = 430 → 394 → 477 → 545 → 585
+2027-06-20: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-06-20: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-06-20: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-06-20: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-06-20: saiu: fita 2 · 394 · 12º Domingo do Tempo Comum
+2027-06-20: saiu: fita 2 · – Formulário | Missa do dia
+2027-06-20: saiu: fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
+2027-06-20: saiu: fita 3 · – Título | A história da salvação
+2027-06-20: saiu: fita 3 · – Uso | Sugestão
+2027-06-20: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-06-20: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-06-20: saiu: fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
+2027-06-20: saiu: fita 4 · – Uso | Sugestão enquanto não houver indicação do folheto
+2027-06-20: saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [suggestion=true]
+2027-06-20: saiu: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
+2027-06-24: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Prova-Final.pdf
+2027-06-24: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Prova-Final.pdf
+2027-06-24: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-06-24: officialLeafletApplied = true
+2027-06-24: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-06-24: quick = 430 → 734 → 464 → 545 → 585
+2027-06-24: ritesPendingOfficial = false
+2027-06-24: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-06-24: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-06-24: fita 1 · – Saudação D | O Deus da esperança, que nos cumula de toda alegria e paz em nossa fé, pela ação do Espírito Santo, esteja convosco.
+2027-06-24: fita 1 · – Ato Penitencial — Segunda fórmula, 3ª opção | De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.
+2027-06-24: fita 2 · 734 · Natividade de São João Batista [verifiedByFolheto=true]
+2027-06-24: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 734).
+2027-06-24: fita 3 · 464 · Prefácio da Paixão do Senhor I — O poder da cruz [verifiedByFolheto=true]
+2027-06-24: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2027-06-24: fita 4 · 545 · Oração Eucarística III [verifiedByFolheto=true]
+2027-06-24: fita 4 · – Aclamação | Mistério da fé para a salvação do mundo!
+2027-06-24: fita 4 · – Resposta | Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição.
+2027-06-24: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2027-06-24: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2027-06-24: saiu: note = Solenidade celebrada neste dia.
+2027-06-24: saiu: quick = 430 → 734 → 735 → 545 → 587
+2027-06-24: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-06-24: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-06-24: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-06-24: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-06-24: saiu: fita 2 · 734 · Natividade de São João Batista
+2027-06-24: saiu: fita 3 · 735 · Prefácio próprio — A missão do Precursor [fromMissal=true]
+2027-06-24: saiu: fita 3 · – Uso | No próprio formulário da celebração
+2027-06-24: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-06-24: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-06-24: saiu: fita 4 · – Resposta | Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
+2027-06-24: saiu: fita 4 · – Uso | Sugestão
+2027-06-24: saiu: fita 5 · 587 · Bênção Solene — Na festa de um Santo [fromMissal=true, suggestion=true]
+2027-06-24: saiu: fita 5 · – Uso | Indicada no próprio formulário do Missal (facultativa)
+2027-07-05: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/46-Povo-Deus-62-05_07_Segunda-feira-Prova-Final.pdf
+2027-07-05: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/46-Povo-Deus-62-05_07_Segunda-feira-Prova-Final.pdf
+2027-07-05: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-07-05: officialLeafletApplied = false
+2027-07-05: officialVerifiedParts = []
+2027-07-05: ritesPendingOfficial = true
+2027-07-05: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-07-05: fita 2 · 396 · 14ª Semana do Tempo Comum [folhetoPageNotSpecified=true]
+2027-07-05: fita 2 · – Referência do Missal | Página 396 confirmada no índice do Missal Romano CNBB 2023.
+2027-07-05: fita 5 · – Indicação | Nenhuma bênção solene foi encontrada na leitura do folheto.
+2027-07-05: fita 5 · – Sugestão | Bênção sugerida pelo tempo litúrgico ou pela celebração; uso facultativo.
+2027-07-05: saiu: note = Santo Antônio Maria Zaccaria — memória facultativa
+2027-07-05: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-07-05: saiu: fita 2 · 396 · 14ª Semana do Tempo Comum
+2027-07-05: saiu: fita 2 · – Formulário | Missa do dia
+2027-07-05: saiu: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
+status {"availableThrough": "2027-06-03", "sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf", "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Versao-Celular.pdf", "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Versao-Celular.pdf"}
+(230 linhas, 8bd200f9)
+== robô dos folhetos: de novo, nada muda
+Nenhuma alteração necessária nos dados.
+(33 linhas, 920cfec2)
+== robô dos folhetos: pastas fechadas, só o catálogo
+status {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf", "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Versao-Celular.pdf", "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Versao-Celular.pdf"}
+(230 linhas, 3395df1b)
+== robô dos folhetos: só uma data
+(86 linhas, 039b6b5f)
+== robô dos folhetos: tudo fora do ar
+[aviso] Falha ao listar 2027/05: fora do ar
+[aviso] Falha ao listar 2027/06: fora do ar
+[aviso] Falha ao listar 2027/07: fora do ar
+[aviso] Falha ao listar 2027/08: fora do ar
+[aviso] Catálogo de PDFs indisponível: fora do ar
+[folheto-semanal] Nenhum folheto válido encontrado; status anterior preservado.
+(10 linhas, 90a2454c)
+== robô dos folhetos: dias pela metade, fora do ar
+[folheto-diagnostico] 2027-06-06 ritos= ('B', 'Segunda fórmula, 2ª opção') prefacio/oe= (('Prefácio dos Defuntos II — Morte de Cristo, vida do cristão', '519'), ('Oração Eucarística I', '523')) pagina= 392 aclamacao= Mistério da fé e do amor!
+[folheto-diagnostico] 2027-06-13 ritos= ('C', 'Primeira fórmula, 3ª opção') prefacio/oe= (('Prefácio próprio da Oração Eucarística IV', '554'), ('Oração Eucarística IV', '554')) pagina= 393 aclamacao= Mistério da fé!
+[folheto-diagnostico] 2027-06-24 ritos= ('D', 'Segunda fórmula, 3ª opção') prefacio/oe= (('Prefácio da Paixão do Senhor I — O poder da cruz', '464'), ('Oração Eucarística III', '545')) pagina= 734 aclamacao= Mistério da fé para a salvação do mundo!
+[folheto-diagnostico] 2027-07-05 ritos= (None, None) prefacio/oe= (None, None) pagina= None aclamacao= None
+2027-06-06: saiu: ritesPendingOfficial = true
+2027-06-13: saiu: ritesPendingOfficial = true
+2027-06-24: saiu: ritesPendingOfficial = true
+status {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf", "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf", "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf"}
+(130 linhas, a03e2e28)
+== robô dos folhetos: dias pela metade, com arquivo novo
+2027-06-06: saiu: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final.pdf
+(139 linhas, 72e9bd8c)
+== robô dos folhetos: domingo à noite
+(33 linhas, 53673df3)
+== robô dos folhetos: segunda-feira, sem o próximo
+[pdf-extracao] paginas=2 bytes=1193 texto=918 layout=1 pontuacao=10 saudacao=True ato=True
+[folheto] 2027-07-18 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/06/50-Povo-Deus-62-18_07_16o-Domingo-TC-Prova-Final.pdf
+[folheto-semanal] Folheto da semana ainda indisponível; mantendo 2027-06-20.
+2027-07-18: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/50-Povo-Deus-62-18_07_16o-Domingo-TC-Prova-Final.pdf
+2027-07-18: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/50-Povo-Deus-62-18_07_16o-Domingo-TC-Prova-Final.pdf
+2027-07-18: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-07-18: officialLeafletApplied = true
+2027-07-18: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-07-18: quick = 430 → 398 → 614 → 585
+2027-07-18: ritesPendingOfficial = false
+2027-07-18: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-07-18: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-07-18: fita 1 · – Saudação D | O Deus da esperança, que nos cumula de toda alegria e paz em nossa fé, pela ação do Espírito Santo, esteja convosco.
+2027-07-18: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-07-18: fita 2 · 398 · 16º Domingo do Tempo Comum [verifiedByFolheto=true]
+2027-07-18: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 398).
+2027-07-18: fita 3 · 614 · Prefácio próprio — A Igreja a caminho da unidade [verifiedByFolheto=true]
+2027-07-18: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2027-07-18: fita 4 · 614 · Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade [verifiedByFolheto=true]
+2027-07-18: fita 4 · – Aclamação | Mistério da fé!
+2027-07-18: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2027-07-18: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2027-07-18: saiu: note = 16º Domingo do Tempo Comum.
+2027-07-18: saiu: quick = 430 → 398 → 477 → 545 → 585
+2027-07-18: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-07-18: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-07-18: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-07-18: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-07-18: saiu: fita 2 · 398 · 16º Domingo do Tempo Comum
+2027-07-18: saiu: fita 2 · – Formulário | Missa do dia
+2027-07-18: saiu: fita 3 · 477 · Prefácio dos Domingos do Tempo Comum IV [suggestion=true]
+2027-07-18: saiu: fita 3 · – Título | A história da salvação
+2027-07-18: saiu: fita 3 · – Uso | Sugestão
+2027-07-18: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-07-18: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-07-18: saiu: fita 4 · – Uso | Sugestão enquanto não houver indicação do folheto
+2027-07-18: saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [suggestion=true]
+2027-07-18: saiu: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
+status {"sundayLeafletDate": "2027-06-20", "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/OPD-42-20_06_12o-Domingo-TC.pdf", "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/OPD-42-20_06_12o-Domingo-TC.pdf", "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/OPD-42-20_06_12o-Domingo-TC.pdf"}
+(57 linhas, d7dee4fb)
+== robô dos folhetos: Natal
+[pdf-extracao] paginas=2 bytes=398 texto=299 layout=1 pontuacao=10 saudacao=True ato=True
+[folheto] 2027-12-24 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/12/04-Povo-Deus-63-24_12_NATAL-Noite-Prova-Final.pdf
+[pdf-extracao] paginas=2 bytes=1172 texto=907 layout=1 pontuacao=10 saudacao=True ato=True
+[folheto] 2027-12-25 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/12/05-Povo-Deus-63-25_12_NATAL-Dia-Prova-Final.pdf
+[pdf-extracao] paginas=2 bytes=1203 texto=959 layout=1 pontuacao=10 saudacao=True ato=True
+[folheto] 2028-01-01 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/12/07-Povo-Deus-63-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf
+2027-12-24: celebration = 24 de dezembro — Féria privilegiada do Advento / Noite de Natal
+2027-12-24: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/04-Povo-Deus-63-24_12_NATAL-Noite-Prova-Final.pdf
+2027-12-24: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/04-Povo-Deus-63-24_12_NATAL-Noite-Prova-Final.pdf
+2027-12-24: liturgicalNote = Manhã: Missa do dia 24, Advento, cor roxa. Noite: Missa da Noite de Natal, a do folheto, cor branca. Se à tarde for celebrada a Missa da Vigília: pág. 126. Escolher o prefácio e a bênção adequados à celebração.
+2027-12-24: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-12-24: officialLeafletApplied = true
+2027-12-24: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-12-24: quick = 430 → 124 / 128 → 453 / 455 → 523 → 578 / 129
+2027-12-24: ritesPendingOfficial = false
+2027-12-24: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-12-24: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-12-24: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+2027-12-24: fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção | Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.
+2027-12-24: fita 2 · 124 / 128 · 24 de dezembro — manhã / Noite de Natal [verifiedByFolheto=true]
+2027-12-24: fita 2 · – Noite de Natal | Missa da Noite — pág. 128 (a do folheto deste dia)
+2027-12-24: fita 2 · – Vigília do Natal | Se à tarde for celebrada a Missa da Vigília: pág. 126
+2027-12-24: fita 3 · 453 / 455 · Prefácio do Advento II / Prefácio do Natal do Senhor I — Cristo luz [verifiedByFolheto=true]
+2027-12-24: fita 3 · – Noite de Natal | Prefácio do Natal do Senhor I — Cristo luz — pág. 455 (indicado no folheto)
+2027-12-24: fita 4 · 523 · Oração Eucarística I [verifiedByFolheto=true]
+2027-12-24: fita 4 · – Aclamação | Mistério da fé!
+2027-12-24: fita 4 · – Manhã | Na Missa da manhã, a Oração Eucarística é de livre escolha (sugestão: III, pág. 545).
+2027-12-24: fita 5 · 578 / 129 · Bênção Solene — Advento / Natal [verifiedByFolheto=true]
+2027-12-24: fita 5 · – Noite de Natal | Bênção solene do Natal — pág. 129, no fim da Missa da Noite; a mesma da pág. 579 (o folheto indica a bênção solene)
+2027-12-24: saiu: celebration = 24 de dezembro — Féria privilegiada do Advento / Vigília do Natal
+2027-12-24: saiu: liturgicalNote = Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.
+2027-12-24: saiu: note = Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.
+2027-12-24: saiu: quick = 430 → 124 / 126 → 453 / 455 → 545 → 578 / 579
+2027-12-24: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-12-24: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-12-24: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-12-24: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-12-24: saiu: fita 2 · 124 / 126 · 24 de dezembro — manhã / Vigília do Natal
+2027-12-24: saiu: fita 2 · – Tarde/noite | Missa da Vigília do Natal — pág. 126
+2027-12-24: saiu: fita 3 · 453 / 455 · Prefácio do Advento II / Prefácio do Natal do Senhor I [suggestion=true]
+2027-12-24: saiu: fita 3 · – Vigília do Natal | Prefácio do Natal do Senhor I — pág. 455
+2027-12-24: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-12-24: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-12-24: saiu: fita 4 · – Uso | Sugestão
+2027-12-24: saiu: fita 5 · 578 / 579 · Bênção Solene — Advento / Natal [suggestion=true]
+2027-12-24: saiu: fita 5 · – Vigília | Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127
+2027-12-25: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/05-Povo-Deus-63-25_12_NATAL-Dia-Prova-Final.pdf
+2027-12-25: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/05-Povo-Deus-63-25_12_NATAL-Dia-Prova-Final.pdf
+2027-12-25: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-12-25: officialLeafletApplied = true
+2027-12-25: officialVerifiedParts = [1, 2, 3, 4, 5]
+2027-12-25: quick = 430 → 128 / 130 / 132 → 614 → 585
+2027-12-25: ritesPendingOfficial = false
+2027-12-25: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-12-25: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2027-12-25: fita 1 · – Saudação C | O Senhor, que encaminha os nossos corações para o amor de Deus e a constância de Cristo, esteja convosco.
+2027-12-25: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-12-25: fita 2 · 128 / 130 / 132 · Natal do Senhor [verifiedByFolheto=true]
+2027-12-25: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 128).
+2027-12-25: fita 3 · 614 · Prefácio próprio — A Igreja a caminho da unidade [verifiedByFolheto=true]
+2027-12-25: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2027-12-25: fita 4 · 614 · Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade [verifiedByFolheto=true]
+2027-12-25: fita 4 · – Aclamação | Mistério da fé!
+2027-12-25: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2027-12-25: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2027-12-25: saiu: note = Solenidade celebrada neste dia.
+2027-12-25: saiu: quick = 430 → 128 / 130 / 132 → 455 → 545 → 579
+2027-12-25: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-12-25: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2027-12-25: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2027-12-25: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2027-12-25: saiu: fita 2 · 128 / 130 / 132 · Natal do Senhor
+2027-12-25: saiu: fita 3 · 455 · Prefácio do Natal do Senhor I [suggestion=true]
+2027-12-25: saiu: fita 3 · – Título | Cristo luz
+2027-12-25: saiu: fita 3 · – Uso | Sugestão
+2027-12-25: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2027-12-25: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2027-12-25: saiu: fita 4 · – Uso | Sugestão
+2027-12-25: saiu: fita 5 · 579 · Bênção Solene — Natal [fromMissal=true, suggestion=true]
+2027-12-25: saiu: fita 5 · – Uso | Indicada no próprio formulário do Missal (facultativa)
+2027-12-25: saiu: fita 5 · – No formulário | A mesma bênção está no fim de cada Missa: pág. 129 (Noite), 131 (Aurora) e 133 (Dia).
+2028-01-01: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/07-Povo-Deus-63-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf
+2028-01-01: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/07-Povo-Deus-63-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf
+2028-01-01: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2028-01-01: officialLeafletApplied = true
+2028-01-01: officialVerifiedParts = [1, 2, 3, 4, 5]
+2028-01-01: quick = 430 → 138 → 473 → 536 → 585
+2028-01-01: ritesPendingOfficial = false
+2028-01-01: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2028-01-01: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2028-01-01: fita 1 · – Saudação A | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2028-01-01: fita 1 · – Ato Penitencial — Terceira fórmula, 3ª opção | O Senhor disse: “Quem dentre vós estiver sem pecado, atire a primeira pedra”. Reconheçamo-nos todos pecadores e perdoemo-nos mutuamente do fundo do coração.
+2028-01-01: fita 2 · 138 · Santa Maria, Mãe de Deus [verifiedByFolheto=true]
+2028-01-01: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 138).
+2028-01-01: fita 3 · 473 · Prefácio depois da Ascensão do Senhor — Na espera da vinda do Espírito [verifiedByFolheto=true]
+2028-01-01: fita 3 · – Indicação | Prefácio indicado no folheto oficial
+2028-01-01: fita 4 · 536 · Oração Eucarística II [verifiedByFolheto=true]
+2028-01-01: fita 4 · – Aclamação | Mistério da fé!
+2028-01-01: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+2028-01-01: fita 5 · – Indicação | Bênção Solene indicada no folheto oficial.
+2028-01-01: saiu: note = Santa Maria, Mãe de Deus.
+2028-01-01: saiu: quick = 430 → 138 → 493 → 545 → 139
+2028-01-01: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2028-01-01: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2028-01-01: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2028-01-01: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2028-01-01: saiu: fita 2 · 138 · Santa Maria, Mãe de Deus
+2028-01-01: saiu: fita 2 · – Formulário | Missa do dia
+2028-01-01: saiu: fita 3 · 493 · Prefácio da Bem-aventurada Virgem Maria I [fromMissal=true]
+2028-01-01: saiu: fita 3 · – Título | A maternidade da Bem-aventurada Virgem Maria
+2028-01-01: saiu: fita 3 · – Uso | Indicado no próprio formulário da Missa
+2028-01-01: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2028-01-01: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2028-01-01: saiu: fita 4 · – Uso | Sugestão
+2028-01-01: saiu: fita 5 · 139 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
+2028-01-01: saiu: fita 5 · – Uso | Indicada no próprio formulário do Missal (facultativa)
+status {}
+(121 linhas, e3249828)
+== robô dos folhetos: Natal na segunda-feira
+[folheto] não é o da Missa do dia (natal); ignorado: https://arqbrasilia.com.br/wp-content/uploads/2028/12/05-Povo-Deus-64-24_12_NATAL-Noite-Prova-Final.pdf
+[pdf-extracao] paginas=2 bytes=389 texto=290 layout=1 pontuacao=10 saudacao=True ato=True
+[folheto] 2028-12-24 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf
+[folheto-semanal] Folheto da semana disponível: 2028-12-24
+2028-12-24: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf
+2028-12-24: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf
+2028-12-24: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2028-12-24: officialLeafletApplied = true
+2028-12-24: officialVerifiedParts = [1, 2, 3, 4, 5]
+2028-12-24: ritesPendingOfficial = false
+2028-12-24: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2028-12-24: fita 1 · 430 · Ritos Iniciais [verifiedByFolheto=true]
+2028-12-24: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+2028-12-24: fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção | Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.
+2028-12-24: fita 2 · 116 / 126 · 4º Domingo do Advento / Vigília do Natal [verifiedByFolheto=true]
+2028-12-24: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 116).
+2028-12-24: fita 3 · 453 / 455 · Prefácio do Advento II — A dupla espera de Cristo / Prefácio do Natal do Senhor I [verifiedByFolheto=true]
+2028-12-24: fita 3 · – Manhã | Prefácio do Advento II — A dupla espera de Cristo — pág. 453 (indicado no folheto)
+2028-12-24: fita 4 · 545 · Oração Eucarística III [verifiedByFolheto=true]
+2028-12-24: fita 4 · – Aclamação | Mistério da fé!
+2028-12-24: fita 4 · – Vigília do Natal | Na Missa da Vigília do Natal, a Oração Eucarística é de livre escolha (sugestão: III, pág. 545).
+2028-12-24: fita 5 · 578 / 579 · Bênção Solene — Advento / Natal [verifiedByFolheto=true]
+2028-12-24: fita 5 · – Manhã | Bênção do Advento — pág. 578 (o folheto indica a bênção solene)
+2028-12-24: fita 5 · – Vigília do Natal | Bênção solene do Natal — pág. 579 (sugestão)
+2028-12-24: saiu: note = Manhã: Missa do 4º Domingo do Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.
+2028-12-24: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2028-12-24: saiu: fita 1 · 430 · Ritos Iniciais [suggestion=true]
+2028-12-24: saiu: fita 1 · – Saudação A • sugestão | A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.
+2028-12-24: saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 2ª opção • sugestão | No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.
+2028-12-24: saiu: fita 2 · 116 / 126 · 4º Domingo do Advento / Vigília do Natal
+2028-12-24: saiu: fita 3 · 453 / 455 · Prefácio do Advento II / Prefácio do Natal do Senhor I [suggestion=true]
+2028-12-24: saiu: fita 3 · – Manhã | Prefácio do Advento II — pág. 453
+2028-12-24: saiu: fita 4 · 545 · Oração Eucarística III [suggestion=true]
+2028-12-24: saiu: fita 4 · – Aclamação | Mistério da fé! • sugestão
+2028-12-24: saiu: fita 4 · – Uso | Sugestão enquanto não houver indicação do folheto
+2028-12-24: saiu: fita 5 · 578 / 579 · Bênção Solene — Advento / Natal [suggestion=true]
+2028-12-24: saiu: fita 5 · – Manhã | Bênção do Advento — pág. 578 (sugestão)
+2028-12-24: saiu: fita 5 · – Vigília | Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127
+status {"sundayLeafletDate": "2028-12-24", "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf", "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf", "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf"}
+(42 linhas, 94e28404)
+== robô dos folhetos: catálogo antigo
+(5 linhas, 2cbc0aef)

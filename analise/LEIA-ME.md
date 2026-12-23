@@ -49,6 +49,9 @@ Roda sozinho quando a página muda. Não pode depender da velocidade da máquina
 Para conferir isso depois de mexer nele, rodar seis de uma vez. Mudança de propósito: `node scripts/retrato-audit.cjs --gravar` e **ler a diferença** (`git diff scripts/retrato`):
 só pode ter mudado o que era para mudar.
 
+Os robôs têm o deles, `scripts/retrato_robos.py`: folhetos inventados (completos, pela metade, mal lidos, com página errada), um site da arquidiocese de mentira
+(aberto, fechado, fora do ar, com arquivo trocado), devoções, consertos e status, com o relógio parado, comparados com `scripts/retrato/robos_esperado.txt`. Roda junto com os testes. Mudança de propósito: `--gravar` e ler a diferença.
+
 ## O que já se sabe (não é defeito)
 
 - **5/6/2027 e outros anos:** Imaculado Coração de Maria no mesmo dia de outra memória obrigatória: as duas ficam facultativas. **17/7:** o Beato Inácio de Azevedo é memória facultativa no Missal (p. 84 e 751).

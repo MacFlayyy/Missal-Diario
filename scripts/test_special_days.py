@@ -351,6 +351,12 @@ def check_leaflet_notices():
     for text, want in (("Mistério da fé\nAnuncia, Senhor", None), ("Mistério da fé\n\nPR.: Celebrando", None), ("Mistério da fé\nT.: vezes que comemos deste pão e bebemos deste cálice", None), ("Mistério da fé\nT.: Salvador do mundo, sal", None),
                        ("Mistério da fé!\nPR.: Celebrando, pois, a memória da morte e ressurreição do vosso Filho", "Mistério da fé!")):
         assert uf.detect_acclamation(text) == want, text
+    # Bênção que ficou como sugestão: a frase não diz mais do que se leu.
+    for blessing, note in (("BÊNÇÃO FINAL\nO Senhor esteja convosco.", "O folheto não indica bênção solene específica."), ("BÊN-\nÇÃO FINAL\nAbençoe-vos Deus", "O folheto não indica bênção solene específica."),
+                           ("BÊNÇÃO FINAL - MR., p.S8\nilegível", "O folheto cita uma bênção, mas não deu para ler qual é."), ("BÊNÇÃO SOLENE\nilegível", "O folheto cita uma bênção, mas não deu para ler qual é."),
+                           ("BÊNÇÃO FINAL - MR., p.586", "O folheto parece indicar a bênção da p. 586, mas a leitura não deu certeza. Conferir no folheto."), ("", "Nenhuma bênção solene foi encontrada na leitura do folheto.")):
+        doubt = tapes_of(apply(date(2027, 6, 6), leaflet("Formulário de Missa — Missal Romano, p.392", blessing=blessing)))[5]
+        assert doubt["page"] == "585" and doubt.get("suggestion") and doubt["details"][0] == ["Indicação", note], (blessing, doubt)
     print("PASSOU avisos do folheto: página errada, bênção sem número e bênção ausente")
 
 
@@ -580,6 +586,69 @@ def check_safety_nets():
     print("PASSOU proteções dos robôs: algarismo mal lido, parte que o folheto não indica, Oração V e dia refeito pelo Missal")
 
 
+def check_leaflet_day_gate():
+    """Dia com folheto: valor trocado por outro que também existe no Missal não vai ao ar, e o corretor o conserta.
+    (Até 23/12/2026, com o folheto aplicado, o porteiro só conferia a cor, o tempo e a linha do título.)"""
+    def refused(key, entry):
+        cq.problems.clear()
+        cq.check_calendar({key: entry})
+        found = [x for x in cq.problems if key in x]
+        cq.problems.clear()
+        return found
+    class Before(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2027, 1, 1, 10, 0, tzinfo=tz)
+    night = leaflet("Formulário de Missa — Missal Romano, p.128-129", body="ORAÇÃO EUCARÍSTICA I - MR., p.523 - Prefácio do Natal do Senhor I - MR., p.455\nMistério da fé!", blessing="BÊNÇÃO FINAL - MR., p.129")
+    rng, days = random.Random(8), {}
+    for day in (date(2027, 6, 6), date(2027, 1, 24), date(2027, 5, 9), date(2027, 6, 29), date(2027, 12, 25), date(2027, 11, 2)):
+        days[day.isoformat()] = apply(day, printed_leaflet(day, rng)[0])
+    days["2027-12-24"] = apply(date(2027, 12, 24), night, "2027/12/04-Povo-Deus-63-24_12_NATAL-Noite-Prova-Final.pdf")
+    days["2028-12-24"] = apply(date(2028, 12, 24), leaflet("Formulário de Missa — Missal Romano, p.116", body="ORAÇÃO EUCARÍSTICA III - MR., p.545 - Prefácio do Advento II - MR., p.453\nMistério da fé!", blessing="BÊNÇÃO FINAL - MR., p.578"),
+                              "2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf")
+    clock = cq.datetime
+    try:
+        cq.datetime = Before
+        for key, good in days.items():
+            assert not refused(key, good), refused(key, good)
+            fixed = copy.deepcopy(good)
+            assert not auto_fix.fix_entry(key, fixed) and fixed == good, key
+            other = new_entry(date(2027, 8, 15))               # valores de outro dia, todos verdadeiros
+            for field in ("celebration", "grade", "saint", "liturgicalNote"):
+                if good[field] == other[field]:
+                    continue
+                wrong = dict(copy.deepcopy(good), **{field: other[field]})
+                assert refused(key, wrong), (key, field)
+                assert auto_fix.fix_entry(key, wrong) and wrong == good, (key, field, wrong[field])
+            for change in ({"page": "781"}, {"title": other["tapes"][1]["title"]}, {"page": "781", "title": other["tapes"][1]["title"]}):
+                wrong = copy.deepcopy(good)
+                wrong["tapes"][1].update(change)
+                wrong["quick"] = rt.quick_from_tapes(wrong["tapes"])
+                assert refused(key, wrong), (key, change)
+                assert auto_fix.fix_entry(key, wrong) and not refused(key, wrong), (key, change, refused(key, wrong))
+                assert [t["page"] for t in wrong["tapes"]][2:4] == [t["page"] for t in good["tapes"]][2:4], "o que o folheto trouxe nas outras fitas fica"
+            for n, page in ((3, "475"), (4, "632"), (5, "583"), (3, "999"), (4, "999"), (5, "999")):      # a página de outro, com o título deste
+                wrong = copy.deepcopy(good)
+                if wrong["tapes"][n - 1]["page"] == page or rt.absent_part(wrong["tapes"][n - 1]):
+                    continue
+                wrong["tapes"][n - 1]["page"] = page
+                wrong["quick"] = rt.quick_from_tapes(wrong["tapes"])
+                assert refused(key, wrong), (key, n, page, wrong["tapes"][n - 1]["title"])
+    finally:
+        cq.datetime = clock
+    # Todo par que o leitor sabe escrever o porteiro aceita (senão um folheto certo seria recusado).
+    plain, own = date(2027, 6, 6), new_entry(date(2027, 6, 6))["tapes"]
+    for title, page, subtitle, _ in uf._preface_rows():
+        assert cq.known_pair(3, page, title + (f" — {subtitle}" if subtitle else ""), plain, own[2]), (title, page)
+    for page, title in rt.OE_BY_PAGE.items():
+        assert cq.known_pair(4, page, title, plain, own[3]), page
+        if page in uf.OE_OWN_PREFACE:
+            assert cq.known_pair(3, page, uf.leaflet_oe_prefacio(f"{title.split(' — ')[0].upper()} - {title.partition(' — ')[2]} - MR., p.{page}\n" + " ".join(x for pages, phrases in uf.OE_PHRASES if page in pages for x in phrases))[0][0], plain, own[2]), page
+    for page, name, _ in rt.BLESSING_OPENINGS:
+        assert cq.known_pair(5, page, "Bênção Solene — " + name, plain, own[4]) and not cq.known_pair(5, "999", "Bênção Solene — " + name, plain, own[4]), name
+    print(f"PASSOU porteiro nos dias com folheto: {len(days)} dias, nome, grau, santo, observação, Missa e pares de página e título")
+
+
 def check_robot_portrait():
     """Tudo o que os robôs escrevem em situações sempre iguais, palavra por palavra (o que ninguém pensou em testar)."""
     import retrato_robos
@@ -621,7 +690,7 @@ def check_rite_texts():
     assert not problems_with(stored), problems_with(stored)[:5]
     # Texto trocado ou código perdido no meio de um dia não vai ao ar.
     key = next(k for k in stored if stored[k]["tapes"][3].get("details", [["", ""]])[0][0].startswith("Aclamação"))
-    for n, row, text in ((0, 0, "Outra coisa"), (0, 1, "Outra coisa"), (3, 0, "Outra coisa"), (3, 1, "Outra coisa"), (2, 0, "Prefácio <img src=x>")):
+    for n, row, text in ((0, 0, "Outra coisa"), (0, 1, "Outra coisa"), (3, 0, "Outra coisa"), (3, 1, "Outra coisa"), (2, 0, "Prefácio <img src=x>"), (2, 0, "1999"), (1, 0, "—")):
         wrong = {key: copy.deepcopy(stored[key])}
         wrong[key]["tapes"][n]["details"][row][1] = text
         assert problems_with(wrong), (key, n, row, text)
@@ -968,6 +1037,7 @@ def run():
     check_robot_run()
     check_leaflet_on_special_days()
     check_safety_nets()
+    check_leaflet_day_gate()
     check_robot_portrait()
     check_prayer_pages()
     check_rite_texts()

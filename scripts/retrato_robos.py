@@ -202,6 +202,149 @@ def leaflet_photos(p: Portrait) -> None:
         p.photo(f"folheto completo de {day}", changed_lines(new_entry(day), entry))
 
 
+# ---------- o robô dos folhetos inteiro, com um site da arquidiocese inventado ----------
+def sheet(day: date, seed: int, heading: str = "") -> str:
+    return heading + printed_leaflet(day, random.Random(seed))[0]
+
+
+JUNE = {  # arquivo → (texto comum, texto em colunas, texto lido da imagem) ou o código do erro
+    "2027/05/39-Povo-Deus-62-27_05_CORPUS-CHRISTI-Prova-Final.pdf": (sheet(date(2027, 5, 27), 1), "", ""),
+    "2027/05/39-Povo-Deus-62-27_05_CORPUS-CHRISTI-Esplanada-Prova-Final.pdf": (sheet(date(2027, 5, 27), 2), "", ""),
+    "2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final.pdf": (sheet(date(2027, 6, 6), 3), "", ""),
+    "2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf": (sheet(date(2027, 6, 6), 4, "Brasília, 08 de junho de 2027\n"), "", ""),
+    "2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Versao-Celular.pdf": (sheet(date(2027, 6, 6), 5), "", ""),
+    "2027/05/aviso-paroquial-06_06.pdf": (sheet(date(2027, 6, 6), 6), "", ""), "2027/05/Povo-de-Deus-06_06.jpg": 404,
+    "2027/06/41-Povo-Deus-62-13_06_11o-Domingo-TC-Versao-Celular.pdf": ("", "", sheet(date(2027, 6, 13), 7)),                # só a imagem: OCR
+    "2027/06/OPD-42-20_06_12o-Domingo-TC.pdf": ("em desordem", sheet(date(2027, 6, 20), 8), "não devia ler"),                # colunas
+    "2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Prova-Final.pdf": (sheet(date(2027, 6, 24), 9), None, ""),
+    "2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Vigilia-Prova-Final.pdf": (sheet(date(2027, 6, 24), 10), "", ""),
+    "2027/06/44-Povo-Deus-62-27_06_13o-Domingo-TC-Prova-Final.pdf": (sheet(date(2027, 6, 27), 11, "Brasília, 26 de setembro de 2027\n"), "", ""),
+    "2027/06/45-Povo-Deus-62-04_07_14o-Domingo-TC-Prova-Final.pdf": 500,
+    "2027/06/46-Povo-Deus-62-05_07_Segunda-feira-Prova-Final.pdf": ("curto demais", "", "também curto"),
+    "2027/06/50-Povo-Deus-62-18_07_16o-Domingo-TC-Prova-Final.pdf": (sheet(date(2027, 7, 18), 12), "", ""),                  # longe demais
+}
+CHRISTMAS = {
+    "2027/12/04-Povo-Deus-63-24_12_NATAL-Noite-Prova-Final.pdf": (CHRISTMAS_EVES[0][3], "", ""),
+    "2027/12/05-Povo-Deus-63-25_12_NATAL-Dia-Prova-Final.pdf": (sheet(date(2027, 12, 25), 13), "", ""),
+    "2027/12/07-Povo-Deus-63-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf": (sheet(date(2028, 1, 1), 14), "", ""),
+}
+CHRISTMAS_ON_MONDAY = {
+    "2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf": (CHRISTMAS_EVES[7][3], "", ""),
+    "2028/12/05-Povo-Deus-64-24_12_NATAL-Noite-Prova-Final.pdf": (CHRISTMAS_EVES[8][3], "", ""),
+}
+
+
+def fake_internet(files: dict, folders: str = "abertas", catalog: str = "aberto"):
+    """O que o robô recebe de cada endereço, e o que o leitor de PDF e o OCR devolvem."""
+    urls = [UPLOADS + name for name in files]
+
+    class Answer:
+        def __init__(self, code=200, content=b"", data=None):
+            self.status_code, self.ok, self.content, self.text, self.data = code, code < 400, content, content.decode(), data
+
+        def json(self):
+            return self.data
+
+        def raise_for_status(self):
+            if not self.ok:
+                raise OSError(f"erro {self.status_code}")
+
+    def get(url, params=None, headers=None, timeout=None):
+        if not timeout:
+            raise AssertionError("pedido sem tempo máximo")
+        if url in urls:
+            made = files[url.removeprefix(UPLOADS)]
+            return Answer(made) if isinstance(made, int) else Answer(content=json.dumps(made).encode())
+        if url.endswith("/wp/v2/media"):
+            if catalog == "fora do ar":
+                raise OSError(catalog)
+            if catalog == "proibido":
+                return Answer(401, data={"code": "rest_forbidden"})
+            # A primeira página vem cheia de fotos; os folhetos estão na segunda.
+            photos = [{"source_url": UPLOADS + f"2027/05/povo-de-deus-{n}.jpg"} for n in range(100)]
+            found = [{"source_url": u} for u in [*urls, "https://arqbrasilia.com.br/povo-de-deus-06_06.pdf"]] + [{"source_url": None}, {}]
+            return Answer(data={1: photos, 2: found}.get(params["page"], []))
+        if folders == "fora do ar":
+            raise OSError(folders)
+        inside = [u.rsplit("/", 1)[1] for u in urls if u.startswith(url)]
+        page = "".join(f'<a href="{name}">x</a><a>y</a>' for name in inside).encode()
+        return Answer(403 if folders == "fechadas" else 200, page)          # (fechada: o que vier na página do erro não vale)
+
+    class Reader:
+        def __init__(self, stream):
+            plain, columns, _ = json.loads(stream.read())
+
+            def text(extraction_mode="plain"):
+                if extraction_mode == "layout" and columns is None:
+                    raise ValueError("sem colunas")
+                return columns if extraction_mode == "layout" else plain
+            self.pages = [type("Page", (), {"extract_text": staticmethod(text)}), type("Page", (), {"extract_text": staticmethod(lambda **options: None)})]
+
+    def run(command, **options):
+        if not options.get("timeout"):
+            raise AssertionError("programa sem tempo máximo")
+        print("programa:", *(x if not x.startswith("/") else Path(x).name for x in command))
+        if command[0] == "pdftoppm":
+            text = json.loads(Path(command[-2]).read_bytes())[2]
+            for n in range(2):
+                Path(f"{command[-1]}-{n + 1}.png").write_text(text if n == 0 else "fim", encoding="utf-8")
+            return type("Done", (), {"returncode": 0, "stdout": ""})
+        return type("Done", (), {"returncode": 0, "stdout": Path(command[1]).read_text(encoding="utf-8")})
+    return {"requests": type("Requests", (), {"get": staticmethod(get)}), "PdfReader": Reader,
+            "subprocess": type("Programs", (), {"run": staticmethod(run)}), "shutil": type("Which", (), {"which": staticmethod(lambda name: "/usr/bin/" + name)})}
+
+
+def robot_photos(p: Portrait) -> None:
+    names = ("requests", "PdfReader", "subprocess", "shutil", "datetime", "DATA_FILE", "STATUS_FILE", "only_dates")
+    keep = {n: getattr(uf, n) for n in names}
+
+    def days(first: date, many: int) -> dict:
+        return {(first + timedelta(days=n)).isoformat(): new_entry(first + timedelta(days=n)) for n in range(many)}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        uf.DATA_FILE, uf.STATUS_FILE = Path(tmp) / "data.js", Path(tmp) / "status.js"
+
+        def scene(title: str, moment: datetime, internet: dict, before: dict, only: str = "", status: dict | None = None) -> dict:
+            for name, value in internet.items():
+                setattr(uf, name, value)
+            uf.datetime, uf.only_dates = fake_clock(moment), lambda: set(filter(None, only.split(",")))
+            uf.save_data(before)
+            if status is not None:
+                uf.STATUS_FILE.write_text(f"window.MISSAL_STATUS = {json.dumps(status)};\n", encoding="utf-8")
+            got, said = silent(uf.main)
+            after = uf.load_data()
+            lines = [f"devolveu {show(got)}", *said]
+            for key in after:
+                lines += [f"{key}: {x}" for x in changed_lines(before[key], after[key])]
+            p.photo(f"robô dos folhetos: {title}", [*lines, f"status {show(uf.load_status())}"])
+            return after
+
+        try:
+            june, now = days(date(2027, 5, 20), 60), datetime(2027, 6, 2, 10, 0)
+            done = scene("semana comum, pastas abertas", now, fake_internet(JUNE, catalog="proibido"), june, status={"availableThrough": "2027-06-03"})
+            scene("de novo, nada muda", now, fake_internet(JUNE), done)
+            scene("pastas fechadas, só o catálogo", now, fake_internet(JUNE, "fechadas"), june, status={})
+            scene("só uma data", now, fake_internet(JUNE), june, only="2027-06-06,2027-06-24")
+            scene("tudo fora do ar", now, fake_internet(JUNE, "fora do ar", "fora do ar"), june)
+            # Dias que ficaram pela metade: relidos pelo link que já tinham; com arquivo mais novo na lista, vale o novo.
+            half = copy.deepcopy(done)
+            for key in ("2027-06-06", "2027-06-13", "2027-06-24"):
+                fresh = new_entry(date.fromisoformat(key))
+                half[key] = {**fresh, **{f: v for f, v in done[key].items() if f.startswith("folheto")}, "ritesPendingOfficial": True}
+            scene("dias pela metade, fora do ar", now, fake_internet(JUNE, "fora do ar", "fora do ar"), half)
+            half["2027-06-06"]["folhetoDesktopUrl"] = next(UPLOADS + n for n in JUNE if n.endswith("TC-Prova-Final.pdf"))
+            scene("dias pela metade, com arquivo novo", now, fake_internet(JUNE), half)
+            scene("domingo à noite", datetime(2027, 6, 6, 23, 50), fake_internet(JUNE), done)
+            scene("segunda-feira, sem o próximo", datetime(2027, 6, 28, 0, 10), fake_internet(JUNE), done)
+            scene("Natal", datetime(2027, 12, 19, 12, 0), fake_internet(CHRISTMAS), days(date(2027, 12, 15), 25), status={})
+            scene("Natal na segunda-feira", datetime(2028, 12, 19, 12, 0), fake_internet(CHRISTMAS_ON_MONDAY), days(date(2028, 12, 15), 12), status={})
+            for title, moment in (("catálogo antigo", datetime(2027, 1, 15)),):
+                scene(title, moment, fake_internet(JUNE), days(date(2027, 1, 10), 20), status={})
+        finally:
+            for name, value in keep.items():
+                setattr(uf, name, value)
+
+
 # ---------- decisões, uma por uma ----------
 def table(p: Portrait, title: str, work, cases) -> None:
     lines = []
@@ -271,6 +414,24 @@ def devotion_photos(p: Portrait) -> None:
         shown += [f"santo: {s['allowed']} · {s['reason']}" for s in tab["saints"]] + [f"dia: {' · '.join(v)}" for v in tab["days"].values()]
         shown += [f"sábado de Maria: {json.dumps(tab['saturday'], ensure_ascii=False)}"] + [f"Nossa Senhora, {k}: {json.dumps(v, ensure_ascii=False)}" for k, v in tab["nsra"].items()]
         p.photo(f"lista das Missas votivas em {key}", [json.dumps({**tab, "generated": key}, ensure_ascii=False, sort_keys=True)], shown)
+    # Santo que falta na lista entra sozinho, com a data, a situação e as marcações; o arquivo só é gravado quando muda.
+    today = date(2027, 6, 1)
+    rows = build_devotions.compute_saints(today)
+    for title, have in (("faltam três santos", [r for r in rows if r["n"] not in ("São Barnabé, Apóstolo", "Santa Mônica", "Natividade de São João Batista") and not r["n"].startswith(("São Barnabé", "Santa Mônica"))]), ("falta a lista inteira", [])):
+        got, said = silent(build_devotions._auto_complete, today, have)
+        got = got if isinstance(got, list) else [got]
+        p.photo(f"aba das Missas votivas: {title}", [*said, *(show(r) for r in got)], [*said[:4], *(show(r) for r in got[:4]), f"{len(got)} linhas"])
+    before = build_devotions.OUT, sys.argv
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            build_devotions.OUT = Path(tmp) / "devocoes.js"
+            for title, when in (("primeira vez", "2027-06-01"), ("de novo no mesmo dia", "2027-06-01"), ("no dia seguinte", "2027-06-02")):
+                sys.argv = ["build_devotions.py", when]
+                got, said = silent(build_devotions.main)
+                body = build_devotions.OUT.read_text(encoding="utf-8")
+                p.photo(f"arquivo das Missas votivas: {title}", [f"devolveu {show(got)}", *said, body], [*said, f"{body[:60]} … {len(body)} letras"])
+        finally:
+            build_devotions.OUT, sys.argv = before
 
 
 # ---------- geração, consertos e status, com o relógio parado ----------
@@ -341,6 +502,51 @@ def machine_photos(p: Portrait) -> None:
                 gaps["folhetoUrl"] = UPLOADS + "2027/05/06_06-Prova-Final.pdf"
                 got, said = silent(rt.fill_folheto_gaps, gaps)
                 p.photo(f"lacunas do folheto: dia {title}", [f"disse {show(got)}", *said, *changed_lines(entry, gaps)])
+            # Quando o domingo e os dias com folheto aparecem antes da hora, e o que o status guarda de um dia para o outro.
+            sunday, whole = "2027-06-06", with_leaflet(date(2027, 6, 6), dict(leaflets_of_a_plain_sunday())["completo"], "2027/05/06_06-Prova-Final.pdf")
+
+            def sunday_with(change, entry=None):
+                entry = copy.deepcopy(entry or new_entry(date(2027, 6, 6)))
+                change(entry)
+                return entry
+            blank = {"page": "—", "title": "Bênção Solene — a conferir no folheto"}
+            sundays = [("sem folheto", new_entry(date(2027, 6, 6))), ("com o folheto inteiro", whole), ("com o folheto pela metade", with_leaflet(date(2027, 6, 6), "SAUDAÇÃO INICIAL\nA graça e a paz de Deus, nosso Pai", "2027/05/06_06-Prova-Final.pdf")),
+                       ("com a bênção a conferir no folheto", sunday_with(lambda e: e["tapes"][4].update(blank), whole)), ("com a bênção a conferir, sem folheto", sunday_with(lambda e: e["tapes"][4].update(blank))),
+                       ("com a página a conferir", sunday_with(lambda e: (e["tapes"][1].update(page="—", pageUnverified=True), e.update(dailySourceVerified=True)))), ("com a bênção que não existe no dia", sunday_with(lambda e: e["tapes"][4].update(page="—", title="Bênção Solene — não há neste dia", notIndicated=True))),
+                       ("com quatro fitas", sunday_with(lambda e: e["tapes"].pop(), whole)), ("fora da lista", None)]
+            base = {(date(2027, 6, 1) + timedelta(days=n)).isoformat(): new_entry(date(2027, 6, 1) + timedelta(days=n)) for n in range(20)}
+            for key, page in (("2027-06-08", "392"), ("2027-06-11", "730")):       # dias de semana com folheto próprio
+                base[key] = with_leaflet(date.fromisoformat(key), leaflet(MASS + str(base[key]["tapes"][1]["page"])), f"2027/06/{key[8:]}_06-Prova-Final.pdf")
+            links = {"sundayLeafletDate": sunday, "sundayLeafletDesktopUrl": "https://a", "sundayLeafletMobileUrl": "https://b", "sundayLeafletUrl": "https://b", "sundayPreview": sunday}
+            for title, entry in sundays:
+                lines, whole_status = [], []
+                for moment in (datetime(2027, 6, 1, 10), datetime(2027, 6, 3, 10), datetime(2027, 6, 4, 23, 30), datetime(2027, 6, 5, 10), datetime(2027, 6, 6, 4, 59), datetime(2027, 6, 6, 5, 0), datetime(2027, 6, 7, 10)):
+                    data = {**base, sunday: entry} if entry else {k: v for k, v in base.items() if k != sunday}
+                    status_file.write_text("estragado" if moment.day == 3 else f"window.MISSAL_STATUS = {json.dumps(links)};\n", encoding="utf-8")
+                    for later in (0, 1):                     # uma hora depois, nada mudou: a hora da última atualização continua
+                        vd.datetime = fake_clock(moment + timedelta(minutes=later))
+                        got, said = silent(vd.save_status, (moment.date() + timedelta(days=1)).isoformat(), data)
+                        status = vd.load_js_object(status_file, "window.MISSAL_STATUS")
+                        whole_status += [f"{k} = {show(v)}" for k, v in sorted(status.items())]
+                        lines.append(f"{title}, {('seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom')[moment.weekday()]} {moment + timedelta(minutes=later):%d/%m %Hh%M}: domingo {'liberado' if status.get('sundayPreview') == sunday else status.get('sundayPreview') or 'ainda não'}; com folheto {status.get('leafletPreviews') or 'nenhum'}; "
+                                     f"{status['validation']} {status['validationDetails']['unverifiedMissalPages']}; atualizado {status['lastSuccessfulUpdateAt'][5:16]}; folheto do domingo {status.get('sundayLeafletDate')}{' ' + show(got) if got is not None else ''}{' / '.join(said)}")
+                p.photo(f"status: domingo {title}", lines + whole_status, lines)
+            # A conferência e o corretor passam por hoje e amanhã, e não mexem no que já passou.
+            days = {(date(2027, 6, 4) + timedelta(days=n)).isoformat(): new_entry(date(2027, 6, 4) + timedelta(days=n)) for n in range(4)}
+            days[sunday] = copy.deepcopy(whole)
+            for title, change in (("linha do título antiga", lambda e: e.update(subtitle="Ano A")), ("prefácio com a explicação antiga", lambda e: e["tapes"][2].update(details=[["Uso", "antigo"]])),
+                                  ("sem o título da Missa", lambda e: e["tapes"][1].update(title="")), ("sem a aclamação", lambda e: e["tapes"][3].update(details=[["Aclamação", " "]])),
+                                  ("com a página da Missa errada", lambda e: e["tapes"][1].update(page="999")), ("com duas fitas 2", lambda e: e["tapes"][2].update(n=2))):
+                for name, module, work in (("conferência", vd, vd.main), ("corretor", auto_fix, auto_fix.main)):
+                    module.datetime = fake_clock(datetime(2027, 6, 5, 6, 0))
+                    old = copy.deepcopy(days)
+                    for entry in old.values():
+                        change(entry)
+                    vd.save_data(old)
+                    status_file.unlink(missing_ok=True)
+                    got, said = silent(work)
+                    now = vd.load_js_object(data_file, "window.MISSAL_DATA")
+                    p.photo(f"{name}: quatro dias {title}", [f"devolveu {show(got)}", *said, *(f"{k}: {x}" for k in now for x in changed_lines(old[k], now[k]))])
         finally:
             for module, name, value in keep:
                 setattr(module, name, value)
@@ -356,6 +562,7 @@ def current() -> list[str]:
         uf.datetime = before
     devotion_photos(p)
     machine_photos(p)
+    robot_photos(p)
     return p.lines
 
 

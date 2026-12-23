@@ -34,6 +34,49 @@ ACLAMACOES = {
 }
 
 
+# Páginas de início das Orações Eucarísticas conferidas no PDF do Missal 2023.
+OE_BY_PAGE = {
+    "523": "Oração Eucarística I", "536": "Oração Eucarística II",
+    "537": "Oração Eucarística II", "545": "Oração Eucarística III",
+    "554": "Oração Eucarística IV", "564": "Oração Eucarística V",
+    "602": "Oração Eucarística sobre a Reconciliação I",
+    "608": "Oração Eucarística sobre a Reconciliação II",
+    "639": "Oração Eucarística para Missas com Crianças I",
+    "645": "Oração Eucarística para Missas com Crianças II",
+    "651": "Oração Eucarística para Missas com Crianças III",
+    "614": "Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade",
+    "620": "Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação",
+    "626": "Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai",
+    "632": "Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem",
+}
+
+# Primeiras palavras de cada Bênção Solene do Missal (p. 578–588): identificam a
+# bênção quando o folheto traz o texto sem dizer o número da página.
+BLESSING_OPENINGS = (
+    ("578", "Advento", "deus onipotente e misericordioso vos santifique"),
+    ("579", "Natal", "de infinita bondade, que, pela encarnacao"),
+    ("579", "Início do ano", "deus, fonte e origem de toda bencao"),
+    ("580", "Epifania do Senhor", "que vos chamou das trevas"),
+    ("580", "Paixão do Senhor", "pai de misericordia, que vos deu um exemplo"),
+    ("581", "Tempo Pascal", "pela ressurreicao do seu filho unico, vos deu"),
+    ("581", "Ascensão do Senhor", "filho unigenito hoje subiu"),
+    ("582", "Espírito Santo", "deus, o pai das luzes"),
+    ("583", "Tempo Comum I", "ele vos mostre a sua face e se compadeca"),
+    ("583", "Tempo Comum II", "a paz de deus, que supera todo entendimento"),
+    ("583", "Tempo Comum III", "deus todo-poderoso vos abencoe na sua bondade"),
+    ("584", "Tempo Comum IV", "deus de toda consolacao disponha"),
+    ("584", "Tempo Comum V", "vos livre sempre de toda adversidade"),
+    ("585", "Tempo Comum VI", "vos abencoe com toda bencao celeste"),
+    ("585", "Bem-aventurada Virgem Maria", "pelo filho da virgem maria, quis salvar"),
+    ("586", "Santos Pedro e Paulo", "que vos deu por fundamento aquela fe"),
+    ("586", "Santos Apóstolos", "que vos firmou na fe apostolica"),
+    ("587", "Na festa de um Santo", "hoje nos reuniu para celebrar a festa"),
+    ("587", "Todos os Santos", "deus, gloria e exultacao dos santos"),
+    ("588", "Dedicação de Igreja", "hoje vos reuniu para a dedicacao"),
+    ("588", "Celebração pelos Fiéis Defuntos", "na ressurreicao do seu filho deu aos que creem"),
+)
+
+
 # Partes que NÃO existem em alguns dias (Quinta-feira Santa: bênção; Sexta-feira
 # Santa: ritos, prefácio, Oração Eucarística e bênção; Vigília Pascal: ritos).
 # O calendário as marca com "não há neste dia"; nenhum folheto entra nelas.
@@ -52,6 +95,15 @@ def leaflet_required_parts(entry):
 
 def has_leaflet(entry):
     return any(entry.get(k) for k in ("folhetoDesktopUrl", "folhetoUrl", "folhetoMobileUrl"))
+
+
+def christmas_night(entry):
+    """24/12 com o folheto da Missa da Noite (p. 128, bênção na 129), e não o da Vigília (p. 126).
+    Bastam dois dos três sinais: se um deles se estragar, os outros dizem qual é."""
+    tapes = {t.get("n"): t for t in entry.get("tapes", [])}
+    signs = (str(tapes.get(2, {}).get("page", "")).strip().endswith("/ 128"), str(tapes.get(5, {}).get("page", "")).strip().endswith("/ 129"),
+             "Noite de Natal" in str(entry.get("celebration", "")))
+    return "• 24/12/" in str(entry.get("label", "")) and has_leaflet(entry) and sum(signs) >= 2
 
 
 def leaflet_verified_parts(entry):

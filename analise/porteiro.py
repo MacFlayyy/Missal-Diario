@@ -23,7 +23,8 @@ HOJE = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
 RAPIDO = "import sys; sys.path.insert(0,'scripts'); import check_quality as q; d=q.load_js_object(q.ROOT/'data.js'); q.check_data(d,q.load_js_object(q.ROOT/'status.js')); q.check_calendar(d); sys.exit(bool(q.problems))"
 PASSOS = [["scripts/auto_fix.py"], ["scripts/validate_daily.py"], ["scripts/verify_daily.py"], ["scripts/check_missal_references.py"], ["-c", RAPIDO], ["scripts/test_regressions.py"]]
 VALORES = [("sem o campo", None), ("nulo", None), ("vazio", ""), ("número", 7), ("código", "<img src=x onerror=alert(1)>"),
-           ("lista vazia", []), ("objeto", {}), ("texto trocado", "Outra coisa qualquer"), ("página que não existe", "1999")]
+           ("lista vazia", []), ("objeto", {}), ("texto trocado", "Outra coisa qualquer"), ("página que não existe", "1999"),
+           *[("valor de outro dia", None)] * 6]        # o mais difícil de perceber: também existe no Missal
 INOFENSIVOS = {"autoReview", "source", "label", "quick", "officialVerifiedParts", "officialLeafletApplied", "ritesPendingOfficial"}   # a página não lê, ou o robô recalcula
 texto = (copia / "data.js").read_text(encoding="utf-8")
 inicio, fim = texto.index("{"), texto.rindex("}") + 1
@@ -68,9 +69,10 @@ if recusa:
     sys.exit()
 # Sorteia primeiro todos os estragos (sempre os mesmos, para poder repetir) e confere vários ao mesmo tempo.
 dias, estragos = [k for k in sorted(dados) if k >= HOJE], []   # os dias que já passaram o robô nunca reescreve
+com_folheto = [k for k in dias if auto_fix.has_leaflet(dados[k])]
 while len(estragos) < quantos:
     d = json.loads(texto[inicio:fim])
-    dia = random.choice(dias)
+    dia = random.choice(com_folheto if com_folheto and len(estragos) % 2 else dias)      # metade nos dias com folheto, em que o calendário não manda em tudo
     alvo = random.choice([c for c in caminhos(d[dia]) if c[0] not in INOFENSIVOS])
     nome, valor = random.choice(VALORES)
     o = d[dia]
@@ -79,6 +81,15 @@ while len(estragos) < quantos:
     antes = o[alvo[-1]]
     if nome == "sem o campo" and alvo[-1] == "verifiedByFolheto":
         continue   # a etiqueta só fica mais modesta ("Sugestão" em vez de "Conferido no folheto")
+    if nome == "valor de outro dia":
+        try:
+            valor = json.loads(texto[inicio:fim])[random.choice(sorted(dados))]
+            for k in alvo:
+                valor = valor[k]
+        except (KeyError, IndexError, TypeError):
+            continue
+        if alvo[-1] in ("verifiedByFolheto", "suggestion", "fromMissal"):
+            continue   # só a etiqueta
     if nome == "sem o campo":
         del o[alvo[-1]]
     elif antes == valor:
@@ -99,7 +110,7 @@ with ThreadPoolExecutor(os.cpu_count() or 2) as equipe:
             consertado += 1
         elif pelo_missal(final[dia], dia):
             refeito += 1
-        elif "= texto trocado" in texto_do_estrago and re.search(r"details|note|saint|title|celebration", texto_do_estrago):
+        elif re.search(r"= (texto trocado|valor de outro dia)", texto_do_estrago) and re.search(r"details|\.?note =| note =|folheto\w*Url|tapes\.# = |tapes = ", texto_do_estrago):
             livre += 1     # limite conhecido: num dia com folheto, um texto comum no lugar de outro só um leitor percebe
         else:
             passou.append(texto_do_estrago)

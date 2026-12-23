@@ -1,6 +1,7 @@
 """Os testes dos robôs percebem um defeito? Estraga o código Python de propósito, um ponto por vez, e roda os testes. O que ninguém percebe é PONTO CEGO:
 ou o trecho não faz diferença, ou falta um teste. Os que já foram lidos e não fazem diferença estão em pontos_conhecidos.txt (pelo código no fim da linha)
-e não saem de novo. Uso: mutantes_robos.py arquivo.py[:quantos] … [SEMENTE=n] [FUNCOES=uma,outra] [PARTE=1/8]   ex.: liturgical_calendar.py:60 update_folheto.py:60"""
+e não saem de novo. Uso: mutantes_robos.py arquivo.py[:quantos] … [SEMENTE=n] [FUNCOES=uma,outra] [PARTE=1/8]
+[SO=arquivo: só os pontos cujos códigos estão nele, para ver se um teste novo os percebe]   ex.: liturgical_calendar.py:60 update_folheto.py:60"""
 import ast,hashlib,os,random,shutil,subprocess,sys,tempfile,threading,queue,time
 from pathlib import Path
 repo=Path(__file__).resolve().parents[1]; alvos=[a for a in sys.argv[1:] if '=' not in a] or ['liturgical_calendar.py','update_folheto.py','ritos_texts.py','votive_devotions.py','auto_fix.py','generate_daily.py','validate_daily.py','build_devotions.py']
@@ -51,6 +52,7 @@ for a in alvos:
         except Exception: continue
         l=linhas[n.lineno-1].strip()[:150]; k=(nome,f,t[0],l); iguais[k]=iguais.get(k,0)+1     # (o código não depende do número da linha)
         jobs.append((nome,f,n.lineno,t[0],l,novo,hashlib.sha1(f'{nome} {f} {t[0]} {l} {iguais[k]}'.encode()).hexdigest()[:8]))
+so=next((set(Path(a[3:]).read_text(encoding='utf-8').replace('[',' ').replace(']',' ').split()) for a in sys.argv if a.startswith('SO=')),None); jobs=[j for j in jobs if so is None or j[6] in so]
 random.shuffle(jobs); jobs=jobs[parte-1::de]; fila=queue.Queue(); [fila.put(j) for j in jobs]; print('mutantes',len(jobs),flush=True)
 # Antes de tudo: sem mudança nenhuma, os testes têm de passar. (Em 23/12/2026 um deles já falhava, e parecia que todos os defeitos eram percebidos.)
 for t in ('scripts/test_regressions.py','scripts/check_missal_references.py'):
