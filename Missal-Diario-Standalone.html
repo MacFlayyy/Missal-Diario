@@ -4575,6 +4575,16 @@ body.v3-quebrou #v3{display:none}
   html:not(.theme-dark) #v3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .v3-f,.v3-note,#v3 .v3-r,.v3-cred,#v3 .v3-pix{break-inside:avoid}
   #v3 .v3-glass,#v3 .v3-sheet,#v3Dim,#v3 .v3-toast{display:none!important}
+  /* A faixa da semana não vai para o papel: a data vem escrita em cima do nome da celebração, que não passa por
+     baixo da fitinha. Doação, dicas e botões ficam só na tela: as marcações do dia cabem em uma folha. */
+  #v3{zoom:.85}
+  body:not(.v3-cel) #v3 .v3-kick{display:block;font-size:0;letter-spacing:0;margin-top:10px}
+  body:not(.v3-cel) #v3 .v3-kick .v3-nw{font-size:15px;letter-spacing:1.4px}
+  #v3 .v3-title{padding-right:56px}
+  #v3 .v3-pix,.v3-hint,#v3SundayNote{display:none!important}
+  .v3-cred{margin-top:12px;padding:0;background:none;box-shadow:none}
+  .v3-cred div{gap:16px;margin:2px 0}
+  #v3 .v3-cred a{min-height:0;padding:0;background:none;font-weight:400}
 }
 /* Alto contraste do Windows: a cor litúrgica é informação e não é trocada; botões e o dia escolhido ganham contorno. */
 @media (forced-colors:active){
@@ -19297,7 +19307,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-7145b626e2e8",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-033bc5bab8e4",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);
@@ -19662,6 +19672,9 @@ updateBackToTop();
   // Botão "voltar" do celular (Android) fecha a janela aberta em vez de sair do site.
   var sheetHistory=false, ignorePop=false;
   function pushSheetState(id){
+    // A volta da janela que acabou de fechar ainda está a caminho: esta é registrada quando ela chegar (abaixo),
+    // senão o navegador desfaria o registro da janela nova, e o "voltar" sairia do site com ela aberta.
+    if(ignorePop) return;
     try{
       if(sheetHistory) history.replaceState({v3sheet:id},"");
       else { history.pushState({v3sheet:id},""); sheetHistory=true; }
@@ -19673,7 +19686,7 @@ updateBackToTop();
     try{ if(history.state && history.state.v3sheet){ ignorePop=true; history.back(); } }catch(e){}
   }
   window.addEventListener("popstate",function(){
-    if(ignorePop){ ignorePop=false; return; }
+    if(ignorePop){ ignorePop=false; if(openSheetId) pushSheetState(openSheetId); return; }
     if(sheetHistory){ sheetHistory=false; if(openSheetId) closeSheet(true,true); }
   });
   function openSheet(id){
@@ -19886,17 +19899,19 @@ updateBackToTop();
     b.dataset.bound="1";
     b.addEventListener("click",function(){ if(window.setMissalTheme) window.setMissalTheme(b.getAttribute("data-theme-choice")); });
   });
+  var asked="";   // último botão tocado na barra
   root.querySelectorAll(".v3-gt").forEach(function(b){
     b.addEventListener("click",function(){
-      var tab=b.dataset.v3Tab;
+      var tab=b.dataset.v3Tab; asked=tab;
       if((tab==="cal"||tab==="more") && readerOpen()) closeLeafletReader(false);
       if(tab==="cal"){ if(openSheetId==="v3CalSheet") closeSheet(); else {sheetOpener=b;openCalendar();} return; }
       if(tab==="more"){ if(openSheetId==="v3MoreSheet") closeSheet(); else {sheetOpener=b;openSheet("v3MoreSheet");} return; }
       closeSheet(false); sheetOpener=null;
       if(tab==="leaflet"){ if(readerOpen()) closeLeafletReader(false); else openDominicalLeaflet(); syncTab(); return; }
       if(readerOpen()) closeLeafletReader(false);
-      // Início é leve e troca na hora; a Celebração monta os cartões depois que a pílula começou a deslizar.
-      if(tab==="cel"){ setTab(tab); afterPaint(function(){setView(tab);}); } else setView(tab);
+      // Início é leve e troca na hora; a Celebração monta os cartões depois que a pílula começou a deslizar
+      // (se a pessoa tocou em Início nesse meio-tempo, vale o último toque).
+      if(tab==="cel"){ setTab(tab); afterPaint(function(){ if(asked!=="home") setView(tab); }); } else setView(tab);
     });
   });
   $("v3MonthBtn").addEventListener("click",openCalendar);

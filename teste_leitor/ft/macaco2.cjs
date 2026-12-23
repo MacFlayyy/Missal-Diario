@@ -5,6 +5,7 @@ const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.i
 for(const seed of SEEDS.split(',').map(Number)){const R=rnd(seed*7919),pick=a=>a[Math.floor(R()*a.length)];const mob=cel==='1';
  const ctx=await b.newContext({viewport:mob?{width:390,height:844}:{width:1280,height:800},...(eng==='firefox'?{hasTouch:mob}:{isMobile:mob,hasTouch:mob}),timezoneId:'America/Sao_Paulo',serviceWorkers:'block',reducedMotion:R()<.5?'reduce':'no-preference',acceptDownloads:true});
  await ctx.route(/cloudflare|fonts\.g|arqbrasilia|instagram/,r=>r.abort());
+ if(process.env.NOHIST)await ctx.addInitScript(()=>{History.prototype.pushState=function(){};History.prototype.replaceState=function(){};});
  await ctx.addInitScript(()=>{window.E=[];window.addEventListener('error',e=>window.E.push('erro '+e.message));window.addEventListener('unhandledrejection',e=>window.E.push('promessa '+(e.reason&&e.reason.message||e.reason)));});
  const p=await ctx.newPage();const er=[];let caiu=false,t0=Date.now(),onde='';p.on('crash',()=>{caiu=true;console.log(`QUEDA semente ${seed} aos ${Date.now()-t0} ms, durante: ${onde}`);});p.on('pageerror',e=>er.push(e.message));p.on('download',d=>d.cancel().catch(()=>{}));p.on('dialog',d=>{er.push('janela do navegador: '+d.message());d.dismiss().catch(()=>{});});ctx.on('page',q=>{if(q!==p)q.close().catch(()=>{});});
  await p.goto('about:blank');await p.goto(O+'index.html',{waitUntil:'load'});await p.waitForTimeout(700);const trilha=[];let off=false;

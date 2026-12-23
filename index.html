@@ -4951,9 +4951,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261223-7145b626e2e8"></script>
-<script src="status.js?v=20261223-7145b626e2e8"></script>
-<script src="devocoes.js?v=20261223-7145b626e2e8"></script>
+<script src="data.js?v=20261223-033bc5bab8e4"></script>
+<script src="status.js?v=20261223-033bc5bab8e4"></script>
+<script src="devocoes.js?v=20261223-033bc5bab8e4"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -7358,7 +7358,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-7145b626e2e8",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-033bc5bab8e4",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);
@@ -7460,7 +7460,13 @@ updateBackToTop();
   var cap=function(t){return t.charAt(0).toUpperCase()+t.slice(1);};
   var dayLabel=function(k){return FMT_DAY.format(asDate(k));};
   var monthLabel=function(k){return cap(FMT_MONTH.format(asDate(k)));};
-  var afterPaint=function(fn){requestAnimationFrame(function(){setTimeout(fn,0);});};
+  /* Próximo quadro da tela. Há iPhones em que o Safari deixa de avisar depois que a pessoa volta de outro site (ex.: do
+     PDF do folheto). Sem o aviso, segue assim mesmo: senão o calendário não abriria e o dia tocado não apareceria. */
+  var nextFrame=function(fn){
+    var done=false, go=function(){ if(done) return; done=true; fn(); };
+    requestAnimationFrame(go); setTimeout(go,200);
+  };
+  var afterPaint=function(fn){nextFrame(function(){setTimeout(fn,0);});};
   var esc=function(v){return prepareEscapeHtml(v==null?"":v);};
   var clean=function(v){return String(v==null?"":v).replace(/\s*•\s*sugestão\s*$/i,"").trim();};
 
@@ -7686,7 +7692,7 @@ updateBackToTop();
     var target=tape?$("v3-tape-"+tape):null, smooth=reduce()?"instant":"smooth";
     if(target){
       window.scrollTo({top:0,behavior:"instant"});
-      requestAnimationFrame(function(){target.scrollIntoView({behavior:smooth,block:"start"});});
+      nextFrame(function(){target.scrollIntoView({behavior:smooth,block:"start"});});
       // Se as letras do site terminarem de carregar durante a rolagem, o texto
       // acima muda de altura e a fita pode ficar um pouco cortada no topo.
       // Depois da rolagem, confere e acerta a posição (só se ficou cortada).
@@ -7746,7 +7752,7 @@ updateBackToTop();
     var sheet=$(id); openSheetId=id;
     pushSheetState(id);
     sheet.inert=false; lockBg(); syncTab();
-    requestAnimationFrame(function(){ if(openSheetId!==id) return; sheet.classList.add("open"); $("v3Dim").classList.add("open"); });
+    nextFrame(function(){ if(openSheetId!==id) return; sheet.classList.add("open"); $("v3Dim").classList.add("open"); });
     var first=sheet.querySelector("[data-v3-close]");
     var into=function(){ if(openSheetId===id && first && !sheet.contains(document.activeElement)) first.focus({preventScroll:true}); };
     into(); requestAnimationFrame(into); setTimeout(into,80);
@@ -8122,7 +8128,7 @@ updateBackToTop();
     if(place.choice) december24Choice=place.choice;
     render(place.key || window.currentDateKey);
     if(place.view==="cel") setView("cel");
-    requestAnimationFrame(function(){requestAnimationFrame(function(){window.scrollTo({top:place.y||0,behavior:"instant"});});});
+    nextFrame(function(){nextFrame(function(){window.scrollTo({top:place.y||0,behavior:"instant"});});});
   })(takeSavedPlace());
 })();
 </script>

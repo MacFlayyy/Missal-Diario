@@ -31,6 +31,7 @@
       escondem o site nem prendem a pessoa numa versão antiga.
   17. Celular deitado: a barra de baixo não esconde botão nenhum, e os nomes dela dão para ler.
   18. Impressão: a data por extenso, o nome livre da fitinha e as marcações em uma folha.
+  19. iPhone que volta de outro site sem avisar os quadros da tela: tudo continua respondendo ao toque.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -627,6 +628,24 @@ async function keepsPlace() {
   await b.close();
 }
 
+async function noFrames(browserType, label) {
+  // Em alguns iPhones, ao voltar de outro site (ex.: do PDF do folheto), o Safari para de chamar requestAnimationFrame.
+  // O calendário tem de abrir, o dia tocado tem de aparecer e as telas têm de trocar assim mesmo.
+  const b = await browserType.launch();
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block'}); await blockBeacon(ctx);
+  const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(600);
+  await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
+  const click = q => page.evaluate(s => document.querySelector(s).click(), q), until = f => page.waitForFunction(f, null, {timeout: 4000, polling: 100}).then(() => true, () => false);
+  await click('#v3MonthBtn'); const calendar = await until(() => document.getElementById('v3CalSheet').classList.contains('open'));
+  await page.evaluate(() => { const l = [...document.querySelectorAll('#v3CalGrid button[data-date]')].filter(x => x.dataset.date !== window.currentDateKey); window.T = l[l.length - 1].dataset.date; l[l.length - 1].click(); });
+  const picked = await until(() => window.currentDateKey === window.T && !document.querySelector('.v3-sheet.open') && document.body.style.position !== 'fixed');
+  await page.evaluate(() => { const l = [...document.querySelectorAll('#v3Week button:not([disabled])')].filter(x => x.dataset.date !== window.currentDateKey); window.T = l[0].dataset.date; l[0].click(); });
+  const week = await until(() => window.currentDateKey === window.T);
+  await click('.v3-gt[data-v3-tab="cel"]'); const cel = await until(() => document.body.classList.contains('v3-cel') && document.querySelectorAll('#v3Cards .v3-f').length === 5);
+  ok(`${label} de volta de outro site, sem o aviso de quadro: calendário, dia e telas funcionam`, calendar && picked && week && cel, JSON.stringify({calendar, picked, week, cel}));
+  await b.close();
+}
+
 async function printedSheet() {
   // No papel (a faixa da semana não é impressa): a data aparece por extenso, o nome da celebração não passa por
   // baixo da fitinha, o que só serve na tela fica de fora e ninguém gasta folha à toa.
@@ -850,6 +869,7 @@ async function weakSignal() {
     await phoneZoom(type, label);
     await tools(type, label);
     await reducedMotion(type, label);
+    await noFrames(type, label);
   }
   await layoutShift(chromium, 'Chromium', {width: 390, height: 844});
   await layoutShift(chromium, 'Chromium', {width: 1350, height: 940});
