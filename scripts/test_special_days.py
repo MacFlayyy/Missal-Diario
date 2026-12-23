@@ -522,6 +522,60 @@ PRAYERS_ON_NEXT_PAGE = """
 """
 
 
+def check_safety_nets():
+    """Proteções que só agem quando algo dá errado: em 23/12/2026 os robôs foram estragados de
+    propósito, e nenhum teste passava por estas."""
+    # Algarismo mal lido (786 por 386) só vale na centena ou na dezena; 827 e 826 são páginas diferentes.
+    for printed, page, same in (("786", "386", True), ("336", "386", True), ("827", "826", False), ("386", "386", False),
+                                ("736", "386", False), ("86", "386", False)):
+        assert uf.misread_page(printed, page) is same, (printed, page)
+    blurred = tapes_of(apply(date(2027, 6, 6), leaflet("Formulário de Missa — Missal Romano, p.792")))[2]      # a certa é a 392
+    assert blurred["page"] == "392" and blurred.get("verifiedByFolheto") and "folhetoPageMismatch" not in blurred, blurred
+    # Parte que o folheto não indica: fica a do Missal, como sugestão; sem página ou sem texto, não vira sugestão.
+    rites = {"n": 1, "page": "430", "title": "Ritos Iniciais", "verifiedByFolheto": True, "notIndicated": True,
+             "details": [["Saudação C", "Um"], ["Ato Penitencial — Primeira fórmula, 1ª opção • sugestão", "Dois"]]}
+    assert uf._keep_as_suggestion(rites) and rites == {"n": 1, "page": "430", "title": "Ritos Iniciais", "suggestion": True, "details": [
+        ["Saudação C • sugestão", "Um"], ["Ato Penitencial — Primeira fórmula, 1ª opção • sugestão", "Dois"]]}, rites
+    preface = {"n": 3, "page": "509", "title": "Prefácio Comum I", "verifiedByFolheto": True}
+    assert uf._keep_as_suggestion(preface) and preface == {"n": 3, "page": "509", "title": "Prefácio Comum I", "suggestion": True}
+    for tape in ({"n": 1, "page": "430", "details": [["Saudação C", "Um"]]}, {"n": 1, "page": "430", "details": [["Saudação C", "Um"], ["Ato Penitencial", " "]]},
+                 {"n": 3, "page": "—", "title": "Prefácio"}, {"n": 3, "page": "509", "title": "Prefácio a conferir"}, {"n": 4, "page": "?", "title": "Oração Eucarística"}):
+        before = copy.deepcopy(tape)
+        assert not uf._keep_as_suggestion(tape) and tape == before, tape
+    # A página da Missa "confirmada no índice do Missal" é a da celebração, inteira (as três de Finados, por exemplo).
+    for day, page, known in ((date(2027, 11, 2), "846 / 847 / 848", True), (date(2027, 11, 2), "846", False), (date(2027, 6, 6), "392", True),
+                             (date(2027, 6, 6), "393", False), (date(2027, 6, 6), "—", False), (date(2027, 6, 6), "392 a", False)):
+        assert uf.formulary_page_confirmed_in_missal(new_entry(day), page) is known, (day, page)
+    # A Oração Eucarística V só tem uma aclamação (p. 566), mesmo que o folheto traga outra.
+    fifth = tapes_of(apply(date(2027, 6, 6), leaflet("Formulário de Missa — Missal Romano, p.392", body="ORAÇÃO EUCARÍSTICA V - MR., p.564\nMistério da fé!")))[4]
+    assert fifth["page"] == "564" and fifth["details"][0] == ["Aclamação", "Tudo isto é mistério da fé!"] and "Toda vez" in fifth["details"][1][1], fifth
+    # Dia com folheto que continua com problema depois de corrigido: é refeito pelo Missal, guarda os links e avisa. Os outros ficam.
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2027, 6, 5, 10, 0, tzinfo=tz)
+
+    links = {"folhetoDesktopUrl": UPLOADS + "a-Prova-Final.pdf", "folhetoMobileUrl": UPLOADS + "a-Versao-Celular.pdf"}
+    good = apply(date(2027, 6, 13), leaflet("Formulário de Missa — Missal Romano, p.393"))
+    broken = dict(apply(date(2027, 6, 6), leaflet("Formulário de Missa — Missal Romano, p.392")), **links)
+    tapes_of(broken)[4].update(page="999", title="Oração Eucarística que não existe")
+    old = dict(copy.deepcopy(broken), label="Um dia que já passou")
+    data = {"2027-06-04": old, "2027-06-06": broken, "2027-06-13": good}
+    before, saved = copy.deepcopy(data), []
+    keep = {name: getattr(auto_fix, name) for name in ("datetime", "load_js_object", "save_data")}
+    try:
+        auto_fix.datetime, auto_fix.load_js_object, auto_fix.save_data = Clock, lambda *a: data, saved.append
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            assert auto_fix.main() == 0
+    finally:
+        for name, value in keep.items():
+            setattr(auto_fix, name, value)
+    assert saved == [data] and data["2027-06-06"] == dict(auto_fix.fresh_entry(date(2027, 6, 6)), **links), data["2027-06-06"]["quick"]
+    assert data["2027-06-04"] == before["2027-06-04"] and data["2027-06-13"] == before["2027-06-13"], "só o dia com problema muda"
+    assert "::warning title=Folheto de 2027-06-06 descartado::" in out.getvalue() and "descartado" not in out.getvalue().replace("2027-06-06", "", 1).split("\n", 1)[1], out.getvalue()
+    print("PASSOU proteções dos robôs: algarismo mal lido, parte que o folheto não indica, Oração V e dia refeito pelo Missal")
+
+
 def check_prayer_pages():
     """A fita da Missa vai na página onde começam as orações, a mesma que o folheto imprime."""
     for key, first in PRINTED_FIRST_PAGE.items():
@@ -670,14 +724,16 @@ def check_new_memorials():
     twice = {lc.short_name(d["name"]) for d in tab["devotions"].values()} & {lc.short_name(x["n"]) for x in tab["saints"]}
     assert not twice, twice
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    code = html[html.index("function saintLineText(d){"):html.index("function saintDisplayName(d){")]
+    code = html[html.index("function saintLineText(d){"):html.index("function formatDetailValue(value){")]
     program = """const nodes={v3Saint:{},v3SaintName:{}};const document={getElementById:k=>nodes[k]};const window={MISSAL_DEVOCOES:TAB};
 """ + code + """
-const line=(k,d)=>{renderSaintLine(d,k);return nodes.v3SaintName.textContent;};
+const line=(k,d)=>{renderSaintLine(d,k);const t=nodes.v3SaintName.textContent;if(!saintDisplayName(d,k).includes(t)) throw Error("copiado: "+saintDisplayName(d,k)+" | na tela: "+t);return t;};
 const same=(a,b)=>{if(a!==b) throw Error("veio: "+a+" | era: "+b);};
 same(line("2028-09-05",A),"Santa Teresa de Calcutá");
 same(line("2028-10-09",B),B.saint);
 same(line("2028-11-27",{celebration:"x",saint:"—"}),"Nossa Senhora das Graças (Medalha Milagrosa)");
+same(line("2028-12-04",{celebration:"x",saint:"São João Damasceno"}),"São João Damasceno; Santa Bárbara, virgem e mártir");
+same(saintDisplayName({celebration:"x",saint:"—"},"2028-11-28"),"Sem memória litúrgica própria neste dia");
 """
     data = "".join(f"const {n}={json.dumps(v, ensure_ascii=False)};" for n, v in
                    (("TAB", tab), ("A", new_entry(date(2028, 9, 5))), ("B", new_entry(date(2028, 10, 9)))))
@@ -899,6 +955,7 @@ def run():
     check_leaflet_notices()
     check_robot_run()
     check_leaflet_on_special_days()
+    check_safety_nets()
     check_prayer_pages()
     check_rite_texts()
     check_calendar_portrait()

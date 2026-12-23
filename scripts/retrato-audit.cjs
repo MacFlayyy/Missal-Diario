@@ -22,9 +22,9 @@ function gravador() {
   const animar = Element.prototype.animate; window.__quadro = () => animar.call(document.documentElement, [{}, {}], 1).finished.then(() => 1);
   Element.prototype.animate = function (q, o) { feito.push(`anima ${nome(this)} ${JSON.stringify(q)} ${JSON.stringify(o)}`); return {cancel() {}, finished: Promise.resolve()}; };
   Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { if (window.__recusa) throw new Error('não'); feito.push(...('copia: ' + t).split('\n').map((l, i) => i ? '       ' + l : l)); }}});
-  document.execCommand = c => { feito.push(`comando ${c}: ${String((document.activeElement || {}).value || '').split('\n')[0]}`); return !window.__recusa; };
+  document.execCommand = c => { const a = document.activeElement || {}; feito.push(`comando ${c}: ${String(a.value || '').slice(a.selectionStart, a.selectionEnd).split('\n')[0]}`); return !window.__recusa; };
   const manda = async d => { feito.push('compartilha ' + JSON.stringify({...d, files: d.files && d.files.map(f => f.name + ' ' + f.type)})); if (window.__desiste) throw Object.assign(new Error('desistiu'), {name: window.__desiste}); };
-  if (!window.__semCompartilhar) { navigator.share = manda; navigator.canShare = () => true; } else { delete Navigator.prototype.share; delete Navigator.prototype.canShare; }
+  if (!window.__semCompartilhar) { navigator.share = manda; navigator.canShare = () => window.__compartilha !== 'só links'; if (window.__compartilha === 'sem canShare') { delete navigator.canShare; delete Navigator.prototype.canShare; } } else { delete Navigator.prototype.share; delete Navigator.prototype.canShare; }
   // Imagem de compartilhar: cada traço, com a cor, a letra e o lugar.
   const P = CanvasRenderingContext2D.prototype, caminho = new WeakMap(), degrade = new WeakMap(), desenho = window.__desenho = [];
   for (const [m, curto] of Object.entries({moveTo: 'M', lineTo: 'L', arcTo: 'canto ', arc: 'círculo ', rect: 'rect ', closePath: 'Z', quadraticCurveTo: 'Q', bezierCurveTo: 'C', roundRect: 'rr '})) if (P[m]) {
@@ -47,6 +47,11 @@ function gravador() {
   for (const [m, faz] of Object.entries(anota)) if (P[m]) { const f = P[m]; P[m] = function (...a) { desenho.push(faz(this, a)); return f.apply(this, a); }; }
   const saida = HTMLCanvasElement.prototype.toBlob; HTMLCanvasElement.prototype.toBlob = function (r, ...a) { desenho.push(`imagem ${this.width}×${this.height} ${a.join(' ')}`); return saida.call(this, r, ...a); };
   addEventListener('beforeunload', () => { window.__saindo = true; });
+  if (window.__historico) {   // botão "voltar" do celular: o que entra no histórico e quando a volta chega
+    for (const m of ['pushState', 'replaceState']) { const f = history[m]; history[m] = function (...a) { feito.push(`histórico: ${m} ${JSON.stringify(a[0])}`); return f.apply(this, a); }; }
+    const volta = history.back; history.back = function () { window.__voltando = true; feito.push('histórico: volta'); return volta.call(this); };
+    addEventListener('popstate', () => { window.__voltando = false; feito.push('histórico: chegou'); });
+  }
   addEventListener('DOMContentLoaded', () => {   // quanto tempo cada aviso fica na tela
     const t = document.getElementById('v3Toast'); let aberto = null; if (!t) return;
     new MutationObserver(() => { const on = t.classList.contains('open'); if (on && aberto === null) aberto = Date.now(); else if (!on && aberto !== null) { feito.push(`aviso ficou ${Math.round((Date.now() - aberto) / 100) / 10} s`); aberto = null; } }).observe(t, {attributes: true, attributeFilter: ['class']});
@@ -74,7 +79,7 @@ function fotografa(so) {
     if (cor(s.backgroundColor) !== '#000000·0') jeito.push('fundo ' + cor(s.backgroundColor)); if (s.backgroundImage !== 'none') jeito.push('pintura ' + figura(cor(s.backgroundImage)));
     if (s.opacity !== '1') jeito.push('opacidade ' + s.opacity); if (s.visibility !== 'visible') jeito.push(s.visibility); if (s.textTransform !== 'none') jeito.push(s.textTransform);
     const fixo = lista(el, true); if (fixo || jeito.length) jeitos.add(`jeito de ${classes(el)}${fixo ? ` {${fixo}}` : ''}${jeito.length ? ' ' + jeito.join('; ') : ''}`);
-    const t = [...el.childNodes].filter(x => x.nodeType === 3 && x.nodeValue.trim()).map(x => x.nodeValue.replace(/\s+/g, ' ')).join('…'), at = lista(el, false);
+    const t = [...el.childNodes].filter(x => x.nodeType === 3 && x.nodeValue.trim()).map(x => x.nodeValue.replace(/\s+/g, ' ')).join('…'), at = lista(el, false).replace(/(^| )top: -\d+px;/, el.id === 'v3Hero' ? '$1top: (para cima);' : '$&');   // (quanto sobe depende da letra de cada navegador)
     return `${tag(el)}${at ? ` {${at}}` : ''}${t ? ` “${t}”` : ''}`;
   };
   const ver = (el, pai) => {
@@ -134,7 +139,7 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
   await c.route(/\/data\.js/, js('data', 'window.MISSAL_DATA=' + JSON.stringify(meus)));
   await c.route(/\/status\.js/, js('status', 'window.MISSAL_STATUS=' + JSON.stringify({availableThrough: hoje.slice(0, 10), sundayPreview: '2026-12-27', leafletPreviews: ['2026-12-24', '2026-12-25'], ...status})));
   await c.route(/\/devocoes\.js/, js('devocoes', 'window.MISSAL_DEVOCOES=' + JSON.stringify(devocoes)));
-  await c.route(/\/sw\.js/, r => r.abort());
+  await c.route(/\/sw\.js/, r => r.abort()); if (falta.includes('logo')) await c.route(/brand-logo/, r => r.abort());
   const p = await c.newPage(); p.setDefaultTimeout(15000);
   if (antes) await p.addInitScript(antes);
   await p.addInitScript(gravador);
@@ -146,7 +151,7 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
   const comeco = relato.push('', '#### ' + nome) - 1;
   let ultimaImagem = [];
   const t = {
-    p, espera: async (ms = 300) => { await p.clock.runFor(ms); await p.evaluate(() => 1); },
+    p, ate, espera: async (ms = 300) => { await p.clock.runFor(ms); await p.evaluate(() => 1); },
     abre: async (ms = 1300) => { await p.goto(endereco, {waitUntil: 'load'}); await p.addStyleTag({content: '*,*::before,*::after{transition:none!important;animation:none!important}'});   // foto parada
       await p.evaluate(() => document.fonts.ready.then(() => 1)); await t.espera(ms); },
     foto: async (titulo, so) => { if (!GRAVAR) confere(relato.slice(comeco)); await p.evaluate(() => __quadro().then(__quadro)); const l = await p.evaluate(fotografa, so); relato.push('== ' + titulo, ...await t.feito(), ...resumo(l)); },
@@ -186,8 +191,9 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     for (const [d, o] of [[1, 'terça, 22'], [3, 'quinta, 24'], [6, 'domingo, 27']]) { await t.toca(`#v3Week button:nth-of-type(${d + 1})`); await t.foto('toca em ' + o); }
     await t.toca('#v3SundayBtn'); await t.foto('toca no aviso do dia já preparado');
     for (const e of ['morning', 'vigil', 'combined']) { await t.toca(`#v3Dec24 [data-dec24-mass="${e}"]`); await t.foto('24 de dezembro: ' + e); }
-    await t.toca('.v3-gt[data-v3-tab="cel"]'); await t.foto('modo Celebração');
+    await t.toca('.v3-gt[data-v3-tab="cel"]'); await t.foto('modo Celebração'); await t.copia('copiar outro dia');
     await t.toca('.v3-gt[data-v3-tab="home"]'); await t.foto('volta ao início');
+    await t.p.evaluate(() => { for (const a of ['cel', 'home']) document.querySelector(`.v3-gt[data-v3-tab="${a}"]`).click(); }); await t.espera(); await t.foto('Celebração e logo Início: vale o último toque');
     await t.toca('#v3Quick button:nth-of-type(3)'); await t.foto('toca na página do prefácio');
     await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.foto('calendário');
     await t.toca('#v3CalPrev'); await t.foto('mês anterior'); await t.toca('#v3CalPrev'); await t.foto('primeiro mês');
@@ -196,6 +202,9 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.toca('#v3CalNext'); await t.foto('mês seguinte'); await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.foto('Calendário de novo: fecha'); await t.toca('#v3MonthBtn'); await t.toca('#v3CalToday'); await t.foto('ir para hoje');
     await t.toca('.v3-gt[data-v3-tab="cel"]'); await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.toca('#v3CalGrid button[data-date="2026-12-27"]'); await t.foto('troca de dia dentro do modo Celebração'); await t.toca('.v3-gt[data-v3-tab="home"]'); await t.dia('2026-12-23');
     await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('Mais de novo: fecha');
+    await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('.v3-gt[data-v3-tab="cel"]'); await t.foto('Celebração com o Mais aberto: fecha e entra'); await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.toca('.v3-gt[data-v3-tab="home"]'); await t.foto('Início com o calendário aberto: fecha e volta');
+    await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.dia('2026-11-02'); await t.foto('o dia muda com o calendário aberto'); await t.tecla('Escape'); await t.dia('2026-12-23');
+    for (const a of ['more', 'cal']) { await t.p.evaluate(a => { document.activeElement.blur(); document.querySelector(`.v3-gt[data-v3-tab="${a}"]`).click(); }, a); await t.espera(); await t.tecla('Escape'); await t.foto(`${a}, com um toque que não põe o foco no botão (iPhone): fecha e o foco volta para ele`); }
     await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('mais opções');
     for (const tema of ['escuro', 'auto', 'claro']) { await t.toca(`[data-theme-choice="${tema}"]`); await t.foto('tema ' + tema); }
     await t.toca('#v3MoreSheet [data-v3-act="copy"]'); await t.foto('copiar'); await t.espera(9000); await t.foto('o aviso some');
@@ -210,7 +219,7 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.p.evaluate(() => { const e = new Event('beforeinstallprompt', {cancelable: true}); e.prompt = async () => { __feito.push('convite do navegador para instalar'); }; dispatchEvent(e); __feito.push('convite guardado: ' + e.defaultPrevented); });
     await mais('install'); await t.foto('instalar com o convite'); await mais('install'); await t.foto('de novo: o convite só vale uma vez'); await t.espera(9000);
     await t.toca('.v3-gt[data-v3-tab="leaflet"]'); await t.foto('folheto, com o do dia 27 publicado');
-    await mais('votive'); await t.foto('Missas votivas', '#v3VotSheet > .v3-shh, #v3VotList > :not(details), ' + ['m-1-0', 'm-2-1', 'd-gracas', 's-01-25-7', 's-11-02-21', 'sabado-maria'].map(i => '#vot-' + i).join(', ')); await t.votivas('a lista toda', () => true);
+    await mais('votive'); await t.foto('Missas votivas', '#v3VotSheet > .v3-shh, #v3VotList > :not(details), ' + ['m-1-0', 'm-2-1', 'd-gracas', 's-01-21-6', 's-01-25-7', 's-11-02-21', 'sabado-maria'].map(i => '#vot-' + i).join(', ')); await t.votivas('a lista toda', () => true);
     await t.toca('#v3VotList details:nth-of-type(4) summary'); await t.toca('#v3VotList details:nth-of-type(4) summary'); await t.toca('#v3VotSheet [data-v3-close]'); await t.foto('fecha no X');
     await mais('calendar'); await t.foto('calendário pelo Mais'); await t.tecla('Escape'); await t.foto('Esc fecha');
   });
@@ -227,6 +236,31 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
   await sessao(b, 'Aparelho que não deixa guardar nada', {hoje: '2026-12-23T10:00:00', antes: () => { for (const g of ['localStorage', 'sessionStorage']) Object.defineProperty(window, g, {get() { throw new Error('bloqueado'); }}); }}, async t => {
     await t.abre(); await t.foto('abre'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('[data-theme-choice="escuro"]'); await t.foto('tema escuro vale enquanto a página está aberta');
   });
+  await sessao(b, 'Janela baixa no computador', {tela: {viewport: {width: 1024, height: 560}}, hoje: '2026-12-24T10:00:00'}, async t => {
+    await t.abre(); await t.foto('abre', '#v3Hero'); await t.p.setViewportSize({width: 1280, height: 1400}); await t.espera(50); await t.foto('janela alta', '#v3Hero'); await t.p.setViewportSize({width: 600, height: 560}); await t.espera(50); await t.foto('janela estreita', '#v3Hero');
+  });
+  await sessao(b, 'Com as animações ligadas', {hoje: '2026-12-23T10:00:00', opcoes: {reducedMotion: 'no-preference'}}, async t => {
+    await t.abre(); await t.foto('abre', '#v3Week'); await t.toca('#v3Week button:nth-of-type(2)'); await t.foto('outro dia da semana', '#v3Week');
+    await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.toca('#v3CalPrev'); await t.toca('#v3CalPrev'); await t.toca('#v3CalGrid button[data-date="2026-10-11"]'); await t.foto('outra semana', '#v3Week');
+    await t.toca('.v3-gt[data-v3-tab="cel"]'); await t.foto('modo Celebração', '#v3Week'); await t.toca('.v3-gt[data-v3-tab="home"]'); await t.foto('início', '#v3Week'); await t.toca('#v3Quick button:nth-of-type(3)'); await t.foto('página do prefácio', '#v3Week');
+    await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.toca('#v3CalToday'); await t.foto('ir para hoje', '#v3Week');
+  });
+  await sessao(b, 'Botão "voltar" do celular', {hoje: '2026-12-23T10:00:00', so: ['2026-12-23'], antes: () => { window.__historico = true; }}, async t => {
+    const passo = async (titulo, faz) => {
+      await faz(); await t.ate(() => t.p.evaluate(() => !window.__voltando)); await t.espera();
+      relato.push('== ' + titulo, ...await t.feito(), await t.p.evaluate(() => `${[...document.querySelectorAll('.v3-sheet.open')].map(e => e.id).join(' ') || 'nada aberto'}; no histórico: ${JSON.stringify(history.state)}`));
+    };
+    await t.abre(); await t.feito();
+    await passo('abre o Mais', () => t.toca('.v3-gt[data-v3-tab="more"]')); await passo('voltar: fecha', () => t.p.goBack());
+    await passo('Mais e Missas votivas', async () => { await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('#v3MoreSheet [data-v3-act="votive"]'); }); await passo('um voltar só fecha tudo', () => t.p.goBack());
+    await passo('fecha no X: nada sobra', async () => { await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.toca('#v3CalSheet [data-v3-close]'); });
+    await passo('fecha uma e abre outra no mesmo instante', () => t.p.evaluate(() => { for (const s of ['.v3-gt[data-v3-tab="more"]', '#v3MoreSheet [data-v3-close]', '.v3-gt[data-v3-tab="cal"]']) document.querySelector(s).click(); }));
+    await passo('voltar: fecha a que ficou', () => t.p.goBack());
+  });
+  await sessao(b, 'A logo não baixou', {hoje: '2026-12-23T10:00:00', so: ['2026-12-23'], falta: ['logo']}, async t => {
+    await t.abre(); const demora = new Promise((_, erro) => setTimeout(() => erro(new Error('a imagem sem a logo não ficou pronta')), 20000).unref());
+    relato.push('== gerar imagem', ...await Promise.race([demora, t.p.evaluate(async () => { window.__desenho.length = 0; await buildShareImageBlob(); return window.__desenho.filter(x => /figura|Missal Diário|^imagem/.test(x)); })]));
+  });
   // No endereço de verdade, para o link compartilhado (os arquivos vêm daqui mesmo)
   await sessao(b, 'No endereço de verdade', {hoje: '2026-12-23T10:00:00', so: ['2026-12-23'], endereco: 'https://missaldiario.com.br/index.html?origem=whatsapp#v3Home'}, async t => {
     await t.abre(); await t.feito(); await t.p.evaluate(() => shareCurrent()); await t.espera(50); relato.push('== compartilhar', ...await t.feito());
@@ -236,6 +270,7 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
   const em = h => new Date(h + '-03:00').getTime();
   await sessao(b, 'Recarga automática: volta ao mesmo dia, Missa, tela e altura', recarga('2026-12-23T10:00:00', {at: em('2026-12-23T09:59:58'), view: 'cel', y: 300, choice: 'vigil', key: '2026-12-24'}), async t => { await t.abre(); await t.foto('abre'); });
   await sessao(b, 'Lugar guardado há mais de um minuto não vale', recarga('2026-12-23T10:00:00', {at: em('2026-12-23T09:58:00'), view: 'cel', y: 300, choice: 'vigil', key: '2026-12-24'}), async t => { await t.abre(); await t.foto('abre'); });
+  await sessao(b, 'Lugar guardado num dia que não está liberado não vale', recarga('2026-12-23T10:00:00', {at: em('2026-12-23T09:59:58'), view: 'cel', y: 300, choice: null, key: '2027-01-01'}), async t => { await t.abre(); await t.foto('abre'); });
 
   // Folheto: que endereço abre em cada aparelho, com os que o dia tiver
   for (const [nome, tela] of [['celular', CELULAR], ['computador', COMPUTADOR]]) await sessao(b, 'Folheto no ' + nome, {tela, hoje: '2026-12-23T10:00:00'}, async t => {
@@ -263,10 +298,10 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
 
   await sessao(b, 'Cada dia de exemplo', {hoje: '2026-12-23T10:00:00'}, async t => {
     await t.abre(); await t.feito();
-    const DO_DIA = '#v3Rib, #v3MonthLabel, #v3Kick, #v3Title, #v3Info, #v3Dec24, #v3Quick, #v3SundayNote, #v3TodayPending, #v3List, #v3NoteHome, #v3Cards';
-    const DE_PERTO = ['2026-10-05', '2026-10-06', '2026-10-07', '2026-11-02', '2026-12-13', '2026-12-24', '2026-12-25', '2027-03-26', '2034-12-24'];   // os mais diferentes: também a imagem e o modo Celebração
+    const DO_DIA = '#v3Rib, #v3MonthLabel, #v3Kick, #v3Title, #v3Info, #v3Dec24, #v3Quick, #v3SundayNote, #v3TodayPending, #v3List, #v3NoteHome, #v3Cards, #v3NoteCel';
+    const DE_PERTO = ['2026-10-05', '2026-10-06', '2026-10-07', '2026-10-10', '2026-11-02', '2026-12-13', '2026-12-24', '2026-12-25', '2027-03-26', '2034-12-24'];   // os mais diferentes: também a imagem e o modo Celebração
     const SIMPLES = ['2026-12-14', '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-26', '2026-12-28', '2027-01-10', '2027-01-17', '2027-03-21', '2027-03-28', '2027-05-27', '2027-06-24'];   // iguais a outros: só enchem a semana e o calendário
-    const COPIADOS = [...DE_PERTO, '2026-10-04', '2026-10-08', '2027-01-16', '2027-03-27'];
+    const COPIADOS = [...DE_PERTO, '2026-10-04', '2026-10-08', '2026-10-09', '2027-01-16', '2027-03-27'];
     for (const k of Object.keys(dias).filter(k => !SIMPLES.includes(k))) {
       await t.p.clock.setFixedTime(new Date(k + 'T10:00:00-03:00')); await t.p.evaluate(k => { MISSAL_STATUS.availableThrough = k; MISSAL_STATUS.leafletPreviews = []; }, k);
       for (const e of k.endsWith('-12-24') ? ['combined', 'morning', 'vigil'] : ['combined']) {
@@ -277,7 +312,7 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     }
   });
 
-  for (const h of ['2027-01-13', '2027-01-16', '2027-01-25', '2027-02-10', '2027-05-11', '2026-10-06', '2027-12-05'])   // (a última: lista velha, com as datas já passadas)
+  for (const h of ['2027-01-13', '2027-01-16', '2027-01-25', '2027-02-10', '2027-05-11', '2027-05-24', '2026-10-06', '2027-12-05'])   // (a última: lista velha, com as datas já passadas)
     await sessao(b, 'Missas votivas em ' + h, {hoje: h + 'T10:00:00'}, async t => {
     await t.abre(); await t.feito(); await t.p.evaluate(() => document.querySelector('#v3MoreSheet [data-v3-act="votive"]').click()); await t.espera();
     await t.situacoes(h);
@@ -286,12 +321,13 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
 
   // Instalar e Gerar imagem em cada navegador (dentro de outro aplicativo o caminho é outro)
   const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ', ANDROID = 'Mozilla/5.0 (Linux; Android 16; SM-A556E';
-  for (const [nome, userAgent, toque = 5] of [['Safari no iPhone', IPHONE + 'Version/26.2 Mobile/15E148 Safari/604.1'], ['Instagram no iPhone', IPHONE + 'Mobile/22H20 Instagram 412.0'], ['aplicativo desconhecido no iPhone', IPHONE + 'Mobile/22H20'],
+  for (const [nome, userAgent, toque = 5, jeito = ''] of [['Safari no iPhone', IPHONE + 'Version/26.2 Mobile/15E148 Safari/604.1'], ['Instagram no iPhone', IPHONE + 'Mobile/22H20 Instagram 412.0'], ['aplicativo desconhecido no iPhone', IPHONE + 'Mobile/22H20'],
     ['Safari no iPad', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15'], ['Safari no Mac', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15', 0],
-    ['Chrome no Android', ANDROID + ') AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36'], ['Facebook no Android', ANDROID + '; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0]'], ['Firefox no Android', 'Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0']])
-    await sessao(b, nome, {hoje: '2026-12-23T10:00:00', so: ['2026-12-23'], opcoes: {userAgent}, antes: `window.__semCompartilhar = true; Object.defineProperty(navigator, 'maxTouchPoints', {get: () => ${toque}});`}, async t => {
+    ['Chrome no Android', ANDROID + ') AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36'], ['Facebook no Android', ANDROID + '; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0]'], ['Firefox no Android', 'Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0'],
+    ['navegador que só compartilha links', ANDROID + ') AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36', 5, 'só links'], ['navegador antigo, que não diz o que compartilha', IPHONE + 'Version/14.0 Mobile/15E148 Safari/604.1', 5, 'sem canShare']])
+    await sessao(b, nome, {hoje: '2026-12-23T10:00:00', so: ['2026-12-23'], opcoes: {userAgent}, antes: `window.__semCompartilhar = ${!jeito}; window.__compartilha = '${jeito}'; Object.defineProperty(navigator, 'maxTouchPoints', {get: () => ${toque}});`}, async t => {
       await t.abre(); await t.feito();
-      for (const a of ['install', 'image']) { await t.acao(a); relato.push('== ' + a, ...await t.feito(), 'aviso: ' + await t.p.evaluate(() => document.getElementById('v3Toast').textContent)); }
+      for (const a of jeito ? ['share', 'image'] : ['install', 'image']) { await t.acao(a); relato.push('== ' + a, ...await t.feito(), 'aviso: ' + await t.p.evaluate(() => document.getElementById('v3Toast').textContent)); }
     });
 
   // O site aberto enquanto o servidor muda (a resposta do servidor é de mentira; a recarga é de verdade)
@@ -306,6 +342,7 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.abre(); await t.feito(); await passo('nada muda em dois minutos', 120000);
     await volta(); await passo('volta ao site, mesma versão', 1000);
     await t.dia('2026-12-24', 'vigil'); await muda({versao: 'nova1'}); await volta(); await passo('versão nova: recarrega e volta ao mesmo dia e Missa', 1000);
+    await t.espera(2000); relato.push('== depois da recarga, a rolagem volta a ser a do navegador', ...await t.feito(), await t.p.evaluate(() => history.scrollRestoration));
     await volta(); await passo('a rede ainda entrega a página velha: não insiste', 61000);
     await t.espera(300000); await t.feito(); await volta(); await passo('cinco minutos depois, tenta de novo', 1000);
     await muda({versao: 'nova2'}); await t.p.evaluate(() => v3SetView('cel')); await t.espera(); await t.p.evaluate(() => dispatchEvent(new Event('pointerdown'))); await t.p.evaluate(() => checkPublishedVersion()); await passo('no modo Celebração espera', 61000);
@@ -319,7 +356,8 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await muda({}); await t.p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))); await passo('devolvida pelo botão "voltar"', 1000);
     await t.p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await passo('volta de outro aplicativo', 1000);
     await t.p.evaluate(() => { Object.defineProperty(document, 'hidden', {configurable: true, get: () => true}); document.dispatchEvent(new Event('visibilitychange')); }); await passo('escondida: não pergunta nada', 1000); await t.p.evaluate(() => { delete document.hidden; });
-    await t.p.evaluate(() => v3SetView('cel')); await t.p.clock.fastForward(3 * 3600000 + 60000); await t.feito(); await muda({versao: 'nova5'}); await t.p.evaluate(() => checkPublishedVersion()); await passo('esquecida três horas no modo Celebração: recarrega e começa do zero', 1000);
+    await t.p.evaluate(() => v3SetView('cel')); for (let i = 0; i < 2; i++) { await t.p.clock.fastForward(2 * 3600000); await t.p.evaluate(() => dispatchEvent(new Event('pointerdown'))); } await t.feito(); await muda({versao: 'nova5'}); await t.p.evaluate(() => checkPublishedVersion()); await passo('quatro horas no modo Celebração, com toques: espera', 1000); await muda({});
+    await t.p.clock.fastForward(3 * 3600000 + 60000); await t.feito(); await muda({versao: 'nova5'}); await t.p.evaluate(() => checkPublishedVersion()); await passo('esquecida três horas no modo Celebração: recarrega e começa do zero', 1000);
     await t.p.evaluate(() => render('2026-12-23')); await t.p.clock.runFor(1000); await t.p.clock.pauseAt(new Date('2026-12-23T23:59:50-03:00')); await t.feito(); await passo('passa da meia-noite', 20000);
   });
 
@@ -329,15 +367,19 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
   });
 
   for (const [nome, op] of [
-    ['Domingo de madrugada, antes do robô', {hoje: '2026-12-27T00:20:00', status: {availableThrough: '2026-12-26'}}],
+    ['Domingo de madrugada, antes do robô', {hoje: '2026-12-27T00:20:00', status: {availableThrough: '2026-12-26'}, folheto: true}],
+    ['Domingo, com o robô parado desde sexta', {hoje: '2026-12-27T10:00:00', status: {availableThrough: '2026-12-25'}}],
+    ['Quinta-feira Santa: a Celebração da Paixão já preparada', {hoje: '2027-03-25T10:00:00', status: {sundayPreview: '2027-03-28', leafletPreviews: ['2027-03-26']}}],
     ['Sábado: domingo sem folheto já liberado', {hoje: '2027-01-16T00:05:00', status: {sundayPreview: '2027-01-17', leafletPreviews: []}}],
     ['Robô parado: hoje pronto só pelo Missal', {hoje: '2026-12-28T09:00:00', status: {availableThrough: '2026-12-26'}}],
     ['Robô parado: hoje nem existe', {hoje: '2026-12-28T09:00:00', status: {availableThrough: '2026-12-26'}, so: ['2026-12-25', '2026-12-26']}],
     ['Robô parado: hoje com página a conferir', {hoje: '2026-10-05T09:00:00', status: {availableThrough: '2026-10-04'}}],
     ['Véspera do Natal, com um aviso do calendário', {hoje: '2026-12-24T08:00:00', status: {calendarWarning: 'Aviso de exemplo sobre o calendário.'}}],
     ['Folhetos adiantados: só os aplicados, e só da semana', {hoje: '2026-12-23T10:00:00', status: {leafletPreviews: ['2026-12-20', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2027-01-01', 20261225], sundayPreview: '2027-01-03'}}],
-    ['App instalado, no ano seguinte', {hoje: '2027-01-17T10:00:00', antes: () => { Object.defineProperty(navigator, 'standalone', {value: true}); }, status: {sundayPreview: '2027-01-17'}}],
-  ]) await sessao(b, nome, op, async t => { await t.abre(); await t.foto('abre'); if (op.antes) { await t.p.evaluate(() => { document.documentElement.scrollTop = 200; dispatchEvent(new Event('scroll')); }); await t.espera(50); await t.foto('rolando'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('mais, sem Instalar'); } });
+    ['App instalado, no ano seguinte', {hoje: '2027-01-17T10:00:00', opcoes: {userAgent: IPHONE + 'Mobile/15E148'}, antes: () => { window.__semCompartilhar = true; Object.defineProperty(navigator, 'standalone', {value: true}); }, status: {sundayPreview: '2027-01-17'}}],
+    ['Domingo ainda sem folheto: só no sábado', {hoje: '2027-01-15T10:00:00', status: {sundayPreview: '2027-01-17', leafletPreviews: []}}],
+  ]) await sessao(b, nome, op, async t => { await t.abre(); await t.foto('abre'); if (op.so) { await t.dia('2026-12-25'); await t.foto('vê outro dia: o aviso acompanha'); } if (op.folheto) { await t.p.evaluate(() => openDominicalLeaflet()); relato.push('== o folheto é o de hoje', ...await t.feito()); }
+    if (op.antes) { await t.p.evaluate(() => { document.documentElement.scrollTop = 6; dispatchEvent(new Event('scroll')); }); await t.espera(50); await t.foto('rolando'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('mais, sem Instalar'); await t.acao('image'); await t.foto('imagem: baixa, sem mandar abrir o navegador', '#v3Toast'); } });
 
   await sessao(b, 'As marcações não baixaram', {hoje: '2026-12-23T10:00:00', falta: ['data'], status: {contentVersion: 'a', lastSuccessfulUpdateAt: '1'}, antes: servidor}, async t => {
     await t.abre(); await t.foto('abre'); await t.recarregou(60000); await t.foto('um minuto depois, ainda sem elas');
@@ -346,8 +388,14 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
   await sessao(b, 'Sem a lista de devoções e sem o estado', {hoje: '2026-12-22T10:00:00', falta: ['status', 'devocoes']}, async t => {
     await t.abre(); await t.foto('abre'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('#v3MoreSheet [data-v3-act="votive"]'); await t.foto('Missas votivas', '#v3VotList > :not(details), #vot-d-gracas');
     const tentando = () => t.p.evaluate(() => document.querySelectorAll('script[src^="status.js"], script[src^="devocoes.js"]').length > 2);
-    const ate = async f => { while (!await f()) await t.p.waitForTimeout(25); };
-    await t.espera(1600); await ate(async () => t.negados() >= 4 && !await tentando()); t.voltam(); await t.espera(5100); await ate(() => t.p.evaluate(() => Boolean(window.MISSAL_STATUS && window.MISSAL_DEVOCOES))); await t.p.evaluate(() => __quadro()); await t.espera(50); await t.foto('os arquivos voltaram a responder', '#v3VotList > :not(details)'); await t.tecla('Escape'); await t.foto('tela completa');
+    // (A resposta pode chegar logo ou só no fim do 1º segundo e meio: a nova tentativa sai entre 6,5 e 8,5 segundos.)
+    await t.espera(1600); await t.ate(async () => t.negados() >= 4 && !await tentando()); await t.espera(2000); relato.push('== espera cinco segundos antes de tentar de novo', 'pedidos sem resposta: ' + t.negados()); t.voltam(); await t.espera(3100); await t.ate(() => t.p.evaluate(() => Boolean(window.MISSAL_STATUS && window.MISSAL_DEVOCOES))); await t.p.evaluate(() => __quadro()); await t.espera(50); await t.foto('os arquivos voltaram a responder', '#v3VotList > :not(details)'); await t.tecla('Escape'); await t.foto('tela completa');
+  });
+
+  await sessao(b, 'A lista de devoções só baixa quando a internet volta', {hoje: '2026-10-09T10:00:00', falta: ['devocoes']}, async t => {
+    const saiu = () => t.ate(() => t.p.evaluate(() => document.querySelectorAll('script[src^="devocoes.js"]').length < 2));
+    await t.abre(); for (let i = 0; i < 40; i++) { await t.espera(5000); await saiu(); } relato.push('== cansou de tentar', 'pedidos sem resposta: ' + t.negados()); t.voltam(); await t.espera(60000); await t.foto('não tenta para sempre', '#v3Saint');
+    await t.p.evaluate(() => dispatchEvent(new Event('online'))); await t.ate(() => t.p.evaluate(() => Boolean(window.MISSAL_DEVOCOES))); await t.p.evaluate(() => __quadro()); await t.espera(50); await t.foto('a internet voltou', '#v3Saint');
   });
 
   await b.close();

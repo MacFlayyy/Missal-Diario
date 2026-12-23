@@ -2,12 +2,14 @@
    menos, um texto trocado…) e roda as auditorias do site: alguma tem de reclamar. O que nenhuma percebe é um PONTO CEGO:
    ou o trecho não faz diferença, ou falta um teste ali. Só muda o que as auditorias executam (o resto sai na lista de cobertura).
    Primeiro passa tudo pelo retrato (segundos cada); no tempo que sobra, o que ele não percebeu vai para as outras auditorias.
+   Os que já foram lidos e não fazem diferença estão em pontos_conhecidos.txt (pelo código no fim da linha) e não saem de novo.
    Uso:  node analise/mutantes_pagina.cjs lista mudancas.json            (mede a cobertura e lista todas as mudanças possíveis)
          node analise/mutantes_pagina.cjs roda mudancas.json 3/14 60 3   (parte 3 de 14, 60 mudanças, 3 de cada vez) */
-const fs = require('fs'), path = require('path'), http = require('http'), {spawn} = require('child_process'), acorn = require('acorn');
+const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto'), {spawn} = require('child_process'), acorn = require('acorn');
 const RAIZ = path.resolve(__dirname, '..'), [, , MODO, ARQ, PARTE = '1/1', QUANTOS = '40', JUNTOS = '2'] = process.argv;
 const AUDITORIAS = (process.env.SO || 'retrato-audit,today-public-audit,behavior-audit,mobile-visual-audit,full-site-audit,deep-visual-audit').split(',');
 const TIPOS = {html: 'text/html', js: 'text/javascript', json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', jpg: 'image/jpeg', ico: 'image/x-icon', txt: 'text/plain', xml: 'text/xml'};
+const conhecidos = new Set(fs.readFileSync(path.join(__dirname, 'pontos_conhecidos.txt'), 'utf8').split(/\s+/));
 const original = {'index.html': fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8'), 'sw.js': fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8')};
 
 function scripts() {   // pedaços de JavaScript: [arquivo, onde começa, texto]
@@ -104,9 +106,14 @@ async function lista() {
 
 async function roda() {
   const [n, de] = PARTE.split('/').map(Number), minhas = JSON.parse(fs.readFileSync(ARQ, 'utf8')).filter((_, i) => i % de === n - 1).slice(0, +QUANTOS), t0 = Date.now(), MIN = +(process.env.MINUTOS || 50);
+  { // Antes de tudo: sem mudança nenhuma, a primeira auditoria tem de passar; senão pareceria que todos os defeitos são percebidos.
+    const s = await servidor({mudado: {}}), f = await auditar(AUDITORIAS[0], s.address().port); s.close();
+    if (f.length) { console.log(`PROBLEMA: ${AUDITORIAS[0]} já falha sem mudança nenhuma; o resultado não valeria nada: ${f[0]}`); process.exit(0); }
+  }
   const linhaDe = m => original[m.arquivo].slice(0, m.a).split('\n').length, limpo = s => s.replace(/\s+/g, ' ').slice(0, 110);
-  const total = minhas.length, resto = [], quem = {}, cedo = MIN * (AUDITORIAS.length > 1 ? 0.7 : 1); let feitas = 0, cegos = 0;
-  const descreve = m => { const o = original[m.arquivo]; return `${m.arquivo}:${linhaDe(m)} ${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`; };
+  const total = minhas.length, resto = [], quem = {}, cedo = MIN * (AUDITORIAS.length > 1 ? 0.7 : 1); let feitas = 0, cegos = 0, lidos = 0;
+  const texto = m => { const o = original[m.arquivo]; return `${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`; };
+  const codigo = m => crypto.createHash('sha1').update(m.arquivo + ' ' + texto(m)).digest('hex').slice(0, 8), descreve = m => `${m.arquivo}:${linhaDe(m)} ${texto(m)} [${codigo(m)}]`;   // (o código não depende do número da linha)
   await Promise.all(Array.from({length: +JUNTOS}, async () => {
     const estado = {mudado: {}}, s = await servidor(estado), porta = s.address().port;
     const percebe = async (m, quais) => {
@@ -115,11 +122,11 @@ async function roda() {
       return false;
     };
     const minutos = () => (Date.now() - t0) / 60000;
-    while (minhas.length && minutos() < cedo) { const m = minhas.shift(); feitas++; if (!await percebe(m, AUDITORIAS.slice(0, 1))) resto.push(m); }
+    while (minhas.length && minutos() < cedo) { const m = minhas.shift(); feitas++; if (!await percebe(m, AUDITORIAS.slice(0, 1))) conhecidos.has(codigo(m)) ? lidos++ : resto.push(m); }
     while (resto.length && minutos() < MIN) { const m = resto.shift(); if (AUDITORIAS.length > 1 && await percebe(m, AUDITORIAS.slice(1))) continue; cegos++; console.log('PONTO CEGO: ' + descreve(m)); }
     s.close();
   }));
   for (const m of resto) console.log('SÓ O RETRATO CONFERIU (e não percebeu): ' + descreve(m));
-  console.log(`FIM mutantes ${PARTE}: ${feitas} de ${total} mudanças, ${feitas - cegos - resto.length} percebidas, ${cegos} ponto(s) cego(s), ${resto.length} sem tempo para as outras auditorias; quem percebeu: ${JSON.stringify(quem)}; ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exit(0);
+  console.log(`FIM mutantes ${PARTE}: ${feitas} de ${total} mudanças, ${feitas - cegos - resto.length - lidos} percebidas, ${lidos} já lidas (não fazem diferença), ${cegos} ponto(s) cego(s), ${resto.length} sem tempo para as outras auditorias; quem percebeu: ${JSON.stringify(quem)}; ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exit(0);
 }
 (MODO === 'lista' ? lista : roda)().catch(e => { console.log('ERRO', e); process.exit(0); });

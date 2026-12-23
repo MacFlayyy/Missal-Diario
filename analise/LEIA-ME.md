@@ -5,7 +5,7 @@ Tudo o que dá para conferir no site, além do que os robôs já conferem sozinh
 
 ## Como rodar
 
-- **No GitHub (o jeito normal, cerca de 1h30):** Actions → *Análise completa (a pedido)* → *Run workflow*. O resultado de todas as partes
+- **No GitHub (o jeito normal, cerca de 2 horas):** Actions → *Análise completa (a pedido)* → *Run workflow*. O resultado de todas as partes
   fica no trabalho "resultado", no resumo da execução. Ela termina verde mesmo quando acha problema, para não mandar aviso ao celular do dono.
 - **Um grupo só, aqui ou lá:** `bash analise/rodar.sh GRUPO [parte/total]` (`SEM_INSTALAR=1` não instala nada; `MOTORES=chromium` para quando só ele existe; `ORIGEM=http://…/` para outro endereço).
 
@@ -34,8 +34,8 @@ Cada análise escreve linhas `PROBLEMA: …` ou `PONTO CEGO: …` e termina com 
 | `porteiro` | Dado estragado de propósito consegue ser publicado? |
 | `folhetos` | Todos os folhetos reais do último ano, lidos de novo; e milhares de leituras ruins: alguma parte errada sai como "Conferido no folheto"? |
 | `futuro` | O robô e a página, um dia depois do outro, nos próximos doze meses, com folhetos inventados; e a meia-noite no meio da execução |
-| `robos` | Estragar o código dos robôs: os testes percebem? |
-| `mutacao` | Estragar o JavaScript da página: o retrato e as auditorias percebem? |
+| `robos` | Estragar o código dos robôs, um ponto de cada vez (mais de 3 mil): os testes percebem? |
+| `mutacao` | Estragar o JavaScript da página, um ponto de cada vez (mais de 5 mil): o retrato e as auditorias percebem? |
 
 Só à mão, porque é para olhar: `node analise/folha_de_fotos.cjs /tmp/fotos 41 inicio` (cada um dos próximos dias) e
 `node analise/antes_e_depois.cjs PASTA_ANTES PASTA_DEPOIS` (tudo o que mudou na tela entre duas versões; usar em todo conserto de página).
@@ -45,14 +45,17 @@ Só à mão, porque é para olhar: `node analise/folha_de_fotos.cjs /tmp/fotos 4
 `scripts/retrato-audit.cjs` usa o site com dias de exemplo, sempre os mesmos, e anota tudo: cada palavra, cor e botão da tela, o que o
 leitor de tela lê, o texto copiado, os avisos e quanto tempo ficam, os links, a recarga automática e cada traço da imagem. Compara com
 `scripts/retrato/esperado.txt`, que foi lido e conferido. As outras auditorias dizem se algo está errado; o retrato diz se **qualquer coisa mudou**.
-Roda sozinho quando a página muda. Mudança de propósito: `node scripts/retrato-audit.cjs --gravar` e **ler a diferença** (`git diff scripts/retrato`):
+Roda sozinho quando a página muda. Não pode depender da velocidade da máquina: o relógio da página é de mentira e as esperas são por algo que acontece, nunca por um tempo certo.
+Para conferir isso depois de mexer nele, rodar seis de uma vez. Mudança de propósito: `node scripts/retrato-audit.cjs --gravar` e **ler a diferença** (`git diff scripts/retrato`):
 só pode ter mudado o que era para mudar.
 
 ## O que já se sabe (não é defeito)
 
 - **5/6/2027 e outros anos:** Imaculado Coração de Maria no mesmo dia de outra memória obrigatória: as duas ficam facultativas. **17/7:** o Beato Inácio de Azevedo é memória facultativa no Missal (p. 84 e 751).
 - **24/6/2038:** São João Batista em Corpus Christi; o site passa para 23/6, como a Igreja fez em 2022.
-- **`PONTO CEGO`** pode ser trecho que não faz diferença (nome de fonte, tempo de animação, proteção dupla). O que importa é o que mudaria a tela, uma página ou um aviso.
+- **`PONTO CEGO`** pode ser trecho que não faz diferença (nome de fonte, tempo de animação, proteção dupla). O que importa é o que mudaria a tela, uma página ou um aviso:
+  esse ganha um teste. O que foi lido e não faz diferença entra em `pontos_conhecidos.txt` (o código entre colchetes no fim da linha) e não sai de novo; assim, cada
+  análise só mostra os pontos **novos**.
 - **WebKit do Linux:** cai ao recarregar com uma janela aberta e quando o servidor corta a conexão, até numa página de dez linhas. Safari de verdade não foi testado: tudo aqui é simulado.
 - **Chave Pix e código da Cloudflare** aparecem como "senha" no histórico; os dois são públicos.
 - O desenho antigo, que ninguém vê, ainda está no `index.html`: metade do JavaScript que nenhuma auditoria executa é dele.

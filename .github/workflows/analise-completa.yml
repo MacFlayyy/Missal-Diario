@@ -40,7 +40,6 @@ jobs:
           - {g: antigas, p: 1/2}
           - {g: antigas, p: 2/2}
           - {g: porteiro, p: 1/1}
-          - {g: robos, p: 1/1}
           - {g: folhetos, p: 1/4}
           - {g: folhetos, p: 2/4}
           - {g: folhetos, p: 3/4}
@@ -65,7 +64,30 @@ jobs:
         if: always()
         with: {name: "resultado-${{ matrix.g }}-${{ strategy.job-index }}", path: resultado-*.txt, if-no-files-found: ignore, retention-days: 7}
 
-  # Os testes percebem quando a página quebra? Primeiro a lista do que dá para mudar, depois uma amostra em partes.
+  # Os testes percebem quando o código quebra? Estraga cada ponto dos robôs e da página, um por vez.
+  robos:
+    name: robôs ${{ matrix.p }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 4   # ao mesmo tempo que os grupos: o GitHub deixa 20 trabalhos de cada vez
+      matrix: {p: [1/8, 2/8, 3/8, 4/8, 5/8, 6/8, 7/8, 8/8]}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: bash analise/rodar.sh robos "$P" || true
+        env: {P: "${{ matrix.p }}"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "resultado-robos-${{ strategy.job-index }}", path: resultado-*.txt, if-no-files-found: ignore, retention-days: 7}
+
+  # Na página, primeiro a lista do que dá para mudar; depois tudo, em partes.
   mudancas:
     name: mutação, lista
     runs-on: ubuntu-24.04
@@ -86,14 +108,14 @@ jobs:
 
   mutacao:
     name: mutação ${{ matrix.p }}
-    needs: [mudancas, grupo]   # por último: cada parte leva 40 minutos
+    needs: [mudancas, grupo, robos]   # por último: cada parte leva cerca de 40 minutos
     runs-on: ubuntu-24.04
     continue-on-error: true
-    timeout-minutes: 70
+    timeout-minutes: 85
     strategy:
       fail-fast: false
       max-parallel: 14
-      matrix: {p: [1/10, 2/10, 3/10, 4/10, 5/10, 6/10, 7/10, 8/10, 9/10, 10/10]}
+      matrix: {p: [1/14, 2/14, 3/14, 4/14, 5/14, 6/14, 7/14, 8/14, 9/14, 10/14, 11/14, 12/14, 13/14, 14/14]}
     steps:
       - uses: actions/checkout@v5
         with: {persist-credentials: false}
@@ -111,7 +133,7 @@ jobs:
 
   resultado:
     name: resultado
-    needs: [grupo, mudancas, mutacao]
+    needs: [grupo, robos, mudancas, mutacao]
     if: always()
     runs-on: ubuntu-24.04
     continue-on-error: true

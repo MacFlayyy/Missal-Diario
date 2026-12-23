@@ -4989,9 +4989,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261223-9fe5c16547c6"></script>
-<script src="status.js?v=20261223-9fe5c16547c6"></script>
-<script src="devocoes.js?v=20261223-9fe5c16547c6"></script>
+<script src="data.js?v=20261223-020003987f57"></script>
+<script src="status.js?v=20261223-020003987f57"></script>
+<script src="devocoes.js?v=20261223-020003987f57"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -5291,7 +5291,7 @@ function buildDetailedCopyText(dateKey){
 
   lines.push("### "+heading+" — "+formatSelectedDate(dateKey),"");
   lines.push("**Celebração:** "+(d.celebration||"—")+"\\");
-  lines.push("**Dia do Santo(a):** "+saintDisplayName(d)+"\\");
+  lines.push("**Dia do Santo(a):** "+saintDisplayName(d,dateKey)+"\\");
   lines.push("**Grau litúrgico:** "+(d.grade||"—")+"\\");
   lines.push("**Tempo litúrgico:** "+(d.season||"—")+"\\");
   lines.push("**Cor litúrgica:** "+(d.color||"—")+"\\");
@@ -6042,13 +6042,16 @@ function devotionNamesFor(key){
   if(!md) return [];
   return Object.keys(devs).map(function(k){return devs[k];}).filter(function(x){return x && x.md===md && x.name;}).map(function(x){return x.name;});
 }
+// As que ainda não estão no nome do santo do dia. (Santa Teresa de Calcutá e São João Henrique Newman estão nas duas listas: um nome só.)
+function devotionsBeside(d,key){
+  return (d?devotionNamesFor(key):[]).filter(function(n){return String(d.saint||"").indexOf(n.split(",")[0])<0;});
+}
 function renderSaintLine(d,key){
   const line=document.getElementById("v3Saint"); if(!line) return;
   let text=saintLineText(d);
   // Sem a lista das devoções (não baixou), não dá para afirmar que o dia não tem santo.
   if(!window.MISSAL_DEVOCOES && text==="Sem memória de santo hoje") text="";
-  // (Santa Teresa de Calcutá e São João Henrique Newman estão nas duas listas: um nome só.)
-  const devs=(d?devotionNamesFor(key):[]).filter(function(n){return String(d.saint||"").indexOf(n.split(",")[0])<0;});
+  const devs=devotionsBeside(d,key);
   if(devs.length){
     const own=(text && text!=="Sem memória de santo hoje")?[text]:[];
     text=own.concat(devs).join("; ");
@@ -6056,9 +6059,10 @@ function renderSaintLine(d,key){
   document.getElementById("v3SaintName").textContent=text;
   line.hidden=!text;
 }
-function saintDisplayName(d){
-  const value=String(d?.saint || "").trim();
-  return (!value || value === "—") ? "Sem memória litúrgica própria neste dia" : value;
+// No texto copiado: os mesmos nomes da tela (com as devoções do dia).
+function saintDisplayName(d,key){
+  const value=String(d?.saint || "").trim(), names=(value && value!=="—" ? [value] : []).concat(devotionsBeside(d,key));
+  return names.length ? names.join("; ") : "Sem memória litúrgica própria neste dia";
 }
 
 function formatDetailValue(value){
@@ -7432,7 +7436,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-9fe5c16547c6",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-020003987f57",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);
