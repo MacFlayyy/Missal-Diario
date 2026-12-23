@@ -405,7 +405,8 @@ ACCLAMATIONS = (
      ("todasasvezesquecomemos", "enquantoesperamosavossavinda")),
     ("Tudo isto é mistério da fé!", "tudoistoemisteriodafe",
      ("todavezquecomemos", "ficamosesperandosuavinda")),
-    ("Mistério da fé!", None, ("proclamamosavossaressurreicao", "vindesenhorjesus")),
+    # ("Vinde, Senhor Jesus" sozinho não serve: no Advento aparece também nos cantos.)
+    ("Mistério da fé!", None, ("proclamamosavossaressurreicao", "anunciamossenhoravossamorteeproclamamos")),
 )
 
 

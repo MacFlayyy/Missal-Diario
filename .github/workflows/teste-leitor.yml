@@ -28,3 +28,4 @@ jobs:
       - run: pip install -q -r requirements.txt
       - run: python teste_leitor/compara.py
       - run: python teste_leitor/ruido.py
+      - run: python teste_leitor/onde.py
