@@ -21,6 +21,11 @@
   11. Cada botão, com o toque de verdade: Copiar, Gerar imagem (também com sinal fraco
       ou se o celular recusar o compartilhamento), Compartilhar, Instalar, chave Pix,
       calendário (meses, escolher dia, "Ir para hoje") e Missas votivas.
+  12. Navegador que escurece os sites à força ("Escurecer sites" do Chrome no Android, modo
+      escuro do Samsung Internet): o branco litúrgico continua branco na fitinha e nas bolinhas.
+  13. Site aberto dentro do Instagram, do Facebook etc.: Gerar imagem e Instalar dizem o que fazer.
+  14. Em todos os dias, o texto copiado e a imagem trazem o que a tela mostra.
+  15. Com "Reduzir movimento" ligado no aparelho, a página aparece de uma vez.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -260,6 +265,106 @@ async function copiedText() {
     return out;
   });
   ok(`texto do botão Copiar dos ${'dias'} sem defeitos`, bad.length === 0, JSON.stringify(bad.slice(0, 5)));
+  await b.close();
+}
+
+async function copyAndImageMatchScreen() {
+  // Celebração, cor, grau, títulos e páginas da tela, um por um, no texto copiado e nas palavras desenhadas na imagem.
+  const b = await chromium.launch();
+  const page = await b.newPage({viewport: {width: 390, height: 844}});
+  await page.route(/cloudflareinsights\.com|fonts\.g/, r => r.abort());
+  await page.addInitScript(() => { window.DRAWN = []; const f = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { window.DRAWN.push(String(t)); return f.call(this, t, ...a); }; });
+  await page.goto(URL, {waitUntil: 'load'});
+  const res = await page.evaluate(async () => {
+    const bad = [], join = t => String(t || '').replace(/\s+/g, '').toLowerCase(), $ = id => document.getElementById(id); let n = 0;
+    for (const k of Object.keys(window.MISSAL_DATA).sort()) for (const choice of k.endsWith('-12-24') ? [null, 'vigil', 'morning'] : [null]) {
+      december24Choice = choice; render(k); v3SetView('home'); v3Render(k); n++;
+      const quick = [...document.querySelectorAll('#v3Quick b')].map(x => x.textContent), miss = what => bad.push(k + (choice || '') + ' ' + what);
+      v3SetView('cel'); v3Render(k);
+      const copied = buildDetailedCopyText(), text = join(copied);
+      window.DRAWN = []; const image = await buildShareImageBlob(), drawn = join(window.DRAWN.join(' '));
+      if (!image || image.size < 50000) miss('imagem vazia');
+      for (const id of ['v3Title', 'v3Chip', 'v3Grade']) { const v = join($(id).textContent);
+        if (!text.includes(v)) miss('copiado sem ' + id); if (id !== 'v3Grade' && !drawn.includes(v)) miss('imagem sem ' + id); }
+      for (const q of quick) for (const pg of q.split('/')) if (!drawn.includes(join(pg))) miss('imagem sem a página ' + q);
+      document.querySelectorAll('#v3Cards .v3-f').forEach((c, i) => {
+        const pg = [...c.querySelector('.v3-num').childNodes].filter(x => x.nodeName !== 'SMALL').map(x => x.textContent).join(' ');
+        const m = copied.replace(/\u00a0/g, ' ').match(new RegExp('Fita ' + (i + 1) + ' — (?:pág\\. ([^—]+?) — )?'));
+        if (!m || (pg.trim() !== '—' && join(m[1]) !== join(pg))) miss(`fita ${i + 1}: tela ${pg}, copiado ${m && m[1]}`);
+        if (!text.includes(join(c.querySelector('h3').textContent))) miss(`copiado sem o título da fita ${i + 1}`); });
+    }
+    return {n, bad};
+  });
+  ok(`Copiar e Gerar imagem iguais à tela (${res.n} telas)`, res.bad.length === 0, JSON.stringify(res.bad.slice(0, 6)));
+  await b.close();
+}
+
+// Cor que a pessoa vê (lida da fotografia da tela, e não do que o CSS declara).
+async function seenColor(page, selector) {
+  const box = await page.locator(selector).first().boundingBox(); if (!box) return [0, 0, 0];
+  const shot = await page.screenshot({clip: {x: Math.round(box.x + box.width / 2) - 1, y: Math.round(box.y + box.height * .45) - 1, width: 3, height: 3}});
+  return page.evaluate(async d => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode();
+    const c = document.createElement('canvas').getContext('2d'); c.drawImage(i, 0, 0); return [...c.getImageData(1, 1, 1, 1).data].slice(0, 3); }, shot.toString('base64'));
+}
+
+async function forcedDark() {
+  // Em 25/12 a fitinha branca aparecia PRETA para quem usa o navegador com "Escurecer sites" (visto em 23/12/2026).
+  const b = await chromium.launch(), white = c => c.every(v => v > 225);
+  for (const [name, colorScheme, forced, choice, theme] of [['Chrome escurecendo os sites', 'dark', true, null, 'auto'], ['navegador que ignora o tema do site', 'light', true, null, 'auto'],
+    ['escurecendo, com o tema Claro escolhido aqui', 'dark', true, 'claro', 'claro'], ['aparelho no escuro, sem escurecer sites', 'dark', false, null, 'claro']]) {
+    const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, colorScheme, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/Sao_Paulo'});
+    await blockBeacon(ctx); const page = await ctx.newPage();
+    if (forced) await (await ctx.newCDPSession(page)).send('Emulation.setAutoDarkModeOverride', {enabled: true});
+    await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(500);
+    if (choice) {
+      await page.locator('.v3-gt[data-v3-tab="more"]').click(); await page.waitForTimeout(400);
+      await page.locator(`#v3MoreSheet [data-theme-choice="${choice}"]`).click(); await page.reload({waitUntil: 'load'}); await page.waitForTimeout(500);
+    }
+    const day = await page.evaluate(() => { const k = getVisibleDates().filter(x => data[x].color === 'Branca').pop(); render(k); return k; }); await page.waitForTimeout(400);
+    const got = {dia: day, tema: await page.evaluate(() => document.documentElement.dataset.themePref), fitinha: await seenColor(page, '#v3Rib'), cor: await seenColor(page, '#v3Dot')};
+    await page.locator('#v3MonthBtn').click(); await page.waitForTimeout(450);
+    got.calendario = await seenColor(page, `#v3CalGrid button[data-date="${day}"] i`); got.legenda = await seenColor(page, '.v3-leg span:nth-child(3) i');
+    ok(`branco litúrgico continua branco: ${name}`, got.tema === theme && [got.fitinha, got.cor, got.calendario, got.legenda].every(white), JSON.stringify(got));
+    await ctx.close();
+  }
+  // Alto contraste do Windows: o sistema troca as cores da página, mas não as litúrgicas.
+  // Aparelho que não deixa o site guardar nada: o tema escolhido vale enquanto a página está aberta.
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, forcedColors: 'active', serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/Sao_Paulo'});
+  await blockBeacon(ctx); await ctx.addInitScript(() => Object.defineProperty(window, 'localStorage', {get() { throw new DOMException('bloqueado', 'SecurityError'); }}));
+  const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(500); const wrong = [];
+  for (const [name, hex] of [['Verde', '2e9b57'], ['Roxa', '7b3fb0'], ['Vermelha', 'd92c3a'], ['Branca', 'f4f1ea']]) {
+    if (!await page.evaluate(n => { const k = Object.keys(data).filter(x => data[x].color === n).pop(); if (k) render(k); return !!k; }, name)) continue;
+    await page.waitForTimeout(350);
+    for (const at of ['#v3Rib', '#v3Dot']) { const c = (await seenColor(page, at)).map(v => v.toString(16).padStart(2, '0')).join(''); if (c !== hex) wrong.push([name, at, c]); }
+  }
+  ok('alto contraste do Windows: cores litúrgicas certas', wrong.length === 0, JSON.stringify(wrong));
+  await page.locator('.v3-gt[data-v3-tab="more"]').click(); await page.waitForTimeout(400); await page.locator('#v3MoreSheet [data-theme-choice="escuro"]').click();
+  ok('sem poder guardar no aparelho, o tema escolhido vale na hora', await page.evaluate(() => document.documentElement.classList.contains('theme-dark')
+    && document.querySelector('#v3MoreSheet [data-theme-choice="escuro"]').getAttribute('aria-pressed') === 'true'));
+  await ctx.close();
+  await b.close();
+}
+
+async function insideApps() {
+  const b = await chromium.launch(), safari = 'AppleWebKit/605.1.15 (KHTML, like Gecko)';
+  for (const [name, userAgent, image, install] of [
+    ['Instagram no Android', 'Mozilla/5.0 (Linux; Android 14; SM-A546E; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 Instagram 360.0 Android', /Abrir no navegador/, /Abrir no navegador/],
+    ['Instagram no iPhone', `Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) ${safari} Mobile/22C152 Instagram 360.0`, /Abrir no navegador/, /Abrir no navegador/],
+    ['Safari do iPad', `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ${safari} Version/18.2 Safari/605.1.15`, /^Gerando imagem…$/, /iPad: .*Adicionar à Tela de Início/]]) {
+    const ctx = await b.newContext({viewport: {width: 390, height: 780}, isMobile: true, hasTouch: true, userAgent, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/Sao_Paulo'});
+    await blockBeacon(ctx); await ctx.addInitScript(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare;
+      Object.defineProperty(navigator, 'maxTouchPoints', {configurable: true, get: () => 5}); });
+    const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(500); const said = [];
+    for (const act of ['image', 'install']) {
+      await page.locator('.v3-gt[data-v3-tab="more"]').click(); await page.waitForTimeout(400);
+      const file = act === 'image' ? page.waitForEvent('download', {timeout: 15000}).catch(() => null) : null;
+      await page.locator(`#v3MoreSheet [data-v3-act="${act}"]`).click(); await file; await page.waitForTimeout(500);
+      said.push(await page.evaluate(() => document.getElementById('v3Toast').textContent));
+    }
+    ok(`${name}: Gerar imagem e Instalar dizem o que fazer`, image.test(said[0]) && install.test(said[1]), JSON.stringify(said));
+    await ctx.close();
+  }
   await b.close();
 }
 
@@ -564,6 +669,22 @@ async function tools(browserType, label) {
   await b.close();
 }
 
+async function reducedMotion(browserType, label) {
+  // "Reduzir movimento" ligado no aparelho: a página aparece de uma vez, e trocar o tema também.
+  const b = await browserType.launch();
+  const page = await b.newPage({viewport: {width: 390, height: 844}, reducedMotion: 'reduce'});
+  await page.route(/cloudflareinsights\.com|fonts\.g/, r => r.abort());
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(900);
+  const got = await page.evaluate(() => {
+    const seen = () => ['v3Dot', 'v3Title', 'v3Quick', 'v3List'].map(id => getComputedStyle(document.getElementById(id)).visibility), body = document.body;
+    body.classList.remove('v3-ready'); const before = seen(); body.classList.add('v3-ready'); const after = seen();
+    const ink = () => getComputedStyle(document.querySelector('#v3List h3')).color, light = ink(); setMissalTheme('escuro'); const dark = ink(); setMissalTheme('claro');
+    return {before, after, light, dark, moving: document.getAnimations().length};
+  });
+  ok(`${label} com "Reduzir movimento", tudo aparece de uma vez`, got.before.every(v => v === 'hidden') && got.after.every(v => v === 'visible') && got.light !== got.dark && got.moving === 0, JSON.stringify(got));
+  await b.close();
+}
+
 async function weakSignal() {
   // Sinal fraco (ex.: dentro da igreja): com o site já salvo no aparelho, a
   // página abre com a cópia salva em poucos segundos, sem esperar a rede.
@@ -599,12 +720,16 @@ async function weakSignal() {
     await allDays(type, label, {width: 1280, height: 800});
     await phoneZoom(type, label);
     await tools(type, label);
+    await reducedMotion(type, label);
   }
   await layoutShift(chromium, 'Chromium', {width: 390, height: 844});
   await layoutShift(chromium, 'Chromium', {width: 1350, height: 940});
   await serviceWorker();
   await leafletOfSelectedDay();
   await copiedText();
+  await copyAndImageMatchScreen();
+  await forcedDark();
+  await insideApps();
   await backButton();
   await release();
   await lateRobot();

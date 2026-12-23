@@ -257,3 +257,15 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
 - **Impressão:** sai sempre com as cores do tema claro, sem fita partida entre duas folhas e sem página em branco no fim.
 - **Folheto que não saiu:** na véspera (a partir das 8h) de um domingo ou de um dia que sempre tem folheto (24 e 25/12, 1º/1, Cinzas, Tríduo, Corpus Christi, 12/10, 2/11), se ele não foi encontrado, abre um aviso no GitHub. Serve também para descobrir logo se a arquidiocese mudar o endereço ou o nome dos arquivos.
 - **Domínio:** `check_domain.py` consulta a validade no Registro.br e abre um aviso no GitHub 45 dias antes de vencer. É a única parte que só o dono do site pode fazer (renovar).
+
+## Conferências de 23/12/2026 (o que ainda não tinha sido verificado)
+
+- **Calendário contra uma fonte de fora:** 2027 inteiro, dia por dia, e os domingos, solenidades, festas e memórias de 2028 a 2030, com o calendário do Brasil do GCatholic. Só duas diferenças, e nas duas vale o Missal: 17/7, Beato Inácio de Azevedo, é memória facultativa (p. 84 e 751); quando o Imaculado Coração de Maria cai em dia de outra memória obrigatória, as duas ficam facultativas (notificação de 1998).
+- **Folhetos pelo conteúdo:** as frases impressas em 87 folhetos reais foram procuradas nas páginas do Missal. Saudação, Ato Penitencial, Missa, prefácio, Oração Eucarística, aclamação, bênção e cor são os que o site mostra.
+- **Número impresso:** as 539 páginas citadas pelo site têm no papel o mesmo número. Os endereços de todos os folhetos e do site respondem.
+- **Navegador que escurece os sites à força** ("Escurecer sites" no Chrome do Android, modo escuro do Samsung Internet): o branco virava preto, e no Natal a fitinha aparecia preta. O branco litúrgico agora é pintado como desenho (SVG), que esses navegadores não alteram; quem não escolheu tema vê o modo escuro do próprio site, e quem escolheu "Claro" continua no claro.
+- **Alto contraste do Windows:** as cores litúrgicas sumiam; agora ficam, e botões e dia escolhido têm contorno.
+- **Dentro do Instagram, do Facebook e parecidos:** o navegador embutido costuma recusar downloads e não instala o site. "Gerar imagem" e "Instalar app" agora dizem para abrir no navegador do celular. No iPhone, a explicação de como instalar já fala do botão •••, onde o Safari do iOS 26 escondeu o Compartilhar.
+- **"Reduzir movimento" ligado no aparelho:** a página aparecia por partes, de cima para baixo, porque uma regra dava uma transição mínima a tudo. Agora aparece de uma vez.
+- **Endereço errado:** `404.html` mostra "Página não encontrada" em português, com o botão para o Missal de hoje. Todos os caminhos dela partem da raiz (`/`).
+- **Quem instalou pelo endereço antigo (github.io, até 17/11/2026):** com internet, o ícone abre o site novo. Sem internet, abre a cópia de novembro, e isso não dá para corrigir daqui: é preciso apagar o ícone e instalar de novo pelo `missaldiario.com.br`.
