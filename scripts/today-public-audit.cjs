@@ -127,6 +127,15 @@ try{
   try{const res=await ctx.request.get(origin+name,{timeout:22000,failOnStatusCode:false});test('public-assets',name+'-http-200',res.status()===200,{code:res.status(),bytes:(await res.body()).length})}
   catch(e){test('public-assets',name+'-http-200',false,{error:String(e).slice(0,250)})}
  }
+ // Endereço errado: a página do site em português, com o botão que leva ao dia de hoje (a do GitHub é em inglês e sem saída).
+ // Só no site público; espera alguns minutos porque esta auditoria pode começar junto com a publicação.
+ if(!/localhost|127\.0\.0\.1/.test(origin)){
+  let got={};
+  for(let i=0;i<10;i++){try{const res=await ctx.request.get(origin+'endereco-que-nao-existe/teste',{timeout:22000,failOnStatusCode:false}),h=await res.text();
+    got={code:res.status(),nossa:h.includes('Página não encontrada')&&h.includes('<a href="/">')}}catch(e){got={error:String(e).slice(0,250)}}
+   if(got.nossa)break;await new Promise(r=>setTimeout(r,20000));}
+  test('public-assets','wrong-address-shows-our-page',got.code===404&&got.nossa,got);
+ }
  await ctx.close();await browser.close();
  const report={time:new Date().toISOString(),checks,fails,warnings,screenData};
  fs.writeFileSync(path.join(ROOT,'relatorio-site-15-10-2026.json'),JSON.stringify(report,null,2));

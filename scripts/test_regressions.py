@@ -1096,6 +1096,16 @@ def check_year_turn_leaflets():
     print("PASSOU virada do ano: folhetos de janeiro enviados em dezembro e \"1º de janeiro\"")
 
 
+def check_not_found_page():
+    """404.html: o GitHub a mostra em qualquer endereço errado, inclusive com pastas; por isso tudo parte da raiz."""
+    html=(ROOT/"404.html").read_text(encoding="utf-8")
+    assert '<html lang="pt-BR">' in html and "Página não encontrada" in html and 'content="noindex"' in html
+    assert '<a href="/">Ir para o Missal de hoje</a>' in html,"404.html deve levar ao dia de hoje"
+    refs=re.findall(r'(?:href|src)="([^"]+)"',html)
+    assert refs and all(r.startswith("/") and not r.startswith("//") for r in refs),f"404.html com caminho relativo ou de fora: {refs}"
+    assert (ROOT/"brand-logo.png").exists() and "<script" not in html
+    print("PASSOU página de endereço não encontrado em português")
+
 def main():
     verify_html(INDEX)
     verify_html(STANDALONE,standalone=True)
@@ -1123,6 +1133,7 @@ def main():
     check_leaflet_preface_names()
     check_advent_preface_option()
     check_year_turn_leaflets()
+    check_not_found_page()
     load_module("test_special_days").run()
     print("TODOS OS TESTES PASSARAM")
 
