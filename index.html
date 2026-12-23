@@ -4903,9 +4903,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261222-742454564e07"></script>
-<script src="status.js?v=20261222-742454564e07"></script>
-<script src="devocoes.js?v=20261222-742454564e07"></script>
+<script src="data.js?v=20261222-4fb298d55f77"></script>
+<script src="status.js?v=20261222-4fb298d55f77"></script>
+<script src="devocoes.js?v=20261222-4fb298d55f77"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -5844,8 +5844,8 @@ async function shareCurrentImage(){
     const file=new File([blob],name,{type:"image/png"});
 
     if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file]});
-      return;
+      try{ await navigator.share({files:[file]}); return; }
+      catch(e){ if(e && e.name==="AbortError") return; }   // o aparelho recusou (ex.: demorou desde o toque): baixa a imagem
     }
 
     const url=URL.createObjectURL(blob);
@@ -7257,7 +7257,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-742454564e07",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261222-4fb298d55f77",{updateViaCache:"none"});
       await reg.update();
       window.addEventListener("focus",()=>reg.update());
       document.addEventListener("visibilitychange",()=>{
@@ -7719,14 +7719,24 @@ updateBackToTop();
   // Três linhas: se pode celebrar, a data e o Tempo, e o motivo (quando há).
   function devotionLine(v,info){
     var today=brasiliaTodayKey(), dd=info.date.slice(8,10)+"/"+info.date.slice(5,7)+"/"+info.date.slice(0,4);
-    var when=(info.date===today || info.fixedDate===false)?"Hoje":"Próxima data: "+info.weekday+", "+dd;
+    // (Data passada: o arquivo do robô ainda é o de ontem, ou o celular está sem internet há dias.)
+    var when=info.date===today?"Hoje":(info.date>today?"Próxima data: ":info.fixedDate===false?"Conferido em: ":"Última data: ")+info.weekday+", "+dd;
     var season=info.season==="Páscoa"?"Tempo Pascal":info.season;
     var status=info.allowed==="nao"?"Não pode se celebrar":(info.allowed==="pastoral"?"Só pode se celebrar por necessidade pastoral":"Pode celebrar");
     return {cls:info.allowed==="nao"?"no":(info.allowed==="pastoral"?"pa":""),status:status,when:when+" · "+season,
       why:(info.reason && info.allowed!=="sim")?"Motivo: "+info.reason:""};
   }
+  // Devoção sem data vale para hoje: o robô deixa pronto o Tempo e a regra de cada um dos próximos 40 dias.
+  function devotionToday(info){
+    var all=window.MISSAL_DEVOCOES||{}, today=brasiliaTodayKey(), row=(all.days||{})[today];
+    if(!info || info.fixedDate!==false || !row) return info;
+    var x=JSON.parse(JSON.stringify(info)), form=(all.nsra||{})[row[0]]||(all.nsra||{})["Tempo Comum"];
+    x.date=today; x.season=row[0]; x.allowed=row[1]; x.reason=row[2];
+    if(form && /^Comum de Nossa Senhora/.test(info.form)){ x.page=form[0]; x.form=form[1]; }
+    return x;
+  }
   function applyDevotion(v){
-    var info=((window.MISSAL_DEVOCOES||{}).devotions||{})[v.id];
+    var info=devotionToday(((window.MISSAL_DEVOCOES||{}).devotions||{})[v.id]);
     if(!info) return {v:v,line:null};
     var c=JSON.parse(JSON.stringify(v));
     c.tapes[1].page=info.page;
@@ -7735,8 +7745,6 @@ updateBackToTop();
     c.f=info.form;
     return {v:c,line:devotionLine(v,info)};
   }
-  // Santos e festas do calendário do Missal: o robô (devocoes.js) calcula a
-  // próxima data de cada um, se pode celebrar e as marcações daquele dia.
   var MESES=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
   // Santos e festas do calendário do Missal: o robô (devocoes.js) calcula a
   // próxima data de cada um, se pode celebrar e as marcações daquele dia.
@@ -7854,7 +7862,9 @@ updateBackToTop();
   /* ---------- imagem para compartilhar, no visual novo ---------- */
   function loadFonts(){
     if(!document.fonts||!document.fonts.load) return Promise.resolve();
-    return Promise.all(['700 80px "Cormorant Garamond"','700 60px "Crimson Pro"','600 30px "Crimson Pro"','400 30px "Crimson Pro"'].map(function(f){return document.fonts.load(f).catch(function(){});}));
+    var all=Promise.all(['700 80px "Cormorant Garamond"','700 60px "Crimson Pro"','600 30px "Crimson Pro"','400 30px "Crimson Pro"'].map(function(f){return document.fonts.load(f).catch(function(){});}));
+    // Sinal fraco: não espera as letras do site para sempre; sai com as do aparelho.
+    return Promise.race([all,new Promise(function(r){setTimeout(r,3000);})]);
   }
   function wrap(ctx,text,max){
     var words=String(text||"").split(/\s+/).filter(Boolean), lines=[], line="";

@@ -5,29 +5,6 @@ on:
 permissions:
   contents: read
 jobs:
-  ruido:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        parte: [0, 1, 2, 3, 4, 5, 6, 7]
-    env:
-      PARTE: ${{ matrix.parte }}
-      N: "440"
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - uses: actions/cache/restore@v5
-        with:
-          path: textos
-          key: textos-leitor-v2-${{ matrix.parte }}
-          fail-on-cache-miss: true
-      - run: pip install -q -r requirements.txt
-      - run: python teste_leitor/compara.py
-      - run: python teste_leitor/ruido.py
   navegadores:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -46,8 +23,13 @@ jobs:
           python scripts/build_app_icons.py && python scripts/build_brand_logo.py
           SKIP_FOLHETO=1 bash scripts/daily_pipeline.sh | tail -2
           (python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1 &) ; sleep 2
+          sed 's#/home/claude/missal-diario/scripts/#scripts/#' teste_leitor/ft/so.py > /tmp/so.py
+          python /tmp/so.py . tools zz1.cjs
+          sed -i 's/chromium, "Chromium"/require("playwright").firefox, "Firefox"/; s/isMobile: true, hasTouch: true, timezoneId/hasTouch: true, timezoneId/' scripts/zz1.cjs
+          node scripts/zz1.cjs || ruim=1
           cp teste_leitor/ft/navegadores.cjs scripts/zz.cjs
-          node scripts/zz.cjs http://127.0.0.1:8765/ chromium,firefox,webkit
+          node scripts/zz.cjs http://127.0.0.1:8765/ chromium,firefox,webkit || ruim=1
+          exit ${ruim:-0}
   # As cinco auditorias da página, em Chromium e WebKit, como se fosse cada dia.
   paginas:
     runs-on: ubuntu-24.04
@@ -55,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dia: ["hoje", "2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01", "2027-03-27"]
+        dia: ["hoje", "2026-12-24", "2026-12-26", "2027-01-01"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

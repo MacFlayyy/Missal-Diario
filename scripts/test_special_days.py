@@ -20,7 +20,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -301,6 +301,107 @@ def check_damaged_leaflets():
     print(f"PASSOU folheto estragado: {total} partes lidas em textos com erros, nenhuma conferida errada ({kept} reconhecidas)")
 
 
+def check_leaflet_notices():
+    """Página errada no próprio folheto, bênção sem número e bênção ausente: o que o site escreve."""
+    day = date(2027, 11, 2)
+    entry = apply(day, leaflet("Formulário de Missa — Missal Romano, p.848",
+                  body="ORAÇÃO EUCARÍSTICA II - MR., p.535 - Prefácio dos Defuntos IV - Da vida terrena à glória do céu - MR., p.518\n"
+                       "Estando para ser entregue\nMistério da fé!", blessing="BÊNÇÃO FINAL - MR., p.578\nNa ressurreição do seu Filho deu aos que creem"))
+    t = tapes_of(entry)
+    assert [x["page"] for x in entry["tapes"]][2:] == ["521", "536", "588"], entry["quick"]
+    for n, wrong, right in ((3, "518", "521"), (4, "535", "536"), (5, "578", "588")):
+        notice = dict((r[0], r[1]) for r in t[n]["details"]).get("Atenção", "")
+        assert f"O folheto indica p. {wrong};" in notice and f"está na p. {right}." in notice, (n, t[n]["details"])
+    # Bênção com o texto e sem o número; bênção de outra celebração; folheto sem bênção solene.
+    for text, page, words in (("BÊNÇÃO SOLENE\nO Senhor esteja convosco.\nvos abençoe com toda bênção celeste", "585", "não imprime o número; esta é a página do Missal"),
+                              ("BÊNÇÃO SOLENE\nO Senhor esteja convosco.\npelo Filho da Virgem Maria, quis salvar", "585", "não imprime o número")):
+        x = tapes_of(apply(date(2027, 6, 6), leaflet(blessing=text)))[5]
+        assert x["page"] == page and x["verifiedByFolheto"] and words in str(x["details"]) and not x.get("suggestion"), x
+    plain = tapes_of(apply(date(2027, 5, 9), leaflet(blessing="BÊNÇÃO FINAL\nO Senhor esteja convosco.")))[5]
+    assert plain["page"] == "359" and plain["suggestion"] and "indicada pelo próprio Missal" in str(plain["details"]) \
+        and "verifiedByFolheto" not in plain, plain
+    # Mês escrito errado ou folheto sem data: não derruba o robô.
+    assert uf.parse_date("Brasília, 6 de xunho de 2027") is None and uf.parse_date("sem data") is None
+    assert uf.parse_date("Brasília, 06 de junho de 2027") == "2027-06-06"
+    print("PASSOU avisos do folheto: página errada, bênção sem número e bênção ausente")
+
+
+def check_robot_run():
+    """O robô dos folhetos do começo ao fim, com um site da arquidiocese de mentira: acha os
+    arquivos, escolhe o certo de cada data, lê, aplica, guarda os links e aguenta PDF quebrado."""
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2027, 6, 2, 10, 0, tzinfo=tz)
+
+    rng, sunday = random.Random(4), date(2027, 6, 6)
+    first, _ = printed_leaflet(sunday, rng)
+    fixed, right = printed_leaflet(sunday, rng)
+    base = UPLOADS + "2027/05/40-Povo-Deus-62-"
+    texts = {base + "06_06_10o-Domingo-TC-Prova-Final.pdf": first, base + "06_06_10o-Domingo-TC-Prova-Final-2.pdf": fixed,
+             base + "06_06_10o-Domingo-TC-Versao-Celular.pdf": "ilegível", base + "06_06_VIGILIA-de-Festa-Prova-Final.pdf": first,
+             base + "13_06_11o-Domingo-TC-Prova-Final.pdf": None,           # PDF que não abre
+             base + "20_06_12o-Domingo-TC-Prova-Final.pdf": "Brasília, 26 de setembro de 2027\n" + first,      # conteúdo de outro mês
+             base + "26_09_26o-Domingo-TC-Prova-Final.pdf": first}         # longe demais: ainda não se lê
+    page = "".join(f'<a href="{u.rsplit("/", 1)[1]}">x</a>' for u in texts) + '<a href="outro.pdf">y</a><a href="Povo-de-Deus.jpg">z</a>'
+    read = []
+
+    class Answer:
+        def __init__(self, text="", data=None):
+            self.text, self.data, self.status_code, self.ok = text, data, 200, True
+
+        def json(self):
+            return self.data
+
+    def get(url, **options):
+        if url.endswith("/2027/05/"):
+            return Answer(page)
+        if url.endswith("/wp/v2/media"):
+            return Answer(data=[{"source_url": u} for u in texts] + [{"source_url": UPLOADS + "2027/05/foto-do-povo.jpg"}])
+        raise OSError("fora do ar")               # as outras pastas falham: o robô segue com o que achou
+
+    def pdf_text(url, allow_ocr=False):
+        read.append(url.rsplit("62-", 1)[1])
+        if texts[url] is None:
+            raise ValueError("PDF quebrado")
+        return texts[url]
+
+    def run():
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            uf.main()
+        return out.getvalue()
+
+    keep = {name: getattr(uf, name) for name in ("DATA_FILE", "STATUS_FILE", "datetime", "pdf_text")}
+    get_before = uf.requests.get
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            uf.DATA_FILE, uf.STATUS_FILE, uf.datetime, uf.pdf_text, uf.requests.get = Path(tmp) / "data.js", Path(tmp) / "status.js", Clock, pdf_text, get
+            uf.save_data({(date(2027, 5, 20) + timedelta(days=n)).isoformat(): new_entry(date(2027, 5, 20) + timedelta(days=n)) for n in range(150)})
+            uf.STATUS_FILE.write_text('window.MISSAL_STATUS = {"availableThrough": "2027-06-03"};\n', encoding="utf-8")
+            log = run()
+            data, status, saved = uf.load_data(), uf.load_status(), uf.DATA_FILE.read_bytes()
+            again = run()
+            assert uf.DATA_FILE.read_bytes() == saved, "a segunda passada não pode mudar nada"
+        finally:
+            uf.requests.get = get_before
+            for name, value in keep.items():
+                setattr(uf, name, value)
+    day = data["2027-06-06"]
+    assert day["folhetoDesktopUrl"] == base + "06_06_10o-Domingo-TC-Prova-Final-2.pdf" and rt.leaflet_complete(day), day["officialVerifiedParts"]
+    assert day["folhetoMobileUrl"].endswith("Versao-Celular.pdf") and tapes_of(day)[4]["page"] == right["oração"], day["quick"]
+    assert day["quick"] == rt.quick_from_tapes(day["tapes"]) and str(right["prefácio"]) == tapes_of(day)[3]["page"]
+    for other in ("2027-06-13", "2027-06-20", "2027-09-26"):
+        assert not rt.has_leaflet(data[other]) and data[other] == new_entry(date.fromisoformat(other)), other
+    assert sorted(set(read)) == ["06_06_10o-Domingo-TC-Prova-Final-2.pdf", "13_06_11o-Domingo-TC-Prova-Final.pdf",
+                                 "20_06_12o-Domingo-TC-Prova-Final.pdf"], sorted(set(read))
+    assert status["availableThrough"] == "2027-06-03" and status["sundayLeafletDate"] == "2027-06-06"
+    assert status["sundayLeafletDesktopUrl"] == day["folhetoDesktopUrl"] and status["sundayLeafletUrl"] == day["folhetoMobileUrl"]
+    for line in ("[folheto] 2027-06-06 (desktop): ", "[folheto] 2027-06-13 (desktop): "):       # o pipeline procura estas linhas
+        assert "\n" + line in "\n" + log and "\n" + line in "\n" + again, line
+    assert "\n[folheto] 2027-06-20 " not in log, "folheto com conteúdo de outro mês não conta como publicado"
+    print("PASSOU robô dos folhetos do começo ao fim: arquivo certo, link, PDF quebrado, outro mês e segunda passada igual")
+
+
 def check_leaflet_on_special_days():
     """O folheto de um dia especial entra inteiro e passa em todas as verificações."""
     # 1º/1/2027: era lido e descartado em silêncio em toda atualização.
@@ -463,7 +564,54 @@ def check_votive_days():
                      "misericordia": "954", "misericordia_religiosa": "954", "santa_mulher": "957", "pastor": "927", "doutor": "936"}, pages
     assert [votive.page_for("nsra", s)[0] for s in ("Advento", "Natal", "Páscoa")] == ["900", "902", "903"]
     assert votive.page_for("martir", "Páscoa")[0] == "916"
+    # Santos do Martirológio (n. 355b): no Advento até 16/12 e no Tempo Pascal pode-se escolher a Missa deles.
+    # Santo Expedito não está no Martirológio atual; em 11/8 é memória obrigatória (Santa Clara).
+    now = votive.compute(date(2027, 1, 1))
+    assert [now[k]["allowed"] for k in ("barbara", "gianna", "onofre", "expedito", "filomena")] == \
+        ["sim", "sim", "sim", "pastoral", "pastoral"], now
+    assert votive.compute(date(2033, 1, 1))["barbara"]["allowed"] == "nao"          # domingo
+    # Comemoração (n. 355a): na Quaresma, de 17 a 24/12 e na Oitava do Natal a Missa é a do dia.
+    with contextlib.redirect_stdout(io.StringIO()):
+        rows = build_devotions.compute_saints(date(2027, 1, 1))
+    only_collect = {x["dm"]: x["allowed"] for x in rows if "só a comemoração" in x["reason"]}
+    assert set(only_collect.values()) == {"nao"} and {"23/02", "17/03", "21/12", "29/12"} <= set(only_collect), only_collect
     print("PASSOU Missas votivas: em que dias podem, próxima data e página de cada Comum")
+
+
+def check_votive_tab_later():
+    """Aba Missas votivas com o arquivo do robô de dias atrás (meia-noite ou celular sem internet)."""
+    made = date(2026, 12, 11)
+    with contextlib.redirect_stdout(io.StringIO()):
+        tab = build_devotions.build(made)
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    code = html[html.index("function devotionLine(v,info){"):html.index("var MESES=")]
+    want = {}
+    for n in range(0, 41):
+        day = made + timedelta(days=n)
+        now = votive.compute(day)
+        want[day.isoformat()] = {k: [now[k][x] for x in ("allowed", "reason", "season", "page", "form")]
+                                 for k in ("nazare", "paieterno")}
+    program = f"const window={{MISSAL_DEVOCOES:{json.dumps(tab, ensure_ascii=False)}}},WANT={json.dumps(want, ensure_ascii=False)};" + """
+let TODAY; const brasiliaTodayKey=()=>TODAY;
+""" + code + """
+const same=(a,b,x)=>{if(JSON.stringify(a)!==JSON.stringify(b)) throw Error(x+" veio: "+JSON.stringify(a)+" | era: "+JSON.stringify(b));};
+const all=window.MISSAL_DEVOCOES;
+for(const day of Object.keys(WANT)){
+  TODAY=day;
+  for(const id of Object.keys(WANT[day])){
+    const x=devotionToday(all.devotions[id]); same([x.allowed,x.reason,x.season,x.page,x.form],WANT[day][id],day+" "+id);
+    if(!devotionLine(null,x).when.startsWith("Hoje · ")) throw Error(day+" "+id);
+  }
+}
+TODAY="2026-12-14";
+const lucia=all.saints.find(x=>x.n.startsWith("Santa Luzia"));
+same(devotionLine(null,lucia).when,"Última data: domingo, 13/12/2026 · Advento","Santa Luzia no dia seguinte");
+same(devotionLine(null,all.devotions.barbara).when,"Próxima data: sábado, 04/12/2027 · Advento","Santa Bárbara");
+TODAY="2027-03-01";
+same(devotionLine(null,devotionToday(all.devotions.nazare)).when,"Conferido em: sexta-feira, 11/12/2026 · Advento","meses sem internet");
+"""
+    run_node(program)
+    print("PASSOU aba Missas votivas: fala do dia de hoje também com o arquivo de ontem ou sem internet")
 
 
 def check_new_memorials():
@@ -704,12 +852,15 @@ def run():
     check_leaflet_files()
     check_leaflet_reading()
     check_damaged_leaflets()
+    check_leaflet_notices()
+    check_robot_run()
     check_leaflet_on_special_days()
     check_prayer_pages()
     check_rite_texts()
     check_calendar_portrait()
     check_data_size()
     check_votive_days()
+    check_votive_tab_later()
     check_new_memorials()
     check_refresh()
     check_christmas_leaflets()

@@ -11,6 +11,8 @@ Regras da Missa votiva (Instrução Geral do Missal Romano, n. 375–376):
 - permitida nos dias de semana do Tempo Comum, mesmo com memória facultativa;
 - em memória obrigatória e nos dias de semana do Advento até 16/12, do Natal
   desde 2/1 e da Páscoa depois da Oitava: só por necessidade pastoral;
+  (nesses dias de semana, sem memória obrigatória, pode-se também escolher a
+  Missa de um santo que conste do Martirológio Romano naquele dia: n. 355b);
 - não se celebra em domingos, solenidades, festas, Quaresma, Semana Santa,
   Tríduo, Oitava da Páscoa, Natal até 1/1, Advento de 17 a 24/12 e no dia de
   Todos os Fiéis Defuntos (2/11), que tem as suas próprias Missas.
@@ -66,6 +68,11 @@ DEVOTIONS = [
     ("gianna", "Santa Gianna Beretta Molla", (4, 28), "santa_mulher"),
     ("josemaria", "São Josemaria Escrivá, presbítero", (6, 26), "pastor"),
 ]
+
+# Santos desta lista que estão no Martirológio Romano (edição de 2004) no dia indicado e podem
+# cair num dia de semana do Advento ou da Páscoa: ali valem como memória facultativa (n. 355b).
+# Santo Expedito não está no Martirológio atual: continua como Missa votiva.
+IN_MARTYROLOGY = {"barbara", "gianna", "onofre"}
 
 # Por tipo: cor, prefácio (título, página) e bênção (página, título).
 # Páginas conferidas no PDF do Missal Romano.
@@ -171,6 +178,8 @@ def compute(today: date) -> dict:
         entry = lc.build_entry(day)
         season = str(entry.get("season", ""))
         allowed, reason = votive_allowed(day, entry)
+        if allowed == "pastoral" and entry["grade"] != "Memória" and ident in IN_MARTYROLOGY:
+            allowed, reason = "sim", ""
         page, form = page_for(kind, season)
         out[ident] = {
             "date": day.isoformat(),

@@ -42,7 +42,7 @@ TZ = ZoneInfo("America/Sao_Paulo")
 WEEKDAYS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira",
             "Sexta-feira", "Sábado", "Domingo"]
 URL_KEYS = {"folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl", "colorHex", "source", "sourceUrl",
-            "dailySourceUrl", "ritesOfficialUrl"}
+            "dailySourceUrl"}
 
 
 def fresh_entry(day: date) -> dict:

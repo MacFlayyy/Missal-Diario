@@ -18,6 +18,9 @@
       na Missa da Noite de Natal), e quem acabou de abrir não recarrega à toa.
   10. Site que não consegue abrir (navegador antigo demais, cópia salva pela metade):
       explica e oferece "Tentar de novo", em vez de ficar em "Carregando" para sempre.
+  11. Cada botão, com o toque de verdade: Copiar, Gerar imagem (também com sinal fraco
+      ou se o celular recusar o compartilhamento), Compartilhar, Instalar, chave Pix,
+      calendário (meses, escolher dia, "Ir para hoje") e Missas votivas.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -25,6 +28,7 @@ const {chromium, webkit} = require('playwright');
 const ORIGIN = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:8765/';
 const URL = ORIGIN + 'index.html';
 const onlyChromium = process.env.AUDIT_CHROMIUM_ONLY === '1';
+const PIX_KEY = '0173246c-3438-4607-9bba-a1109f9501c3', PIX_QR = '42b66f5d01a0ec8a75309ed5c6be7cb439baaf0d17c4671f72fa92321026b02d';
 let failures = 0, total = 0;
 const ok = (name, cond, extra = '') => {
   total++; if (!cond) failures++;
@@ -456,6 +460,85 @@ async function brokenPage() {
   await b.close();
 }
 
+async function tools(browserType, label) {
+  const b = await browserType.launch();
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, timezoneId: 'America/Sao_Paulo',
+    serviceWorkers: 'block', reducedMotion: 'reduce', acceptDownloads: true});
+  await blockBeacon(ctx);
+  await ctx.addInitScript(() => {          // guarda o que seria copiado e compartilhado
+    window.T = {share: 'ok'};
+    Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: t => { window.T.copied = t; return Promise.resolve(); }}});
+    navigator.canShare = () => true;
+    navigator.share = d => { window.T.shared = d; return window.T.share === 'ok' ? Promise.resolve() : Promise.reject(new DOMException('teste', window.T.share)); };
+  });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(800);
+  const tap = async act => { await page.locator('.v3-gt[data-v3-tab="more"]').click(); await page.waitForTimeout(350);
+    await page.locator(`#v3MoreSheet [data-v3-act="${act}"]`).click(); };
+  const until = f => page.waitForFunction(f, null, {timeout: 12000}).then(() => true, () => false);
+  const set = share => page.evaluate(x => { window.T = {share: x}; document.getElementById('v3Toast').textContent = ''; }, share);
+  const now = () => page.evaluate(() => JSON.stringify({toast: document.getElementById('v3Toast').textContent, copied: String(window.T.copied).slice(0, 80), dia: window.currentDateKey}));
+  const file = () => page.evaluate(async () => { const f = ((window.T.shared || {}).files || [])[0]; if (!f) return {};
+    const i = await createImageBitmap(f); return {ok: f.name === `missal-diario-${window.currentDateKey}.png` && f.type === 'image/png' && i.width === 1080 && i.height > 1000 && f.size > 60000, name: f.name, w: i.width, h: i.height}; });
+
+  await tap('copy');
+  ok(`${label} botão Copiar`, await until(() => window.T.copied && window.T.copied === buildDetailedCopyText()
+    && document.getElementById('v3Toast').textContent === 'Separação copiada' && !document.querySelector('.v3-sheet.open')), await now());
+  await tap('image'); await until(() => window.T.shared);
+  const img = await file(); ok(`${label} botão Gerar imagem`, img.ok, JSON.stringify(img));
+  await set('ok'); await page.evaluate(() => { document.fonts.load = () => new Promise(() => {}); });
+  await tap('image'); await until(() => window.T.shared);
+  const weak = await file(); ok(`${label} Gerar imagem sem esperar as letras para sempre (sinal fraco)`, weak.ok, JSON.stringify(weak));
+  await set('NotAllowedError');
+  const [saved] = await Promise.all([page.waitForEvent('download', {timeout: 15000}).catch(() => null), tap('image')]);
+  ok(`${label} Gerar imagem: se o celular recusa compartilhar, baixa o arquivo`, !!saved && /^missal-diario-\d{4}-\d\d-\d\d\.png$/.test(saved.suggestedFilename()), await now());
+  await set('AbortError'); await tap('image'); await until(() => window.T.shared); await page.waitForTimeout(500);
+  ok(`${label} fechar o compartilhamento não mostra erro`, !(await now()).includes('Não foi'), await now());
+  await set('ok'); await tap('share');
+  ok(`${label} botão Compartilhar`, await until(() => (window.T.shared || {}).url === 'https://missaldiario.com.br/'), await now());
+  await set('NotAllowedError'); await tap('share');
+  ok(`${label} Compartilhar: sem a janela do celular, copia o endereço`, await until(() => window.T.copied === 'https://missaldiario.com.br/'
+    && /Link do site/.test(document.getElementById('v3Toast').textContent)), await now());
+  await set('ok'); await tap('install');
+  ok(`${label} botão Instalar explica como`, await until(() => /Adicionar à/.test(document.getElementById('v3Toast').textContent)), await now());
+  await set('ok'); await page.locator('#v3PixCopy').click();
+  ok(`${label} chave Pix copiada é a que está escrita`, await until(() => window.T.copied && window.T.copied === document.querySelector('.v3-pixkey').textContent.trim()
+    && /Chave Pix copiada/.test(document.getElementById('v3Toast').textContent)), await now());
+
+  // O QR code do Pix é um desenho: se mudar sem querer, a doação falha ou vai para outra conta. Este foi lido e
+  // conferido em 22/12/2026 (chave, nome e dígitos de controle). Se trocar de propósito, ler o novo e atualizar aqui.
+  const qr = await page.evaluate(async () => { const h = await (await fetch('index.html', {cache: 'no-store'})).text(), i = h.indexOf('<svg class="v3-qr v3-qrcard"');
+    return h.slice(i, h.indexOf('</svg>', i) + 6); });
+  ok(`${label} QR code do Pix é o conferido`, require('crypto').createHash('sha256').update(qr).digest('hex') === PIX_QR
+    && (await page.locator('.v3-pixkey').textContent()).trim() === PIX_KEY, qr.length + ' caracteres');
+
+  // Calendário: mês anterior e próximo, escolher um dia do mês anterior e voltar para hoje.
+  const title = () => page.locator('#v3CalTitle').innerText();
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.locator('#v3MonthBtn').click(); await page.waitForTimeout(400);
+  const first = await title(); await page.locator('#v3CalPrev').click(); const before = await title();
+  await page.locator('#v3CalNext').click(); const back = await title(); await page.locator('#v3CalPrev').click();
+  ok(`${label} calendário: mês anterior e próximo`, before !== first && back === first, [first, before, back].join(' / '));
+  const day = page.locator('#v3CalGrid button[data-date]').last(), key = await day.getAttribute('data-date');
+  await day.click(); await page.waitForTimeout(500);
+  const chosen = await page.evaluate(() => [window.currentDateKey, !!document.querySelector('.v3-sheet.open')]);
+  ok(`${label} calendário: escolher um dia`, chosen[0] === key && !chosen[1], JSON.stringify([key, chosen]));
+  await page.locator('#v3MonthBtn').click(); await page.waitForTimeout(400); await page.locator('#v3CalToday').click();
+  ok(`${label} calendário: Ir para hoje`, await until(() => window.currentDateKey === getVisibleDates().filter(k => k <= brasiliaTodayKey()).pop()), await now());
+
+  // Missas votivas: abrir uma, e o atalho "Hoje" leva até a certa.
+  await tap('votive'); await page.waitForTimeout(500);
+  await page.locator('#v3VotList details summary').first().click(); await page.waitForTimeout(200);
+  const vot = await page.evaluate(() => { const l = document.getElementById('v3VotList'), d = l.querySelector('details'); return {n: l.querySelectorAll('details').length, open: d.open, rows: d.querySelectorAll('.v3-r').length, today: !!l.querySelector('[data-vot-go]')}; });
+  ok(`${label} Missas votivas abrem com as cinco fitas`, vot.n > 280 && vot.open && vot.rows === 5, JSON.stringify(vot));
+  if (vot.today) {
+    await page.locator('#v3VotList [data-vot-go]').first().click();
+    ok(`${label} Missas votivas: o atalho de hoje abre a Missa e mostra na tela`, await until(() => { const g = document.querySelector('#v3VotList [data-vot-go]'), d = document.getElementById(g.getAttribute('data-vot-go')), r = d.getBoundingClientRect();
+      return d.open && r.top > 0 && r.top < innerHeight - 100 && d.querySelector('.v3-vtt b').textContent === g.textContent; }), JSON.stringify(vot));
+  }
+  ok(`${label} nenhum erro ao usar os botões`, errors.length === 0, errors.join(' | '));
+  await b.close();
+}
+
 async function weakSignal() {
   // Sinal fraco (ex.: dentro da igreja): com o site já salvo no aparelho, a
   // página abre com a cópia salva em poucos segundos, sem esperar a rede.
@@ -484,6 +567,7 @@ async function weakSignal() {
     await allDays(type, label, {width: 390, height: 844});
     await allDays(type, label, {width: 1280, height: 800});
     await phoneZoom(type, label);
+    await tools(type, label);
   }
   await layoutShift(chromium, 'Chromium', {width: 390, height: 844});
   await layoutShift(chromium, 'Chromium', {width: 1350, height: 940});

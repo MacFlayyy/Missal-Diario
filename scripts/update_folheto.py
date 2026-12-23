@@ -1352,8 +1352,7 @@ def main():
                 if date.fromisoformat(filename_key).weekday() == 6:
                     discovered_leaflets.setdefault(filename_key, {})["mobile"] = url
                 continue
-            already_verified = bool(entry.get("tapes", [{}])[0].get("ritesOfficialUrl"))
-            text = pdf_text(url, allow_ocr=not already_verified)
+            text = pdf_text(url, allow_ocr=True)
             text_key = parse_date(text)
             key = filename_key
             if text_key and text_key != filename_key:
@@ -1398,7 +1397,10 @@ def main():
             if update_entry(entry, text, url):
                 changed_any = True
         except Exception as e:
+            # O folheto saiu, mas não deu para ler: a linha seguinte faz a conferência final
+            # avisar "folheto incompleto", e não "folheto não encontrado".
             print(f"[aviso] Falha em {url}: {e}")
+            print(f"[folheto] {filename_key} ({leaflet_variant(url)}): {url}")
 
     # Reconstrói a separação rápida a partir das páginas finais das fitas.
     # A validação dos ritos considera também verifiedByFolheto da Fita 1,
