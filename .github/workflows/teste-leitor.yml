@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        motor: [webkit, firefox]
+        motor: [webkit]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -24,6 +24,6 @@ jobs:
           for i in 1 2 3; do python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0 && break; sleep 20; done
           git fetch -q --depth=1 origin main && git worktree add -f /tmp/velho FETCH_HEAD
           for d in . /tmp/velho; do (cd $d; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py); done
-          cp -r . /tmp/novo; cp teste_leitor/ft/webkit_offline.cjs scripts/
-          echo "=== NOVO"; node scripts/webkit_offline.cjs /tmp/novo ${{ matrix.motor }}
-          echo "=== NO AR"; node scripts/webkit_offline.cjs /tmp/velho ${{ matrix.motor }}
+          cp -r . /tmp/novo; cp teste_leitor/ft/repete_offline.cjs scripts/
+          echo "=== NOVO"; node scripts/repete_offline.cjs /tmp/novo ${{ matrix.motor }} 20
+          echo "=== NO AR"; node scripts/repete_offline.cjs /tmp/velho ${{ matrix.motor }} 20
