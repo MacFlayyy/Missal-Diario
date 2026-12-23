@@ -1,6 +1,6 @@
 // Cache limitado aos arquivos-base da aplicação: nenhuma versão query,
 // PDF, resposta de monitoramento ou recurso de terceiros fica no armazenamento.
-const CACHE_NAME = "missal-diario-20261223-9fe5c16547c6";
+const CACHE_NAME = "missal-diario-20261223-020003987f57";
 const SHELL = [
   "./", "./index.html", "./data.js", "./status.js", "./devocoes.js",
   "./manifest.webmanifest", "./app-icon.svg",

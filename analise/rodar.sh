@@ -38,10 +38,10 @@ case "$G" in
   porteiro)     python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 scripts/build_standalone.py >/dev/null; faz 45 python3 analise/porteiro.py . 200 "${P%%/*}" ;;
   folhetos)     leitor; faz 50 python3 analise/folhetos_reais.py "$P" 220 ;;
   futuro)       python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; navegador chromium; read -r I F <<< "$(trimestre)"; faz 30 python3 analise/robo_no_futuro.py "$I" "$F"; faz 20 python3 analise/pagina_no_futuro.py "$I" "$F" 7; faz 6 python3 analise/meia_noite.py "$F" ;;
-  robos)        python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; faz 50 python3 analise/mutantes_robos.py "SEMENTE=$(date +%j)" ;;
-  mutacao)      # primeiro "mutacao lista" (deixa mudancas.json), depois "mutacao 1/12"…
+  robos)        python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; faz 65 python3 analise/mutantes_robos.py "PARTE=$P" ;;
+  mutacao)      # primeiro "mutacao lista" (deixa mudancas.json), depois "mutacao 1/14"…
                 EXTRAS="acorn@8"; navegador chromium; python3 scripts/build_standalone.py >/dev/null
-                if [ "$P" = lista ]; then faz 30 node analise/mutantes_pagina.cjs lista mudancas.json; else MINUTOS=40 faz 55 node analise/mutantes_pagina.cjs roda mudancas.json "$P" 400 3; fi ;;
+                if [ "$P" = lista ]; then faz 30 node analise/mutantes_pagina.cjs lista mudancas.json; else MINUTOS=60 faz 75 node analise/mutantes_pagina.cjs roda mudancas.json "$P" 9999 4; fi ;;
   *) echo "Grupos: codigo regras textos navegadores auditorias uso toques antigas porteiro folhetos futuro robos mutacao (o que cada um faz está em analise/LEIA-ME.md)"; rm -f "$R"; exit 0 ;;
 esac
 echo; echo "===== RESULTADO $G $P"; cat "$R"; exit 0

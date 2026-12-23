@@ -583,9 +583,95 @@ rola para [{"top":0,"behavior":"instant"}]
 rola para [0,0]
 foco em button.v3-gt Mais
 (foto inteira: 165 linhas, código o70onx; data-theme-pref=claro)
+== Celebração com o Mais aberto: fecha e entra
+rola para [0,0]
+rola para [{"top":0,"behavior":"instant"}]
+body is-ready v3 v3-cel v3-ready data-liturgical-color=outro
+#v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Quarta-feira • 23/12/2026”
+#v3NoteCel.v3-note “São João Câncio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.” › b “Observação litúrgica”
+div.v3-d
+b “Saudação A ” › em.inline-suggestion “(sugestão)”
+span “A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.”
+b “Ato Penitencial — Segunda fórmula, 2ª opção ” › em.inline-suggestion “(sugestão)”
+span “No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.”
+span.v3-tg “Sugestão”
+div › small “Missa do dia” › h3 “23 de dezembro — Féria privilegiada do Advento”
+div.v3-num “123” › small “PÁGINA”
+div.v3-d › b “Formulário” › span “Missa do dia”
+span.v3-tg.ok “Própria do dia”
+div › small “Prefácio” › h3 “Prefácio do Advento II”
+div.v3-num “453” › small “PÁGINA”
+div.v3-d › b “Título” › span “A dupla espera de Cristo”
+div.v3-d › b “Uso” › span “Sugestão”
+div.v3-d › b “Outra opção” › span “Prefácio do Advento IIA — Maria, a nova Eva — pág. 454”
+div › small “Oração Eucarística” › h3 “Oração Eucarística II”
+div.v3-num “536” › small “PÁGINA”
+b “Aclamação”
+span “Mistério da fé! ” › em.inline-suggestion “(sugestão)”
+div › small “Bênção” › h3 “Bênção Solene — Advento”
+div.v3-num “578” › small “PÁGINA”
+div.v3-d › b “Uso” › span “Sugestão adequada ao tempo ou à celebração”
+jeito de em.inline-suggestion letra #71665f; 16px 500 Crimson Pro
+jeito de em.inline-suggestion letra #71665f; 17px 500 Crimson Pro
+jeito de span.v3-tg letra #5f5550; 12.5px 700 Crimson Pro; fundo #f1ebe3
+(foto inteira: 156 linhas, código demsmt; data-theme-pref=claro v3-cel)
+== Início com o calendário aberto: fecha e volta
+rola para [0,0]
+rola para [{"top":0,"behavior":"instant"}]
+(foto inteira: 165 linhas, código 4bm9ln; data-theme-pref=claro)
+== o dia muda com o calendário aberto
+html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #3f3646; --liturgical-soft: #c8a96a·0.14; --liturgical-deep: #7d1722; --liturgical-glow: #c8a96a·0.26; overflow: hidden; overscroll-behavior: none;
+body is-ready v3 v3-ready data-liturgical-color=outro position: fixed; top: 0px; left: 0px; right: 0px; width: 100%;
+#v3Rib.v3-rib {background: linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%);}
+#v3MonthLabel “Novembro de 2026”
+#v3Week.v3-week {aria-label=Dias da semana --d: 0;}
+span › small “seg” › b “2”
+span › small “ter” › b “3”
+span › small “qua” › b “4”
+span › small “qui” › b “5”
+span › small “sex” › b “6”
+span › small “sáb” › b “7”
+span › small “dom” › b “8”
+button {data-date=2026-11-02 aria-pressed=true} › small “seg” › b “2” › span.v3-sr “, segunda-feira, 2 de novembro”
+button {data-date=2026-11-03 aria-pressed=false disabled} › small “ter” › b “3” › span.v3-sr “, terça-feira, 3 de novembro (ainda não disponível)”
+button {data-date=2026-11-04 aria-pressed=false disabled} › small “qua” › b “4” › span.v3-sr “, quarta-feira, 4 de novembro (ainda não disponível)”
+button {data-date=2026-11-05 aria-pressed=false disabled} › small “qui” › b “5” › span.v3-sr “, quinta-feira, 5 de novembro (ainda não disponível)”
+button {data-date=2026-11-06 aria-pressed=false disabled} › small “sex” › b “6” › span.v3-sr “, sexta-feira, 6 de novembro (ainda não disponível)”
+button {data-date=2026-11-07 aria-pressed=false disabled} › small “sáb” › b “7” › span.v3-sr “, sábado, 7 de novembro (ainda não disponível)”
+button {data-date=2026-11-08 aria-pressed=false disabled} › small “dom” › b “8” › span.v3-sr “, domingo, 8 de novembro (ainda não disponível)”
+#v3Title.v3-title “Comemoração de Todos os Fiéis Defuntos”
+#v3Dot {background: linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%);}
+#v3Chip “Preta ou roxa”
+#v3Grade “Comemoração”
+#v3Sub “Tempo Comum · Ano II”
+button {data-tape=2} › b.sm “846 / 847 / 848” › small “Missa” › span.v3-sr “: página da fita 2, Missa do dia. Mostra a fita na lista”
+button {data-tape=3} › b “521” › small “Prefácio” › span.v3-sr “: página da fita 3, Prefácio. Mostra a fita na lista”
+button {data-tape=4} › b “537” › small “Or. Euc.” › span.v3-sr “: página da fita 4, Oração Eucarística. Mostra a fita na lista”
+button {data-tape=5} › b “588” › small “Bênção” › span.v3-sr “: página da fita 5, Bênção. Mostra a fita na lista”
+div › h3 “Ritos Iniciais” › p “Saudação A · Ato Penitencial — Primeira fórmula, 1ª opção” › em.ok “Conferido no folheto”
+div › h3 “Missa do dia” › p “Comemoração de Todos os Fiéis Defuntos” › em.ok “Conferido no folheto (pág. 848)”
+span.v3-num.sm “846 / 847 / 848” › small “PÁGINA”
+div › h3 “Prefácio” › p “Defuntos IV — Da vida terrena à glória do céu” › em.ok “Conferido no folheto”
+span.v3-num “521” › small “PÁGINA”
+div › h3 “Oração Eucarística II” › p “Mistério da fé!” › em.ok “Conferido no folheto”
+span.v3-num “537” › small “PÁGINA”
+div › h3 “Bênção Solene” › p “Celebração pelos Fiéis Defuntos” › em.ok “Conferido no folheto”
+span.v3-num “588” › small “PÁGINA”
+#v3NoteHome.v3-note “Comemoração celebrada neste dia.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
+button.on {data-date=2026-11-02 aria-label=segunda-feira, 2 de novembro — Comemoração de Todos os Fiéis Defuntos aria-current=date} “2” › i {background: linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%);}
+#v3Live.v3-sr “Segunda-feira • 02/11/2026 — Comemoração de Todos os Fiéis Defuntos”
+jeito de i {aria-hidden=true} pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
+jeito de i.v3-rib {aria-hidden=true} pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
+(foto inteira: 242 linhas, código ysj57e; data-theme-pref=claro)
+== more, com um toque que não põe o foco no botão (iPhone): fecha e o foco volta para ele
+rola para [0,0]
+rola para [0,0]
+(foto inteira: 165 linhas, código o70onx; data-theme-pref=claro)
+== cal, com um toque que não põe o foco no botão (iPhone): fecha e o foco volta para ele
+rola para [0,0]
+(foto inteira: 165 linhas, código 1go2kc7; data-theme-pref=claro)
 == mais opções
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #6b4f7b; --liturgical-soft: #c8a96a·0.14; --liturgical-deep: #7d1722; --liturgical-glow: #c8a96a·0.26; overflow: hidden; overscroll-behavior: none;
-body is-ready v3 v3-ready data-liturgical-color=outro position: fixed; top: 0px; left: 0px; right: 0px; width: 100%;
 #v3Glass.v3-glass {aria-label=Navegação principal --i: 4;}
 button.v3-gt.on {data-v3-tab=more aria-current=page} › svg 1llvwo7 › span “Mais”
 #v3MoreSheet.v3-sheet.open
@@ -836,12 +922,9 @@ b “Comemoração de Todos os Fiéis Defuntos”
 small “Comemoração”
 small “Preta ou roxa” › i {background: #3f3646;}
 small “Próxima data: terça-feira, 02/11/2027 · Tempo Comum”
-span.v3-num.sm “846 / 847 / 848” › small “PÁGINA”
 div › h3 “Comemoração” › p “Comemoração de Todos os Fiéis Defuntos” › em.ok “Indicada no Missal”
 div › h3 “Prefácio” › p “Defuntos IV” › em “Sugestão”
-span.v3-num “521” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Celebração pelos Fiéis Defuntos” › em.ok “Indicada no Missal”
-span.v3-num “588” › small “PÁGINA”
 #vot-d-gracas.v3-vt
 span.v3-o.v3-od › b “27” › small “NOV”
 b “Nossa Senhora das Graças (Medalha Milagrosa)”
@@ -1390,7 +1473,6 @@ copia: Hoje — 04/10/2026
 #v3Dot {background: desenho(#d92c3a M0 0h50v100h-50z; #f4f1ea M50 0h50v100h-50z) 0px 0px / 100% 100% no-repeat #d92c3a;}
 #v3Chip “Vermelha ou branca”
 #v3Grade “Solenidade — exemplo de grau muito comprido para caber na etiqueta da imagem sem sair pela direita dela”
-#v3Sub “Tempo Comum · Ano II”
 #v3SaintName “São Primeiro, bispo e mártir; Santa Segunda, virgem; São Terceiro, presbítero”
 button {data-tape=2} › b “1131” › small “Missa” › span.v3-sr “: página da fita 2, Missa do dia. Mostra a fita na lista”
 button {data-tape=3} › b.sm “a conferir” › small “Prefácio” › span.v3-sr “: página da fita 3, Prefácio. Mostra a fita na lista”
@@ -1412,17 +1494,11 @@ jeito de i.v3-rib {aria-hidden=true} fundo #d92c3a; pintura desenho(#d92c3a M0 0
 == 2026-10-05 celebração
 rola para [{"top":0,"behavior":"instant"}]
 #v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Segunda-feira • 05/10/2026”
-div.v3-d
-b “Saudação A ” › em.inline-suggestion “(sugestão)”
-span “A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.”
-div.v3-d › b “Uso” › span “Sugestão”
-span.v3-tg “Sugestão”
 div › small “Missa do dia” › h3 “Missa”
 div.v3-num “1131” › small “PÁGINA”
 div.v3-d › b “Formulário” › span “Próprio”
 div.v3-d › b “Cor” › span “Vermelha ou branca”
 div.v3-d › b “Atenção” › span “Linha a mais, que vai no texto copiado”
-span.v3-tg.ok “Própria do dia”
 div › small “Prefácio” › h3 “Prefácio da Bem-aventurada Virgem Maria I”
 div.v3-num.sm “a conferir”
 div.v3-d › b “Título” › span “A maternidade da Virgem Maria”
@@ -1431,9 +1507,6 @@ div › small “Oração Eucarística” › h3 “Oração Eucarística à esc
 div.v3-num “—”
 div › small “Bênção” › h3 “Bênção Solene: — do Tempo Comum — fórmula própria”
 div.v3-num.sm “585 / 586” › small “PÁGINA”
-div.v3-d › b “Uso” › span “Sugestão adequada ao tempo ou à celebração”
-jeito de em.inline-suggestion letra #71665f; 16px 500 Crimson Pro
-jeito de span.v3-tg letra #5f5550; 12.5px 700 Crimson Pro; fundo #f1ebe3
 (foto inteira: 110 linhas, código 157mn0e)
 == 2026-10-05 imagem
 traço retângulo 0,0,1080,2219 #f3efe9
@@ -1579,7 +1652,6 @@ div.v3-num “614” › small “PÁGINA”
 div.v3-d › b “Título” › span “A Igreja a caminho da unidade”
 div.v3-d › b “Uso” › span “Sugestão; o Missal permite também o do Tempo.”
 div › small “Oração Eucarística” › h3 “Oração Eucarística VI-A para diversas circunstâncias — a Igreja a caminho da unidade”
-b “Aclamação”
 span “Mistério da fé e do amor! ” › em.inline-suggestion “(sugestão)”
 b “Resposta ” › em.inline-suggestion “(sugestão)”
 span “Todas as vezes que comemos deste pão…”
@@ -1587,7 +1659,6 @@ div.v3-d › b “Uso” › span “Sugestão.”
 div › small “Bênção” › h3 “Bênção”
 div.v3-num “585” › small “PÁGINA”
 div.v3-d › b “Uso” › span “Indicada no folheto”
-jeito de em.inline-suggestion letra #71665f; 17px 500 Crimson Pro
 (foto inteira: 101 linhas, código q025nu)
 == 2026-10-06 imagem
 traço retângulo 0,0,1080,1864 #f3efe9
@@ -1846,7 +1917,6 @@ copia: Hoje — 09/10/2026
 #v3SaintName “São Daniel e companheiros, mártires; São Francisco de Borja, presbítero; e mais um nome para a linha ficar comprida”
 button {data-tape=2} › b.sm “1036 / 1038” › small “Missa” › span.v3-sr “: página da fita 2, Missa do dia. Mostra a fita na lista”
 button {data-tape=3} › b “489” › small “Prefácio” › span.v3-sr “: página da fita 3, Prefácio. Mostra a fita na lista”
-button {data-tape=5} › b “588” › small “Bênção” › span.v3-sr “: página da fita 5, Bênção. Mostra a fita na lista”
 div › h3 “Ritos Iniciais” › p “Saudação A · Ato Penitencial”
 div › h3 “Missa do dia” › p “Dia com os textos mais compridos de todos: a Virgem Maria e os Santos Companheiros, com a Missa da Noite e a da Vigília” › em.ok “Conferido no folheto”
 span.v3-num.sm “1036 / 1038” › small “PÁGINA”
@@ -1985,7 +2055,6 @@ copia: Hoje — 10/10/2026
 #v3NoteCel.v3-note “São João XXIII — memória facultativa omitida por coincidir com domingo.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
 (foto inteira: 121 linhas, código m6d2v5)
 == 2026-11-01
-#v3MonthLabel “Novembro de 2026”
 #v3Title.v3-title “Todos os Santos”
 button {data-tape=2} › b “842” › small “Missa” › span.v3-sr “: página da fita 2, Missa do dia. Mostra a fita na lista”
 button {data-tape=3} › b “843” › small “Prefácio” › span.v3-sr “: página da fita 3, Prefácio. Mostra a fita na lista”
@@ -1998,24 +2067,7 @@ span.v3-num “843” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Na festa de um Santo” › em.ok “Conferido no folheto”
 (foto inteira: 116 linhas, código an37ks)
 == 2026-11-02
-#v3Rib.v3-rib {background: linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%);}
-#v3Title.v3-title “Comemoração de Todos os Fiéis Defuntos”
-#v3Dot {background: linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%);}
-#v3Chip “Preta ou roxa”
-#v3Grade “Comemoração”
-button {data-tape=2} › b.sm “846 / 847 / 848” › small “Missa” › span.v3-sr “: página da fita 2, Missa do dia. Mostra a fita na lista”
-button {data-tape=3} › b “521” › small “Prefácio” › span.v3-sr “: página da fita 3, Prefácio. Mostra a fita na lista”
-button {data-tape=4} › b “537” › small “Or. Euc.” › span.v3-sr “: página da fita 4, Oração Eucarística. Mostra a fita na lista”
-div › h3 “Ritos Iniciais” › p “Saudação A · Ato Penitencial — Primeira fórmula, 1ª opção” › em.ok “Conferido no folheto”
-div › h3 “Missa do dia” › p “Comemoração de Todos os Fiéis Defuntos” › em.ok “Conferido no folheto (pág. 848)”
-div › h3 “Prefácio” › p “Defuntos IV — Da vida terrena à glória do céu” › em.ok “Conferido no folheto”
-div › h3 “Oração Eucarística II” › p “Mistério da fé!” › em.ok “Conferido no folheto”
-span.v3-num “537” › small “PÁGINA”
-div › h3 “Bênção Solene” › p “Celebração pelos Fiéis Defuntos” › em.ok “Conferido no folheto”
-#v3NoteHome.v3-note “Comemoração celebrada neste dia.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
 #v3NoteCel.v3-note “Comemoração celebrada neste dia.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
-jeito de i {aria-hidden=true} pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
-jeito de i.v3-rib {aria-hidden=true} pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
 (foto inteira: 122 linhas, código juuheq)
 == 2026-11-02 celebração
 rola para [{"top":0,"behavior":"instant"}]
@@ -2029,7 +2081,6 @@ span.v3-tg.ok “Conferido no folheto (pág. 848)”
 div › small “Prefácio” › h3 “Prefácio dos Defuntos IV — Da vida terrena à glória do céu”
 div.v3-num “521” › small “PÁGINA”
 div.v3-d › b “Atenção” › span “O folheto indica p. 518; no Missal Romano 2023 este prefácio está na p. 521.”
-div › small “Oração Eucarística” › h3 “Oração Eucarística II”
 div.v3-num “537” › small “PÁGINA”
 div › small “Bênção” › h3 “Bênção Solene — Celebração pelos Fiéis Defuntos”
 (foto inteira: 107 linhas, código 1ecrrby)
@@ -2162,10 +2213,6 @@ div › small “Missa do dia” › h3 “3º Domingo do Advento — Gaudete”
 div.v3-num “110” › small “PÁGINA”
 div.v3-d › b “Formulário” › span “Página da Missa indicada e conferida no folheto oficial (pág. 110).”
 div › small “Prefácio” › h3 “Prefácio do Advento II — A dupla espera de Cristo”
-div.v3-num “453” › small “PÁGINA”
-div.v3-num “536” › small “PÁGINA”
-div › small “Bênção” › h3 “Bênção Solene — Advento”
-div.v3-num “578” › small “PÁGINA”
 (foto inteira: 102 linhas, código 1j70sdb)
 == 2026-12-13 imagem
 traço retângulo 0,0,1080,2032 #f3efe9
@@ -2243,7 +2290,6 @@ copia: Hoje — 13/12/2026
        
        Separação rápida: 430 → 110 → 453 → 536 → 578
 == 2026-12-23
-#v3NoteCel.v3-note “São João Câncio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.” › b “Observação litúrgica”
 (foto inteira: 117 linhas, código 1i8hpbn)
 == 2026-12-24
 (foto inteira: 122 linhas, código 10o9cqj)
@@ -2363,8 +2409,6 @@ b “Ato Penitencial — Terceira fórmula, 1ª opção ” › em.inline-sugges
 span “Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.”
 div › small “Missa do dia” › h3 “Missa do dia 24 de dezembro”
 div.v3-num “124” › small “PÁGINA”
-div › small “Prefácio” › h3 “Prefácio do Advento II”
-span “Mistério da fé! ” › em.inline-suggestion “(sugestão)”
 div.v3-d › b “Uso” › span “Livre escolha na Missa da manhã; o folheto deste dia é o da Missa da Noite.”
 (foto inteira: 121 linhas, código o534wz)
 == 2026-12-24 morning imagem
@@ -3263,8 +3307,6 @@ copia: Hoje — 24/12/2034
 (foto inteira: 118 linhas, código frkt3u)
 == 2034-12-24 vigil celebração
 rola para [{"top":0,"behavior":"instant"}]
-b “Ato Penitencial — Segunda fórmula, 2ª opção ” › em.inline-suggestion “(sugestão)”
-span “No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.”
 div › small “Missa do dia” › h3 “Missa da Vigília do Natal”
 div.v3-num “126” › small “PÁGINA”
 div › small “Prefácio” › h3 “Prefácio do Natal do Senhor I”
@@ -3791,84 +3833,86 @@ aviso: Gerando imagem…
 recarregou 0 vez(es)
 pergunta status.js?daily-check=…
 pergunta status.js?daily-check=…
-mostra 2026-12-23, início, 24/12: null, rolagem auto
+mostra 2026-12-23, início, 24/12: null
 == volta ao site, mesma versão
 recarregou 0 vez(es)
 pergunta sw.js?app-refresh=…
-mostra 2026-12-23, início, 24/12: null, rolagem auto
+mostra 2026-12-23, início, 24/12: null
 == versão nova: recarrega e volta ao mesmo dia e Missa
 recarregou 1 vez(es)
 rola para [{"top":0,"behavior":"instant"}]
-mostra 2026-12-24, início, 24/12: vigil, rolagem manual
+mostra 2026-12-24, início, 24/12: vigil
+== depois da recarga, a rolagem volta a ser a do navegador
+auto
 == a rede ainda entrega a página velha: não insiste
 recarregou 0 vez(es)
 pergunta sw.js?app-refresh=…
 pergunta status.js?daily-check=…
-mostra 2026-12-24, início, 24/12: vigil, rolagem auto
+mostra 2026-12-24, início, 24/12: vigil
 == cinco minutos depois, tenta de novo
 recarregou 1 vez(es)
 rola para [{"top":0,"behavior":"instant"}]
-mostra 2026-12-24, início, 24/12: vigil, rolagem manual
+mostra 2026-12-24, início, 24/12: vigil
 == no modo Celebração espera
 recarregou 0 vez(es)
 rola para [{"top":0,"behavior":"instant"}]
 pergunta sw.js?app-refresh=…
 pergunta status.js?daily-check=…
 pergunta sw.js?app-refresh=…
-mostra 2026-12-24, Celebração, 24/12: vigil, rolagem auto
+mostra 2026-12-24, Celebração, 24/12: vigil
 == saiu da Celebração: recarrega
 recarregou 1 vez(es)
 rola para [{"top":0,"behavior":"instant"}]
-mostra 2026-12-24, início, 24/12: vigil, rolagem manual
+mostra 2026-12-24, início, 24/12: vigil
 == com uma janela aberta espera
 recarregou 0 vez(es)
 pergunta sw.js?app-refresh=…
-mostra 2026-12-24, início, 24/12: vigil, rolagem auto
+mostra 2026-12-24, início, 24/12: vigil
 == fechou a janela: recarrega
 recarregou 1 vez(es)
 rola para [{"top":0,"behavior":"instant"}]
-mostra 2026-12-24, início, 24/12: vigil, rolagem manual
+mostra 2026-12-24, início, 24/12: vigil
 == conteúdo diferente, mas só até ontem: fica como está
 recarregou 0 vez(es)
 pergunta status.js?daily-check=…
-mostra 2026-12-24, início, 24/12: vigil, rolagem auto
+mostra 2026-12-24, início, 24/12: vigil
 == conteúdo novo do dia
 recarregou 1 vez(es)
 rola para [{"top":0,"behavior":"instant"}]
-mostra 2026-12-24, início, 24/12: vigil, rolagem manual
+mostra 2026-12-24, início, 24/12: vigil
 == mesma versão, publicada de novo
 recarregou 1 vez(es)
 rola para [{"top":0,"behavior":"instant"}]
-mostra 2026-12-24, início, 24/12: vigil, rolagem manual
+mostra 2026-12-24, início, 24/12: vigil
 == servidor com erro: fica como está
 recarregou 0 vez(es)
 pergunta sw.js?app-refresh=…
-mostra 2026-12-24, início, 24/12: vigil, rolagem auto
+mostra 2026-12-24, início, 24/12: vigil
 == sem rede: fica como está
 recarregou 0 vez(es)
 pergunta sw.js?app-refresh=…
-mostra 2026-12-24, início, 24/12: vigil, rolagem auto
+mostra 2026-12-24, início, 24/12: vigil
 == devolvida pelo botão "voltar"
 recarregou 0 vez(es)
 pergunta sw.js?app-refresh=…
-mostra 2026-12-24, início, 24/12: vigil, rolagem auto
+mostra 2026-12-24, início, 24/12: vigil
 == volta de outro aplicativo
 recarregou 0 vez(es)
 pergunta sw.js?app-refresh=…
-mostra 2026-12-24, início, 24/12: vigil, rolagem auto
+mostra 2026-12-24, início, 24/12: vigil
 == escondida: não pergunta nada
 recarregou 0 vez(es)
-mostra 2026-12-24, início, 24/12: vigil, rolagem auto
+mostra 2026-12-24, início, 24/12: vigil
 == quatro horas no modo Celebração, com toques: espera
 recarregou 0 vez(es)
 pergunta sw.js?app-refresh=…
-mostra 2026-12-24, Celebração, 24/12: vigil, rolagem auto
+mostra 2026-12-24, Celebração, 24/12: vigil
 == esquecida três horas no modo Celebração: recarrega e começa do zero
 recarregou 1 vez(es)
-mostra 2026-12-23, início, 24/12: null, rolagem manual
+mostra 2026-12-23, início, 24/12: null
 == passa da meia-noite
 recarregou 1 vez(es)
-mostra 2026-12-24, início, 24/12: null, rolagem manual
+mostra 2026-12-24, início, 24/12: null
 
 #### Aberta antes de o robô publicar o dia
 == abre
@@ -3934,7 +3978,6 @@ button {data-date=2027-01-17 aria-pressed=false} › small “dom” › b “17
 #### Robô parado: hoje pronto só pelo Missal
 == abre
 html v3-html lang=pt-BR data-theme-pref=claro --liturgical: #9f2d2d; --liturgical-soft: #c8a96a·0.14; --liturgical-deep: #7d1722; --liturgical-glow: #c8a96a·0.26;
-#v3Week.v3-week {aria-label=Dias da semana --d: 0;}
 span › small “seg” › b “28”
 span › small “ter” › b “29”
 span › small “qua” › b “30”

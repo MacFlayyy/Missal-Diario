@@ -724,14 +724,16 @@ def check_new_memorials():
     twice = {lc.short_name(d["name"]) for d in tab["devotions"].values()} & {lc.short_name(x["n"]) for x in tab["saints"]}
     assert not twice, twice
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    code = html[html.index("function saintLineText(d){"):html.index("function saintDisplayName(d){")]
+    code = html[html.index("function saintLineText(d){"):html.index("function formatDetailValue(value){")]
     program = """const nodes={v3Saint:{},v3SaintName:{}};const document={getElementById:k=>nodes[k]};const window={MISSAL_DEVOCOES:TAB};
 """ + code + """
-const line=(k,d)=>{renderSaintLine(d,k);return nodes.v3SaintName.textContent;};
+const line=(k,d)=>{renderSaintLine(d,k);const t=nodes.v3SaintName.textContent;if(!saintDisplayName(d,k).includes(t)) throw Error("copiado: "+saintDisplayName(d,k)+" | na tela: "+t);return t;};
 const same=(a,b)=>{if(a!==b) throw Error("veio: "+a+" | era: "+b);};
 same(line("2028-09-05",A),"Santa Teresa de Calcutá");
 same(line("2028-10-09",B),B.saint);
 same(line("2028-11-27",{celebration:"x",saint:"—"}),"Nossa Senhora das Graças (Medalha Milagrosa)");
+same(line("2028-12-04",{celebration:"x",saint:"São João Damasceno"}),"São João Damasceno; Santa Bárbara, virgem e mártir");
+same(saintDisplayName({celebration:"x",saint:"—"},"2028-11-28"),"Sem memória litúrgica própria neste dia");
 """
     data = "".join(f"const {n}={json.dumps(v, ensure_ascii=False)};" for n, v in
                    (("TAB", tab), ("A", new_entry(date(2028, 9, 5))), ("B", new_entry(date(2028, 10, 9)))))

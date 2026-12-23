@@ -3,7 +3,7 @@ ou o trecho não faz diferença, ou falta um teste. Os que já foram lidos e nã
 e não saem de novo. Uso: mutantes_robos.py arquivo.py[:quantos] … [SEMENTE=n] [FUNCOES=uma,outra] [PARTE=1/8]   ex.: liturgical_calendar.py:60 update_folheto.py:60"""
 import ast,hashlib,os,random,shutil,subprocess,sys,tempfile,threading,queue,time
 from pathlib import Path
-repo=Path(__file__).resolve().parents[1]; alvos=[a for a in sys.argv[1:] if '=' not in a] or ['liturgical_calendar.py:40','update_folheto.py:40','ritos_texts.py:20','votive_devotions.py:20','build_devotions.py:20','validate_daily.py:20','auto_fix.py:20']
+repo=Path(__file__).resolve().parents[1]; alvos=[a for a in sys.argv[1:] if '=' not in a] or ['liturgical_calendar.py','update_folheto.py','ritos_texts.py','votive_devotions.py','auto_fix.py','generate_daily.py','validate_daily.py','build_devotions.py']
 random.seed(int(next((a[8:] for a in sys.argv if a.startswith('SEMENTE=')),'7'))); funcoes=set(filter(None,next((a[8:] for a in sys.argv if a.startswith('FUNCOES=')),'').split(',')))
 CMP={ast.Eq:ast.NotEq,ast.NotEq:ast.Eq,ast.Lt:ast.LtE,ast.LtE:ast.Lt,ast.Gt:ast.GtE,ast.GtE:ast.Gt,ast.In:ast.NotIn,ast.NotIn:ast.In,ast.Is:ast.IsNot,ast.IsNot:ast.Is}
 def pontos(tree):
@@ -52,6 +52,10 @@ for a in alvos:
         l=linhas[n.lineno-1].strip()[:150]; k=(nome,f,t[0],l); iguais[k]=iguais.get(k,0)+1     # (o código não depende do número da linha)
         jobs.append((nome,f,n.lineno,t[0],l,novo,hashlib.sha1(f'{nome} {f} {t[0]} {l} {iguais[k]}'.encode()).hexdigest()[:8]))
 random.shuffle(jobs); jobs=jobs[parte-1::de]; fila=queue.Queue(); [fila.put(j) for j in jobs]; print('mutantes',len(jobs),flush=True)
+# Antes de tudo: sem mudança nenhuma, os testes têm de passar. (Em 23/12/2026 um deles já falhava, e parecia que todos os defeitos eram percebidos.)
+for t in ('scripts/test_regressions.py','scripts/check_missal_references.py'):
+    r=subprocess.run([sys.executable,t],cwd=repo,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),capture_output=True,text=True)
+    if r.returncode: sys.exit(f'PROBLEMA: {t} já falha sem mudança nenhuma; o resultado não valeria nada. '+(r.stderr or r.stdout).strip().split(chr(10))[-1][:300])
 lock=threading.Lock(); cont={'morto':0,'vivo':0,'lido':0}; ini=time.time()
 def trabalha(w):
     C=Path(tempfile.mkdtemp(prefix='mut-'))/'site'; shutil.copytree(repo,C,ignore=shutil.ignore_patterns('.git','node_modules')); env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')

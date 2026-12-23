@@ -106,6 +106,10 @@ async function lista() {
 
 async function roda() {
   const [n, de] = PARTE.split('/').map(Number), minhas = JSON.parse(fs.readFileSync(ARQ, 'utf8')).filter((_, i) => i % de === n - 1).slice(0, +QUANTOS), t0 = Date.now(), MIN = +(process.env.MINUTOS || 50);
+  { // Antes de tudo: sem mudança nenhuma, a primeira auditoria tem de passar; senão pareceria que todos os defeitos são percebidos.
+    const s = await servidor({mudado: {}}), f = await auditar(AUDITORIAS[0], s.address().port); s.close();
+    if (f.length) { console.log(`PROBLEMA: ${AUDITORIAS[0]} já falha sem mudança nenhuma; o resultado não valeria nada: ${f[0]}`); process.exit(0); }
+  }
   const linhaDe = m => original[m.arquivo].slice(0, m.a).split('\n').length, limpo = s => s.replace(/\s+/g, ' ').slice(0, 110);
   const total = minhas.length, resto = [], quem = {}, cedo = MIN * (AUDITORIAS.length > 1 ? 0.7 : 1); let feitas = 0, cegos = 0, lidos = 0;
   const texto = m => { const o = original[m.arquivo]; return `${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`; };

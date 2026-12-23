@@ -5,12 +5,16 @@ python3 -m pip install -q pip-audit bandit vulture zizmor pyright ruff pyflakes 
 echo "== pacotes de Python com falha de segurança conhecida (pip-audit)"
 python3 -m pip_audit -r requirements.txt -f json -o "$T/pip.json" >/dev/null 2>&1; python3 - "$T/pip.json" <<'P'
 import json, sys
+# Lidas uma por uma e sem efeito aqui. Só valem enquanto não houver versão corrigida: quando sair, voltam a aparecer.
+LIDAS = {"CVE-2026-137940": "Pillow, ImageMath: os robôs não usam essa parte (23/12/2026)"}
 try:
     r = json.load(open(sys.argv[1]))
 except Exception as e:
-    print("não terminou:", e); sys.exit()
+    print("PROBLEMA: pip-audit não terminou:", e); sys.exit()
 for d in r["dependencies"]:
     v = d.get("vulns") or []
+    for i in [i for i in v if i["id"] in LIDAS and not i["fix_versions"]]:
+        print("ok, sem correção ainda:", i["id"], "—", LIDAS[i["id"]]); v.remove(i)
     if v:
         print(f"PROBLEMA: {d['name']} {d['version']} — {len(v)} falha(s); corrigidas em: {sorted({x for i in v for x in i['fix_versions']})}; sem correção: {[i['id'] for i in v if not i['fix_versions']]}")
         for i in v[:4]:
@@ -46,11 +50,17 @@ except Exception as e:
 P
 shellcheck -f gcc scripts/*.sh analise/*.sh 2>/dev/null
 echo "== senhas no histórico inteiro (gitleaks)"; curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz -C "$T" gitleaks
-"$T/gitleaks" git --no-banner --redact --report-format json --report-path "$T/g.json" . >/dev/null 2>&1; python3 -c '
+cat > "$T/senhas.toml" <<'S'
+[extend]
+useDefault = true
+[allowlist]
+description = "Os dois são públicos, escritos na própria página: a chave Pix da doação e o código de visitas da Cloudflare"
+regexes = ['''0173246c-3438-4607-9bba-a1109f9501c3''', '''cb75642ba0fd461cb190865b8bbc390e''']
+S
+"$T/gitleaks" git --no-banner --redact --config "$T/senhas.toml" --report-format json --report-path "$T/g.json" . >/dev/null 2>&1; python3 -c '
 import json,sys
-r=json.load(open(sys.argv[1])); 
-for x in r:
-    publico="cf-beacon" in x["Match"] or "cf-beacon" in x.get("Line","")
-    print(("ok (código público da Cloudflare):" if publico else "PROBLEMA:"),x["RuleID"],x["File"],x["StartLine"],x["Commit"][:8],x["Date"][:10])
+try: r=json.load(open(sys.argv[1]))
+except Exception as e: print("PROBLEMA: gitleaks não terminou:",e); sys.exit()
+for x in r: print("PROBLEMA: senha no histórico?",x["RuleID"],x["File"],x["StartLine"],x["Commit"][:8],x["Date"][:10])
 print(len(r),"achado(s)")' "$T/g.json"
 echo "FIM código"

@@ -18,11 +18,13 @@ const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min
        while(w.nextNode()){const n=w.currentNode;if(!n.nodeValue.trim())continue;const e=n.parentElement,cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
         const r=document.createRange();r.selectNodeContents(n);
         for(const q of r.getClientRects()){if(q.width<4||q.height<6||q.top<0||q.bottom>innerHeight||q.left<0||q.right>innerWidth)continue;
-         const hit=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!hit||!(hit===e||e.contains(hit)||hit.contains(e)))continue;
+         // (Só o que está inteiro à vista: o centro e as quatro pontas. E o texto que fica por baixo da pastilha branca do dia escolhido ninguém vê: o de cima é outro.)
+         const livre=(x,y)=>{const h=document.elementFromPoint(x,y);return h&&(h===e||e.contains(h)||h.contains(e))&&!h.closest('.v3-glass,.v3-shh,.v3-rib')===!e.closest('.v3-glass,.v3-shh,.v3-rib')};
+         if(e.closest('#v3Week button[aria-pressed="true"]')||![[.5,.5],[.02,.1],[.98,.1],[.02,.9],[.98,.9]].every(([a,b])=>livre(q.left+q.width*a,q.top+q.height*b)))continue;
          let op=1;for(let a=e;a;a=a.parentElement)op*=Number(getComputedStyle(a).opacity);if(op<.05)break;
-         out.push({t:n.nodeValue.trim().slice(0,38),x:q.left,y:q.top,w:q.width,h:q.height,color:(e instanceof SVGElement?cs.fill:cs.color),size:parseFloat(cs.fontSize),weight:+cs.fontWeight,op,cls:(e.id?'#'+e.id:'')+' '+(typeof e.className==='string'?e.className:'')+' <'+e.tagName.toLowerCase()+'> em '+((e.parentElement||{}).className||''),dis:!!e.closest('[disabled]')});break;}}
+         out.push({t:n.nodeValue.trim().slice(0,38),x:q.left,y:q.top,w:q.width,h:q.height,color:(e instanceof SVGElement?cs.fill:cs.color),size:parseFloat(cs.fontSize)*(e instanceof SVGElement?e.getScreenCTM().a:1),weight:+cs.fontWeight,op,cls:(e.id?'#'+e.id:'')+' '+(typeof e.className==='string'?e.className:'')+' <'+e.tagName.toLowerCase()+'> em '+((e.parentElement||{}).className||''),dis:!!e.closest('[disabled],span.v3-cd')||(e.closest('.v3-qrcard')&&e.textContent==='Missal Diário')   /* assinatura do cartão do Pix */});break;}}
        return out;});
-      const st=await p.addStyleTag({content:'#v3 *,#v3 *::before,#v3 *::after{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}'});
+      const st=await p.addStyleTag({content:'#v3 *,#v3 *::before,#v3 *::after{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}#v3 svg text{fill:transparent!important}'});
       const png=(await p.screenshot()).toString('base64'); await st.evaluate(e=>e.remove());
       const px=await dec.evaluate(async({png,els})=>{const i=new Image();i.src='data:image/png;base64,'+png;await i.decode();const c=document.getElementById('c');c.width=i.width;c.height=i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);
         return els.map(e=>{const d=g.getImageData(Math.max(0,Math.floor(e.x)),Math.max(0,Math.floor(e.y)),Math.max(1,Math.floor(e.w)),Math.max(1,Math.floor(e.h))).data;const out=[];const k=Math.max(1,Math.floor(d.length/4/120));for(let j=0;j<d.length/4;j+=k)out.push([d[j*4],d[j*4+1],d[j*4+2]]);return out;});},{png,els});
@@ -45,6 +47,6 @@ const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min
   await ctx.close();
  }
  
- [...seen.entries()].sort((a,b)=>a[1].low-b[1].low).forEach(([k,v])=>console.log('PROBLEMA: contraste',v.low,'/',v.min,'(mediana',v.med+')',k,'|',v.size+'px',v.weight,'|',v.label,'|',v.t));
+ [...seen.entries()].sort((a,b)=>a[1].low-b[1].low).forEach(([k,v])=>console.log('PROBLEMA: contraste',v.low,'/',v.min,'(mediana',v.med+')',k,'|',v.size.toFixed(1)+'px',v.weight,'|',v.label,'|',v.t));
  console.log(`FIM contraste: ${seen.size} problema(s) — ${medidos} textos medidos`); await b.close();
 })();

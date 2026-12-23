@@ -202,6 +202,9 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.toca('#v3CalNext'); await t.foto('mês seguinte'); await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.foto('Calendário de novo: fecha'); await t.toca('#v3MonthBtn'); await t.toca('#v3CalToday'); await t.foto('ir para hoje');
     await t.toca('.v3-gt[data-v3-tab="cel"]'); await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.toca('#v3CalGrid button[data-date="2026-12-27"]'); await t.foto('troca de dia dentro do modo Celebração'); await t.toca('.v3-gt[data-v3-tab="home"]'); await t.dia('2026-12-23');
     await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('Mais de novo: fecha');
+    await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('.v3-gt[data-v3-tab="cel"]'); await t.foto('Celebração com o Mais aberto: fecha e entra'); await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.toca('.v3-gt[data-v3-tab="home"]'); await t.foto('Início com o calendário aberto: fecha e volta');
+    await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.dia('2026-11-02'); await t.foto('o dia muda com o calendário aberto'); await t.tecla('Escape'); await t.dia('2026-12-23');
+    for (const a of ['more', 'cal']) { await t.p.evaluate(a => { document.activeElement.blur(); document.querySelector(`.v3-gt[data-v3-tab="${a}"]`).click(); }, a); await t.espera(); await t.tecla('Escape'); await t.foto(`${a}, com um toque que não põe o foco no botão (iPhone): fecha e o foco volta para ele`); }
     await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('mais opções');
     for (const tema of ['escuro', 'auto', 'claro']) { await t.toca(`[data-theme-choice="${tema}"]`); await t.foto('tema ' + tema); }
     await t.toca('#v3MoreSheet [data-v3-act="copy"]'); await t.foto('copiar'); await t.espera(9000); await t.foto('o aviso some');
@@ -334,11 +337,12 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     const corpo = n.startsWith('sw.js') ? `const CACHE_NAME = "missal-diario-${s.versao || atual}";` : n.startsWith('data.js') ? (s.marcacoes ? 'window.MISSAL_DATA=' : '') : JSON.stringify({availableThrough: s.ate || '2026-12-23', contentVersion: s.conteudo || 'a', lastSuccessfulUpdateAt: s.hora || '1'});
     return {ok: !s.erro && Boolean(corpo), text: async () => corpo}; }; };
   await sessao(b, 'O servidor muda com o site aberto', {hoje: '2026-12-23T10:00:00', status: {contentVersion: 'a', lastSuccessfulUpdateAt: '1'}, antes: servidor}, async t => {
-    const muda = s => t.p.evaluate(s => sessionStorage.setItem('servidor', JSON.stringify(s)), s), onde = () => t.p.evaluate(() => `mostra ${window.currentDateKey}, ${document.body.classList.contains('v3-cel') ? 'Celebração' : 'início'}, 24/12: ${december24Choice}, rolagem ${history.scrollRestoration}`);
+    const muda = s => t.p.evaluate(s => sessionStorage.setItem('servidor', JSON.stringify(s)), s), onde = () => t.p.evaluate(() => `mostra ${window.currentDateKey}, ${document.body.classList.contains('v3-cel') ? 'Celebração' : 'início'}, 24/12: ${december24Choice}`);
     const passo = async (titulo, ms) => { relato.push('== ' + titulo); await t.recarregou(ms); relato.push(...await t.feito(), await onde()); }, volta = () => t.p.evaluate(() => { dispatchEvent(new Event('focus')); });
     await t.abre(); await t.feito(); await passo('nada muda em dois minutos', 120000);
     await volta(); await passo('volta ao site, mesma versão', 1000);
     await t.dia('2026-12-24', 'vigil'); await muda({versao: 'nova1'}); await volta(); await passo('versão nova: recarrega e volta ao mesmo dia e Missa', 1000);
+    await t.espera(2000); relato.push('== depois da recarga, a rolagem volta a ser a do navegador', ...await t.feito(), await t.p.evaluate(() => history.scrollRestoration));
     await volta(); await passo('a rede ainda entrega a página velha: não insiste', 61000);
     await t.espera(300000); await t.feito(); await volta(); await passo('cinco minutos depois, tenta de novo', 1000);
     await muda({versao: 'nova2'}); await t.p.evaluate(() => v3SetView('cel')); await t.espera(); await t.p.evaluate(() => dispatchEvent(new Event('pointerdown'))); await t.p.evaluate(() => checkPublishedVersion()); await passo('no modo Celebração espera', 61000);
