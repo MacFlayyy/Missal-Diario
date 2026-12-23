@@ -22,7 +22,7 @@ function gravador() {
   const animar = Element.prototype.animate; window.__quadro = () => animar.call(document.documentElement, [{}, {}], 1).finished.then(() => 1);
   Element.prototype.animate = function (q, o) { feito.push(`anima ${nome(this)} ${JSON.stringify(q)} ${JSON.stringify(o)}`); return {cancel() {}, finished: Promise.resolve()}; };
   Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { if (window.__recusa) throw new Error('não'); feito.push(...('copia: ' + t).split('\n').map((l, i) => i ? '       ' + l : l)); }}});
-  document.execCommand = c => { feito.push('comando ' + c); return !window.__recusa; };
+  document.execCommand = c => { feito.push(`comando ${c}: ${String((document.activeElement || {}).value || '').split('\n')[0]}`); return !window.__recusa; };
   const manda = async d => { feito.push('compartilha ' + JSON.stringify({...d, files: d.files && d.files.map(f => f.name + ' ' + f.type)})); if (window.__desiste) throw Object.assign(new Error('desistiu'), {name: window.__desiste}); };
   if (!window.__semCompartilhar) { navigator.share = manda; navigator.canShare = () => true; } else { delete Navigator.prototype.share; delete Navigator.prototype.canShare; }
   // Imagem de compartilhar: cada traço, com a cor, a letra e o lugar.
@@ -46,6 +46,7 @@ function gravador() {
   };
   for (const [m, faz] of Object.entries(anota)) if (P[m]) { const f = P[m]; P[m] = function (...a) { desenho.push(faz(this, a)); return f.apply(this, a); }; }
   const saida = HTMLCanvasElement.prototype.toBlob; HTMLCanvasElement.prototype.toBlob = function (r, ...a) { desenho.push(`imagem ${this.width}×${this.height} ${a.join(' ')}`); return saida.call(this, r, ...a); };
+  addEventListener('beforeunload', () => { window.__saindo = true; });
   addEventListener('DOMContentLoaded', () => {   // quanto tempo cada aviso fica na tela
     const t = document.getElementById('v3Toast'); let aberto = null; if (!t) return;
     new MutationObserver(() => { const on = t.classList.contains('open'); if (on && aberto === null) aberto = Date.now(); else if (!on && aberto !== null) { feito.push(`aviso ficou ${Math.round((Date.now() - aberto) / 100) / 10} s`); aberto = null; } }).observe(t, {attributes: true, attributeFilter: ['class']});
@@ -96,7 +97,7 @@ function novas(antes, depois) {   // só as linhas que apareceram; das que saír
   return out.concat(saiu ? [`(saíram ${saiu} linhas)`] : []);
 }
 
-/* ---------- compara, parte por parte; na imagem, 1 ponto de diferença não conta (arredondamento) ---------- */
+/* ---------- compara, parte por parte ---------- */
 function partes(linhas) {
   const m = new Map(); let sessao = '', k = '';
   for (const l of linhas) {
@@ -104,8 +105,6 @@ function partes(linhas) {
   }
   return m;
 }
-const numeros = l => l.match(/-?\d+/g) || [];
-const igual = (x, y) => x === y || (x !== undefined && y !== undefined && x.startsWith('traço ') && x.replace(/-?\d+/g, '#') === y.replace(/-?\d+/g, '#') && numeros(x).every((v, i) => Math.abs(v - numeros(y)[i]) <= 1));
 const esperado = GRAVAR ? new Map() : partes(fs.readFileSync(ESPERADO, 'utf8').split('\n')), conferidas = new Set(); let falhas = 0;
 const falha = (k, porque) => { falhas++; console.log(`FALHA ${k}: ${porque}`); };
 function confere(linhas, acabou) {   // chamada a cada foto, para reclamar logo; a última parte pode ainda estar pela metade
@@ -113,7 +112,7 @@ function confere(linhas, acabou) {   // chamada a cada foto, para reclamar logo;
   for (const [k, veio] of todas) {
     if (conferidas.has(k)) continue;
     const era = esperado.get(k); conferidas.add(k); if (!era) { falha(k, 'parte nova'); continue; }
-    const i = Array.from({length: Math.max(era.length, veio.length)}, (_, j) => j).find(j => !igual(era[j], veio[j]));
+    const i = Array.from({length: Math.max(era.length, veio.length)}, (_, j) => j).find(j => era[j] !== veio[j]);
     if (i === undefined) console.log('OK    ' + k); else falha(k, `esperado «${(era[i] || '(nada)').slice(0, 260)}» e veio «${(veio[i] || '(nada)').slice(0, 260)}»`);
   }
 }
@@ -122,13 +121,16 @@ const relato = [], vistas = new Set();
 // Cada foto escreve só as linhas que ainda não apareceram em nenhuma outra, mais um código da foto inteira (muda se faltar ou sobrar qualquer coisa).
 function resumo(linhas) {
   let h = 7; for (const x of linhas.join('\n')) h = (h * 31 + x.codePointAt(0)) >>> 0;
-  const out = linhas.filter(l => !vistas.has(l) && vistas.add(l)); return [...out, `(foto inteira: ${linhas.length} linhas, código ${h.toString(36)})`];
+  const out = linhas.filter(l => !vistas.has(l) && vistas.add(l)); const estado = linhas.filter(l => /^(html|body) /.test(l)).map(l => l.split(' ').filter(x => /^(theme-dark|v3-cel|v3-rolou|data-theme-pref=.*)$/.test(x)).join(' ')).filter(Boolean).join(' ');
+  return [...out, `(foto inteira: ${linhas.length} linhas, código ${h.toString(36)}${estado ? '; ' + estado : ''})`];
 }
-async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], antes, opcoes = {}, so}, faz) {   // falta: arquivos que não baixam
+async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], antes, opcoes = {}, so, endereco = ORIGIN + 'index.html'}, faz) {   // falta: arquivos que não baixam
   const c = await b.newContext({...tela, timezoneId: 'America/Sao_Paulo', locale: 'en-US', serviceWorkers: 'block', reducedMotion: 'reduce', ...opcoes});   // aparelho em inglês: o site tem de continuar em português
-  const meus = {...dias}; if (so) for (const k of Object.keys(meus)) if (!so.includes(k)) delete meus[k];
-  const js = (nome, corpo) => r => falta.includes(nome) ? r.abort() : r.fulfill({contentType: 'text/javascript; charset=utf-8', body: corpo});
+  const ate = async f => { for (let i = 0; i < 600; i++) { if (await f()) return; await p.waitForTimeout(25); } throw new Error('esperou 15 segundos por algo que não aconteceu'); };
+  let negados = 0; const meus = {...dias}; if (so) for (const k of Object.keys(meus)) if (!so.includes(k)) delete meus[k];
+  const js = (nome, corpo) => r => falta.includes(nome) ? (negados++, r.abort()) : r.fulfill({contentType: 'text/javascript; charset=utf-8', body: corpo});
   await c.route(u => !u.href.startsWith(ORIGIN) && !/^(data|blob):/.test(u.href), r => r.abort());
+  if (!endereco.startsWith(ORIGIN)) await c.route(u => u.href.startsWith(new URL(endereco).origin), async r => r.fulfill({response: await c.request.get(ORIGIN + new URL(r.request().url()).pathname.slice(1))}));
   await c.route(/\/data\.js/, js('data', 'window.MISSAL_DATA=' + JSON.stringify(meus)));
   await c.route(/\/status\.js/, js('status', 'window.MISSAL_STATUS=' + JSON.stringify({availableThrough: hoje.slice(0, 10), sundayPreview: '2026-12-27', leafletPreviews: ['2026-12-24', '2026-12-25'], ...status})));
   await c.route(/\/devocoes\.js/, js('devocoes', 'window.MISSAL_DEVOCOES=' + JSON.stringify(devocoes)));
@@ -136,7 +138,8 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
   const p = await c.newPage(); p.setDefaultTimeout(15000);
   if (antes) await p.addInitScript(antes);
   await p.addInitScript(gravador);
-  await p.clock.install({time: new Date(hoje + '-03:00')});
+  // Relógio de mentira, parado desde antes de abrir: o tempo só anda quando o teste manda, e computador lento não muda nada.
+  await p.clock.install({time: new Date(new Date(hoje + '-03:00') - 1000)}); await p.clock.pauseAt(new Date(hoje + '-03:00'));
   p.on('pageerror', e => relato.push('ERRO NA PÁGINA ' + e.message));
   p.on('dialog', d => { relato.push('JANELA DO NAVEGADOR ' + d.message()); d.dismiss().catch(() => {}); });
   let navegou = 0; p.on('framenavigated', f => { if (f === p.mainFrame()) navegou++; });
@@ -144,20 +147,30 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
   let ultimaImagem = [];
   const t = {
     p, espera: async (ms = 300) => { await p.clock.runFor(ms); await p.evaluate(() => 1); },
-    abre: async (ms = 300) => { await p.goto(ORIGIN + 'index.html', {waitUntil: 'load'}); await p.addStyleTag({content: '*,*::before,*::after{transition:none!important;animation:none!important}'});   // foto parada
-      await p.evaluate(() => document.fonts.ready.then(() => 1)); await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 1000)); await t.espera(ms); },
+    abre: async (ms = 1300) => { await p.goto(endereco, {waitUntil: 'load'}); await p.addStyleTag({content: '*,*::before,*::after{transition:none!important;animation:none!important}'});   // foto parada
+      await p.evaluate(() => document.fonts.ready.then(() => 1)); await t.espera(ms); },
     foto: async (titulo, so) => { if (!GRAVAR) confere(relato.slice(comeco)); await p.evaluate(() => __quadro().then(__quadro)); const l = await p.evaluate(fotografa, so); relato.push('== ' + titulo, ...await t.feito(), ...resumo(l)); },
     feito: () => p.evaluate(() => window.__feito.splice(0)),
     toca: async (sel, ms) => { await p.evaluate(s => { const el = document.querySelector(s); el.focus({preventScroll: true}); el.click(); }, sel); await t.espera(ms); },
     tecla: async (k, ms) => { await p.keyboard.press(k); await t.espera(ms); },
     // Espera o tempo pedido e diz quantas vezes a página se recarregou sozinha
-    recarregou: async ms => { const era = navegou; await p.clock.runFor(ms).catch(() => {}); await p.waitForTimeout(250); await p.waitForLoadState('load'); if (navegou > era) await t.espera(300); relato.push(`recarregou ${navegou - era} vez(es)`); },
-    voltam: () => { falta.length = 0; },
+    recarregou: async ms => {
+      const era = navegou; await p.clock.runFor(ms).catch(() => {});
+      for (let vistas = era; ; vistas = navegou) {
+        const saindo = await p.evaluate(() => __quadro().then(__quadro).then(() => Boolean(window.__saindo))).catch(() => true);   // sem resposta: já está recarregando
+        if (saindo) await ate(() => navegou > vistas); if (navegou === vistas) break;
+        await ate(() => p.evaluate(() => document.readyState === 'complete' && typeof v3SetView === 'function' && !window.__saindo).catch(() => false)); await t.espera(300);
+      }
+      relato.push(`recarregou ${navegou - era} vez(es)`);
+    },
+    // A imagem fica pronta quando ficar (computador lento demora mais): espera por ela, e não um tempo certo
+    acao: async a => { await p.evaluate(a => { const f = window.shareCurrentImage; if (!f.minha) { window.shareCurrentImage = () => (window.__imagem = f()); window.shareCurrentImage.minha = true; } document.querySelector(`#v3MoreSheet [data-v3-act="${a}"]`).click(); }, a); await t.espera(); await p.evaluate(() => window.__imagem); await t.espera(50); },
+    voltam: () => { falta.length = 0; }, negados: () => negados,
     dia: async (k, escolha) => { await p.evaluate(([k, e]) => { if (e) { december24Choice = e; } render(k); }, [k, escolha]); await t.espera(50); },
     // Lista das Missas votivas: uma linha por cartão
     votivas: async (titulo, quais) => { relato.push('== ' + titulo, ...await p.evaluate(q => [...document.querySelectorAll('#v3VotList > *')].filter(new Function('e', 'return (' + q + ')(e)')).map(e => (e.id ? e.id + ' ' : '') + [...e.querySelectorAll('summary b, summary small, summary .v3-num')].map(x => (x.className ? '[' + x.className + '] ' : '') + x.textContent + (x.querySelector('i') ? ' ' + x.querySelector('i').style.background.slice(0, 18) : '')).join(' | ') || e.className + ' ' + e.textContent), quais.toString())); },
     // …e só o que muda de um dia para o outro: se pode celebrar, quando e por quê
-    situacoes: async titulo => { relato.push('== ' + titulo, ...await p.evaluate(() => [...document.querySelectorAll('#v3VotList > *')].filter(e => !/^vot-[ms]-/.test(e.id)).map(e => e.id ? e.id + ' ' + [...e.querySelectorAll('.v3-vwhen, .v3-vwhen ~ small, summary .v3-num')].map(x => x.className.replace('v3-', '') + ' ' + x.textContent).join(' | ') : e.className + ' ' + e.textContent))); },
+    situacoes: async titulo => { relato.push('== ' + titulo, ...await p.evaluate(() => [...document.querySelectorAll('#v3VotList > *')].filter(e => !/^vot-[ms]-/.test(e.id)).map(e => e.id ? e.id + ' ' + [...e.querySelectorAll('.v3-vwhen, .v3-vwhen ~ small, summary .v3-num, .v3-vls .v3-r:nth-child(2) p')].map(x => x.className.replace('v3-', '') + ' ' + x.textContent).join(' | ') : e.className + ' ' + e.textContent))); },
     copia: async titulo => { await p.evaluate(() => copyQuickSeparation(false)); relato.push('== ' + titulo, ...await t.feito()); },
     imagem: async titulo => { await p.evaluate(async () => { window.__desenho.length = 0; await buildShareImageBlob(); }); const l = (await p.evaluate(() => window.__desenho.splice(0))).map(x => 'traço ' + x); relato.push('== ' + titulo, ...novas(ultimaImagem, l)); ultimaImagem = l; },
   };
@@ -180,13 +193,15 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.toca('#v3CalPrev'); await t.foto('mês anterior'); await t.toca('#v3CalPrev'); await t.foto('primeiro mês');
     await t.toca('#v3CalGrid button[data-date="2026-10-11"]'); await t.foto('escolhe 11 de outubro');
     await t.toca('#v3MonthBtn'); await t.foto('calendário pelo nome do mês'); await t.toca('#v3Dim'); await t.foto('toque fora não fecha o calendário');
-    await t.toca('#v3CalNext'); await t.toca('#v3CalToday'); await t.foto('ir para hoje');
+    await t.toca('#v3CalNext'); await t.foto('mês seguinte'); await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.foto('Calendário de novo: fecha'); await t.toca('#v3MonthBtn'); await t.toca('#v3CalToday'); await t.foto('ir para hoje');
+    await t.toca('.v3-gt[data-v3-tab="cel"]'); await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.toca('#v3CalGrid button[data-date="2026-12-27"]'); await t.foto('troca de dia dentro do modo Celebração'); await t.toca('.v3-gt[data-v3-tab="home"]'); await t.dia('2026-12-23');
+    await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('Mais de novo: fecha');
     await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('mais opções');
     for (const tema of ['escuro', 'auto', 'claro']) { await t.toca(`[data-theme-choice="${tema}"]`); await t.foto('tema ' + tema); }
     await t.toca('#v3MoreSheet [data-v3-act="copy"]'); await t.foto('copiar'); await t.espera(9000); await t.foto('o aviso some');
     await t.p.evaluate(() => { window.__recusa = true; }); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('#v3MoreSheet [data-v3-act="copy"]'); await t.foto('copiar, e o aparelho recusa');
     await t.toca('#v3PixCopy'); await t.foto('chave Pix, e o aparelho recusa'); await t.p.evaluate(() => { window.__recusa = false; }); await t.toca('#v3PixCopy'); await t.foto('chave Pix'); await t.espera(9000);
-    const mais = async a => { await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca(`#v3MoreSheet [data-v3-act="${a}"]`); await t.p.waitForTimeout(a === 'image' ? 900 : 60); await t.espera(50); };
+    const mais = async a => { await t.toca('.v3-gt[data-v3-tab="more"]'); await t.acao(a); };
     for (const desiste of ['', 'AbortError', 'NotAllowedError']) {
       await t.p.evaluate(d => { window.__desiste = d; }, desiste);
       for (const a of ['share', 'image']) { await mais(a); await t.foto(`${a} ${desiste || 'aceito'}`); await t.espera(9000); await t.foto('o aviso some'); }
@@ -195,7 +210,7 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.p.evaluate(() => { const e = new Event('beforeinstallprompt', {cancelable: true}); e.prompt = async () => { __feito.push('convite do navegador para instalar'); }; dispatchEvent(e); __feito.push('convite guardado: ' + e.defaultPrevented); });
     await mais('install'); await t.foto('instalar com o convite'); await mais('install'); await t.foto('de novo: o convite só vale uma vez'); await t.espera(9000);
     await t.toca('.v3-gt[data-v3-tab="leaflet"]'); await t.foto('folheto, com o do dia 27 publicado');
-    await mais('votive'); await t.foto('Missas votivas', '#v3VotSheet > .v3-shh, #v3VotList > :not(details), #v3VotList > details:is([id^="vot-m-1-"], [id="vot-d-gracas"], [id^="vot-s-"]:nth-of-type(80))'); await t.votivas('a lista toda', () => true);
+    await mais('votive'); await t.foto('Missas votivas', '#v3VotSheet > .v3-shh, #v3VotList > :not(details), ' + ['m-1-0', 'm-2-1', 'd-gracas', 's-01-25-7', 's-11-02-21', 'sabado-maria'].map(i => '#vot-' + i).join(', ')); await t.votivas('a lista toda', () => true);
     await t.toca('#v3VotList details:nth-of-type(4) summary'); await t.toca('#v3VotList details:nth-of-type(4) summary'); await t.toca('#v3VotSheet [data-v3-close]'); await t.foto('fecha no X');
     await mais('calendar'); await t.foto('calendário pelo Mais'); await t.tecla('Escape'); await t.foto('Esc fecha');
   });
@@ -205,7 +220,16 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     for (const a of ['leaflet', 'copy', 'calendar']) { await t.toca(`.v3-hb [data-v3-act="${a}"]`); await t.foto('botão ' + a); }
     for (let i = 0; i < 4; i++) await t.tecla('Shift+Tab', 20); await t.foto('Shift+Tab dá a volta'); await t.tecla('Tab', 20); await t.foto('Tab segue'); await t.tecla('Escape'); await t.foto('Esc');
     await t.toca('.v3-hb [data-v3-act="more"]'); await t.foto('mais'); await t.toca('#v3Dim'); await t.foto('toque fora fecha');
+    await t.p.emulateMedia({colorScheme: 'light'}); await t.espera(50); await t.foto('o aparelho passa para o claro'); await t.p.emulateMedia({colorScheme: 'dark'}); await t.espera(50); await t.foto('e volta para o escuro');
+    for (const e of ['beforeprint', 'afterprint']) { await t.p.evaluate(e => dispatchEvent(new Event(e)), e); await t.foto(e === 'beforeprint' ? 'imprimindo: cores do papel' : 'depois de imprimir'); }
     await t.toca('[data-theme-choice="claro"]'); await t.abre(); await t.foto('tema claro continua ao abrir de novo');
+  });
+  await sessao(b, 'Aparelho que não deixa guardar nada', {hoje: '2026-12-23T10:00:00', antes: () => { for (const g of ['localStorage', 'sessionStorage']) Object.defineProperty(window, g, {get() { throw new Error('bloqueado'); }}); }}, async t => {
+    await t.abre(); await t.foto('abre'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('[data-theme-choice="escuro"]'); await t.foto('tema escuro vale enquanto a página está aberta');
+  });
+  // No endereço de verdade, para o link compartilhado (os arquivos vêm daqui mesmo)
+  await sessao(b, 'No endereço de verdade', {hoje: '2026-12-23T10:00:00', so: ['2026-12-23'], endereco: 'https://missaldiario.com.br/index.html?origem=whatsapp#v3Home'}, async t => {
+    await t.abre(); await t.feito(); await t.p.evaluate(() => shareCurrent()); await t.espera(50); relato.push('== compartilhar', ...await t.feito());
   });
 
   const recarga = (hora, lugar) => ({hoje: hora, antes: `if (!sessionStorage.getItem('ja')) { sessionStorage.setItem('ja', '1'); sessionStorage.setItem('missal-lugar', JSON.stringify(${JSON.stringify(lugar)})); }`});
@@ -225,6 +249,16 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
       await t.p.evaluate(() => openDominicalLeaflet()); await t.espera(50); relato.push('== ' + oque, ...await t.feito(), 'aviso: ' + await t.p.evaluate(() => { const a = document.getElementById('v3Toast'); return a.classList.contains('open') ? a.textContent : '(nenhum)'; }));
       await t.espera(9000); await t.feito();
     }
+    // Só no status (o domingo desta semana, o passado ou o que vem) e endereços que não valem
+    for (const [oque, st, d] of [['no status, o deste domingo', {sundayLeafletDate: '2026-12-27', sundayLeafletDesktopUrl: PDF + 'status-computador.pdf', sundayLeafletMobileUrl: PDF + 'status-celular.pdf'}, {}], ['no status, o do domingo passado', {sundayLeafletDate: '2026-12-20', sundayLeafletUrl: PDF + 'status-passado.pdf'}, {}],
+      ['no status, de um domingo adiante', {sundayLeafletDate: '2027-01-03', sundayLeafletUrl: PDF + 'status-adiante.pdf'}, {}], ['sem https ou sem PDF', {}, {folhetoUrl: 'http://arqbrasilia.com.br/a.pdf', folhetoMobileUrl: 'https://arqbrasilia.com.br/pagina', folhetoDesktopUrl: ''}], ['só nos dados de um domingo antigo', {}, {}, true]]) {
+      await t.p.evaluate(([st, d, antigo, PDF]) => { for (const c of Object.keys(MISSAL_STATUS)) if (/leaflet.*(url|date)/i.test(c)) delete MISSAL_STATUS[c]; Object.assign(MISSAL_STATUS, st); for (const c of ['folhetoDesktopUrl', 'folhetoMobileUrl', 'folhetoUrl']) delete data['2026-12-27'][c]; Object.assign(data['2026-12-27'], d); if (antigo) { data['2026-10-11'].folhetoUrl = PDF + 'antigo.pdf'; data['2026-12-14'].folhetoUrl = PDF + 'dia-de-semana.pdf'; } }, [st, d, oque.startsWith('só nos dados'), PDF]);
+      await t.p.evaluate(() => openDominicalLeaflet()); await t.espera(50); relato.push('== ' + oque, ...await t.feito(), 'aviso: ' + await t.p.evaluate(() => { const a = document.getElementById('v3Toast'); return a.classList.contains('open') ? a.textContent : '(nenhum)'; })); await t.espera(9000); await t.feito();
+    }
+  });
+  await sessao(b, 'Folheto do dia escolhido', {hoje: '2026-12-23T10:00:00'}, async t => {
+    await t.abre(); await t.feito(); relato.push('== em cada dia');
+    for (const k of Object.keys(dias)) { await t.dia(k); await t.feito(); await t.p.evaluate(() => openDominicalLeaflet()); relato.push(k + ' ' + (await t.feito()).join('; ').replace(/ \|.*/, '')); }
   });
 
   await sessao(b, 'Cada dia de exemplo', {hoje: '2026-12-23T10:00:00'}, async t => {
@@ -243,7 +277,8 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     }
   });
 
-  for (const h of ['2027-01-13', '2027-01-16', '2027-01-25', '2027-02-10', '2027-05-11', '2026-10-06']) await sessao(b, 'Missas votivas em ' + h, {hoje: h + 'T10:00:00'}, async t => {
+  for (const h of ['2027-01-13', '2027-01-16', '2027-01-25', '2027-02-10', '2027-05-11', '2026-10-06', '2027-12-05'])   // (a última: lista velha, com as datas já passadas)
+    await sessao(b, 'Missas votivas em ' + h, {hoje: h + 'T10:00:00'}, async t => {
     await t.abre(); await t.feito(); await t.p.evaluate(() => document.querySelector('#v3MoreSheet [data-v3-act="votive"]').click()); await t.espera();
     await t.situacoes(h);
     if (await t.p.evaluate(() => { const g = document.querySelector('[data-vot-go]'); if (g) g.click(); return Boolean(g); })) { await t.espera(50); relato.push('== toca no que é de hoje', ...await t.feito(), await t.p.evaluate(() => [...document.querySelectorAll('#v3VotList details[open]')].map(e => 'aberto ' + e.id + ' ' + e.className).join('; '))); }
@@ -256,14 +291,15 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     ['Chrome no Android', ANDROID + ') AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36'], ['Facebook no Android', ANDROID + '; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/540.0]'], ['Firefox no Android', 'Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0']])
     await sessao(b, nome, {hoje: '2026-12-23T10:00:00', so: ['2026-12-23'], opcoes: {userAgent}, antes: `window.__semCompartilhar = true; Object.defineProperty(navigator, 'maxTouchPoints', {get: () => ${toque}});`}, async t => {
       await t.abre(); await t.feito();
-      for (const a of ['install', 'image']) { await t.p.evaluate(a => document.querySelector(`#v3MoreSheet [data-v3-act="${a}"]`).click(), a); await t.p.waitForTimeout(a === 'image' ? 900 : 60); await t.espera(50); relato.push('== ' + a, ...await t.feito(), 'aviso: ' + await t.p.evaluate(() => document.getElementById('v3Toast').textContent)); }
+      for (const a of ['install', 'image']) { await t.acao(a); relato.push('== ' + a, ...await t.feito(), 'aviso: ' + await t.p.evaluate(() => document.getElementById('v3Toast').textContent)); }
     });
 
   // O site aberto enquanto o servidor muda (a resposta do servidor é de mentira; a recarga é de verdade)
   const servidor = () => { window.fetch = async u => {
-    const s = JSON.parse(sessionStorage.getItem('servidor') || '{}'), n = String(u).replace(/^.*\//, '').replace(/=\d+/, '=…'); window.__feito.push('pergunta ' + n); if (s.fora) throw new TypeError('sem rede');
+    const s = JSON.parse(sessionStorage.getItem('servidor') || '{}'), n = String(u).replace(/^.*\//, '').replace(/=[\w-]+/, '=…'); window.__feito.push('pergunta ' + n); if (s.fora) throw new TypeError('sem rede');
     const atual = document.querySelector('script[src^="data.js"]').src.split('v=')[1];
-    return new Response(n.startsWith('sw.js') ? `const CACHE_NAME = "missal-diario-${s.versao || atual}";` : JSON.stringify({availableThrough: s.ate || '2026-12-23', contentVersion: s.conteudo || 'a', lastSuccessfulUpdateAt: s.hora || '1'}), {status: s.erro || 200}); }; };
+    const corpo = n.startsWith('sw.js') ? `const CACHE_NAME = "missal-diario-${s.versao || atual}";` : n.startsWith('data.js') ? (s.marcacoes ? 'window.MISSAL_DATA=' : '') : JSON.stringify({availableThrough: s.ate || '2026-12-23', contentVersion: s.conteudo || 'a', lastSuccessfulUpdateAt: s.hora || '1'});
+    return {ok: !s.erro && Boolean(corpo), text: async () => corpo}; }; };
   await sessao(b, 'O servidor muda com o site aberto', {hoje: '2026-12-23T10:00:00', status: {contentVersion: 'a', lastSuccessfulUpdateAt: '1'}, antes: servidor}, async t => {
     const muda = s => t.p.evaluate(s => sessionStorage.setItem('servidor', JSON.stringify(s)), s), onde = () => t.p.evaluate(() => `mostra ${window.currentDateKey}, ${document.body.classList.contains('v3-cel') ? 'Celebração' : 'início'}, 24/12: ${december24Choice}`);
     const passo = async (titulo, ms) => { relato.push('== ' + titulo); await t.recarregou(ms); relato.push(...await t.feito(), await onde()); }, volta = () => t.p.evaluate(() => { dispatchEvent(new Event('focus')); });
@@ -276,10 +312,20 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.p.evaluate(() => v3SetView('home')); await passo('saiu da Celebração: recarrega', 61000);
     await muda({versao: 'nova3'}); await t.p.evaluate(() => document.querySelector('.v3-gt[data-v3-tab="more"]').click()); await t.espera(); await volta(); await passo('com uma janela aberta espera', 1000);
     await t.tecla('Escape'); await passo('fechou a janela: recarrega', 61000);
+    await muda({conteudo: 'b', ate: '2026-12-22'}); await passo('conteúdo diferente, mas só até ontem: fica como está', 61000);
     await muda({conteudo: 'b', ate: '2026-12-23'}); await passo('conteúdo novo do dia', 61000);
+    await muda({hora: '2', ate: '2026-12-23'}); await passo('mesma versão, publicada de novo', 61000);
     await muda({versao: 'nova4', erro: 503}); await volta(); await passo('servidor com erro: fica como está', 1000); await muda({versao: 'nova4', fora: true}); await volta(); await passo('sem rede: fica como está', 1000);
     await muda({}); await t.p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))); await passo('devolvida pelo botão "voltar"', 1000);
+    await t.p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await passo('volta de outro aplicativo', 1000);
+    await t.p.evaluate(() => { Object.defineProperty(document, 'hidden', {configurable: true, get: () => true}); document.dispatchEvent(new Event('visibilitychange')); }); await passo('escondida: não pergunta nada', 1000); await t.p.evaluate(() => { delete document.hidden; });
+    await t.p.evaluate(() => v3SetView('cel')); await t.p.clock.fastForward(3 * 3600000 + 60000); await t.feito(); await muda({versao: 'nova5'}); await t.p.evaluate(() => checkPublishedVersion()); await passo('esquecida três horas no modo Celebração: recarrega e começa do zero', 1000);
     await t.p.evaluate(() => render('2026-12-23')); await t.p.clock.runFor(1000); await t.p.clock.pauseAt(new Date('2026-12-23T23:59:50-03:00')); await t.feito(); await passo('passa da meia-noite', 20000);
+  });
+
+  await sessao(b, 'Aberta antes de o robô publicar o dia', {hoje: '2026-12-23T00:10:00', status: {availableThrough: '2026-12-22', contentVersion: 'a', lastSuccessfulUpdateAt: '1'}, antes: servidor}, async t => {
+    await t.abre(); await t.foto('abre'); await t.p.evaluate(() => sessionStorage.setItem('servidor', JSON.stringify({ate: '2026-12-22'}))); await t.recarregou(61000); relato.push(...await t.feito());
+    await t.p.evaluate(() => sessionStorage.setItem('servidor', JSON.stringify({ate: '2026-12-23'}))); await t.recarregou(61000); await t.feito();
   });
 
   for (const [nome, op] of [
@@ -287,14 +333,21 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     ['Sábado: domingo sem folheto já liberado', {hoje: '2027-01-16T00:05:00', status: {sundayPreview: '2027-01-17', leafletPreviews: []}}],
     ['Robô parado: hoje pronto só pelo Missal', {hoje: '2026-12-28T09:00:00', status: {availableThrough: '2026-12-26'}}],
     ['Robô parado: hoje nem existe', {hoje: '2026-12-28T09:00:00', status: {availableThrough: '2026-12-26'}, so: ['2026-12-25', '2026-12-26']}],
-    
-    ['Nenhum dia', {hoje: '2026-12-22T10:00:00', so: []}],
+    ['Robô parado: hoje com página a conferir', {hoje: '2026-10-05T09:00:00', status: {availableThrough: '2026-10-04'}}],
+    ['Véspera do Natal, com um aviso do calendário', {hoje: '2026-12-24T08:00:00', status: {calendarWarning: 'Aviso de exemplo sobre o calendário.'}}],
+    ['Folhetos adiantados: só os aplicados, e só da semana', {hoje: '2026-12-23T10:00:00', status: {leafletPreviews: ['2026-12-20', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2027-01-01', 20261225], sundayPreview: '2027-01-03'}}],
     ['App instalado, no ano seguinte', {hoje: '2027-01-17T10:00:00', antes: () => { Object.defineProperty(navigator, 'standalone', {value: true}); }, status: {sundayPreview: '2027-01-17'}}],
-  ]) await sessao(b, nome, op, async t => { await t.abre(); await t.foto('abre'); if (op.antes) { await t.p.evaluate(() => { document.documentElement.scrollTop = 200; dispatchEvent(new Event('scroll')); }); await t.espera(50); await t.foto('rolando'); } });
+  ]) await sessao(b, nome, op, async t => { await t.abre(); await t.foto('abre'); if (op.antes) { await t.p.evaluate(() => { document.documentElement.scrollTop = 200; dispatchEvent(new Event('scroll')); }); await t.espera(50); await t.foto('rolando'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('mais, sem Instalar'); } });
 
+  await sessao(b, 'As marcações não baixaram', {hoje: '2026-12-23T10:00:00', falta: ['data'], status: {contentVersion: 'a', lastSuccessfulUpdateAt: '1'}, antes: servidor}, async t => {
+    await t.abre(); await t.foto('abre'); await t.recarregou(60000); await t.foto('um minuto depois, ainda sem elas');
+    t.voltam(); await t.p.evaluate(() => sessionStorage.setItem('servidor', '{"marcacoes":1}')); await t.recarregou(60000); await t.foto('elas voltaram a responder: reabre sozinha');
+  });
   await sessao(b, 'Sem a lista de devoções e sem o estado', {hoje: '2026-12-22T10:00:00', falta: ['status', 'devocoes']}, async t => {
-    await t.abre(); await t.foto('abre'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('#v3MoreSheet [data-v3-act="votive"]'); await t.foto('Missas votivas', '#v3VotList > :not(details)');
-    await t.espera(1600); await t.p.waitForTimeout(150); await t.espera(50); t.voltam(); await t.espera(5100); await t.p.waitForTimeout(300); await t.espera(50); await t.foto('os arquivos voltaram a responder', '#v3VotList > :not(details)'); await t.tecla('Escape'); await t.foto('tela completa');
+    await t.abre(); await t.foto('abre'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.toca('#v3MoreSheet [data-v3-act="votive"]'); await t.foto('Missas votivas', '#v3VotList > :not(details), #vot-d-gracas');
+    const tentando = () => t.p.evaluate(() => document.querySelectorAll('script[src^="status.js"], script[src^="devocoes.js"]').length > 2);
+    const ate = async f => { while (!await f()) await t.p.waitForTimeout(25); };
+    await t.espera(1600); await ate(async () => t.negados() >= 4 && !await tentando()); t.voltam(); await t.espera(5100); await ate(() => t.p.evaluate(() => Boolean(window.MISSAL_STATUS && window.MISSAL_DEVOCOES))); await t.p.evaluate(() => __quadro()); await t.espera(50); await t.foto('os arquivos voltaram a responder', '#v3VotList > :not(details)'); await t.tecla('Escape'); await t.foto('tela completa');
   });
 
   await b.close();

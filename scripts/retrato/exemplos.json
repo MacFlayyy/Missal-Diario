@@ -222,6 +222,10 @@
 [
 "Título",
 "A Igreja a caminho da unidade"
+],
+[
+"Uso",
+"Sugestão; o Missal permite também o do Tempo."
 ]
 ],
 "verifiedByFolheto":true
@@ -334,14 +338,14 @@
 {
 "n":5,
 "page":"585",
-"title":"Bênção Solene — Tempo Comum VI",
+"title":"Bênção Solene — Tempo Comum I",
 "details":[
 [
-"Indicação",
-"Bênção Solene indicada no folheto oficial."
+"Uso",
+"Sugestão O Missal também permite a Oração sobre o povo"
 ]
 ],
-"verifiedByFolheto":true
+"suggestion":true
 }
 ],
 "quick":"430 → 409 → 477 → 545 → 585"
@@ -2033,6 +2037,98 @@
 ],
 "quick":"430 → 158 → 159 → 545 → 579"
 },
+"2027-01-15":{
+"label":"Sexta-feira • 15/01/2027",
+"celebration":"1ª Semana do Tempo Comum",
+"subtitle":"Ano I • Tempo Comum",
+"saint":"—",
+"grade":"Dia de semana",
+"season":"Tempo Comum",
+"color":"Verde",
+"colorHex":"#3b6f50",
+"note":"Dia de semana — Tempo Comum: Missa do dia.",
+"liturgicalNote":"Dia de semana — Tempo Comum: Missa do dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"Ano I",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"383",
+"title":"1ª Semana do Tempo Comum",
+"details":[
+[
+"Formulário",
+"Missa do dia"
+]
+]
+},
+{
+"n":3,
+"page":"509",
+"title":"Prefácio Comum I",
+"details":[
+[
+"Título",
+"A restauração universal em Cristo"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"suggestion":true
+},
+{
+"n":4,
+"page":"536",
+"title":"Oração Eucarística II",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 383 → 509 → 536 → 585"
+},
 "2027-01-16":{
 "label":"Sábado • 16/01/2027",
 "celebration":"1ª Semana do Tempo Comum",
@@ -2401,6 +2497,102 @@
 }
 ],
 "quick":"430 → 666 → 498 → 545 → 586"
+},
+"2027-02-02":{
+"label":"Terça-feira • 02/02/2027",
+"celebration":"Apresentação do Senhor",
+"subtitle":"Tempo Comum",
+"saint":"Apresentação do Senhor",
+"grade":"Festa",
+"season":"Tempo Comum",
+"color":"Branca",
+"colorHex":"#f7f1df",
+"note":"Festa celebrada neste dia.",
+"liturgicalNote":"Festa celebrada neste dia.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A • sugestão",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+],
+[
+"Com a bênção das velas",
+"O sacerdote saúda o povo e benze as velas antes da procissão (pág. 671); na igreja canta-se o Glória e reza-se a Coleta, sem Ato Penitencial (pág. 673)."
+]
+],
+"suggestion":true
+},
+{
+"n":2,
+"page":"671",
+"title":"Apresentação do Senhor",
+"details":[
+[
+"Bênção e procissão das velas",
+"pág. 671 a 673"
+],
+[
+"Missa",
+"pág. 673"
+]
+]
+},
+{
+"n":3,
+"page":"674",
+"title":"Prefácio próprio — O mistério da Apresentação do Senhor",
+"details":[
+[
+"Uso",
+"No próprio formulário da celebração"
+]
+],
+"fromMissal":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"suggestion":true,
+"details":[
+[
+"Aclamação",
+"Mistério da fé! • sugestão"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+]
+},
+{
+"n":5,
+"page":"585",
+"title":"Bênção Solene — Tempo Comum VI",
+"details":[
+[
+"Uso",
+"Sugestão adequada ao tempo ou à celebração"
+]
+],
+"suggestion":true
+}
+],
+"quick":"430 → 671 → 674 → 545 → 585"
 },
 "2027-02-10":{
 "label":"Quarta-feira • 10/02/2027",
@@ -3555,6 +3747,121 @@
 }
 ],
 "quick":"430 → 116 / 126 → 453 / 455 → 545 → 578 / 579"
+},
+"2031-12-24":{
+"label":"Quarta-feira • 24/12/2031",
+"celebration":"24 de dezembro — Féria privilegiada do Advento / Vigília do Natal",
+"subtitle":"Advento • véspera do Natal",
+"saint":"—",
+"grade":"Féria privilegiada do Advento",
+"season":"Advento",
+"color":"Roxa de manhã / Branca à tarde",
+"colorHex":"#6b4f7b",
+"note":"Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"liturgicalNote":"Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.",
+"source":"Separação pelo Missal Romano • sugestões onde não houver folheto",
+"cycle":"—",
+"tapes":[
+{
+"n":1,
+"page":"430",
+"title":"Ritos Iniciais",
+"details":[
+[
+"Saudação A",
+"A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+],
+[
+"Ato Penitencial — Segunda fórmula, 2ª opção",
+"No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":2,
+"page":"124 / 126",
+"title":"24 de dezembro — manhã / Vigília do Natal",
+"details":[
+[
+"Manhã",
+"Missa do dia 24 de dezembro — pág. 124"
+],
+[
+"Tarde/noite",
+"Missa da Vigília do Natal — pág. 126"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":3,
+"page":"453 / 455",
+"title":"Prefácio do Advento II / Prefácio do Natal do Senhor I",
+"details":[
+[
+"Manhã",
+"Prefácio do Advento II — pág. 453"
+],
+[
+"Vigília do Natal",
+"Prefácio do Natal do Senhor I — pág. 455"
+],
+[
+"Uso",
+"Escolher conforme a Missa celebrada."
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":4,
+"page":"545",
+"title":"Oração Eucarística III",
+"details":[
+[
+"Aclamação",
+"Mistério da fé!"
+],
+[
+"Resposta",
+"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+],
+[
+"Uso",
+"Sugestão"
+]
+],
+"verifiedByFolheto":true
+},
+{
+"n":5,
+"page":"578 / 579",
+"title":"Bênção Solene — Advento / Natal",
+"details":[
+[
+"Manhã",
+"Bênção do Advento — pág. 578 (sugestão)"
+],
+[
+"Vigília",
+"Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127"
+]
+],
+"verifiedByFolheto":true
+}
+],
+"quick":"430 → 124 / 126 → 453 / 455 → 545 → 578 / 579",
+"folhetoUrl":"https://arqbrasilia.com.br/wp-content/uploads/2031/12/05-Povo-Deus-24_12_NATAL-Vigilia.pdf",
+"folhetoDesktopUrl":"https://arqbrasilia.com.br/wp-content/uploads/2031/12/05-Povo-Deus-24_12_NATAL-Vigilia.pdf",
+"officialLeafletApplied":true,
+"officialVerifiedParts":[
+1,
+2,
+3,
+4,
+5
+]
 },
 "2034-12-24":{
 "label":"Domingo • 24/12/2034",

@@ -6,7 +6,7 @@ permissions:
   contents: read
 concurrency:
   group: teste-temporario
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   retrato:
     name: retrato ${{ matrix.v }}
@@ -44,5 +44,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           npm install --no-save playwright@latest acorn@8 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          node analise/mutantes_pagina.cjs lista mudancas.json || true
-          node analise/mutantes_pagina.cjs roda mudancas.json ${{ matrix.p }} 9999 4 || true
+          (python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          for i in 1 2 3 4; do (node scripts/retrato-audit.cjs | grep -vE '^OK|^$' | cut -c1-400; true) & done; wait
+          node analise/mutantes_pagina.cjs roda teste_leitor/mudancas.json ${{ matrix.p }} 9999 4 || true
+          (node scripts/retrato-audit.cjs | grep -vE '^OK|^$' | cut -c1-400; true)

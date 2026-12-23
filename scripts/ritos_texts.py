@@ -25,6 +25,14 @@ ATO_PENITENCIAL = {
     "Terceira fórmula, 3ª opção": "O Senhor disse: “Quem dentre vós estiver sem pecado, atire a primeira pedra”. Reconheçamo-nos todos pecadores e perdoemo-nos mutuamente do fundo do coração.",
 }
 
+# O que o sacerdote diz depois da consagração e a resposta do povo (p. 530 a 532; a última é só da Oração Eucarística V, p. 566).
+ACLAMACOES = {
+    "Mistério da fé!": "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!",
+    "Mistério da fé e do amor!": "Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!",
+    "Mistério da fé para a salvação do mundo!": "Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição.",
+    "Tudo isto é mistério da fé!": "Toda vez que comemos deste Pão, toda vez que bebemos deste Vinho, recordamos a paixão de Jesus Cristo e ficamos esperando sua vinda.",
+}
+
 
 # Partes que NÃO existem em alguns dias (Quinta-feira Santa: bênção; Sexta-feira
 # Santa: ritos, prefácio, Oração Eucarística e bênção; Vigília Pascal: ritos).
