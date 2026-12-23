@@ -877,7 +877,7 @@ BLESSING_OPENINGS = (
 
 
 def read_blessing(text):
-    """Bênção indicada no folheto: None ou {"page": impressa, "text": (página, nome)}.
+    """Bênção indicada no folheto: None ou {"page": impressa, "text": (página, nome), "wrong": número que não é de bênção}.
 
     Vale para a Bênção Solene e para a Oração sobre o povo (Quaresma). "Bênção
     final" sem página nem convite ("Inclinai-vos para receber a bênção") é a
@@ -893,13 +893,14 @@ def read_blessing(text):
         # (com as colunas fora de ordem, a linha seguinte pode ser o cabeçalho da Missa)
         near = near[:next((k for k, l in enumerate(near) if k and re.search(r"formulario|cor liturgica", l)), len(near))]
         excerpt = " ".join(near)
-        numbered = re.search(r"\bp(?:ag)?\.?\s*\d{3}\b", excerpt)
+        numbered = re.search(r"\bp(?:ag)?\.?\s*(\d{3})\b", excerpt)
         spoken = leaflet_compact(" ".join(lines[idx:idx+14]))
         by_text = next(((page, name) for page, name, words in BLESSING_OPENINGS
                         if leaflet_compact(words) in spoken), None)
         if not (named or numbered or by_text or "inclinaivospararecebera" in spoken):
             continue
-        return {"page": _valid_blessing_page(excerpt) if numbered else None, "text": by_text}
+        page = _valid_blessing_page(excerpt) if numbered else None
+        return {"page": page, "text": by_text, "wrong": numbered.group(1) if numbered and not page else None}
     return None
 
 
@@ -1141,7 +1142,9 @@ def update_entry_verified(entry, text, url):
             t5["details"].append(["Missas da Noite e da Aurora", "A mesma bênção está nas págs. 129 e 131."])
         if blessing["page"] and blessing["page"] != page:
             t5["details"].append(["Atenção", f"O folheto indica p. {blessing['page']}; no Missal Romano 2023 esta bênção está na p. {page}."])
-        if not blessing["page"]:
+        if blessing.get("wrong"):
+            t5["details"].append(["Atenção", f"O folheto indica p. {blessing['wrong']}, que não é página de bênção; no Missal Romano 2023 esta está na p. {page}."])
+        elif not blessing["page"]:
             t5["details"].append(["Página", "O folheto não imprime o número; esta é a página do Missal para esta bênção."])
     elif not keep(5):
         # O folheto pode omitir a bênção, mas a Fita 5 continua: fica a do Missal, como sugestão.
@@ -1166,22 +1169,23 @@ def update_entry_verified(entry, text, url):
     return json.dumps(entry, ensure_ascii=False, sort_keys=True) != snapshot
 
 
-def christmas_eve_merge(entry, url):
+def christmas_eve_merge(entry, url, text=""):
     """24/12: o dia tem a Missa da manhã (Advento) e, à tarde/noite, a do Natal.
 
     O folheto traz só uma delas: quase sempre a Missa da Noite de Natal
     ("NATAL Noite", pág. 128, e não a da Vigília, pág. 126); quando 24/12 cai no
     domingo, a do 4º Domingo do Advento. Sem este ajuste, o prefácio e a bênção
     do folheto apagavam os da outra Missa. Aqui o dia continua mostrando as duas
-    lado a lado, e a que tem folheto segue o folheto."""
+    lado a lado, e a que tem folheto segue o folheto. De qual Missa ele é, dizem a
+    página impressa no cabeçalho ou, sem ela, o nome do arquivo."""
     day = entry_day(entry)
     if not day or (day.month, day.day) != (12, 24):
         return False
     name = norm(unquote(url).rsplit("/", 1)[-1])
-    natal, vigil = "natal" in name, "vigilia" in name
-    if not natal and day.weekday() != 6:
-        return False
-    night = natal and not vigil
+    mass = (leaflet_mass_pages(text) or (0, 0))[0]
+    natal = "natal" in name or mass in (126, 127, 128, 129)
+    night = natal and "vigilia" not in name and mass not in (126, 127)
+    motor = lc.build_entry(day)
     tapes = {t.get("n"): t for t in entry.get("tapes", [])}
     t2, t3, t4, t5 = tapes[2], tapes[3], tapes[4], tapes[5]
     before = json.dumps(entry, ensure_ascii=False, sort_keys=True)
@@ -1191,10 +1195,10 @@ def christmas_eve_merge(entry, url):
         return any(isinstance(r, list) and r and str(r[0]) == label for r in tape.get("details", []))
 
     if night:
-        morning = str(t2.get("page", "")).split("/")[0].strip()
-        t2.update({"page": f"{morning} / 128", "title": "24 de dezembro — manhã / Noite de Natal",
+        both = motor["tapes"][1]             # a da manhã é a do dia 24 ou, no domingo, a do 4º Domingo do Advento
+        t2.update({"page": both["page"].replace("126", "128"), "title": both["title"].replace("Vigília do Natal", "Noite de Natal"),
                    "verifiedByFolheto": True, "details": [
-                       ["Manhã", f"Missa do dia 24 de dezembro — pág. {morning}"],
+                       next(r for r in both["details"] if r[0] == "Manhã"),
                        [when, "Missa da Noite — pág. 128 (a do folheto deste dia)"],
                        ["Vigília do Natal", "Se à tarde for celebrada a Missa da Vigília: pág. 126"]]})
         for flag in ("folhetoPageNotSpecified", "folhetoPageMismatch", "pageUnverified", "suggestion"):
@@ -1202,7 +1206,6 @@ def christmas_eve_merge(entry, url):
         entry["officialVerifiedParts"] = sorted({2, *(entry.get("officialVerifiedParts") or [])})
     # Título e observação dizem a mesma coisa que as páginas: com o folheto da
     # Noite, "Vigília do Natal" ao lado da pág. 128 levaria à Missa errada.
-    motor = lc.build_entry(day)
     if night:
         entry["celebration"] = motor["celebration"].replace("Vigília do Natal", "Noite de Natal")
         entry["liturgicalNote"] = motor["liturgicalNote"].replace(
@@ -1248,7 +1251,7 @@ def update_entry(entry, text, url):
 
     (A versão antiga, sem verificação, foi removida em 22/12/2026: não era usada.)"""
     changed = update_entry_verified(entry, text, url)
-    if christmas_eve_merge(entry, url):
+    if christmas_eve_merge(entry, url, text):
         changed = True
     return changed
 

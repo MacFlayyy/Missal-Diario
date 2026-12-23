@@ -5,34 +5,38 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: teste-temporario
+  group: teste-temporario-2
   cancel-in-progress: false
 jobs:
-  grupo:
-    name: grupo ${{ matrix.g }} ${{ matrix.p }}
+  testes:
+    name: testes no Python do robô
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 --version
+          (python3 scripts/test_regressions.py 2>&1 | tail -12) || true
+          python3 scripts/retrato_robos.py | tail -5 || true
+  robos:
+    name: robos ${{ matrix.p }}
+    needs: [testes]
     runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      max-parallel: 3
-      matrix:
-        include:
-          - {g: regras, p: 1/1}
-          - {g: navegadores, p: 1/1}
-          - {g: folhetos, p: 1/4}
-          - {g: folhetos, p: 2/4}
-          - {g: folhetos, p: 3/4}
-          - {g: folhetos, p: 4/4}
+      max-parallel: 5
+      matrix: {p: ["1/10", "2/10", "3/10", "4/10", "5/10", "6/10", "7/10", "8/10", "9/10", "10/10"]}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
       - uses: actions/setup-node@v5
         with: {node-version: "22"}
-      - uses: actions/setup-java@v5
-        if: matrix.g == 'regras'
-        with: {distribution: temurin, java-version: "21"}
-      - run: |
-          sed -i 's#folhetos_reais.py "$P" 220#folhetos_reais.py "$P" 440#; s#faz 50 python3 analise/folhetos_reais#faz 65 python3 analise/folhetos_reais#' analise/rodar.sh
-          bash analise/rodar.sh ${{ matrix.g }} ${{ matrix.p }} || true
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: bash analise/rodar.sh robos ${{ matrix.p }} || true

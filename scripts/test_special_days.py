@@ -580,6 +580,14 @@ def check_safety_nets():
     print("PASSOU proteções dos robôs: algarismo mal lido, parte que o folheto não indica, Oração V e dia refeito pelo Missal")
 
 
+def check_robot_portrait():
+    """Tudo o que os robôs escrevem em situações sempre iguais, palavra por palavra (o que ninguém pensou em testar)."""
+    import retrato_robos
+    changed = retrato_robos.differences()
+    assert not changed, "\n".join(changed[:6]) + "\nMudou de propósito? python scripts/retrato_robos.py --gravar, e ler a diferença no Git."
+    print("PASSOU retrato dos robôs: folhetos, bênçãos, devoções, consertos e status como foram conferidos")
+
+
 def check_prayer_pages():
     """A fita da Missa vai na página onde começam as orações, a mesma que o folheto imprime."""
     for key, first in PRINTED_FIRST_PAGE.items():
@@ -960,6 +968,7 @@ def run():
     check_robot_run()
     check_leaflet_on_special_days()
     check_safety_nets()
+    check_robot_portrait()
     check_prayer_pages()
     check_rite_texts()
     check_calendar_portrait()
