@@ -336,22 +336,6 @@ def pdf_text(url, allow_ocr=False):
         # pequenos erros e, por isso, não pontuam nos marcadores exatos.
         if score(recognized) > score(text) or len(recognized) > max(500, len(text) * 1.15):
             text = recognized
-    if allow_ocr and "Povo-Deus-61" in url and any(day in url for day in ("04_10", "11_10", "12_10", "25_10")):
-        lines = [line.strip() for line in text.splitlines() if line.strip()]
-        words = ("saudacao inicial", "ato penitencial", "prefacio", "eucaristica",
-                 "bencao", "misterio da fe", "gloria", "oracao sobre")
-        markers = [i for i, line in enumerate(lines)
-                   if any(word in norm(line) for word in words)]
-        indexes = set()
-        for marker in markers[:20]:
-            indexes.update(range(max(0, marker-1), min(len(lines), marker+7)))
-        # Para o folheto do domingo em correção, registrar também o começo do
-        # OCR, pois erros de reconhecimento podem impedir a detecção do título.
-        if "25_10" in url:
-            indexes.update(range(min(len(lines), 110)))
-        print("[auditoria-folheto] nome:", url.rsplit("/", 1)[-1], "linhas:", len(lines))
-        for i in sorted(indexes)[:150]:
-            print(f"[auditoria-linha] {i:03d} {lines[i][:110]}")
     print(
         f"[pdf-extracao] paginas={len(pages)} bytes={len(r.content)} "
         f"texto={len(plain)} layout={len(layout)} "

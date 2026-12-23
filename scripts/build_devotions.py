@@ -87,8 +87,8 @@ def _status(item, day, li, t):
         return "nao", "neste dia faz-se só a comemoração (coleta do santo); a Missa é a do dia"
     if item["rank"] == "O" and grade == "Memória facultativa":
         return "sim", "memória facultativa: pode celebrar"
-    if grade == "Memória":
-        return "nao", f"neste dia celebra-se outra memória ({li['celebration']})"
+    if grade == "Memória":              # como qualquer votiva em memória obrigatória (n. 376)
+        return "pastoral", f"neste dia celebra-se outra memória ({li['celebration']})"
     return "nao", "neste ano a memória é omitida"
 
 

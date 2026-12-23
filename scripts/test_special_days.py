@@ -320,6 +320,19 @@ def check_leaflet_notices():
     plain = tapes_of(apply(date(2027, 5, 9), leaflet(blessing="BÊNÇÃO FINAL\nO Senhor esteja convosco.")))[5]
     assert plain["page"] == "359" and plain["suggestion"] and "indicada pelo próprio Missal" in str(plain["details"]) \
         and "verifiedByFolheto" not in plain, plain
+    # Sem Ato Penitencial: Ramos (bênção dos ramos) e aspersão da água; e a aspersão só como opção.
+    for day, ato, label in ((date(2027, 3, 21), "BÊNÇÃO DOS RAMOS\nIrmãos e irmãs, desde o início da Quaresma", "substituído pela bênção dos ramos"),
+                            (date(2027, 4, 11), "RITO DA ASPERSÃO DA ÁGUA\nInvoquemos o Senhor", "substituído pela aspersão da água")):
+        x = tapes_of(apply(day, leaflet(ato=ato)))[1]
+        assert x["verifiedByFolheto"] and x["details"][1][0] == "Ato Penitencial — " + label, x["details"]
+    x = tapes_of(apply(date(2027, 4, 11), leaflet(ato="Em Jesus Cristo, o justo, que intercede por nós\n"
+                                                  "O Ato Penitencial pode ser substituído pelo rito da aspersão.")))[1]
+    assert x["details"][1][0] == "Ato Penitencial — Terceira fórmula, 2ª opção" and "Se houver aspersão" in str(x["details"]), x["details"]
+    # "O Senhor esteja convosco" só é a saudação logo depois do sinal da cruz (senão é outra, que não deu para ler).
+    for rites, want in (("Em nome do Pai e do Filho e do Espírito Santo.\nAmém.\nO Senhor esteja convosco.", "Saudação H"),
+                        ("Em nome do Pai e do Filho e do Espírito Santo. Amém.\nA paz xxxxx yyyyy zzzzz. O Senhor esteja convosco.", None)):
+        x = tapes_of(apply(date(2027, 6, 6), leaflet(rites=rites)))[1]
+        assert (x["details"][0][0] == want) if want else x["suggestion"], x
     # Mês escrito errado ou folheto sem data: não derruba o robô.
     assert uf.parse_date("Brasília, 6 de xunho de 2027") is None and uf.parse_date("sem data") is None
     assert uf.parse_date("Brasília, 06 de junho de 2027") == "2027-06-06"
@@ -338,7 +351,9 @@ def check_robot_run():
     first, _ = printed_leaflet(sunday, rng)
     fixed, right = printed_leaflet(sunday, rng)
     base = UPLOADS + "2027/05/40-Povo-Deus-62-"
-    texts = {base + "06_06_10o-Domingo-TC-Prova-Final.pdf": first, base + "06_06_10o-Domingo-TC-Prova-Final-2.pdf": fixed,
+    # (No arquivo certo o leitor leu "8 de junho": no mesmo mês, vale a data do nome do arquivo.)
+    texts = {base + "06_06_10o-Domingo-TC-Prova-Final.pdf": first,
+             base + "06_06_10o-Domingo-TC-Prova-Final-2.pdf": "Brasília, 08 de junho de 2027\n" + fixed,
              base + "06_06_10o-Domingo-TC-Versao-Celular.pdf": "ilegível", base + "06_06_VIGILIA-de-Festa-Prova-Final.pdf": first,
              base + "13_06_11o-Domingo-TC-Prova-Final.pdf": None,           # PDF que não abre
              base + "20_06_12o-Domingo-TC-Prova-Final.pdf": "Brasília, 26 de setembro de 2027\n" + first,      # conteúdo de outro mês
@@ -382,6 +397,13 @@ def check_robot_run():
             data, status, saved = uf.load_data(), uf.load_status(), uf.DATA_FILE.read_bytes()
             again = run()
             assert uf.DATA_FILE.read_bytes() == saved, "a segunda passada não pode mudar nada"
+            # Site da arquidiocese fora do ar e um dia lido pela metade: relê pelo link que já tinha.
+            half = new_entry(sunday)
+            half.update(folhetoDesktopUrl=base + "06_06_10o-Domingo-TC-Prova-Final-2.pdf", ritesPendingOfficial=True)
+            uf.save_data(dict(data, **{"2027-06-06": half}))
+            uf.requests.get = lambda url, **options: get("fora do ar")
+            run()
+            reread = uf.load_data()["2027-06-06"]
         finally:
             uf.requests.get = get_before
             for name, value in keep.items():
@@ -389,6 +411,7 @@ def check_robot_run():
     day = data["2027-06-06"]
     assert day["folhetoDesktopUrl"] == base + "06_06_10o-Domingo-TC-Prova-Final-2.pdf" and rt.leaflet_complete(day), day["officialVerifiedParts"]
     assert day["folhetoMobileUrl"].endswith("Versao-Celular.pdf") and tapes_of(day)[4]["page"] == right["oração"], day["quick"]
+    assert reread["tapes"] == day["tapes"] and rt.leaflet_complete(reread), reread["quick"]
     assert day["quick"] == rt.quick_from_tapes(day["tapes"]) and str(right["prefácio"]) == tapes_of(day)[3]["page"]
     for other in ("2027-06-13", "2027-06-20", "2027-09-26"):
         assert not rt.has_leaflet(data[other]) and data[other] == new_entry(date.fromisoformat(other)), other
@@ -575,6 +598,10 @@ def check_votive_days():
         rows = build_devotions.compute_saints(date(2027, 1, 1))
     only_collect = {x["dm"]: x["allowed"] for x in rows if "só a comemoração" in x["reason"]}
     assert set(only_collect.values()) == {"nao"} and {"23/02", "17/03", "21/12", "29/12"} <= set(only_collect), only_collect
+    # Dois santos no mesmo dia: em 5/6/2028 Maria, Mãe da Igreja, tira São Bonifácio (n. 376, só por necessidade).
+    with contextlib.redirect_stdout(io.StringIO()):
+        other = next(x for x in build_devotions.compute_saints(date(2028, 1, 1)) if x["n"].startswith("São Bonifácio"))
+    assert other["allowed"] == "pastoral" and "outra memória" in other["reason"], other
     print("PASSOU Missas votivas: em que dias podem, próxima data e página de cada Comum")
 
 
