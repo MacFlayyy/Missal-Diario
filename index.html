@@ -5926,7 +5926,8 @@ function setupInstallButton(){
     if(insideOtherApp()){
       notifyUser("Abra o site no navegador do celular (menu ••• ou ⋮ → “Abrir no navegador”). Lá dá para “Adicionar à tela inicial”.");
     }else if(isIos()){
-      notifyUser("No iPhone ou iPad: toque no botão Compartilhar do navegador e escolha “Adicionar à Tela de Início”.");
+      // No Safari do iOS 26 o Compartilhar fica escondido dentro do botão •••.
+      notifyUser("No iPhone ou iPad: toque em Compartilhar (se não aparecer, está dentro do •••) e escolha “Adicionar à Tela de Início”.");
     }else{
       notifyUser("Abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”, se disponível.");
     }

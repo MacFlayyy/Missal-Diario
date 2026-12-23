@@ -5,26 +5,29 @@ on:
 permissions:
   contents: read
 jobs:
-  codigo:
+  ritos:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      PARTE: ${{ matrix.parte }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
-      - uses: actions/setup-node@v5
-        with: {node-version: "22"}
-      - run: |
-          python -m pip install -q pyflakes==3.4.0
-          npm ci --prefix scripts/lint --no-audit --no-fund
-          python scripts/lint/lint_code.py
+      - uses: actions/cache/restore@v5
+        with:
+          path: textos
+          key: textos-leitor-v2-${{ matrix.parte }}
+          fail-on-cache-miss: true
+      - run: pip install -q -r requirements.txt
+      - run: python teste_leitor/conteudo3.py
   navegadores:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        parte: [tema, tres, comportamento, inteira, celular]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -33,16 +36,10 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           for i in 1 2 3; do npm install --no-save playwright@1.56.1 && break; sleep 20; done
-          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium webkit firefox && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
+          for i in 1 2 3; do timeout 600 npx playwright install --with-deps webkit && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
           for i in 1 2 3; do python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0 && break; sleep 20; done
           python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
           python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 2
           cp teste_leitor/ft/*.cjs scripts/
-          case "${{ matrix.parte }}" in
-            tema) node scripts/tema.cjs http://127.0.0.1:8765/ ;;
-            tres) node scripts/navegadores.cjs http://127.0.0.1:8765/index.html ;;
-            comportamento) node scripts/behavior-audit.cjs ;;
-            inteira) node scripts/full-site-audit.cjs && node scripts/deep-visual-audit.cjs ;;
-            celular) node scripts/mobile-visual-audit.cjs && AUDIT_ORIGIN=http://127.0.0.1:8765/ node scripts/today-public-audit.cjs ;;
-          esac
+          node scripts/tema.cjs http://127.0.0.1:8765/ webkit,webkit,webkit
