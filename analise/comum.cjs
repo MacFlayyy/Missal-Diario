@@ -1,5 +1,5 @@
 // Base das análises: abre o site como uma pessoa abriria (horário de Brasília, sem contar visita) e passa por todas as telas.
-const pw = require('playwright');
+const fs = require('fs'), path = require('path'), http = require('http'), pw = require('playwright');
 const ORIGEM = (process.env.ORIGEM || 'http://127.0.0.1:8765/').replace(/\/?$/, '/');
 const PAGINA = ORIGEM + 'index.html';
 const FORA = /cloudflareinsights|instagram\.com|arqbrasilia/;
@@ -45,5 +45,19 @@ function relatorio(nome) {
   return {problema(t) { lista.push(t); if (lista.length <= 60) console.log('PROBLEMA: ' + t); }, get total() { return lista.length; },
     fim(extra = '') { console.log(`FIM ${nome}: ${lista.length} problema(s)${extra ? ' — ' + extra : ''}`); }};
 }
+const TIPOS = {html: 'text/html', js: 'text/javascript', json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', jpg: 'image/jpeg', ico: 'image/x-icon', txt: 'text/plain', xml: 'text/xml'};
+// Serve uma pasta numa porta livre. "mudado" troca o conteúdo de um arquivo sem escrever nada no disco.
+function servir(pasta, mudado = {}) {
+  const raiz = path.resolve(pasta), eu = {mudado};
+  return new Promise(ok => {
+    const s = http.createServer((q, r) => {
+      let nome = decodeURIComponent(q.url.split(/[?#]/)[0]).slice(1); if (!nome || nome.endsWith('/')) nome += 'index.html';
+      const arq = path.join(raiz, nome), corpo = eu.mudado[nome] ?? (arq.startsWith(raiz) && fs.existsSync(arq) && fs.statSync(arq).isFile() ? fs.readFileSync(arq) : null);
+      if (corpo === null) { r.writeHead(404, {'Content-Type': 'text/html; charset=utf-8'}); return r.end('nada aqui'); }
+      const t = TIPOS[nome.split('.').pop()] || 'application/octet-stream'; r.writeHead(200, {'Content-Type': /^text|json/.test(t) ? t + '; charset=utf-8' : t}); r.end(corpo);
+    }).listen(0, '127.0.0.1', () => { eu.porta = s.address().port; eu.origem = `http://127.0.0.1:${eu.porta}/`; eu.fechar = () => { s.close(); s.closeAllConnections && s.closeAllConnections(); }; ok(eu); });
+  });
+}
+process.on('uncaughtException', e => { console.log('A ANÁLISE PAROU (defeito do navegador de teste?): ' + (e && e.stack || e).slice(0, 700)); process.exit(0); });
 const rodar = faz => faz().then(() => process.exit(0), e => { console.log('A ANÁLISE PAROU: ' + (e && e.stack || e)); process.exit(0); });
-module.exports = {pw, ORIGEM, PAGINA, CELULAR, COMPUTADOR, contexto, abrir, passear, relatorio, rodar, TELAS};
+module.exports = {pw, ORIGEM, PAGINA, CELULAR, COMPUTADOR, contexto, abrir, passear, relatorio, rodar, servir, TELAS};

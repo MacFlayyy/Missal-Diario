@@ -5298,7 +5298,7 @@ function buildDetailedCopyText(dateKey){
   if(d.cycle && d.cycle!=="—") lines.push("**"+cycleLabelFor(dateKey,d)+":** "+d.cycle+"\\");
   if(d.liturgicalYear) lines.push("**Ano litúrgico:** "+d.liturgicalYear+"\\");
   if(d.liturgicalNote||d.note){
-    lines.push("**Observação:** "+(d.liturgicalNote||d.note)+"     ");
+    lines.push("**Observação:** "+withStop(d.liturgicalNote||d.note)+"     ");
   }
   lines.push("");
 
@@ -5440,6 +5440,8 @@ function drawInstagramMark(ctx,x,y,size,color){
   ctx.restore();
 }
 
+// A observação do dia termina sempre com ponto ("… — memória facultativa" vem sem).
+function withStop(text){ const t=String(text||"").trim(); return /[0-9A-Za-zÀ-ÿªº)]$/.test(t)?t+".":t; }
 // Avisos no estilo do site (sem a janela de alerta do navegador, que trava a página).
 function notifyUser(message){
   if(typeof window.v3Toast==="function"){ window.v3Toast(String(message)); return; }
@@ -7603,7 +7605,7 @@ updateBackToTop();
       // Folheto com a Oração, mas sem a aclamação: só ela é sugestão, e isso aparece.
       acl=a?clean(a[1])+(t.verifiedByFolheto && /•\s*sugestão\s*$/i.test(String(a[1]))?" (sugestão)":""):"",
       ps=[m?cap(m[1].trim()):"",acl].filter(Boolean);return ps.join(" · ");}
-    if(t.n===5){var parts=String(t.title||"").split("—");return parts.length>1?parts.slice(1).join("—").trim():"";}
+    if(t.n===5){var parts=String(t.title||"").split("—");return parts.length>1?cap(parts.slice(1).join("—").trim()):"";}
     return "";
   }
   function numClass(p){return String(p).length>4?"v3-num sm":"v3-num";}
@@ -7649,7 +7651,7 @@ updateBackToTop();
 
   /* ---------- conteúdo do dia ---------- */
   function noteHtml(d){
-    var main=String(d.liturgicalNote||"").trim(), extra=[d.note,(window.MISSAL_STATUS||{}).calendarWarning].filter(Boolean).join(" ").trim();
+    var main=withStop(d.liturgicalNote), extra=[withStop(d.note),(window.MISSAL_STATUS||{}).calendarWarning].filter(Boolean).join(" ").trim();
     var h="";
     if(main && main!=="—") h+="<b>Observação litúrgica</b>"+esc(main);
     if(extra && extra!==main) h+=(h?'<span style="display:block;margin-top:6px">':"<span>")+esc(extra)+"</span>";
