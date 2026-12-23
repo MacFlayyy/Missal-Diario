@@ -22,4 +22,4 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 2
           cp teste_leitor/ft/*.cjs scripts/
-          node scripts/onde_bolinha.cjs http://127.0.0.1:8765/ webkit
+          node scripts/primeiros_quadros.cjs http://127.0.0.1:8765/ webkit reduce; node scripts/primeiros_quadros.cjs http://127.0.0.1:8765/ webkit no-preference
