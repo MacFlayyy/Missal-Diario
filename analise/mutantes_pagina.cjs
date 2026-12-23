@@ -20,6 +20,7 @@ function mudancas(arquivo, base, src) {
   const TROCA = {'===': '!==', '!==': '===', '==': '!=', '!=': '==', '<': '>=', '>=': '<', '>': '<=', '<=': '>', '-': '+', '*': '/', '/': '*', '%': '*'};
   const ver = (n, pai) => {
     if (!n || typeof n.type !== 'string') return;
+    if (n.type === 'VariableDeclarator' && n.id.name === 'VOTIVE') return;   // dados das Missas votivas: quem não deixa mudar é scripts/check_quality.py
     if (n.type === 'BinaryExpression' && TROCA[n.operator]) {
       const i = src.indexOf(n.operator, n.left.end);
       if (i < n.right.start) add('conta ou comparação trocada', i, i + n.operator.length, TROCA[n.operator]);
@@ -74,20 +75,25 @@ function auditar(nome, porta, extra = {}, paraNaPrimeira = true) {   // {passou,
 async function lista() {
   const PASTA = fs.mkdtempSync('/tmp/cob-'), estado = {mudado: {}}, s = await servidor(estado), porta = s.address().port;
   for (const a of AUDITORIAS) {
-    const f = await auditar(a, porta, {COBERTURA: PASTA, NODE_OPTIONS: `--require ${path.join(__dirname, 'cobertura.cjs')}`}, false);
+    fs.mkdirSync(path.join(PASTA, a));
+    const f = await auditar(a, porta, {COBERTURA: path.join(PASTA, a), NODE_OPTIONS: `--require ${path.join(__dirname, 'cobertura.cjs')}`}, false);
     console.log(a, f.length ? 'FALHOU SEM MUDANÇA NENHUMA: ' + f.join(' | ') : 'ok sem mudança nenhuma');
   }
   s.close();
+  // que trechos deste pedaço de código cada auditoria executou
+  const executado = (a, src) => {
+    const usado = new Uint8Array(src.length), dir = path.join(PASTA, a);
+    for (const f of fs.readdirSync(dir).filter(x => x.startsWith('src-'))) if (fs.readFileSync(path.join(dir, f), 'utf8') === src)
+      for (const l of fs.readFileSync(path.join(dir, f.replace('src-', 'cov-').replace('.js', '.jsonl')), 'utf8').split('\n')) if (l) for (const [i, j] of JSON.parse(l)) usado.fill(1, i, j);
+    return usado;
+  };
   const todas = [];
   for (const [arquivo, base, src] of scripts()) {
-    const usado = new Uint8Array(src.length);
-    if (arquivo === 'sw.js') usado.fill(1);   // o navegador não mede o Service Worker: entra tudo
-    else for (const f of fs.readdirSync(PASTA).filter(x => x.startsWith('src-'))) {
-      if (fs.readFileSync(path.join(PASTA, f), 'utf8') !== src) continue;
-      for (const l of fs.readFileSync(path.join(PASTA, f.replace('src-', 'cov-').replace('.js', '.jsonl')), 'utf8').split('\n')) if (l) for (const [i, j] of JSON.parse(l)) usado.fill(1, i, j);
-    }
-    const m = mudancas(arquivo, base, src), dentro = m.filter(x => usado[x.a - base]); todas.push(...dentro);
-    console.log(`${arquivo} linha ${original[arquivo].slice(0, base).split('\n').length}: ${src.length} letras, ${(100 * usado.reduce((x, y) => x + y, 0) / Math.max(1, src.length)).toFixed(1)}% executadas, ${dentro.length} mudanças possíveis (${m.length - dentro.length} em trecho que nenhuma auditoria executa)`);
+    // (o navegador não mede o Service Worker: ali entra tudo, com as auditorias que o usam)
+    const por = AUDITORIAS.map(a => arquivo === 'sw.js' ? new Uint8Array(src.length).fill(+['behavior-audit', 'full-site-audit'].includes(a)) : executado(a, src));
+    const m = mudancas(arquivo, base, src).map(x => ({...x, em: AUDITORIAS.filter((_, k) => por[k][x.a - base])})), dentro = m.filter(x => x.em.length); todas.push(...dentro);
+    let letras = 0; for (let i = 0; i < src.length; i++) letras += por.some(u => u[i]);
+    console.log(`${arquivo} linha ${original[arquivo].slice(0, base).split('\n').length}: ${src.length} letras, ${(100 * letras / Math.max(1, src.length)).toFixed(1)}% executadas, ${dentro.length} mudanças possíveis (${m.length - dentro.length} em trecho que nenhuma auditoria executa)`);
   }
   // sempre na mesma ordem embaralhada, para poder repetir
   let x = 23; const sorte = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -104,7 +110,7 @@ async function roda() {
     while (minhas.length && (Date.now() - t0) / 60000 < MIN) {
       const m = minhas.shift(), o = original[m.arquivo]; estado.mudado = {[m.arquivo]: o.slice(0, m.a) + m.novo + o.slice(m.b)};
       let achou = null;
-      for (const a of AUDITORIAS) { const f = await auditar(a, porta); if (f.length) { achou = a; quem[a] = (quem[a] || 0) + 1; break; } }
+      for (const a of m.em) { const f = await auditar(a, porta); if (f.length) { achou = a; quem[a] = (quem[a] || 0) + 1; break; } }
       feitas++;
       if (!achou) { cegos++; console.log(`PONTO CEGO: ${m.arquivo}:${linhaDe(m)} ${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`); }
     }

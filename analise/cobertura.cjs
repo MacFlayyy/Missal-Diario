@@ -5,7 +5,7 @@ if(OUT){
   const vivos=new Set();
   async function guarda(p){ if(!vivos.has(p)) return; vivos.delete(p);
     try{const r=await p.coverage.stopJSCoverage();
-      for(const e of r){ if(!/index\.html|\/$|Standalone|\?/.test(e.url)&&!/127\.0\.0\.1/.test(e.url)) continue; if(!e.source||e.source.length<2000) continue; if(/data\.js|status\.js|devocoes\.js|sw\.js/.test(e.url)) continue;
+      for(const e of r){ if(!/index\.html|\/$|Standalone|\?/.test(e.url)&&!/127\.0\.0\.1/.test(e.url)) continue; if(!e.source||e.source.length<500) continue; if(/data\.js|status\.js|devocoes\.js|sw\.js/.test(e.url)) continue;
         const h=crypto.createHash('md5').update(e.source).digest('hex').slice(0,12); const f=`${OUT}/src-${h}.js`; if(!fs.existsSync(f)) fs.writeFileSync(f,e.source);
         const n=e.source.length; const cov=new Int8Array(n).fill(-1);
         const fns=e.functions.map(x=>x.ranges).sort((a,b)=>(b[0].endOffset-b[0].startOffset)-(a[0].endOffset-a[0].startOffset));

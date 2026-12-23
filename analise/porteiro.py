@@ -1,6 +1,7 @@
 """O porteiro da publicação barra dado estragado? Estraga um campo de um dia por vez e roda as mesmas conferências do robô.
-Cada estrago tem de ser recusado (nada vai ao ar), consertado, ou o dia refeito inteiro pelo Missal. Uso: porteiro.py CÓPIA_DO_REPOSITÓRIO [quantos]"""
+Cada estrago tem de ser recusado (nada vai ao ar), consertado ou refeito pelo Missal (a fita, o campo ou o dia). Uso: porteiro.py REPOSITÓRIO [quantos] [semente]"""
 import json
+import os
 import random
 import shutil
 import subprocess
@@ -8,13 +9,15 @@ import sys
 import tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 copia, quantos = Path(sys.argv[1]).resolve(), int(sys.argv[2]) if len(sys.argv) > 2 else 60
 sys.path.insert(0, str(copia / "scripts"))
 import auto_fix  # noqa: E402
-random.seed(23)
+random.seed(int(sys.argv[3]) if len(sys.argv) > 3 else 23)
+HOJE = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
 # As mesmas conferências de scripts/daily_pipeline.sh, das mais rápidas para as mais demoradas (do check_quality, só a parte dos dados).
 RAPIDO = "import sys; sys.path.insert(0,'scripts'); import check_quality as q; d=q.load_js_object(q.ROOT/'data.js'); q.check_data(d,q.load_js_object(q.ROOT/'status.js')); q.check_calendar(d); sys.exit(bool(q.problems))"
 PASSOS = [["scripts/auto_fix.py"], ["scripts/validate_daily.py"], ["scripts/verify_daily.py"], ["scripts/check_missal_references.py"], ["-c", RAPIDO], ["scripts/test_regressions.py"]]
@@ -48,9 +51,12 @@ def publicar(d):
 
 
 def pelo_missal(d, dia):
-    """O dia ficou exatamente como o calendário do Missal monta (o link do folheto pode continuar)?"""
-    fora = {"autoReview", "folhetoDesktopUrl", "folhetoMobileUrl"}
-    return {k: v for k, v in d.items() if k not in fora} == {k: v for k, v in auto_fix.fresh_entry(date.fromisoformat(dia)).items() if k not in fora}
+    """O que não ficou como estava ficou exatamente como o calendário do Missal monta (a fita, o campo ou o dia inteiro)?"""
+    missal, certo = auto_fix.fresh_entry(date.fromisoformat(dia)), bons[dia]
+    if d.get("quick") != auto_fix.quick_from_tapes(d["tapes"]) or len(d["tapes"]) != 5:
+        return False
+    return all(d.get(k) in (certo.get(k), missal.get(k)) for k in set(d) | set(certo) if k not in ("tapes", "quick", "autoReview", "officialVerifiedParts", "officialLeafletApplied")) \
+        and all(t in (certo["tapes"][i], missal["tapes"][i]) for i, t in enumerate(d["tapes"]))
 
 
 # Primeiro sem estrago nenhum: se as conferências já recusassem os dados bons, o teste não provaria nada.
@@ -59,8 +65,8 @@ recusa, bons = publicar(dados)
 if recusa:
     print("A CONFERÊNCIA NÃO VALE: os dados sem estrago foram recusados por", recusa)
     sys.exit()
-# Sorteia primeiro todos os estragos (sempre os mesmos, para poder repetir) e confere dois de cada vez.
-dias, estragos = sorted(dados)[-45:], []
+# Sorteia primeiro todos os estragos (sempre os mesmos, para poder repetir) e confere vários ao mesmo tempo.
+dias, estragos = [k for k in sorted(dados) if k >= HOJE], []   # os dias que já passaram o robô nunca reescreve
 while len(estragos) < quantos:
     d = json.loads(texto[inicio:fim])
     dia = random.choice(dias)
@@ -79,8 +85,10 @@ while len(estragos) < quantos:
     onde = ".".join("#" if isinstance(k, int) else str(k) for k in alvo)
     estragos.append((d, dia, f"{dia} {onde} = {nome} (era {json.dumps(antes, ensure_ascii=False)[:90]})"))
 passou, barrado, consertado, refeito, motivos = [], 0, 0, 0, Counter()
-with ThreadPoolExecutor(2) as dupla:
-    for (d, dia, texto_do_estrago), (recusa, final) in zip(estragos, dupla.map(lambda e: publicar(e[0]), estragos)):
+with ThreadPoolExecutor(os.cpu_count() or 2) as equipe:
+    for i, ((d, dia, texto_do_estrago), (recusa, final)) in enumerate(zip(estragos, equipe.map(lambda e: publicar(e[0]), estragos)), 1):
+        if i % 25 == 0:
+            print(f"  … {i} de {quantos}", flush=True)
         if recusa:
             barrado += 1
             motivos[recusa.split(":")[0]] += 1
@@ -92,4 +100,4 @@ with ThreadPoolExecutor(2) as dupla:
             passou.append(texto_do_estrago)
             print("PROBLEMA: o porteiro deixou passar:", texto_do_estrago, flush=True)
 print("quem barrou:", dict(motivos))
-print(f"FIM porteiro: {len(passou)} problema(s) — {quantos} estragos: {barrado} barrados, {consertado} consertados sozinhos, {refeito} dias refeitos pelo Missal")
+print(f"FIM porteiro: {len(passou)} problema(s) — {quantos} estragos: {barrado} barrados, {consertado} consertados sozinhos, {refeito} refeitos pelo Missal")

@@ -16,6 +16,7 @@ Sai com código 1 e lista cada problema se encontrar qualquer erro.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -145,6 +146,9 @@ def check_calendar(data: dict) -> None:
 
 
 VERIFIED_PAIRS = ROOT / "scripts" / "missal_pages_verified.json"
+# As Missas votivas e devoções ficam escritas na própria página e nenhum robô mexe nelas: foram conferidas uma
+# a uma no Missal em 22/12/2026. Se mudarem de propósito, conferir de novo no livro e atualizar este código.
+VOTIVE_CHECKED = "1ceccf77b27e699b07e47f6681c72869267ea2c2652578ba066d517654d2e201"
 
 
 def forever_years() -> list[int]:
@@ -370,6 +374,9 @@ def check_page() -> None:
     for ref in p.hrefs:
         if ref not in seen and ref not in dynamic:
             fail("index.html", f"link interno #{ref} sem destino")
+    votive = re.search(r"var VOTIVE=(\[.*?\]);\n", html, re.S)
+    if not votive or hashlib.sha256(votive.group(1).encode("utf-8")).hexdigest() != VOTIVE_CHECKED:
+        fail("index.html", "a lista de Missas votivas não é mais a que foi conferida no Missal")
 
 
 def main() -> int:

@@ -5,98 +5,93 @@ on:
 permissions:
   contents: read
 jobs:
-  codigo:
+  lista:
     runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-        with: {fetch-depth: 0, ref: main}
-      - uses: actions/checkout@v5
-        with: {path: teste}
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
-      - uses: actions/setup-node@v5
-        with: {node-version: "22"}
-      - run: bash teste/analise/codigo.sh || true
-      - run: |
-          echo "== versões mais novas"; for p in beautifulsoup4 requests pypdf cairosvg Pillow pyflakes; do pip index versions "$p" 2>/dev/null | head -1; done
-          for p in playwright eslint globals stylelint; do echo "$p $(npm view $p version)"; done
-          for a in actions/checkout actions/setup-python actions/setup-node actions/cache actions/upload-artifact actions/upload-pages-artifact actions/deploy-pages actions/configure-pages actions/github-script; do echo "$a $(curl -s https://api.github.com/repos/$a/releases/latest | python3 -c 'import json,sys; print(json.load(sys.stdin).get("tag_name"))')"; done
-  pacotes:
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix: {parte: [0, 1, 2, 3, 4, 5, 6, 7]}
-    env:
-      PARTE: ${{ matrix.parte }}
-      OMP_THREAD_LIMIT: 1
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
-      - uses: actions/cache/restore@v5
-        with:
-          path: textos
-          key: textos-leitor-v2-${{ matrix.parte }}
-      - run: |
-          mkdir -p textos; mv textos textos_antes
-          pip install -q -U beautifulsoup4 requests pypdf cairosvg Pillow; pip freeze
-          (sudo apt-get update -qq; sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils) >/dev/null 2>&1 || true
-          python teste_leitor/baixar.py || true
-          python teste_leitor/pacotes.py || true
-  robo:
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
-      - run: |
-          pip install -q -r requirements.txt; mkdir -p /tmp/velho /tmp/novo
-          python scripts/build_app_icons.py && python scripts/build_brand_logo.py; cp *.png *.webp *.ico /tmp/velho/
-          pip install -q -U beautifulsoup4 requests pypdf cairosvg Pillow; pip freeze
-          python scripts/build_app_icons.py && python scripts/build_brand_logo.py; cp *.png *.webp *.ico /tmp/novo/
-          echo "== imagens: pacotes antigos × novos"
-          python - <<'P'
-          from pathlib import Path
-          from PIL import Image, ImageChops
-          for f in sorted(Path("/tmp/velho").iterdir()):
-              g = Path("/tmp/novo") / f.name
-              if f.read_bytes() == g.read_bytes(): print("igual", f.name, f.stat().st_size); continue
-              a, b = Image.open(f).convert("RGBA"), Image.open(g).convert("RGBA")
-              d = ImageChops.difference(a, b) if a.size == b.size else None
-              print("DIFERENTE", f.name, a.size, b.size, f.stat().st_size, g.stat().st_size, "maior diferença por canal:", d and d.getextrema())
-          P
-          (sudo apt-get update -qq; sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils) >/dev/null 2>&1 || true
-          bash scripts/daily_pipeline.sh > /tmp/robo.log 2>&1; echo "robô saiu com $?"; tail -5 /tmp/robo.log
-          git diff --stat; git diff -U0 -- data.js | grep '^[-+]' | cut -c1-220 | head -40
-          python scripts/check_folheto_completo.py || echo "código $?"
-  telas:
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 55
-    strategy:
-      fail-fast: false
-      matrix:
-        caso: [antigas webkit 1/2, antigas webkit 2/2, antigas firefox 1/2, antigas firefox 2/2, estragado webkit, estragado firefox]
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/checkout@v5
-        with: {fetch-depth: 0, ref: main, path: principal}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - uses: actions/setup-node@v5
         with: {node-version: "22"}
       - run: |
-          for i in 1 2 3; do npm install --no-save playwright@1.56.1 >/dev/null 2>&1 && break; sleep 20; done
-          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium webkit firefox >/dev/null 2>&1 && break; sleep 20; done
-          python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0
-          python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
+          for i in 1 2 3; do npm install --no-save playwright@1.56.1 acorn@8 >/dev/null 2>&1 && break; sleep 20; done
+          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium >/dev/null 2>&1 && break; sleep 20; done
+          python -m pip install -q -r requirements.txt; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
+          node analise/mutantes_pagina.cjs lista /tmp/mudancas.json || true
+      - uses: actions/upload-artifact@v4
+        with: {name: mudancas, path: /tmp/mudancas.json, retention-days: 1}
+  muda:
+    needs: lista
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {parte: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/download-artifact@v5
+        with: {name: mudancas, path: /tmp}
+      - run: |
+          for i in 1 2 3; do npm install --no-save playwright@1.56.1 acorn@8 >/dev/null 2>&1 && break; sleep 20; done
+          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium >/dev/null 2>&1 && break; sleep 20; done
+          python -m pip install -q -r requirements.txt; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
+          MINUTOS=50 timeout 4200 node analise/mutantes_pagina.cjs roda /tmp/mudancas.json ${{ matrix.parte }}/12 400 3 || true
+  porteiro:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix: {semente: [1, 2]}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          python -m pip install -q -r requirements.txt; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
+          timeout 2700 python analise/porteiro.py . 300 ${{ matrix.semente }} || true
+  avulsos:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: |
+          echo "== segunda fonte"; python analise/segunda_fonte.py 41 || true
+          echo "== npm audit fix"; (cd scripts/lint && npm audit fix --package-lock-only; git diff -U2 package-lock.json; npm audit) || true
+  motores:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix: {caso: [behavior-audit, full-site-audit mobile-visual-audit, deep-visual-audit today-public-audit navegadores]}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: |
+          for i in 1 2 3; do npm install --no-save playwright@latest >/dev/null 2>&1 && break; sleep 20; done
+          for i in 1 2 3; do timeout 900 npx playwright install --with-deps chromium webkit firefox >/dev/null 2>&1 && break; sleep 20; done
+          node -e 'const p=require("playwright");(async()=>{for(const n of ["chromium","webkit","firefox"]){const b=await p[n].launch();console.log(n,b.version());await b.close();}})()'
+          python -m pip install -q -r requirements.txt; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
           (python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
-          set -- ${{ matrix.caso }}
-          if [ "$1" = antigas ]; then IMAGENS=$PWD timeout 2700 node analise/versoes_antigas.cjs principal "$2" "$3" 2>&1 | tail -60
-          else ORIGEM=http://127.0.0.1:8765/ timeout 2700 node analise/estragado.cjs "$2" 300 2>&1 | tail -60; fi || true
+          export AUDIT_SKIP_PUBLIC=1 AUDIT_ORIGIN=http://127.0.0.1:8765/
+          for a in ${{ matrix.caso }}; do
+            if [ $a = navegadores ]; then node teste_leitor/ft/navegadores.cjs http://127.0.0.1:8765/ > /tmp/$a.txt 2>&1; else node scripts/$a.cjs > /tmp/$a.txt 2>&1; fi; c=$?
+            echo "== $a saiu com $c; $(grep -cE '^(PASS|OK)' /tmp/$a.txt) ok; $(grep -cE '^(FAIL|FALHA)' /tmp/$a.txt) falha(s)"; grep -E '^(FAIL|FALHA)' /tmp/$a.txt | cut -c1-500; [ $c = 0 ] || tail -5 /tmp/$a.txt | cut -c1-600
+          done

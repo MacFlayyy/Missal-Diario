@@ -901,6 +901,16 @@ async function tools(browserType, label) {
     ok(`${label} Missas votivas: o atalho de hoje abre a Missa e mostra na tela`, await until(() => { const g = document.querySelector('#v3VotList [data-vot-go]'), d = document.getElementById(g.getAttribute('data-vot-go')), r = d.getBoundingClientRect();
       return d.open && r.top > 0 && r.top < innerHeight - 100 && d.querySelector('.v3-vtt b').textContent === g.textContent; }), JSON.stringify(vot));
   }
+  const repeated = await page.evaluate(() => { const c = {}; for (const e of document.querySelectorAll('[id]')) c[e.id] = (c[e.id] || 0) + 1; return Object.keys(c).filter(k => c[k] > 1); });
+  ok(`${label} nenhum endereço (id) repetido na página`, repeated.length === 0, repeated.join(' '));
+  await page.locator('.v3-sheet.open [data-v3-close]').click(); await page.waitForTimeout(400);
+
+  // Folheto sem internet: explica, em vez de abrir a tela de erro do navegador em outra aba. O segundo toque tenta assim mesmo.
+  await page.evaluate(() => { window.T = {opened: [], net: false}; document.getElementById('v3Toast').textContent = ''; window.getDominicalLeafletUrl = () => 'https://arqbrasilia.com.br/folheto-de-teste.pdf';
+    Object.defineProperty(navigator, 'onLine', {configurable: true, get: () => window.T.net}); HTMLAnchorElement.prototype.click = function () { window.T.opened.push(this.href); }; });
+  const leaflet = async () => { await page.locator('.v3-gt[data-v3-tab="leaflet"]').click(); await page.waitForTimeout(200); return page.evaluate(() => [window.T.opened.length, document.getElementById('v3Toast').textContent]); };
+  const offline = await leaflet(), insist = await leaflet(); await page.evaluate(() => { window.T.net = true; document.getElementById('v3Toast').textContent = ''; }); const online = await leaflet();
+  ok(`${label} Folheto sem internet explica, e o segundo toque tenta`, offline[0] === 0 && /Sem internet/.test(offline[1]) && insist[0] === 1 && online[0] === 2 && online[1] === '', JSON.stringify([offline, insist, online]));
   ok(`${label} nenhum erro ao usar os botões`, errors.length === 0, errors.join(' | '));
   await b.close();
 }
