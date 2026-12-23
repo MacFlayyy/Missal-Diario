@@ -21,7 +21,7 @@ from pathlib import Path
 from datetime import datetime
 import hashlib
 from zoneinfo import ZoneInfo
-from ritos_texts import apply_rite_suggestions, fill_folheto_gaps, leaflet_complete
+from ritos_texts import fill_folheto_gaps, leaflet_complete
 from generate_daily import ensure_dates
 from liturgical_calendar import build_entry
 import json
@@ -30,7 +30,6 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data.js"
 STATUS_FILE = ROOT / "status.js"
-SEED_FILE = ROOT / "calendar_seed.json"
 TZ = ZoneInfo("America/Sao_Paulo")
 
 # Páginas em que começam as Orações Eucarísticas do Missal: I (523), II (536/537),
@@ -379,23 +378,6 @@ def main():
         if key not in data:
             ensure_dates(data, datetime.fromisoformat(key).date())
 
-        # Fallback somente para registros históricos previamente revisados.
-        if key not in data:
-            if not SEED_FILE.exists():
-                raise RuntimeError(
-                    f"Data {key} ausente e calendar_seed.json não existe. "
-                    "A publicação foi interrompida para não fingir sucesso."
-                )
-            seed = json.loads(SEED_FILE.read_text(encoding="utf-8"))
-            if key not in seed:
-                raise RuntimeError(
-                    f"Data {key} ausente em data.js e no calendário-base. "
-                    "A publicação foi interrompida para revisão."
-                )
-            data[key] = seed[key]
-            print(f"Data {key} recuperada automaticamente do calendário-base.")
-
-        apply_rite_suggestions(data[key])
         fill_folheto_gaps(data[key])
         # Linha abaixo do título: sempre o mesmo padrão do calendário perpétuo
         # (domingo: Ano A/B/C; semana do Tempo Comum: Ano I/II; demais: só o tempo).

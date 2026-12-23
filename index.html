@@ -6258,8 +6258,9 @@ function getVisibleDates(){
   const limit=getAvailableThrough();
   const sundayPreview=getSundayPreview();
   const leafletPreviews=getLeafletPreviews();
+  const oldest=addDaysKey(today,-400);   // o robô retira do data.js os dias mais antigos (generate_daily.py)
   return getRegisteredDates().filter(function(k){
-    const normallyAvailable=k <= today && k <= limit;
+    const normallyAvailable=k >= oldest && k <= today && k <= limit;
     return normallyAvailable || k===sundayPreview || leafletPreviews.indexOf(k)>=0;
   });
 }

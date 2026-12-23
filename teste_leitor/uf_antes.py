@@ -27,7 +27,8 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 import liturgical_calendar as lc
-from ritos_texts import (absent_part, apply_rite_suggestions, fill_folheto_gaps, leaflet_complete,
+apply_rite_suggestions = lambda e: False
+from ritos_texts import (absent_part, fill_folheto_gaps, leaflet_complete,
                          leaflet_required_parts, quick_from_tapes)
 
 ROOT = Path(__file__).resolve().parents[1]

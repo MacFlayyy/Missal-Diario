@@ -28,10 +28,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import auto_fix  # noqa: E402
 import build_devotions  # noqa: E402
+import calendar_snapshot  # noqa: E402
 import check_domain  # noqa: E402
 import check_folheto_completo as cfc  # noqa: E402
 import check_missal_references as cmr  # noqa: E402
 import check_quality as cq  # noqa: E402
+import generate_daily  # noqa: E402
 import liturgical_calendar as lc  # noqa: E402
 import ritos_texts as rt  # noqa: E402
 import update_folheto as uf  # noqa: E402
@@ -422,6 +424,48 @@ def check_rite_texts():
     print(f"PASSOU textos dos ritos: {len(stored)} dias iguais ao Missal, sem trecho cortado")
 
 
+def check_calendar_portrait():
+    """Nenhum dia de 2027 a 2030 muda sem que a mudança apareça, dia por dia, no commit."""
+    changed = calendar_snapshot.differences()
+    assert not changed, (f"{len(changed)} dia(s) diferente(s) do calendário conferido; se a mudança for de propósito, confira "
+                         "cada dia e rode: python scripts/calendar_snapshot.py --gravar. Primeiros: ", changed[:4])
+    print("PASSOU retrato do calendário: 4 anos iguais aos conferidos, dia por dia")
+
+
+def check_data_size():
+    """O data.js não cresce para sempre: fica o último ano, mais os dias usados nos testes."""
+    today = date(2029, 7, 10)
+    data = {(date(2026, 9, 30) + timedelta(days=n)).isoformat(): {} for n in range((today - date(2026, 9, 30)).days + 41)}
+    dropped = generate_daily.drop_old_dates(data, today)
+    kept = sorted(data)
+    assert dropped[0] == "2027-01-01" and dropped[-1] == "2028-06-04" and kept[93] == "2028-06-05", (dropped[0], dropped[-1], kept[93])
+    assert len(data) == 93 + 400 + 41 and generate_daily.drop_old_dates(data, today) == [], len(data)
+    assert not generate_daily.drop_old_dates({k: {} for k in kept if k >= "2028-06-05"}, today)
+    print("PASSOU tamanho dos dados: no máximo um ano para trás, em qualquer ano")
+
+
+def check_votive_days():
+    """Quando a Missa votiva pode (Instrução Geral do Missal, n. 374 a 376), dia por dia."""
+    for day, want in ((date(2027, 1, 1), "nao"), (date(2027, 1, 4), "pastoral"), (date(2026, 12, 30), "nao"),
+                      (date(2026, 12, 15), "pastoral"), (date(2026, 12, 18), "nao"), (date(2027, 2, 10), "nao"),
+                      (date(2027, 2, 15), "nao"), (date(2027, 3, 22), "nao"), (date(2027, 3, 26), "nao"),
+                      (date(2027, 3, 30), "nao"), (date(2027, 4, 6), "pastoral"), (date(2027, 6, 7), "sim"),
+                      (date(2027, 8, 4), "pastoral"), (date(2027, 8, 6), "nao"), (date(2027, 8, 8), "nao"),
+                      (date(2027, 11, 2), "nao"), (date(2027, 1, 20), "sim")):
+        got, reason = votive.votive_allowed(day, new_entry(day))
+        assert got == want and bool(reason) == (want != "sim"), (day, got, reason)
+    today = date(2027, 6, 26)
+    for md, want in (((6, 26), today), ((6, 27), date(2027, 6, 27)), ((6, 25), date(2028, 6, 25)), (None, today)):
+        assert votive.next_occurrence(md, today) == want, md
+    # Cada tipo de devoção com a página do seu Comum; Nossa Senhora e mártires mudam com o tempo.
+    pages = {kind: votive.page_for(kind, "Tempo Comum")[0] for kind in votive.KINDS}
+    assert pages == {"nsra": "892", "trindade": "1131", "martir": "911", "virgem_martir": "919", "abade": "949", "monge": "950",
+                     "misericordia": "954", "misericordia_religiosa": "954", "santa_mulher": "957", "pastor": "927", "doutor": "936"}, pages
+    assert [votive.page_for("nsra", s)[0] for s in ("Advento", "Natal", "Páscoa")] == ["900", "902", "903"]
+    assert votive.page_for("martir", "Páscoa")[0] == "916"
+    print("PASSOU Missas votivas: em que dias podem, próxima data e página de cada Comum")
+
+
 def check_new_memorials():
     """Memórias inscritas depois da impressão do Missal de 2023: no dia, na aba e uma vez só."""
     for day, name, ident in ((date(2028, 9, 5), "Santa Teresa de Calcutá", "calcuta"),
@@ -663,6 +707,9 @@ def run():
     check_leaflet_on_special_days()
     check_prayer_pages()
     check_rite_texts()
+    check_calendar_portrait()
+    check_data_size()
+    check_votive_days()
     check_new_memorials()
     check_refresh()
     check_christmas_leaflets()

@@ -801,42 +801,23 @@ def check_corrective_audit_2026():
     """Regras do Missal conferidas e requisitos de acessibilidade/SEO."""
     import json
     data=read_js_json(DATA,"window.MISSAL_DATA")
-    seed=json.loads((ROOT/"calendar_seed.json").read_text(encoding="utf-8"))
     rubrics=json.loads((ROOT/"missal-rubrics-verified.json").read_text(encoding="utf-8"))
     assert len(rubrics["blessings"])==4
     for day,rule in rubrics["blessings"].items():
-        for entries in (data,seed):
-            tape=entries[day]["tapes"][4]
-            if not entries[day].get("officialLeafletApplied"):
-                assert tape["page"]==str(rule["blessing_page"]),day
-                assert tape["suggestion"] is True,day
-                assert str(rule["blessing_page"]) in entries[day]["quick"],day
-    # Contra erros de data civil, Advento e perda de dados do backup.
+        tape=data[day]["tapes"][4]
+        if not data[day].get("officialLeafletApplied"):
+            assert tape["page"]==str(rule["blessing_page"]),day
+            assert tape["suggestion"] is True,day
+            assert str(rule["blessing_page"]) in data[day]["quick"],day
+    # Contra erros de data civil e de Advento.
     assert data["2026-11-30"]["season"]=="Advento"
-    assert seed["2026-11-30"]["season"]=="Advento"
     assert data["2026-12-25"]["tapes"][1]["page"]=="128 / 130 / 132"
     assert data["2026-11-02"]["tapes"][1]["page"]=="846 / 847 / 848"
-    assert seed["2026-12-25"]["tapes"][1]["page"]=="128 / 130 / 132"
-    assert seed["2026-11-02"]["tapes"][1]["page"]=="846 / 847 / 848"
-    for date_key,backup in seed.items():
-        original = data[date_key]
-        # Os ritos podem vir do folheto mesmo quando outra parte dele não foi
-        # identificada (folheto parcial): nesse caso não precisam bater com o backup.
-        rites_from_leaflet = bool(original["tapes"][0].get("verifiedByFolheto")
-                                  or original["tapes"][0].get("ritesOfficialUrl"))
-        if (not original.get("officialLeafletApplied") and not original.get("ritesPendingOfficial")
-                and not rites_from_leaflet):
-            assert backup["tapes"][0]["details"]==original["tapes"][0]["details"], date_key
-        for line in backup["tapes"][0]["details"]:
-            assert "Consultar o texto integral no Missal Romano" not in str(line[1]), date_key
     assert "function scheduleNextFiveAMRelease()" in INDEX.read_text(encoding="utf-8")
     assert "dateChangeAnnouncement" in INDEX.read_text(encoding="utf-8")
     assert "aria-modal" in INDEX.read_text(encoding="utf-8")
     assert data["2026-11-02"]["tapes"][4]["page"]=="588"
-    for entries in (data, seed):
-        finados_blessing=entries["2026-11-02"]["tapes"][4]
-        assert finados_blessing["page"]=="588"
-        assert finados_blessing["title"]=="Bênção Solene — Celebração pelos Fiéis Defuntos"
+    assert data["2026-11-02"]["tapes"][4]["title"]=="Bênção Solene — Celebração pelos Fiéis Defuntos"
     if data["2026-11-02"].get("folhetoUrl"):
         # O folheto de Finados (02/11/2026) indica "BÊNÇÃO FINAL — MR, p. 588":
         # é indicação oficial, não sugestão.

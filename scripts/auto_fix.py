@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import liturgical_calendar as lc  # noqa: E402
-from ritos_texts import (apply_rite_suggestions, fill_folheto_gaps, has_leaflet,  # noqa: E402
+from ritos_texts import (fill_folheto_gaps, has_leaflet,  # noqa: E402
                          leaflet_verified_parts, quick_from_tapes)
 from validate_daily import load_js_object, save_data  # noqa: E402
 
@@ -48,7 +48,6 @@ URL_KEYS = {"folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl", "colorHex", "
 def fresh_entry(day: date) -> dict:
     """O dia montado do zero pelo Missal, como o robô diário faz."""
     entry = lc.build_entry(day)
-    apply_rite_suggestions(entry)
     fill_folheto_gaps(entry)
     entry["quick"] = quick_from_tapes(entry["tapes"])
     return entry

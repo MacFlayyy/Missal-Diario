@@ -1,0 +1,1462 @@
+# dia | páginas das 5 fitas | cor | grau | celebração | santo | resumo do resto (textos)
+2027-01-01 | 430 · 138 · 493 · 545 · 139 | Branca | Solenidade | Santa Maria, Mãe de Deus | Oitava do Natal do Senhor | 295fcf41
+2027-01-02 | 430 · 659 · 455 · 536 · 579 | Branca | Memória | Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores da Igreja | Santos Basílio Magno e Gregório Nazianzeno | a5a0c268
+2027-01-03 | 430 · 144 · 458 · 545 · 145 | Branca | Solenidade | Epifania do Senhor | Santíssimo Nome de Jesus | 28231724
+2027-01-04 | 430 · 146 · 458 · 536 · 579 | Branca | Dia de semana | Segunda-feira do Tempo do Natal, depois da Epifania | — | 2d72acbf
+2027-01-05 | 430 · 148 · 458 · 536 · 579 | Branca | Dia de semana | Terça-feira do Tempo do Natal, depois da Epifania | — | 0bcdb148
+2027-01-06 | 430 · 150 · 458 · 536 · 579 | Branca | Dia de semana | Quarta-feira do Tempo do Natal, depois da Epifania | — | 4cee3bdc
+2027-01-07 | 430 · 152 · 458 · 536 · 579 | Branca | Memória facultativa | Quinta-feira do Tempo do Natal, depois da Epifania | São Raimundo de Penhaforte | 61b19343
+2027-01-08 | 430 · 154 · 458 · 536 · 579 | Branca | Dia de semana | Sexta-feira do Tempo do Natal, depois da Epifania | — | fbc40620
+2027-01-09 | 430 · 156 · 458 · 536 · 579 | Branca | Dia de semana | Sábado do Tempo do Natal, depois da Epifania | — | ea5c8a50
+2027-01-10 | 430 · 158 · 159 · 545 · 579 | Branca | Festa | Batismo do Senhor | — | 898ca4cb
+2027-01-11 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | e8d9c7cd
+2027-01-12 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 62ff1717
+2027-01-13 | 430 · 383 · 509 · 536 · 585 | Verde | Memória facultativa | 1ª Semana do Tempo Comum | Santo Hilário | 128b59cf
+2027-01-14 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 03b70ec6
+2027-01-15 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 38d922b7
+2027-01-16 | 430 · 383 · 509 · 536 · 585 | Verde | Memória facultativa | 1ª Semana do Tempo Comum | Santa Maria no Sábado | b311e3ad
+2027-01-17 | 430 · 384 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 2º Domingo do Tempo Comum | Santo Antão — memória omitida | 1d5d85d0
+2027-01-18 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | 91f37431
+2027-01-19 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | 706f9d98
+2027-01-20 | 430 · 384 · 509 · 536 · 585 | Verde | Memória facultativa | 2ª Semana do Tempo Comum | São Fabiano; São Sebastião | 72bbcc2e
+2027-01-21 | 430 · 664 · 502 · 536 · 587 | Vermelha | Memória | Santa Inês, virgem e mártir | Santa Inês | 64d173bb
+2027-01-22 | 430 · 384 · 509 · 536 · 585 | Verde | Memória facultativa | 2ª Semana do Tempo Comum | São Vicente | 7cfe5188
+2027-01-23 | 430 · 384 · 509 · 536 · 585 | Verde | Memória facultativa | 2ª Semana do Tempo Comum | Santa Maria no Sábado | 6d8c350c
+2027-01-24 | 430 · 385 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 3º Domingo do Tempo Comum | São Francisco de Sales — memória omitida | 88497e19
+2027-01-25 | 430 · 666 · 498 · 545 · 586 | Branca | Festa | Conversão de São Paulo, Apóstolo | Conversão de São Paulo, Apóstolo | d7552bd9
+2027-01-26 | 430 · 667 · 504 · 536 · 587 | Branca | Memória | Santos Timóteo e Tito, bispos | Santos Timóteo e Tito | 970a8725
+2027-01-27 | 430 · 385 · 509 · 536 · 585 | Verde | Memória facultativa | 3ª Semana do Tempo Comum | Santa Ângela Mérici | 73ba4975
+2027-01-28 | 430 · 669 · 506 · 536 · 587 | Branca | Memória | Santo Tomás de Aquino, presbítero e doutor da Igreja | Santo Tomás de Aquino | ee5a3a42
+2027-01-29 | 430 · 385 · 509 · 536 · 585 | Verde | Dia de semana | 3ª Semana do Tempo Comum | — | 55b15f22
+2027-01-30 | 430 · 385 · 509 · 536 · 585 | Verde | Memória facultativa | 3ª Semana do Tempo Comum | Santa Maria no Sábado | 2de20f97
+2027-01-31 | 430 · 386 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 4º Domingo do Tempo Comum | São João Bosco — memória omitida | 5bae32aa
+2027-02-01 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | e7272434
+2027-02-02 | 430 · 671 · 674 · 545 · 585 | Branca | Festa | Apresentação do Senhor | Apresentação do Senhor | 89202b2a
+2027-02-03 | 430 · 386 · 509 · 536 · 585 | Verde | Memória facultativa | 4ª Semana do Tempo Comum | São Brás; Santo Oscar | 907c1209
+2027-02-04 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | 07ea572d
+2027-02-05 | 430 · 676 · 502 · 536 · 587 | Vermelha | Memória | Santa Águeda, virgem e mártir | Santa Águeda | 3655e125
+2027-02-06 | 430 · 677 · 502 · 536 · 587 | Vermelha | Memória | São Paulo Miki e companheiros, mártires | São Paulo Miki e companheiros | 3ac02fb6
+2027-02-07 | 430 · 387 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 5º Domingo do Tempo Comum | — | e5be4430
+2027-02-08 | 430 · 387 · 509 · 536 · 585 | Verde | Memória facultativa | 5ª Semana do Tempo Comum | São Jerônimo Emiliani; Santa Josefina Bakhita | 4da5e370
+2027-02-09 | 430 · 387 · 509 · 536 · 585 | Verde | Dia de semana | 5ª Semana do Tempo Comum | — | 90aaf67b
+2027-02-10 | 430 · 163 · 461 · 545 · 166 | Roxa | Quarta-feira de Cinzas | Quarta-feira de Cinzas | Santa Escolástica — memória omitida | f43b4fc1
+2027-02-11 | 430 · 167 · 459 · 536 · 167 | Roxa | Dia de semana | Quinta-feira depois das Cinzas | Bem-aventurada Virgem Maria de Lourdes | f267ea46
+2027-02-12 | 430 · 168 · 459 · 536 · 168 | Roxa | Dia de semana | Sexta-feira depois das Cinzas | — | 86f190f9
+2027-02-13 | 430 · 169 · 459 · 536 · 169 | Roxa | Dia de semana | Sábado depois das Cinzas | — | bcfb7341
+2027-02-14 | 430 · 170 · 171 · 545 · 171 | Roxa | Domingo da Quaresma | 1º Domingo da Quaresma | Santos Cirilo e Metódio — memória omitida | 6b986dba
+2027-02-15 | 430 · 172 · 459 · 536 · 172 | Roxa | Dia de semana | Segunda-feira da 1ª Semana da Quaresma | — | 91057217
+2027-02-16 | 430 · 173 · 459 · 536 · 173 | Roxa | Dia de semana | Terça-feira da 1ª Semana da Quaresma | — | a5777216
+2027-02-17 | 430 · 174 · 459 · 536 · 174 | Roxa | Dia de semana | Quarta-feira da 1ª Semana da Quaresma | Os sete Santos Fundadores da Ordem dos Servos de Maria | f7c8a3c7
+2027-02-18 | 430 · 175 · 459 · 536 · 175 | Roxa | Dia de semana | Quinta-feira da 1ª Semana da Quaresma | — | 8732a8b4
+2027-02-19 | 430 · 176 · 459 · 536 · 176 | Roxa | Dia de semana | Sexta-feira da 1ª Semana da Quaresma | — | 2ba4285c
+2027-02-20 | 430 · 177 · 459 · 536 · 177 | Roxa | Dia de semana | Sábado da 1ª Semana da Quaresma | — | 62d407a5
+2027-02-21 | 430 · 178 · 178 · 545 · 179 | Roxa | Domingo da Quaresma | 2º Domingo da Quaresma | São Pedro Damião | b471acf4
+2027-02-22 | 430 · 682 · 498 · 545 · 586 | Branca | Festa | Cátedra de São Pedro, Apóstolo | Cátedra de São Pedro, Apóstolo | 57d81b48
+2027-02-23 | 430 · 181 · 459 · 536 · 181 | Roxa | Dia de semana | Terça-feira da 2ª Semana da Quaresma | São Policarpo | addb6a43
+2027-02-24 | 430 · 182 · 459 · 536 · 182 | Roxa | Dia de semana | Quarta-feira da 2ª Semana da Quaresma | — | d69aec15
+2027-02-25 | 430 · 183 · 459 · 536 · 183 | Roxa | Dia de semana | Quinta-feira da 2ª Semana da Quaresma | — | 44b15e47
+2027-02-26 | 430 · 184 · 459 · 536 · 184 | Roxa | Dia de semana | Sexta-feira da 2ª Semana da Quaresma | — | 992e71a5
+2027-02-27 | 430 · 185 · 459 · 536 · 185 | Roxa | Dia de semana | Sábado da 2ª Semana da Quaresma | São Gregório de Narek | 8e17d91b
+2027-02-28 | 430 · 186 · 459 · 545 · 188 | Roxa | Domingo da Quaresma | 3º Domingo da Quaresma | — | dbb2126a
+2027-03-01 | 430 · 189 · 459 · 536 · 189 | Roxa | Dia de semana | Segunda-feira da 3ª Semana da Quaresma | — | 5d0e47fd
+2027-03-02 | 430 · 190 · 459 · 536 · 190 | Roxa | Dia de semana | Terça-feira da 3ª Semana da Quaresma | — | 4dee6f4c
+2027-03-03 | 430 · 191 · 459 · 536 · 191 | Roxa | Dia de semana | Quarta-feira da 3ª Semana da Quaresma | — | e0cb2c70
+2027-03-04 | 430 · 192 · 459 · 536 · 192 | Roxa | Dia de semana | Quinta-feira da 3ª Semana da Quaresma | São Casimiro | c5fcac18
+2027-03-05 | 430 · 193 · 459 · 536 · 193 | Roxa | Dia de semana | Sexta-feira da 3ª Semana da Quaresma | — | 0ec89afc
+2027-03-06 | 430 · 194 · 459 · 536 · 194 | Roxa | Dia de semana | Sábado da 3ª Semana da Quaresma | — | 8d5140a4
+2027-03-07 | 430 · 195 · 459 · 545 · 197 | Roxa (ou rósea) | Domingo da Quaresma | 4º Domingo da Quaresma — Laetare | Santas Perpétua e Felicidade — memória omitida | 2eb33a67
+2027-03-08 | 430 · 198 · 459 · 536 · 198 | Roxa | Dia de semana | Segunda-feira da 4ª Semana da Quaresma | São João de Deus | 12f8796e
+2027-03-09 | 430 · 199 · 459 · 536 · 199 | Roxa | Dia de semana | Terça-feira da 4ª Semana da Quaresma | Santa Francisca Romana | 7870756a
+2027-03-10 | 430 · 200 · 459 · 536 · 200 | Roxa | Dia de semana | Quarta-feira da 4ª Semana da Quaresma | — | 915e99b1
+2027-03-11 | 430 · 201 · 459 · 536 · 201 | Roxa | Dia de semana | Quinta-feira da 4ª Semana da Quaresma | — | d6b590c6
+2027-03-12 | 430 · 202 · 459 · 536 · 202 | Roxa | Dia de semana | Sexta-feira da 4ª Semana da Quaresma | — | 7183e498
+2027-03-13 | 430 · 203 · 459 · 536 · 203 | Roxa | Dia de semana | Sábado da 4ª Semana da Quaresma | — | 1173ffa6
+2027-03-14 | 430 · 204 · 459 · 545 · 206 | Roxa | Domingo da Quaresma | 5º Domingo da Quaresma | — | 40620a21
+2027-03-15 | 430 · 207 · 464 · 536 · 208 | Roxa | Dia de semana | Segunda-feira da 5ª Semana da Quaresma | — | 5cc1df9d
+2027-03-16 | 430 · 209 · 464 · 536 · 209 | Roxa | Dia de semana | Terça-feira da 5ª Semana da Quaresma | — | 45db747e
+2027-03-17 | 430 · 210 · 464 · 536 · 210 | Roxa | Dia de semana | Quarta-feira da 5ª Semana da Quaresma | São Patrício | ec85e05b
+2027-03-18 | 430 · 211 · 464 · 536 · 211 | Roxa | Dia de semana | Quinta-feira da 5ª Semana da Quaresma | São Cirilo de Jerusalém | d2b36b83
+2027-03-19 | 430 · 689 · 690 · 545 · 587 | Branca | Solenidade | São José, Esposo da Bem-aventurada Virgem Maria | São José, Esposo da Bem-aventurada Virgem Maria | 27bf90c6
+2027-03-20 | 430 · 214 · 464 · 536 · 215 | Roxa | Dia de semana | Sábado da 5ª Semana da Quaresma | — | 5605eeff
+2027-03-21 | 430 · 216 · 226 · 545 · 226 | Vermelha | Domingo de Ramos | Domingo de Ramos da Paixão do Senhor | — | 16c1c6a0
+2027-03-22 | 430 · 227 · 465 · 545 · 228 | Roxa | Semana Santa | Segunda-feira da Semana Santa | — | 56adfca9
+2027-03-23 | 430 · 229 · 465 · 545 · 229 | Roxa | Semana Santa | Terça-feira da Semana Santa | São Turíbio de Mogrovejo | 32db61b4
+2027-03-24 | 430 · 230 · 465 · 545 · 231 | Roxa | Semana Santa | Quarta-feira da Semana Santa | — | 6d659b40
+2027-03-25 | 430 · 246 · 486 · 545 · — | Branca | Tríduo Pascal | Quinta-feira da Ceia do Senhor | — | fe1e4a61
+2027-03-26 | — · 257 · — · — · — | Vermelha | Tríduo Pascal | Sexta-feira da Paixão do Senhor | — | a7b7ce10
+2027-03-27 | — · 275 · 466 · 545 · 312 | Branca | Tríduo Pascal | Sábado Santo — Vigília Pascal na Noite Santa | — | ac4541e6
+2027-03-28 | 430 · 313 · 466 · 545 · 314 | Branca | Solenidade | Domingo da Páscoa na Ressurreição do Senhor | — | 3b736c45
+2027-03-29 | 430 · 315 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Segunda-feira na Oitava da Páscoa | — | 7c5cb566
+2027-03-30 | 430 · 316 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Terça-feira na Oitava da Páscoa | — | 0002d4d2
+2027-03-31 | 430 · 317 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Quarta-feira na Oitava da Páscoa | — | c8179be2
+2027-04-01 | 430 · 318 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Quinta-feira na Oitava da Páscoa | — | 479e32d9
+2027-04-02 | 430 · 319 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Sexta-feira na Oitava da Páscoa | São Francisco de Paula | 69c45554
+2027-04-03 | 430 · 320 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Sábado na Oitava da Páscoa | — | 2d00df1e
+2027-04-04 | 430 · 321 · 466 · 545 · 322 | Branca | Domingo da Páscoa | 2º Domingo da Páscoa — Divina Misericórdia | Santo Isidoro | 3f8657b6
+2027-04-05 | 430 · 693 · 694 · 545 · 581 | Branca | Solenidade | Anunciação do Senhor | Anunciação do Senhor | 012b101b
+2027-04-06 | 430 · 324 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 2ª Semana da Páscoa | — | 62fc4cab
+2027-04-07 | 430 · 697 · 466 · 536 · 581 | Branca | Memória | São João Batista de la Salle, presbítero | São João Batista de la Salle | 6caccdc5
+2027-04-08 | 430 · 326 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 2ª Semana da Páscoa | — | a0c91e41
+2027-04-09 | 430 · 327 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 2ª Semana da Páscoa | — | 40b42a64
+2027-04-10 | 430 · 328 · 466 · 536 · 581 | Branca | Dia de semana | Sábado da 2ª Semana da Páscoa | — | e84effe6
+2027-04-11 | 430 · 330 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 3º Domingo da Páscoa | Santo Estanislau — memória omitida | 427bf71b
+2027-04-12 | 430 · 331 · 466 · 536 · 581 | Branca | Dia de semana | Segunda-feira da 3ª Semana da Páscoa | — | 7918b341
+2027-04-13 | 430 · 332 · 466 · 536 · 581 | Branca | Memória facultativa | Terça-feira da 3ª Semana da Páscoa | São Martinho I | 6223e471
+2027-04-14 | 430 · 333 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 3ª Semana da Páscoa | — | 2f88caa8
+2027-04-15 | 430 · 334 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 3ª Semana da Páscoa | — | e2f1f866
+2027-04-16 | 430 · 335 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 3ª Semana da Páscoa | — | 796fb3ec
+2027-04-17 | 430 · 336 · 466 · 536 · 581 | Branca | Dia de semana | Sábado da 3ª Semana da Páscoa | — | d370a541
+2027-04-18 | 430 · 337 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 4º Domingo da Páscoa | — | 958dbfaa
+2027-04-19 | 430 · 338 · 466 · 536 · 581 | Branca | Dia de semana | Segunda-feira da 4ª Semana da Páscoa | — | 00bfadcd
+2027-04-20 | 430 · 339 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 4ª Semana da Páscoa | — | 97824bdd
+2027-04-21 | 430 · 340 · 466 · 536 · 581 | Branca | Memória facultativa | Quarta-feira da 4ª Semana da Páscoa | Santo Anselmo | 37d7d3bf
+2027-04-22 | 430 · 341 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 4ª Semana da Páscoa | — | d7547b3f
+2027-04-23 | 430 · 342 · 466 · 536 · 581 | Branca | Memória facultativa | Sexta-feira da 4ª Semana da Páscoa | São Jorge; Santo Adalberto | 6f96c770
+2027-04-24 | 430 · 343 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 4ª Semana da Páscoa | São Fidélis de Sigmaringa | 28b5b8e6
+2027-04-25 | 430 · 344 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 5º Domingo da Páscoa | São Marcos, Evangelista — festa omitida | e96b435d
+2027-04-26 | 430 · 345 · 466 · 536 · 581 | Branca | Dia de semana | Segunda-feira da 5ª Semana da Páscoa | — | b965b01c
+2027-04-27 | 430 · 346 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 5ª Semana da Páscoa | — | 168c25e4
+2027-04-28 | 430 · 347 · 466 · 536 · 581 | Branca | Memória facultativa | Quarta-feira da 5ª Semana da Páscoa | São Pedro Chanel; São Luís Maria Grignion de Montfort | 8693f424
+2027-04-29 | 430 · 703 · 466 · 536 · 581 | Branca | Memória | Santa Catarina de Sena, virgem e doutora da Igreja | Santa Catarina de Sena | 8cda6084
+2027-04-30 | 430 · 349 · 466 · 536 · 581 | Branca | Memória facultativa | Sexta-feira da 5ª Semana da Páscoa | São Pio V | 10710494
+2027-05-01 | 430 · 350 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 5ª Semana da Páscoa | São José Operário | a1877e61
+2027-05-02 | 430 · 351 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 6º Domingo da Páscoa | Santo Atanásio — memória omitida | 029f0324
+2027-05-03 | 430 · 709 · 498 · 545 · 586 | Vermelha | Festa | Santos Filipe e Tiago, Apóstolos | Santos Filipe e Tiago, Apóstolos | 00c6c9cb
+2027-05-04 | 430 · 353 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 6ª Semana da Páscoa | — | 35c3eb9d
+2027-05-05 | 430 · 354 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 6ª Semana da Páscoa | — | 19e403c0
+2027-05-06 | 430 · 360 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 6ª Semana da Páscoa | — | aa904915
+2027-05-07 | 430 · 361 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 6ª Semana da Páscoa | — | a79a6fbd
+2027-05-08 | 430 · 363 · 466 · 536 · 581 | Branca | Dia de semana | Sábado da 6ª Semana da Páscoa | — | 7b56cefe
+2027-05-09 | 430 · 358 · 471 · 545 · 359 | Branca | Solenidade | Ascensão do Senhor | — | a212c03b
+2027-05-10 | 430 · 366 · 473 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 7ª Semana da Páscoa | São João de Ávila | cf7834dd
+2027-05-11 | 430 · 367 · 473 · 536 · 581 | Branca | Dia de semana | Terça-feira da 7ª Semana da Páscoa | — | ed8583c9
+2027-05-12 | 430 · 368 · 473 · 536 · 581 | Branca | Memória facultativa | Quarta-feira da 7ª Semana da Páscoa | Santos Nereu e Aquiles; São Pancrácio | de6056b1
+2027-05-13 | 430 · 369 · 473 · 536 · 581 | Branca | Memória facultativa | Quinta-feira da 7ª Semana da Páscoa | Bem-aventurada Virgem Maria de Fátima | 1b41ae6a
+2027-05-14 | 430 · 712 · 498 · 545 · 586 | Vermelha | Festa | São Matias, Apóstolo | São Matias, Apóstolo | e66dd52d
+2027-05-15 | 430 · 371 · 473 · 536 · 581 | Branca | Dia de semana | Sábado da 7ª Semana da Páscoa | — | c38d5431
+2027-05-16 | 430 · 378 · 379 · 545 · 380 | Vermelha | Solenidade | Domingo de Pentecostes | — | 54269781
+2027-05-17 | 430 · 720 · 721 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria, Mãe da Igreja | Bem-aventurada Virgem Maria, Mãe da Igreja | 30faed6b
+2027-05-18 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | São João I | ae5ffdd6
+2027-05-19 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | 1ca767e7
+2027-05-20 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | São Bernardino de Sena | 6751db8e
+2027-05-21 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | São Cristóvão Magalhães e companheiros | 7047f130
+2027-05-22 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | Santa Rita de Cássia; Santa Maria no Sábado | f1c424ec
+2027-05-23 | 430 · 417 · 418 · 545 · 585 | Branca | Solenidade | Santíssima Trindade | — | 92579a10
+2027-05-24 | 430 · 390 · 509 · 536 · 585 | Verde | Dia de semana | 8ª Semana do Tempo Comum | — | 19f4f847
+2027-05-25 | 430 · 390 · 509 · 536 · 585 | Verde | Memória facultativa | 8ª Semana do Tempo Comum | São Beda; São Gregório VII; Santa Maria Madalena de Pazzi | 65407654
+2027-05-26 | 430 · 717 · 504 · 536 · 587 | Branca | Memória | São Filipe Néri, presbítero | São Filipe Néri | b2aa72c4
+2027-05-27 | 430 · 420 · 486 · 545 · 585 | Branca | Solenidade | Santíssimo Corpo e Sangue de Cristo | Santo Agostinho de Cantuária | fef033e5
+2027-05-28 | 430 · 390 · 509 · 536 · 585 | Verde | Dia de semana | 8ª Semana do Tempo Comum | — | 1e30b90e
+2027-05-29 | 430 · 390 · 509 · 536 · 585 | Verde | Memória facultativa | 8ª Semana do Tempo Comum | São Paulo VI; Santa Maria no Sábado | 69d2932f
+2027-05-30 | 430 · 391 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 9º Domingo do Tempo Comum | — | c35cdccd
+2027-05-31 | 430 · 719 · 494 · 545 · 585 | Branca | Festa | Visitação da Bem-aventurada Virgem Maria | Visitação da Bem-aventurada Virgem Maria | 8d961664
+2027-06-01 | 430 · 724 · 502 · 536 · 587 | Vermelha | Memória | São Justino, mártir | São Justino | 0279e7fe
+2027-06-02 | 430 · 391 · 509 · 536 · 585 | Verde | Memória facultativa | 9ª Semana do Tempo Comum | Santos Marcelino e Pedro | ec6b4216
+2027-06-03 | 430 · 725 · 502 · 536 · 587 | Vermelha | Memória | São Carlos Lwanga e companheiros, mártires | São Carlos Lwanga e companheiros | c989c007
+2027-06-04 | 430 · 422 · 423 · 545 · 585 | Branca | Solenidade | Sagrado Coração de Jesus | — | 0d745f01
+2027-06-05 | 430 · 391 · 509 · 536 · 585 | Verde | Memória facultativa | 9ª Semana do Tempo Comum | São Bonifácio; Imaculado Coração da Bem-aventurada Virgem Maria; Santa Maria no Sábado | 2a828870
+2027-06-06 | 430 · 392 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 10º Domingo do Tempo Comum | São Norberto | a3d3bf1e
+2027-06-07 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | 076ec671
+2027-06-08 | 430 · 392 · 509 · 536 · 585 | Verde | Memória facultativa | 10ª Semana do Tempo Comum | Santo Efrém | 88da4d08
+2027-06-09 | 430 · 728 · 504 · 536 · 587 | Branca | Memória | São José de Anchieta, presbítero | São José de Anchieta | b2ea66aa
+2027-06-10 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | 9e6a6286
+2027-06-11 | 430 · 729 · 498 · 536 · 586 | Vermelha | Memória | São Barnabé, apóstolo | São Barnabé | ed9d1b99
+2027-06-12 | 430 · 392 · 509 · 536 · 585 | Verde | Memória facultativa | 10ª Semana do Tempo Comum | Santa Maria no Sábado | c11e1f1a
+2027-06-13 | 430 · 393 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 11º Domingo do Tempo Comum | Santo Antônio de Pádua — memória omitida | 4c7ef3a3
+2027-06-14 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | d3377e99
+2027-06-15 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | 4489f7d9
+2027-06-16 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | ded56174
+2027-06-17 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | a6bf2228
+2027-06-18 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | f490186e
+2027-06-19 | 430 · 393 · 509 · 536 · 585 | Verde | Memória facultativa | 11ª Semana do Tempo Comum | São Romualdo; Santa Maria no Sábado | 1ca0541c
+2027-06-20 | 430 · 394 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 12º Domingo do Tempo Comum | — | 7bd63b6d
+2027-06-21 | 430 · 731 · 508 · 536 · 587 | Branca | Memória | São Luís Gonzaga, religioso | São Luís Gonzaga | 4d26a7dc
+2027-06-22 | 430 · 394 · 509 · 536 · 585 | Verde | Memória facultativa | 12ª Semana do Tempo Comum | São Paulino de Nola; Santos João Fisher e Tomás More | 0b97eb41
+2027-06-23 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | 247fc19e
+2027-06-24 | 430 · 734 · 735 · 545 · 587 | Branca | Solenidade | Natividade de São João Batista | Natividade de São João Batista | b80d6fa4
+2027-06-25 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | da70069e
+2027-06-26 | 430 · 394 · 509 · 536 · 585 | Verde | Memória facultativa | 12ª Semana do Tempo Comum | Santa Maria no Sábado | cefb6d09
+2027-06-27 | 430 · 395 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 13º Domingo do Tempo Comum | São Cirilo de Alexandria | c33ffd4d
+2027-06-28 | 430 · 737 · 502 · 536 · 587 | Vermelha | Memória | Santo Irineu, bispo e mártir | Santo Irineu | 8527357a
+2027-06-29 | 430 · 395 · 509 · 536 · 585 | Verde | Dia de semana | 13ª Semana do Tempo Comum | — | 01799316
+2027-06-30 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santos Protomártires da Igreja de Roma | f335ff08
+2027-07-01 | 430 · 395 · 509 · 536 · 585 | Verde | Dia de semana | 13ª Semana do Tempo Comum | — | 2e367de3
+2027-07-02 | 430 · 395 · 509 · 536 · 585 | Verde | Dia de semana | 13ª Semana do Tempo Comum | — | ade70570
+2027-07-03 | 430 · 743 · 498 · 545 · 586 | Vermelha | Festa | São Tomé, Apóstolo | São Tomé, Apóstolo | 8c98f9ab
+2027-07-04 | 430 · 740 · 741 · 545 · 586 | Vermelha | Solenidade | Santos Pedro e Paulo, Apóstolos | Santos Pedro e Paulo, Apóstolos | 227e6a7a
+2027-07-05 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | Santo Antônio Maria Zaccaria | 0a343c93
+2027-07-06 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | Santa Maria Goretti | 8bfbf3b7
+2027-07-07 | 430 · 396 · 509 · 536 · 585 | Verde | Dia de semana | 14ª Semana do Tempo Comum | — | 24d86b14
+2027-07-08 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | Santos Agostinho Zhao Rong e companheiros | e4e548a3
+2027-07-09 | 430 · 746 · 508 · 536 · 587 | Branca | Memória | Santa Paulina do Coração Agonizante de Jesus, virgem | Santa Paulina do Coração Agonizante de Jesus | 7f910781
+2027-07-10 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | Santa Maria no Sábado | 03d95084
+2027-07-11 | 430 · 397 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 15º Domingo do Tempo Comum | São Bento — memória omitida | 319903f8
+2027-07-12 | 430 · 397 · 509 · 536 · 585 | Verde | Dia de semana | 15ª Semana do Tempo Comum | — | 67f0e4aa
+2027-07-13 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | Santo Henrique | 17363a8e
+2027-07-14 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | São Camilo de Lellis | d605761d
+2027-07-15 | 430 · 750 · 506 · 536 · 587 | Branca | Memória | São Boaventura, bispo e doutor da Igreja | São Boaventura | fa420139
+2027-07-16 | 430 · 750 · 493 · 545 · 585 | Branca | Festa | Bem-aventurada Virgem Maria do Monte Carmelo | Bem-aventurada Virgem Maria do Monte Carmelo | 7ff5aafc
+2027-07-17 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | Bem-aventurado Inácio de Azevedo e companheiros; Santa Maria no Sábado | 4736de14
+2027-07-18 | 430 · 398 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 16º Domingo do Tempo Comum | — | 129a0b43
+2027-07-19 | 430 · 398 · 509 · 536 · 585 | Verde | Dia de semana | 16ª Semana do Tempo Comum | — | cc3eeb76
+2027-07-20 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | Santo Apolinário | a6e8fd14
+2027-07-21 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | São Lourenço de Bríndisi | 7f4236d7
+2027-07-22 | 430 · 754 · 755 · 545 · 587 | Branca | Festa | Santa Maria Madalena | Santa Maria Madalena | b6da3562
+2027-07-23 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | Santa Brígida | deeb5a9d
+2027-07-24 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | São Charbel Makhluf; Santa Maria no Sábado | 25bcff08
+2027-07-25 | 430 · 399 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 17º Domingo do Tempo Comum | São Tiago, Apóstolo — festa omitida | c47b69eb
+2027-07-26 | 430 · 758 · 500 · 536 · 587 | Branca | Memória | Santos Joaquim e Ana, pais da Bem-aventurada Virgem Maria | Santos Joaquim e Ana | 6c456d3c
+2027-07-27 | 430 · 399 · 509 · 536 · 585 | Verde | Dia de semana | 17ª Semana do Tempo Comum | — | 42aac142
+2027-07-28 | 430 · 399 · 509 · 536 · 585 | Verde | Dia de semana | 17ª Semana do Tempo Comum | — | 097b261a
+2027-07-29 | 430 · 759 · 500 · 536 · 587 | Branca | Memória | Santos Marta, Maria e Lázaro | Santos Marta, Maria e Lázaro | aa05f58e
+2027-07-30 | 430 · 399 · 509 · 536 · 585 | Verde | Memória facultativa | 17ª Semana do Tempo Comum | São Pedro Crisólogo | 748272bc
+2027-07-31 | 430 · 761 · 504 · 536 · 587 | Branca | Memória | Santo Inácio de Loyola, presbítero | Santo Inácio de Loyola | 9cf4a4b0
+2027-08-01 | 430 · 400 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 18º Domingo do Tempo Comum | Santo Afonso Maria de Ligório — memória omitida | 266f653e
+2027-08-02 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | Santo Eusébio de Vercelli; São Pedro Julião Eymard | 1943336a
+2027-08-03 | 430 · 400 · 509 · 536 · 585 | Verde | Dia de semana | 18ª Semana do Tempo Comum | — | d5c2223b
+2027-08-04 | 430 · 765 · 504 · 536 · 587 | Branca | Memória | São João Maria Vianney, presbítero | São João Maria Vianney | 81cbd7bc
+2027-08-05 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | Dedicação da Basílica de Santa Maria | 7e99ad08
+2027-08-06 | 430 · 768 · 768 · 545 · 585 | Branca | Festa | Transfiguração do Senhor | Transfiguração do Senhor | 1165494b
+2027-08-07 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | São Sisto II e companheiros; São Caetano; Santa Maria no Sábado | 9a610cab
+2027-08-08 | 430 · 401 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 19º Domingo do Tempo Comum | São Domingos — memória omitida | de23dce5
+2027-08-09 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | Santa Teresa Benedita da Cruz | d2bf394a
+2027-08-10 | 430 · 773 · 502 · 545 · 587 | Vermelha | Festa | São Lourenço, Diácono e Mártir | São Lourenço, Diácono e Mártir | eef5dc5e
+2027-08-11 | 430 · 774 · 508 · 536 · 587 | Branca | Memória | Santa Clara, virgem | Santa Clara | a5a1280c
+2027-08-12 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | Santa Joana Francisca de Chantal; Santos Ponciano e Hipólito | 7df1eb31
+2027-08-13 | 430 · 775 · 508 · 536 · 587 | Branca | Memória | Santa Dulce Lopes Pontes, virgem | Santa Dulce Lopes Pontes | effe39b9
+2027-08-14 | 430 · 777 · 502 · 536 · 587 | Vermelha | Memória | São Maximiliano Maria Kolbe, presbítero e mártir | São Maximiliano Maria Kolbe | d0fd1c1a
+2027-08-15 | 430 · 780 · 781 · 545 · 585 | Branca | Solenidade | Assunção da Bem-aventurada Virgem Maria | Assunção da Bem-aventurada Virgem Maria | d5160e6a
+2027-08-16 | 430 · 402 · 509 · 536 · 585 | Verde | Memória facultativa | 20ª Semana do Tempo Comum | Santo Estêvão da Hungria | 94339d48
+2027-08-17 | 430 · 402 · 509 · 536 · 585 | Verde | Dia de semana | 20ª Semana do Tempo Comum | — | 193e43c0
+2027-08-18 | 430 · 402 · 509 · 536 · 585 | Verde | Dia de semana | 20ª Semana do Tempo Comum | — | 63ba41b0
+2027-08-19 | 430 · 402 · 509 · 536 · 585 | Verde | Memória facultativa | 20ª Semana do Tempo Comum | São João Eudes | cb061e13
+2027-08-20 | 430 · 783 · 506 · 536 · 587 | Branca | Memória | São Bernardo, abade e doutor da Igreja | São Bernardo | d8714860
+2027-08-21 | 430 · 785 · 504 · 536 · 587 | Branca | Memória | São Pio X, papa | São Pio X | f05dc865
+2027-08-22 | 430 · 403 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 21º Domingo do Tempo Comum | Bem-aventurada Virgem Maria Rainha — memória omitida | 85ed5c84
+2027-08-23 | 430 · 787 · 508 · 545 · 587 | Branca | Festa | Santa Rosa de Lima, virgem | Santa Rosa de Lima | e4974031
+2027-08-24 | 430 · 788 · 498 · 545 · 586 | Vermelha | Festa | São Bartolomeu, Apóstolo | São Bartolomeu, Apóstolo | e67d827e
+2027-08-25 | 430 · 403 · 509 · 536 · 585 | Verde | Memória facultativa | 21ª Semana do Tempo Comum | São Luís de França; São José de Calazans | 7c307ab3
+2027-08-26 | 430 · 403 · 509 · 536 · 585 | Verde | Dia de semana | 21ª Semana do Tempo Comum | — | 6a509291
+2027-08-27 | 430 · 790 · 500 · 536 · 587 | Branca | Memória | Santa Mônica | Santa Mônica | a926dd28
+2027-08-28 | 430 · 791 · 506 · 536 · 587 | Branca | Memória | Santo Agostinho, bispo e doutor da Igreja | Santo Agostinho | 3e4bc17f
+2027-08-29 | 430 · 404 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 22º Domingo do Tempo Comum | Martírio de São João Batista — memória omitida | c3c599d3
+2027-08-30 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | 04f80872
+2027-08-31 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | 70b2b5c2
+2027-09-01 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | 98c11d85
+2027-09-02 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | e55d9d80
+2027-09-03 | 430 · 795 · 506 · 536 · 587 | Branca | Memória | São Gregório Magno, papa e doutor da Igreja | São Gregório Magno | d4aa918b
+2027-09-04 | 430 · 404 · 509 · 536 · 585 | Verde | Memória facultativa | 22ª Semana do Tempo Comum | Santa Maria no Sábado | b93d6c68
+2027-09-05 | 430 · 405 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 23º Domingo do Tempo Comum | Santa Teresa de Calcutá | 425207e3
+2027-09-06 | 430 · 405 · 509 · 536 · 585 | Verde | Dia de semana | 23ª Semana do Tempo Comum | — | b9029417
+2027-09-07 | 430 · 405 · 509 · 536 · 585 | Verde | Dia de semana | 23ª Semana do Tempo Comum | — | ce1914d3
+2027-09-08 | 430 · 796 · 493 · 545 · 585 | Branca | Festa | Natividade da Bem-aventurada Virgem Maria | Natividade da Bem-aventurada Virgem Maria | 18b7acbc
+2027-09-09 | 430 · 405 · 509 · 536 · 585 | Verde | Memória facultativa | 23ª Semana do Tempo Comum | São Pedro Claver | 516fb1b9
+2027-09-10 | 430 · 405 · 509 · 536 · 585 | Verde | Dia de semana | 23ª Semana do Tempo Comum | — | 3082434f
+2027-09-11 | 430 · 405 · 509 · 536 · 585 | Verde | Memória facultativa | 23ª Semana do Tempo Comum | Santa Maria no Sábado | c87e3493
+2027-09-12 | 430 · 406 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 24º Domingo do Tempo Comum | Santíssimo Nome de Maria | 884fc4aa
+2027-09-13 | 430 · 799 · 506 · 536 · 587 | Branca | Memória | São João Crisóstomo, bispo e doutor da Igreja | São João Crisóstomo | 8f3a0840
+2027-09-14 | 430 · 800 · 801 · 545 · 580 | Vermelha | Festa | Exaltação da Santa Cruz | Exaltação da Santa Cruz | 25cdd0d5
+2027-09-15 | 430 · 802 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria das Dores | Bem-aventurada Virgem Maria das Dores | 7e874071
+2027-09-16 | 430 · 803 · 502 · 536 · 587 | Vermelha | Memória | Santos Cornélio, papa, e Cipriano, bispo, mártires | Santos Cornélio e Cipriano | fab3997f
+2027-09-17 | 430 · 406 · 509 · 536 · 585 | Verde | Memória facultativa | 24ª Semana do Tempo Comum | São Roberto Belarmino; Santa Hildegarda de Bingen | 6a4ea8df
+2027-09-18 | 430 · 406 · 509 · 536 · 585 | Verde | Memória facultativa | 24ª Semana do Tempo Comum | Santa Maria no Sábado | aea0962a
+2027-09-19 | 430 · 407 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 25º Domingo do Tempo Comum | São Januário | f6e98b82
+2027-09-20 | 430 · 806 · 502 · 536 · 587 | Vermelha | Memória | Santos André Kim Tae-gon, presbítero, Paulo Chóng Hasang e companheiros, mártires | Santos André Kim Tae-gon, Paulo Chóng Hasang e companheiros | 5918f4d9
+2027-09-21 | 430 · 807 · 498 · 545 · 586 | Vermelha | Festa | São Mateus, Apóstolo e Evangelista | São Mateus, Apóstolo e Evangelista | 8b9b45e8
+2027-09-22 | 430 · 407 · 509 · 536 · 585 | Verde | Dia de semana | 25ª Semana do Tempo Comum | — | 6d5a9ebb
+2027-09-23 | 430 · 808 · 504 · 536 · 587 | Branca | Memória | São Pio de Pietrelcina, presbítero | São Pio de Pietrelcina | d2774a7f
+2027-09-24 | 430 · 407 · 509 · 536 · 585 | Verde | Dia de semana | 25ª Semana do Tempo Comum | — | be597b05
+2027-09-25 | 430 · 407 · 509 · 536 · 585 | Verde | Memória facultativa | 25ª Semana do Tempo Comum | Santa Maria no Sábado | cd71d371
+2027-09-26 | 430 · 408 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 26º Domingo do Tempo Comum | Santos Cosme e Damião | 3c7671c0
+2027-09-27 | 430 · 810 · 504 · 536 · 587 | Branca | Memória | São Vicente de Paulo, presbítero | São Vicente de Paulo | 8e9b82d8
+2027-09-28 | 430 · 408 · 509 · 536 · 585 | Verde | Memória facultativa | 26ª Semana do Tempo Comum | São Venceslau; São Lourenço Ruiz e companheiros | 83dcb305
+2027-09-29 | 430 · 812 · 813 · 545 · 587 | Branca | Festa | Santos Miguel, Gabriel e Rafael, Arcanjos | Santos Miguel, Gabriel e Rafael, Arcanjos | 21ba6e73
+2027-09-30 | 430 · 814 · 506 · 536 · 587 | Branca | Memória | São Jerônimo, presbítero e doutor da Igreja | São Jerônimo | bec8d142
+2027-10-01 | 430 · 816 · 506 · 536 · 587 | Branca | Memória | Santa Teresa do Menino Jesus, virgem e doutora da Igreja | Santa Teresa do Menino Jesus | 4470cab0
+2027-10-02 | 430 · 817 · 818 · 536 · 587 | Branca | Memória | Santos Anjos da Guarda | Santos Anjos da Guarda | 0812f0cd
+2027-10-03 | 430 · 409 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 27º Domingo do Tempo Comum | Santos André de Soveral e Ambrósio Francisco Ferro, Mateus Moreira e companheiros — memória omitida | e9804b80
+2027-10-04 | 430 · 820 · 500 · 536 · 587 | Branca | Memória | São Francisco de Assis | São Francisco de Assis | 7eab6131
+2027-10-05 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São Benedito | c7caf658
+2027-10-06 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São Bruno; Santa Faustina Kowalska | d24e74e3
+2027-10-07 | 430 · 823 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria do Rosário | Bem-aventurada Virgem Maria do Rosário | 1a45ad30
+2027-10-08 | 430 · 409 · 509 · 536 · 585 | Verde | Dia de semana | 27ª Semana do Tempo Comum | — | ae7aa1fa
+2027-10-09 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São Dionísio e companheiros; São João Leonardi; São João Henrique Newman; Santa Maria no Sábado | e9ee2948
+2027-10-10 | 430 · 410 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 28º Domingo do Tempo Comum | — | 9d8a64bc
+2027-10-11 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | São João XXIII | 9248aa56
+2027-10-12 | 430 · 827 · 828 · 545 · 585 | Branca | Solenidade | Bem-aventurada Virgem Maria da Conceição Aparecida | Bem-aventurada Virgem Maria da Conceição Aparecida | 0f4172d9
+2027-10-13 | 430 · 410 · 509 · 536 · 585 | Verde | Dia de semana | 28ª Semana do Tempo Comum | — | b26b5cfe
+2027-10-14 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | São Calisto I | 82c05b42
+2027-10-15 | 430 · 830 · 506 · 536 · 587 | Branca | Memória | Santa Teresa de Jesus, virgem e doutora da Igreja | Santa Teresa de Jesus | 33e78062
+2027-10-16 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | Santa Edviges; Santa Margarida Maria Alacoque; Santa Maria no Sábado | 3843eb38
+2027-10-17 | 430 · 411 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 29º Domingo do Tempo Comum | Santo Inácio de Antioquia — memória omitida | 3b2b09f3
+2027-10-18 | 430 · 833 · 499 · 545 · 587 | Vermelha | Festa | São Lucas, Evangelista | São Lucas, Evangelista | 8d92e744
+2027-10-19 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | São Pedro de Alcântara; Santos João de Brébeuf e Isaac Jogues e companheiros; São Paulo da Cruz | e778b093
+2027-10-20 | 430 · 411 · 509 · 536 · 585 | Verde | Dia de semana | 29ª Semana do Tempo Comum | — | 6d392f09
+2027-10-21 | 430 · 411 · 509 · 536 · 585 | Verde | Dia de semana | 29ª Semana do Tempo Comum | — | b5387502
+2027-10-22 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | São João Paulo II | 2971ce77
+2027-10-23 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | São João de Capistrano; Santa Maria no Sábado | 2a087067
+2027-10-24 | 430 · 412 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 30º Domingo do Tempo Comum | Santo Antônio Maria Claret | 156a0ffd
+2027-10-25 | 430 · 838 · 508 · 536 · 587 | Branca | Memória | Santo Antônio de Sant'Ana Galvão, religioso | Santo Antônio de Sant'Ana Galvão | c8e4f01f
+2027-10-26 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 35557cfa
+2027-10-27 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 2ad036dd
+2027-10-28 | 430 · 839 · 498 · 545 · 586 | Vermelha | Festa | Santos Simão e Judas, Apóstolos | Santos Simão e Judas, Apóstolos | 58d5c88b
+2027-10-29 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 8a54cf1a
+2027-10-30 | 430 · 412 · 509 · 536 · 585 | Verde | Memória facultativa | 30ª Semana do Tempo Comum | Santa Maria no Sábado | 858d0bc6
+2027-10-31 | 430 · 413 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 31º Domingo do Tempo Comum | — | f317e201
+2027-11-01 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 4818e39d
+2027-11-02 | 430 · 846 / 847 / 848 · 521 · 545 · 588 | Preta ou roxa | Comemoração | Comemoração de Todos os Fiéis Defuntos | — | c30d3ab8
+2027-11-03 | 430 · 413 · 509 · 536 · 585 | Verde | Memória facultativa | 31ª Semana do Tempo Comum | São Martinho (de Lima) | 91b74602
+2027-11-04 | 430 · 849 · 504 · 536 · 587 | Branca | Memória | São Carlos Borromeu, bispo | São Carlos Borromeu | fb8a17c1
+2027-11-05 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | b5025c54
+2027-11-06 | 430 · 413 · 509 · 536 · 585 | Verde | Memória facultativa | 31ª Semana do Tempo Comum | Santa Maria no Sábado | 66aa61c4
+2027-11-07 | 430 · 842 · 843 · 545 · 587 | Branca | Solenidade | Todos os Santos | Todos os Santos | e1330ea7
+2027-11-08 | 430 · 414 · 509 · 536 · 585 | Verde | Dia de semana | 32ª Semana do Tempo Comum | — | 5e88f3fd
+2027-11-09 | 430 · 850 · 852 · 545 · 588 | Branca | Festa | Dedicação da Basílica do Latrão | Dedicação da Basílica do Latrão | 933468dc
+2027-11-10 | 430 · 853 · 506 · 536 · 587 | Branca | Memória | São Leão Magno, papa e doutor da Igreja | São Leão Magno | 28145c89
+2027-11-11 | 430 · 854 · 504 · 536 · 587 | Branca | Memória | São Martinho de Tours, bispo | São Martinho de Tours | 52340dd9
+2027-11-12 | 430 · 855 · 502 · 536 · 587 | Vermelha | Memória | São Josafá, bispo e mártir | São Josafá | 63e04b13
+2027-11-13 | 430 · 414 · 509 · 536 · 585 | Verde | Memória facultativa | 32ª Semana do Tempo Comum | Santa Maria no Sábado | 22182c21
+2027-11-14 | 430 · 415 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 33º Domingo do Tempo Comum | — | a8c3e4eb
+2027-11-15 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | Santo Alberto Magno | 9ff37fe2
+2027-11-16 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | Santa Margarida da Escócia; Santa Gertrudes | 4fabe903
+2027-11-17 | 430 · 858 · 508 · 536 · 587 | Branca | Memória | Santa Isabel da Hungria, religiosa | Santa Isabel da Hungria | 0d2f03b4
+2027-11-18 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | Dedicação das basílicas dos Santos Pedro e Paulo | 9abdf57b
+2027-11-19 | 430 · 860 · 502 · 536 · 587 | Vermelha | Memória | Santos Roque González, Afonso Rodríguez e João del Castillo, presbíteros e mártires | Santos Roque González, Afonso Rodríguez e João del Castillo | 53e0decb
+2027-11-20 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | Santa Maria no Sábado | c367de4d
+2027-11-21 | 430 · 425 · 426 · 545 · 585 | Branca | Solenidade | Nosso Senhor Jesus Cristo, Rei do Universo | Apresentação da Bem-aventurada Virgem Maria — memória omitida | 88a9e374
+2027-11-22 | 430 · 861 · 502 · 536 · 587 | Vermelha | Memória | Santa Cecília, virgem e mártir | Santa Cecília | d75307e3
+2027-11-23 | 430 · 416 · 509 · 536 · 585 | Verde | Memória facultativa | 34ª Semana do Tempo Comum | São Clemente I; São Columbano | 76e38b4c
+2027-11-24 | 430 · 863 · 502 · 536 · 587 | Vermelha | Memória | Santo André Dung-Lac, presbítero, e companheiros, mártires | Santo André Dung-Lac e companheiros | e4accf7f
+2027-11-25 | 430 · 416 · 509 · 536 · 585 | Verde | Memória facultativa | 34ª Semana do Tempo Comum | Santa Catarina de Alexandria | 492fbb65
+2027-11-26 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 19a497b1
+2027-11-27 | 430 · 416 · 509 · 536 · 585 | Verde | Memória facultativa | 34ª Semana do Tempo Comum | Santa Maria no Sábado | 0c5e6a99
+2027-11-28 | 430 · 96 · 451 · 545 · 578 | Roxa | Domingo do Advento | 1º Domingo do Advento | — | ab72810e
+2027-11-29 | 430 · 97 · 451 · 536 · 578 | Roxa | Dia de semana | Segunda-feira da 1ª Semana do Advento | — | 5bfbe908
+2027-11-30 | 430 · 865 · 498 · 545 · 586 | Vermelha | Festa | Santo André, Apóstolo | Santo André, Apóstolo | 0ca161fe
+2027-12-01 | 430 · 99 · 451 · 536 · 578 | Roxa | Dia de semana | Quarta-feira da 1ª Semana do Advento | — | b555a308
+2027-12-02 | 430 · 100 · 451 · 536 · 578 | Roxa | Dia de semana | Quinta-feira da 1ª Semana do Advento | — | 72e48781
+2027-12-03 | 430 · 867 · 451 · 536 · 578 | Branca | Memória | São Francisco Xavier, presbítero | São Francisco Xavier | e7fda4a3
+2027-12-04 | 430 · 102 · 451 · 536 · 578 | Roxa | Memória facultativa | Sábado da 1ª Semana do Advento | São João Damasceno | e8c86850
+2027-12-05 | 430 · 103 · 451 · 545 · 578 | Roxa | Domingo do Advento | 2º Domingo do Advento | — | 46983aa8
+2027-12-06 | 430 · 104 · 451 · 536 · 578 | Roxa | Memória facultativa | Segunda-feira da 2ª Semana do Advento | São Nicolau | 3e0a90a2
+2027-12-07 | 430 · 869 · 451 · 536 · 578 | Branca | Memória | Santo Ambrósio, bispo e doutor da Igreja | Santo Ambrósio | 13794236
+2027-12-08 | 430 · 872 · 873 · 545 · 585 | Branca | Solenidade | Imaculada Conceição da Bem-aventurada Virgem Maria | Imaculada Conceição da Bem-aventurada Virgem Maria | 8ada7a62
+2027-12-09 | 430 · 107 · 451 · 536 · 578 | Roxa | Memória facultativa | Quinta-feira da 2ª Semana do Advento | São João Diego Cuauhtlatoatzin | ecb7dcdb
+2027-12-10 | 430 · 108 · 451 · 536 · 578 | Roxa | Memória facultativa | Sexta-feira da 2ª Semana do Advento | Bem-aventurada Virgem Maria de Loreto | 78ca684c
+2027-12-11 | 430 · 109 · 451 · 536 · 578 | Roxa | Memória facultativa | Sábado da 2ª Semana do Advento | São Dâmaso I | 14a9fcb6
+2027-12-12 | 430 · 110 · 451 · 545 · 578 | Roxa (ou rósea) | Domingo do Advento | 3º Domingo do Advento — Gaudete | Bem-aventurada Virgem Maria de Guadalupe — festa omitida | 2875b3c6
+2027-12-13 | 430 · 877 · 451 · 536 · 578 | Vermelha | Memória | Santa Luzia, virgem e mártir | Santa Luzia | 5e896b8b
+2027-12-14 | 430 · 877 · 451 · 536 · 578 | Branca | Memória | São João da Cruz, presbítero e doutor da Igreja | São João da Cruz | 02059f3a
+2027-12-15 | 430 · 113 · 451 · 536 · 578 | Roxa | Dia de semana | Quarta-feira da 3ª Semana do Advento | — | 9094efe6
+2027-12-16 | 430 · 114 · 451 · 536 · 578 | Roxa | Dia de semana | Quinta-feira da 3ª Semana do Advento | — | a1981535
+2027-12-17 | 430 · 117 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 17 de dezembro — Féria privilegiada do Advento | — | dc1d7710
+2027-12-18 | 430 · 118 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 18 de dezembro — Féria privilegiada do Advento | — | e2e6c933
+2027-12-19 | 430 · 116 · 453 · 545 · 578 | Roxa | Domingo do Advento | 4º Domingo do Advento | — | 8684139f
+2027-12-20 | 430 · 120 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 20 de dezembro — Féria privilegiada do Advento | — | a9f6d5a2
+2027-12-21 | 430 · 121 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 21 de dezembro — Féria privilegiada do Advento | São Pedro Canísio | 6ad63645
+2027-12-22 | 430 · 122 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 22 de dezembro — Féria privilegiada do Advento | — | dcd51b6a
+2027-12-23 | 430 · 123 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 23 de dezembro — Féria privilegiada do Advento | São João Câncio | c695aae7
+2027-12-24 | 430 · 124 / 126 · 453 / 455 · 545 · 578 / 579 | Roxa de manhã / Branca à tarde | Féria privilegiada do Advento | 24 de dezembro — Féria privilegiada do Advento / Vigília do Natal | — | 27f175e8
+2027-12-25 | 430 · 128 / 130 / 132 · 455 · 545 · 579 | Branca | Solenidade | Natal do Senhor | — | 49072c71
+2027-12-26 | 430 · 134 · 455 · 545 · 579 | Branca | Festa | Sagrada Família de Jesus, Maria e José | Santo Estêvão, Protomártir — festa omitida | 446c0329
+2027-12-27 | 430 · 881 · 455 · 545 · 579 | Branca | Festa | São João, Apóstolo e Evangelista | São João, Apóstolo e Evangelista | 62cfb447
+2027-12-28 | 430 · 882 · 455 · 545 · 579 | Vermelha | Festa | Os Santos Inocentes, Mártires | Os Santos Inocentes, Mártires | c3c8f54d
+2027-12-29 | 430 · 135 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Quinto dia na Oitava do Natal | São Tomás Becket | 31f3e5ed
+2027-12-30 | 430 · 136 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Sexto dia na Oitava do Natal | — | 87e7e64d
+2027-12-31 | 430 · 137 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Sétimo dia na Oitava do Natal | São Silvestre I | 5fb04b6a
+2028-01-01 | 430 · 138 · 493 · 545 · 139 | Branca | Solenidade | Santa Maria, Mãe de Deus | Oitava do Natal do Senhor | d6ae2b8b
+2028-01-02 | 430 · 144 · 458 · 545 · 145 | Branca | Solenidade | Epifania do Senhor | Santos Basílio Magno e Gregório Nazianzeno — memória omitida | 97d6710c
+2028-01-03 | 430 · 146 · 458 · 536 · 579 | Branca | Memória facultativa | Segunda-feira do Tempo do Natal, depois da Epifania | Santíssimo Nome de Jesus | eccbb261
+2028-01-04 | 430 · 148 · 458 · 536 · 579 | Branca | Dia de semana | Terça-feira do Tempo do Natal, depois da Epifania | — | 692cb073
+2028-01-05 | 430 · 150 · 458 · 536 · 579 | Branca | Dia de semana | Quarta-feira do Tempo do Natal, depois da Epifania | — | a559fd57
+2028-01-06 | 430 · 152 · 458 · 536 · 579 | Branca | Dia de semana | Quinta-feira do Tempo do Natal, depois da Epifania | — | 65d7a9f2
+2028-01-07 | 430 · 154 · 458 · 536 · 579 | Branca | Memória facultativa | Sexta-feira do Tempo do Natal, depois da Epifania | São Raimundo de Penhaforte | bdac901b
+2028-01-08 | 430 · 156 · 458 · 536 · 579 | Branca | Dia de semana | Sábado do Tempo do Natal, depois da Epifania | — | dc29ad8e
+2028-01-09 | 430 · 158 · 159 · 545 · 579 | Branca | Festa | Batismo do Senhor | — | 280075a7
+2028-01-10 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 4950f7c2
+2028-01-11 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | e093f513
+2028-01-12 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | f2335cf4
+2028-01-13 | 430 · 383 · 509 · 536 · 585 | Verde | Memória facultativa | 1ª Semana do Tempo Comum | Santo Hilário | 566a026c
+2028-01-14 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | ecdb9655
+2028-01-15 | 430 · 383 · 509 · 536 · 585 | Verde | Memória facultativa | 1ª Semana do Tempo Comum | Santa Maria no Sábado | aaef9d5a
+2028-01-16 | 430 · 384 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 2º Domingo do Tempo Comum | — | b51bc40b
+2028-01-17 | 430 · 662 · 508 · 536 · 587 | Branca | Memória | Santo Antão, abade | Santo Antão | ecd243a8
+2028-01-18 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | 7fe71a9e
+2028-01-19 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | edf85f4f
+2028-01-20 | 430 · 384 · 509 · 536 · 585 | Verde | Memória facultativa | 2ª Semana do Tempo Comum | São Fabiano; São Sebastião | 9ab36672
+2028-01-21 | 430 · 664 · 502 · 536 · 587 | Vermelha | Memória | Santa Inês, virgem e mártir | Santa Inês | 003f523e
+2028-01-22 | 430 · 384 · 509 · 536 · 585 | Verde | Memória facultativa | 2ª Semana do Tempo Comum | São Vicente; Santa Maria no Sábado | fffa097c
+2028-01-23 | 430 · 385 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 3º Domingo do Tempo Comum | — | 3d289e37
+2028-01-24 | 430 · 665 · 506 · 536 · 587 | Branca | Memória | São Francisco de Sales, bispo e doutor da Igreja | São Francisco de Sales | e560fe87
+2028-01-25 | 430 · 666 · 498 · 545 · 586 | Branca | Festa | Conversão de São Paulo, Apóstolo | Conversão de São Paulo, Apóstolo | abc7ab3d
+2028-01-26 | 430 · 667 · 504 · 536 · 587 | Branca | Memória | Santos Timóteo e Tito, bispos | Santos Timóteo e Tito | 808efa41
+2028-01-27 | 430 · 385 · 509 · 536 · 585 | Verde | Memória facultativa | 3ª Semana do Tempo Comum | Santa Ângela Mérici | 0942c8b7
+2028-01-28 | 430 · 669 · 506 · 536 · 587 | Branca | Memória | Santo Tomás de Aquino, presbítero e doutor da Igreja | Santo Tomás de Aquino | b3d5e9ca
+2028-01-29 | 430 · 385 · 509 · 536 · 585 | Verde | Memória facultativa | 3ª Semana do Tempo Comum | Santa Maria no Sábado | a49c76c0
+2028-01-30 | 430 · 386 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 4º Domingo do Tempo Comum | — | 7e80a722
+2028-01-31 | 430 · 669 · 504 · 536 · 587 | Branca | Memória | São João Bosco, presbítero | São João Bosco | 8bb47ae5
+2028-02-01 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | b4acd9dc
+2028-02-02 | 430 · 671 · 674 · 545 · 585 | Branca | Festa | Apresentação do Senhor | Apresentação do Senhor | 1a2e3996
+2028-02-03 | 430 · 386 · 509 · 536 · 585 | Verde | Memória facultativa | 4ª Semana do Tempo Comum | São Brás; Santo Oscar | a3ff08c9
+2028-02-04 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | c4f70c71
+2028-02-05 | 430 · 676 · 502 · 536 · 587 | Vermelha | Memória | Santa Águeda, virgem e mártir | Santa Águeda | d5c8801d
+2028-02-06 | 430 · 387 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 5º Domingo do Tempo Comum | São Paulo Miki e companheiros — memória omitida | ff1ddd3c
+2028-02-07 | 430 · 387 · 509 · 536 · 585 | Verde | Dia de semana | 5ª Semana do Tempo Comum | — | 7390e190
+2028-02-08 | 430 · 387 · 509 · 536 · 585 | Verde | Memória facultativa | 5ª Semana do Tempo Comum | São Jerônimo Emiliani; Santa Josefina Bakhita | abe1436b
+2028-02-09 | 430 · 387 · 509 · 536 · 585 | Verde | Dia de semana | 5ª Semana do Tempo Comum | — | aeaaf6b4
+2028-02-10 | 430 · 678 · 508 · 536 · 587 | Branca | Memória | Santa Escolástica, virgem | Santa Escolástica | cd2d0205
+2028-02-11 | 430 · 387 · 509 · 536 · 585 | Verde | Memória facultativa | 5ª Semana do Tempo Comum | Bem-aventurada Virgem Maria de Lourdes | be0e58f2
+2028-02-12 | 430 · 387 · 509 · 536 · 585 | Verde | Memória facultativa | 5ª Semana do Tempo Comum | Santa Maria no Sábado | ecb7215f
+2028-02-13 | 430 · 388 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 6º Domingo do Tempo Comum | — | de6d9e33
+2028-02-14 | 430 · 679 · 508 · 536 · 587 | Branca | Memória | Santos Cirilo, monge, e Metódio, bispo | Santos Cirilo e Metódio | 95af8b25
+2028-02-15 | 430 · 388 · 509 · 536 · 585 | Verde | Dia de semana | 6ª Semana do Tempo Comum | — | e71fb290
+2028-02-16 | 430 · 388 · 509 · 536 · 585 | Verde | Dia de semana | 6ª Semana do Tempo Comum | — | deda8900
+2028-02-17 | 430 · 388 · 509 · 536 · 585 | Verde | Memória facultativa | 6ª Semana do Tempo Comum | Os sete Santos Fundadores da Ordem dos Servos de Maria | b3a01d41
+2028-02-18 | 430 · 388 · 509 · 536 · 585 | Verde | Dia de semana | 6ª Semana do Tempo Comum | — | a3376fe4
+2028-02-19 | 430 · 388 · 509 · 536 · 585 | Verde | Memória facultativa | 6ª Semana do Tempo Comum | Santa Maria no Sábado | fbe13453
+2028-02-20 | 430 · 389 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 7º Domingo do Tempo Comum | — | 3b985ebf
+2028-02-21 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | São Pedro Damião | 893c5dac
+2028-02-22 | 430 · 682 · 498 · 545 · 586 | Branca | Festa | Cátedra de São Pedro, Apóstolo | Cátedra de São Pedro, Apóstolo | 58574ff2
+2028-02-23 | 430 · 683 · 502 · 536 · 587 | Vermelha | Memória | São Policarpo, bispo e mártir | São Policarpo | a0e6fdab
+2028-02-24 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | 08d11f83
+2028-02-25 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | 1d4c6d92
+2028-02-26 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | Santa Maria no Sábado | b05fb59c
+2028-02-27 | 430 · 390 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 8º Domingo do Tempo Comum | São Gregório de Narek | c169bae3
+2028-02-28 | 430 · 390 · 509 · 536 · 585 | Verde | Dia de semana | 8ª Semana do Tempo Comum | — | 878ae5d7
+2028-02-29 | 430 · 390 · 509 · 536 · 585 | Verde | Dia de semana | 8ª Semana do Tempo Comum | — | 05ccb416
+2028-03-01 | 430 · 163 · 461 · 545 · 166 | Roxa | Quarta-feira de Cinzas | Quarta-feira de Cinzas | — | defadda7
+2028-03-02 | 430 · 167 · 459 · 536 · 167 | Roxa | Dia de semana | Quinta-feira depois das Cinzas | — | 8c0f9885
+2028-03-03 | 430 · 168 · 459 · 536 · 168 | Roxa | Dia de semana | Sexta-feira depois das Cinzas | — | c6e4cfc4
+2028-03-04 | 430 · 169 · 459 · 536 · 169 | Roxa | Dia de semana | Sábado depois das Cinzas | São Casimiro | 1d53748b
+2028-03-05 | 430 · 170 · 171 · 545 · 171 | Roxa | Domingo da Quaresma | 1º Domingo da Quaresma | — | ee00bdc1
+2028-03-06 | 430 · 172 · 459 · 536 · 172 | Roxa | Dia de semana | Segunda-feira da 1ª Semana da Quaresma | — | 197321e3
+2028-03-07 | 430 · 173 · 459 · 536 · 173 | Roxa | Dia de semana | Terça-feira da 1ª Semana da Quaresma | Santas Perpétua e Felicidade | e9f0589b
+2028-03-08 | 430 · 174 · 459 · 536 · 174 | Roxa | Dia de semana | Quarta-feira da 1ª Semana da Quaresma | São João de Deus | 9a33639f
+2028-03-09 | 430 · 175 · 459 · 536 · 175 | Roxa | Dia de semana | Quinta-feira da 1ª Semana da Quaresma | Santa Francisca Romana | ddb90c9d
+2028-03-10 | 430 · 176 · 459 · 536 · 176 | Roxa | Dia de semana | Sexta-feira da 1ª Semana da Quaresma | — | 90a9667d
+2028-03-11 | 430 · 177 · 459 · 536 · 177 | Roxa | Dia de semana | Sábado da 1ª Semana da Quaresma | — | 5d9f1de7
+2028-03-12 | 430 · 178 · 178 · 545 · 179 | Roxa | Domingo da Quaresma | 2º Domingo da Quaresma | — | 30dedc30
+2028-03-13 | 430 · 180 · 459 · 536 · 180 | Roxa | Dia de semana | Segunda-feira da 2ª Semana da Quaresma | — | ed88981a
+2028-03-14 | 430 · 181 · 459 · 536 · 181 | Roxa | Dia de semana | Terça-feira da 2ª Semana da Quaresma | — | b37e8e75
+2028-03-15 | 430 · 182 · 459 · 536 · 182 | Roxa | Dia de semana | Quarta-feira da 2ª Semana da Quaresma | — | f0b1c1a4
+2028-03-16 | 430 · 183 · 459 · 536 · 183 | Roxa | Dia de semana | Quinta-feira da 2ª Semana da Quaresma | — | 9483fc26
+2028-03-17 | 430 · 184 · 459 · 536 · 184 | Roxa | Dia de semana | Sexta-feira da 2ª Semana da Quaresma | São Patrício | 8d2b946f
+2028-03-18 | 430 · 185 · 459 · 536 · 185 | Roxa | Dia de semana | Sábado da 2ª Semana da Quaresma | São Cirilo de Jerusalém | e132e0ff
+2028-03-19 | 430 · 186 · 459 · 545 · 188 | Roxa | Domingo da Quaresma | 3º Domingo da Quaresma | — | 11f58771
+2028-03-20 | 430 · 689 · 690 · 545 · 587 | Branca | Solenidade | São José, Esposo da Bem-aventurada Virgem Maria | São José, Esposo da Bem-aventurada Virgem Maria | 31d400ce
+2028-03-21 | 430 · 190 · 459 · 536 · 190 | Roxa | Dia de semana | Terça-feira da 3ª Semana da Quaresma | — | 95264ff0
+2028-03-22 | 430 · 191 · 459 · 536 · 191 | Roxa | Dia de semana | Quarta-feira da 3ª Semana da Quaresma | — | 5926122d
+2028-03-23 | 430 · 192 · 459 · 536 · 192 | Roxa | Dia de semana | Quinta-feira da 3ª Semana da Quaresma | São Turíbio de Mogrovejo | 86039af1
+2028-03-24 | 430 · 193 · 459 · 536 · 193 | Roxa | Dia de semana | Sexta-feira da 3ª Semana da Quaresma | — | bc35a245
+2028-03-25 | 430 · 693 · 694 · 545 · 589 | Branca | Solenidade | Anunciação do Senhor | Anunciação do Senhor | 85a18712
+2028-03-26 | 430 · 195 · 459 · 545 · 197 | Roxa (ou rósea) | Domingo da Quaresma | 4º Domingo da Quaresma — Laetare | — | 6ad8637a
+2028-03-27 | 430 · 198 · 459 · 536 · 198 | Roxa | Dia de semana | Segunda-feira da 4ª Semana da Quaresma | — | 02a78564
+2028-03-28 | 430 · 199 · 459 · 536 · 199 | Roxa | Dia de semana | Terça-feira da 4ª Semana da Quaresma | — | 5edde0e8
+2028-03-29 | 430 · 200 · 459 · 536 · 200 | Roxa | Dia de semana | Quarta-feira da 4ª Semana da Quaresma | — | e118ee7d
+2028-03-30 | 430 · 201 · 459 · 536 · 201 | Roxa | Dia de semana | Quinta-feira da 4ª Semana da Quaresma | — | 4ca03f95
+2028-03-31 | 430 · 202 · 459 · 536 · 202 | Roxa | Dia de semana | Sexta-feira da 4ª Semana da Quaresma | — | 147d8780
+2028-04-01 | 430 · 203 · 459 · 536 · 203 | Roxa | Dia de semana | Sábado da 4ª Semana da Quaresma | — | 5b0e5544
+2028-04-02 | 430 · 204 · 459 · 545 · 206 | Roxa | Domingo da Quaresma | 5º Domingo da Quaresma | São Francisco de Paula | d9d18efd
+2028-04-03 | 430 · 207 · 464 · 536 · 208 | Roxa | Dia de semana | Segunda-feira da 5ª Semana da Quaresma | — | 68f2c377
+2028-04-04 | 430 · 209 · 464 · 536 · 209 | Roxa | Dia de semana | Terça-feira da 5ª Semana da Quaresma | Santo Isidoro | 74dc03d5
+2028-04-05 | 430 · 210 · 464 · 536 · 210 | Roxa | Dia de semana | Quarta-feira da 5ª Semana da Quaresma | São Vicente Ferrer | 5115cede
+2028-04-06 | 430 · 211 · 464 · 536 · 211 | Roxa | Dia de semana | Quinta-feira da 5ª Semana da Quaresma | — | 12a2e898
+2028-04-07 | 430 · 212 · 464 · 536 · 213 | Roxa | Dia de semana | Sexta-feira da 5ª Semana da Quaresma | São João Batista de la Salle | 04d79678
+2028-04-08 | 430 · 214 · 464 · 536 · 215 | Roxa | Dia de semana | Sábado da 5ª Semana da Quaresma | — | 14cab956
+2028-04-09 | 430 · 216 · 226 · 545 · 226 | Vermelha | Domingo de Ramos | Domingo de Ramos da Paixão do Senhor | — | faea8a9a
+2028-04-10 | 430 · 227 · 465 · 545 · 228 | Roxa | Semana Santa | Segunda-feira da Semana Santa | — | c421b8b4
+2028-04-11 | 430 · 229 · 465 · 545 · 229 | Roxa | Semana Santa | Terça-feira da Semana Santa | Santo Estanislau — memória omitida | 8a1480be
+2028-04-12 | 430 · 230 · 465 · 545 · 231 | Roxa | Semana Santa | Quarta-feira da Semana Santa | — | 590ca606
+2028-04-13 | 430 · 246 · 486 · 545 · — | Branca | Tríduo Pascal | Quinta-feira da Ceia do Senhor | São Martinho I | f1da4994
+2028-04-14 | — · 257 · — · — · — | Vermelha | Tríduo Pascal | Sexta-feira da Paixão do Senhor | — | 4bf21e72
+2028-04-15 | — · 275 · 466 · 545 · 312 | Branca | Tríduo Pascal | Sábado Santo — Vigília Pascal na Noite Santa | — | 97749196
+2028-04-16 | 430 · 313 · 466 · 545 · 314 | Branca | Solenidade | Domingo da Páscoa na Ressurreição do Senhor | — | c4f02feb
+2028-04-17 | 430 · 315 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Segunda-feira na Oitava da Páscoa | — | 24f82bb3
+2028-04-18 | 430 · 316 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Terça-feira na Oitava da Páscoa | — | 33432fb1
+2028-04-19 | 430 · 317 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Quarta-feira na Oitava da Páscoa | — | 728f7b34
+2028-04-20 | 430 · 318 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Quinta-feira na Oitava da Páscoa | — | e3273607
+2028-04-21 | 430 · 319 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Sexta-feira na Oitava da Páscoa | Santo Anselmo | d605b29c
+2028-04-22 | 430 · 320 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Sábado na Oitava da Páscoa | — | 699665fb
+2028-04-23 | 430 · 321 · 466 · 545 · 322 | Branca | Domingo da Páscoa | 2º Domingo da Páscoa — Divina Misericórdia | São Jorge; Santo Adalberto | 9db1c9ef
+2028-04-24 | 430 · 323 · 466 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 2ª Semana da Páscoa | São Fidélis de Sigmaringa | 216ba9fb
+2028-04-25 | 430 · 701 · 499 · 545 · 587 | Vermelha | Festa | São Marcos, Evangelista | São Marcos, Evangelista | bb50e118
+2028-04-26 | 430 · 325 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 2ª Semana da Páscoa | — | b4cfa1b0
+2028-04-27 | 430 · 326 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 2ª Semana da Páscoa | — | 9f0f90eb
+2028-04-28 | 430 · 327 · 466 · 536 · 581 | Branca | Memória facultativa | Sexta-feira da 2ª Semana da Páscoa | São Pedro Chanel; São Luís Maria Grignion de Montfort | 1d1cee8c
+2028-04-29 | 430 · 703 · 466 · 536 · 581 | Branca | Memória | Santa Catarina de Sena, virgem e doutora da Igreja | Santa Catarina de Sena | 8c201b47
+2028-04-30 | 430 · 330 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 3º Domingo da Páscoa | São Pio V | 90e7fe37
+2028-05-01 | 430 · 331 · 466 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 3ª Semana da Páscoa | São José Operário | e2e5a95f
+2028-05-02 | 430 · 708 · 466 · 536 · 581 | Branca | Memória | Santo Atanásio, bispo e doutor da Igreja | Santo Atanásio | fa31711d
+2028-05-03 | 430 · 709 · 498 · 545 · 586 | Vermelha | Festa | Santos Filipe e Tiago, Apóstolos | Santos Filipe e Tiago, Apóstolos | 7909ae5b
+2028-05-04 | 430 · 334 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 3ª Semana da Páscoa | — | 6286e254
+2028-05-05 | 430 · 335 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 3ª Semana da Páscoa | — | 6d4cf989
+2028-05-06 | 430 · 336 · 466 · 536 · 581 | Branca | Dia de semana | Sábado da 3ª Semana da Páscoa | — | 9d017d53
+2028-05-07 | 430 · 337 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 4º Domingo da Páscoa | — | 6bba21b4
+2028-05-08 | 430 · 338 · 466 · 536 · 581 | Branca | Dia de semana | Segunda-feira da 4ª Semana da Páscoa | — | 794ec2a3
+2028-05-09 | 430 · 339 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 4ª Semana da Páscoa | — | a261c580
+2028-05-10 | 430 · 340 · 466 · 536 · 581 | Branca | Memória facultativa | Quarta-feira da 4ª Semana da Páscoa | São João de Ávila | f1bf8716
+2028-05-11 | 430 · 341 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 4ª Semana da Páscoa | — | 54fdc2a1
+2028-05-12 | 430 · 342 · 466 · 536 · 581 | Branca | Memória facultativa | Sexta-feira da 4ª Semana da Páscoa | Santos Nereu e Aquiles; São Pancrácio | 42484c4b
+2028-05-13 | 430 · 343 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 4ª Semana da Páscoa | Bem-aventurada Virgem Maria de Fátima | 7186bf36
+2028-05-14 | 430 · 344 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 5º Domingo da Páscoa | São Matias, Apóstolo — festa omitida | 86946198
+2028-05-15 | 430 · 345 · 466 · 536 · 581 | Branca | Dia de semana | Segunda-feira da 5ª Semana da Páscoa | — | 0f35ad78
+2028-05-16 | 430 · 346 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 5ª Semana da Páscoa | — | 93927f5d
+2028-05-17 | 430 · 347 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 5ª Semana da Páscoa | — | 06580106
+2028-05-18 | 430 · 348 · 466 · 536 · 581 | Branca | Memória facultativa | Quinta-feira da 5ª Semana da Páscoa | São João I | 302e905f
+2028-05-19 | 430 · 349 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 5ª Semana da Páscoa | — | 3cdd885c
+2028-05-20 | 430 · 350 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 5ª Semana da Páscoa | São Bernardino de Sena | 1af05a0c
+2028-05-21 | 430 · 351 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 6º Domingo da Páscoa | São Cristóvão Magalhães e companheiros | a00dc2e3
+2028-05-22 | 430 · 352 · 466 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 6ª Semana da Páscoa | Santa Rita de Cássia | 56b0bb63
+2028-05-23 | 430 · 353 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 6ª Semana da Páscoa | — | 73a45210
+2028-05-24 | 430 · 354 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 6ª Semana da Páscoa | — | cfe8358e
+2028-05-25 | 430 · 360 · 466 · 536 · 581 | Branca | Memória facultativa | Quinta-feira da 6ª Semana da Páscoa | São Beda; São Gregório VII; Santa Maria Madalena de Pazzi | e3b965ba
+2028-05-26 | 430 · 717 · 466 · 536 · 581 | Branca | Memória | São Filipe Néri, presbítero | São Filipe Néri | 9ce87973
+2028-05-27 | 430 · 363 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 6ª Semana da Páscoa | Santo Agostinho de Cantuária | 937a6c75
+2028-05-28 | 430 · 358 · 471 · 545 · 359 | Branca | Solenidade | Ascensão do Senhor | — | 009a49e7
+2028-05-29 | 430 · 366 · 473 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 7ª Semana da Páscoa | São Paulo VI | 2beaed6c
+2028-05-30 | 430 · 367 · 473 · 536 · 581 | Branca | Dia de semana | Terça-feira da 7ª Semana da Páscoa | — | 66f9da1b
+2028-05-31 | 430 · 719 · 494 · 545 · 585 | Branca | Festa | Visitação da Bem-aventurada Virgem Maria | Visitação da Bem-aventurada Virgem Maria | 40cff2f7
+2028-06-01 | 430 · 724 · 473 · 536 · 581 | Vermelha | Memória | São Justino, mártir | São Justino | 49812662
+2028-06-02 | 430 · 370 · 473 · 536 · 581 | Branca | Memória facultativa | Sexta-feira da 7ª Semana da Páscoa | Santos Marcelino e Pedro | c06c157a
+2028-06-03 | 430 · 725 · 473 · 536 · 581 | Vermelha | Memória | São Carlos Lwanga e companheiros, mártires | São Carlos Lwanga e companheiros | adba6e97
+2028-06-04 | 430 · 378 · 379 · 545 · 380 | Vermelha | Solenidade | Domingo de Pentecostes | — | a8e4c390
+2028-06-05 | 430 · 720 · 721 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria, Mãe da Igreja | Bem-aventurada Virgem Maria, Mãe da Igreja | 638b50ca
+2028-06-06 | 430 · 391 · 509 · 536 · 585 | Verde | Memória facultativa | 9ª Semana do Tempo Comum | São Norberto | f4dacbb4
+2028-06-07 | 430 · 391 · 509 · 536 · 585 | Verde | Dia de semana | 9ª Semana do Tempo Comum | — | 3fea2091
+2028-06-08 | 430 · 391 · 509 · 536 · 585 | Verde | Memória facultativa | 9ª Semana do Tempo Comum | Santo Efrém | 98463a06
+2028-06-09 | 430 · 728 · 504 · 536 · 587 | Branca | Memória | São José de Anchieta, presbítero | São José de Anchieta | debc8a24
+2028-06-10 | 430 · 391 · 509 · 536 · 585 | Verde | Memória facultativa | 9ª Semana do Tempo Comum | Santa Maria no Sábado | b4bea3ad
+2028-06-11 | 430 · 417 · 418 · 545 · 585 | Branca | Solenidade | Santíssima Trindade | São Barnabé — memória omitida | e4721cad
+2028-06-12 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | 0bbb5cf6
+2028-06-13 | 430 · 730 · 506 · 536 · 587 | Branca | Memória | Santo Antônio de Pádua, presbítero e doutor da Igreja | Santo Antônio de Pádua | 6ffa7df0
+2028-06-14 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | 76382ed3
+2028-06-15 | 430 · 420 · 486 · 545 · 585 | Branca | Solenidade | Santíssimo Corpo e Sangue de Cristo | — | 53842121
+2028-06-16 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | cedd7a1e
+2028-06-17 | 430 · 392 · 509 · 536 · 585 | Verde | Memória facultativa | 10ª Semana do Tempo Comum | Santa Maria no Sábado | 5b292c43
+2028-06-18 | 430 · 393 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 11º Domingo do Tempo Comum | — | e63be4d9
+2028-06-19 | 430 · 393 · 509 · 536 · 585 | Verde | Memória facultativa | 11ª Semana do Tempo Comum | São Romualdo | 3d2ad1c0
+2028-06-20 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | fe6651d5
+2028-06-21 | 430 · 731 · 508 · 536 · 587 | Branca | Memória | São Luís Gonzaga, religioso | São Luís Gonzaga | 6be63514
+2028-06-22 | 430 · 393 · 509 · 536 · 585 | Verde | Memória facultativa | 11ª Semana do Tempo Comum | São Paulino de Nola; Santos João Fisher e Tomás More | 618a98ef
+2028-06-23 | 430 · 422 · 423 · 545 · 585 | Branca | Solenidade | Sagrado Coração de Jesus | — | c5af7bcb
+2028-06-24 | 430 · 734 · 735 · 545 · 587 | Branca | Solenidade | Natividade de São João Batista | Natividade de São João Batista | e055676e
+2028-06-25 | 430 · 394 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 12º Domingo do Tempo Comum | — | 75348d14
+2028-06-26 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | 8910e8a6
+2028-06-27 | 430 · 394 · 509 · 536 · 585 | Verde | Memória facultativa | 12ª Semana do Tempo Comum | São Cirilo de Alexandria | 1ca42273
+2028-06-28 | 430 · 737 · 502 · 536 · 587 | Vermelha | Memória | Santo Irineu, bispo e mártir | Santo Irineu | eeef5bf4
+2028-06-29 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | 9388c631
+2028-06-30 | 430 · 394 · 509 · 536 · 585 | Verde | Memória facultativa | 12ª Semana do Tempo Comum | Santos Protomártires da Igreja de Roma | 5f195fc4
+2028-07-01 | 430 · 394 · 509 · 536 · 585 | Verde | Memória facultativa | 12ª Semana do Tempo Comum | Santa Maria no Sábado | a72f0f34
+2028-07-02 | 430 · 740 · 741 · 545 · 586 | Vermelha | Solenidade | Santos Pedro e Paulo, Apóstolos | Santos Pedro e Paulo, Apóstolos | d93703e3
+2028-07-03 | 430 · 743 · 498 · 545 · 586 | Vermelha | Festa | São Tomé, Apóstolo | São Tomé, Apóstolo | 5f687001
+2028-07-04 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santa Isabel de Portugal | 3e442401
+2028-07-05 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santo Antônio Maria Zaccaria | ec7ac63a
+2028-07-06 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santa Maria Goretti | 80de19cc
+2028-07-07 | 430 · 395 · 509 · 536 · 585 | Verde | Dia de semana | 13ª Semana do Tempo Comum | — | c47d7de2
+2028-07-08 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santos Agostinho Zhao Rong e companheiros; Santa Maria no Sábado | 5abd55cc
+2028-07-09 | 430 · 396 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 14º Domingo do Tempo Comum | Santa Paulina do Coração Agonizante de Jesus — memória omitida | d8d1e7b5
+2028-07-10 | 430 · 396 · 509 · 536 · 585 | Verde | Dia de semana | 14ª Semana do Tempo Comum | — | 8f3f9562
+2028-07-11 | 430 · 748 · 508 · 536 · 587 | Branca | Memória | São Bento, abade | São Bento | 742d8fe4
+2028-07-12 | 430 · 396 · 509 · 536 · 585 | Verde | Dia de semana | 14ª Semana do Tempo Comum | — | 28bf23fd
+2028-07-13 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | Santo Henrique | a8ea777e
+2028-07-14 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | São Camilo de Lellis | a388378b
+2028-07-15 | 430 · 750 · 506 · 536 · 587 | Branca | Memória | São Boaventura, bispo e doutor da Igreja | São Boaventura | 6ca1eecd
+2028-07-16 | 430 · 397 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 15º Domingo do Tempo Comum | Bem-aventurada Virgem Maria do Monte Carmelo — festa omitida | e39f91d1
+2028-07-17 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | Bem-aventurado Inácio de Azevedo e companheiros | ba730cfe
+2028-07-18 | 430 · 397 · 509 · 536 · 585 | Verde | Dia de semana | 15ª Semana do Tempo Comum | — | 17357a3c
+2028-07-19 | 430 · 397 · 509 · 536 · 585 | Verde | Dia de semana | 15ª Semana do Tempo Comum | — | 74ed1a61
+2028-07-20 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | Santo Apolinário | 535f786a
+2028-07-21 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | São Lourenço de Bríndisi | 3d936cd1
+2028-07-22 | 430 · 754 · 755 · 545 · 587 | Branca | Festa | Santa Maria Madalena | Santa Maria Madalena | 3e6dc890
+2028-07-23 | 430 · 398 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 16º Domingo do Tempo Comum | Santa Brígida | 1fa962fe
+2028-07-24 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | São Charbel Makhluf | ba8c8977
+2028-07-25 | 430 · 757 · 498 · 545 · 586 | Vermelha | Festa | São Tiago, Apóstolo | São Tiago, Apóstolo | 445e21b6
+2028-07-26 | 430 · 758 · 500 · 536 · 587 | Branca | Memória | Santos Joaquim e Ana, pais da Bem-aventurada Virgem Maria | Santos Joaquim e Ana | 1e2b5fbb
+2028-07-27 | 430 · 398 · 509 · 536 · 585 | Verde | Dia de semana | 16ª Semana do Tempo Comum | — | 08c9ebb6
+2028-07-28 | 430 · 398 · 509 · 536 · 585 | Verde | Dia de semana | 16ª Semana do Tempo Comum | — | c9977f6e
+2028-07-29 | 430 · 759 · 500 · 536 · 587 | Branca | Memória | Santos Marta, Maria e Lázaro | Santos Marta, Maria e Lázaro | 07a735ba
+2028-07-30 | 430 · 399 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 17º Domingo do Tempo Comum | São Pedro Crisólogo | dac16213
+2028-07-31 | 430 · 761 · 504 · 536 · 587 | Branca | Memória | Santo Inácio de Loyola, presbítero | Santo Inácio de Loyola | df4021e9
+2028-08-01 | 430 · 763 · 506 · 536 · 587 | Branca | Memória | Santo Afonso Maria de Ligório, bispo e doutor da Igreja | Santo Afonso Maria de Ligório | aeaeb0f8
+2028-08-02 | 430 · 399 · 509 · 536 · 585 | Verde | Memória facultativa | 17ª Semana do Tempo Comum | Santo Eusébio de Vercelli; São Pedro Julião Eymard | ecc9a7af
+2028-08-03 | 430 · 399 · 509 · 536 · 585 | Verde | Dia de semana | 17ª Semana do Tempo Comum | — | e18d418b
+2028-08-04 | 430 · 765 · 504 · 536 · 587 | Branca | Memória | São João Maria Vianney, presbítero | São João Maria Vianney | 89274e86
+2028-08-05 | 430 · 399 · 509 · 536 · 585 | Verde | Memória facultativa | 17ª Semana do Tempo Comum | Dedicação da Basílica de Santa Maria; Santa Maria no Sábado | 60cb923f
+2028-08-06 | 430 · 768 · 768 · 545 · 585 | Branca | Festa | Transfiguração do Senhor | Transfiguração do Senhor | 3a5f709a
+2028-08-07 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | São Sisto II e companheiros; São Caetano | 1e9eed07
+2028-08-08 | 430 · 771 · 504 · 536 · 587 | Branca | Memória | São Domingos, presbítero | São Domingos | 83e4dcb8
+2028-08-09 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | Santa Teresa Benedita da Cruz | 8955fd6e
+2028-08-10 | 430 · 773 · 502 · 545 · 587 | Vermelha | Festa | São Lourenço, Diácono e Mártir | São Lourenço, Diácono e Mártir | 6ea825af
+2028-08-11 | 430 · 774 · 508 · 536 · 587 | Branca | Memória | Santa Clara, virgem | Santa Clara | 29e0189e
+2028-08-12 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | Santa Joana Francisca de Chantal; Santos Ponciano e Hipólito; Santa Maria no Sábado | a2190df8
+2028-08-13 | 430 · 401 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 19º Domingo do Tempo Comum | Santa Dulce Lopes Pontes — memória omitida | 28c5ba45
+2028-08-14 | 430 · 777 · 502 · 536 · 587 | Vermelha | Memória | São Maximiliano Maria Kolbe, presbítero e mártir | São Maximiliano Maria Kolbe | 74775580
+2028-08-15 | 430 · 401 · 509 · 536 · 585 | Verde | Dia de semana | 19ª Semana do Tempo Comum | — | e062bfcb
+2028-08-16 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | Santo Estêvão da Hungria | 0f5fd5db
+2028-08-17 | 430 · 401 · 509 · 536 · 585 | Verde | Dia de semana | 19ª Semana do Tempo Comum | — | bff8d509
+2028-08-18 | 430 · 401 · 509 · 536 · 585 | Verde | Dia de semana | 19ª Semana do Tempo Comum | — | d8f05d3b
+2028-08-19 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | São João Eudes; Santa Maria no Sábado | dc88a553
+2028-08-20 | 430 · 780 · 781 · 545 · 585 | Branca | Solenidade | Assunção da Bem-aventurada Virgem Maria | Assunção da Bem-aventurada Virgem Maria | ef731841
+2028-08-21 | 430 · 785 · 504 · 536 · 587 | Branca | Memória | São Pio X, papa | São Pio X | 14bc7322
+2028-08-22 | 430 · 785 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria Rainha | Bem-aventurada Virgem Maria Rainha | 7e5b23ac
+2028-08-23 | 430 · 787 · 508 · 545 · 587 | Branca | Festa | Santa Rosa de Lima, virgem | Santa Rosa de Lima | 64afea86
+2028-08-24 | 430 · 788 · 498 · 545 · 586 | Vermelha | Festa | São Bartolomeu, Apóstolo | São Bartolomeu, Apóstolo | ef701382
+2028-08-25 | 430 · 402 · 509 · 536 · 585 | Verde | Memória facultativa | 20ª Semana do Tempo Comum | São Luís de França; São José de Calazans | 26a3c726
+2028-08-26 | 430 · 402 · 509 · 536 · 585 | Verde | Memória facultativa | 20ª Semana do Tempo Comum | Santa Maria no Sábado | 5c2e0d18
+2028-08-27 | 430 · 403 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 21º Domingo do Tempo Comum | Santa Mônica — memória omitida | 7107ada4
+2028-08-28 | 430 · 791 · 506 · 536 · 587 | Branca | Memória | Santo Agostinho, bispo e doutor da Igreja | Santo Agostinho | 1f17191b
+2028-08-29 | 430 · 792 · 793 · 536 · 587 | Vermelha | Memória | Martírio de São João Batista | Martírio de São João Batista | 3f770cc4
+2028-08-30 | 430 · 403 · 509 · 536 · 585 | Verde | Dia de semana | 21ª Semana do Tempo Comum | — | ab447c76
+2028-08-31 | 430 · 403 · 509 · 536 · 585 | Verde | Dia de semana | 21ª Semana do Tempo Comum | — | 23ce84cc
+2028-09-01 | 430 · 403 · 509 · 536 · 585 | Verde | Dia de semana | 21ª Semana do Tempo Comum | — | 0f437c43
+2028-09-02 | 430 · 403 · 509 · 536 · 585 | Verde | Memória facultativa | 21ª Semana do Tempo Comum | Santa Maria no Sábado | 481b1745
+2028-09-03 | 430 · 404 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 22º Domingo do Tempo Comum | São Gregório Magno — memória omitida | b2601216
+2028-09-04 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | cda781e4
+2028-09-05 | 430 · 404 · 509 · 536 · 585 | Verde | Memória facultativa | 22ª Semana do Tempo Comum | Santa Teresa de Calcutá | 2ed44443
+2028-09-06 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | 170ea63c
+2028-09-07 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | 69334683
+2028-09-08 | 430 · 796 · 493 · 545 · 585 | Branca | Festa | Natividade da Bem-aventurada Virgem Maria | Natividade da Bem-aventurada Virgem Maria | aab0902a
+2028-09-09 | 430 · 404 · 509 · 536 · 585 | Verde | Memória facultativa | 22ª Semana do Tempo Comum | São Pedro Claver; Santa Maria no Sábado | 258d39c7
+2028-09-10 | 430 · 405 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 23º Domingo do Tempo Comum | — | dbb6063c
+2028-09-11 | 430 · 405 · 509 · 536 · 585 | Verde | Dia de semana | 23ª Semana do Tempo Comum | — | e84cadc6
+2028-09-12 | 430 · 405 · 509 · 536 · 585 | Verde | Memória facultativa | 23ª Semana do Tempo Comum | Santíssimo Nome de Maria | 75c9c90d
+2028-09-13 | 430 · 799 · 506 · 536 · 587 | Branca | Memória | São João Crisóstomo, bispo e doutor da Igreja | São João Crisóstomo | 20a28466
+2028-09-14 | 430 · 800 · 801 · 545 · 580 | Vermelha | Festa | Exaltação da Santa Cruz | Exaltação da Santa Cruz | f7e31358
+2028-09-15 | 430 · 802 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria das Dores | Bem-aventurada Virgem Maria das Dores | 10d2bb06
+2028-09-16 | 430 · 803 · 502 · 536 · 587 | Vermelha | Memória | Santos Cornélio, papa, e Cipriano, bispo, mártires | Santos Cornélio e Cipriano | d6032a77
+2028-09-17 | 430 · 406 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 24º Domingo do Tempo Comum | São Roberto Belarmino; Santa Hildegarda de Bingen | bd4aed7e
+2028-09-18 | 430 · 406 · 509 · 536 · 585 | Verde | Dia de semana | 24ª Semana do Tempo Comum | — | 0fa49670
+2028-09-19 | 430 · 406 · 509 · 536 · 585 | Verde | Memória facultativa | 24ª Semana do Tempo Comum | São Januário | 29263409
+2028-09-20 | 430 · 806 · 502 · 536 · 587 | Vermelha | Memória | Santos André Kim Tae-gon, presbítero, Paulo Chóng Hasang e companheiros, mártires | Santos André Kim Tae-gon, Paulo Chóng Hasang e companheiros | c40e37db
+2028-09-21 | 430 · 807 · 498 · 545 · 586 | Vermelha | Festa | São Mateus, Apóstolo e Evangelista | São Mateus, Apóstolo e Evangelista | e228daad
+2028-09-22 | 430 · 406 · 509 · 536 · 585 | Verde | Dia de semana | 24ª Semana do Tempo Comum | — | 090787af
+2028-09-23 | 430 · 808 · 504 · 536 · 587 | Branca | Memória | São Pio de Pietrelcina, presbítero | São Pio de Pietrelcina | ba35dd8c
+2028-09-24 | 430 · 407 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 25º Domingo do Tempo Comum | — | 83d53068
+2028-09-25 | 430 · 407 · 509 · 536 · 585 | Verde | Dia de semana | 25ª Semana do Tempo Comum | — | 936475b1
+2028-09-26 | 430 · 407 · 509 · 536 · 585 | Verde | Memória facultativa | 25ª Semana do Tempo Comum | Santos Cosme e Damião | 3d1f662b
+2028-09-27 | 430 · 810 · 504 · 536 · 587 | Branca | Memória | São Vicente de Paulo, presbítero | São Vicente de Paulo | 72fd33f1
+2028-09-28 | 430 · 407 · 509 · 536 · 585 | Verde | Memória facultativa | 25ª Semana do Tempo Comum | São Venceslau; São Lourenço Ruiz e companheiros | 257f2e7e
+2028-09-29 | 430 · 812 · 813 · 545 · 587 | Branca | Festa | Santos Miguel, Gabriel e Rafael, Arcanjos | Santos Miguel, Gabriel e Rafael, Arcanjos | 3588a50f
+2028-09-30 | 430 · 814 · 506 · 536 · 587 | Branca | Memória | São Jerônimo, presbítero e doutor da Igreja | São Jerônimo | f15bb4c0
+2028-10-01 | 430 · 408 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 26º Domingo do Tempo Comum | Santa Teresa do Menino Jesus — memória omitida | 8873894c
+2028-10-02 | 430 · 817 · 818 · 536 · 587 | Branca | Memória | Santos Anjos da Guarda | Santos Anjos da Guarda | 02d284c9
+2028-10-03 | 430 · 819 · 502 · 536 · 587 | Vermelha | Memória | Santos André de Soveral e Ambrósio Francisco Ferro, presbíteros, Mateus Moreira e companheiros, mártires | Santos André de Soveral e Ambrósio Francisco Ferro, Mateus Moreira e companheiros | 42959019
+2028-10-04 | 430 · 820 · 500 · 536 · 587 | Branca | Memória | São Francisco de Assis | São Francisco de Assis | db435cee
+2028-10-05 | 430 · 408 · 509 · 536 · 585 | Verde | Memória facultativa | 26ª Semana do Tempo Comum | São Benedito | c2ae1fea
+2028-10-06 | 430 · 408 · 509 · 536 · 585 | Verde | Memória facultativa | 26ª Semana do Tempo Comum | São Bruno; Santa Faustina Kowalska | 88c9ae17
+2028-10-07 | 430 · 823 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria do Rosário | Bem-aventurada Virgem Maria do Rosário | e0b1b7c0
+2028-10-08 | 430 · 409 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 27º Domingo do Tempo Comum | — | 31b6eff5
+2028-10-09 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São Dionísio e companheiros; São João Leonardi; São João Henrique Newman | 8c2b24de
+2028-10-10 | 430 · 409 · 509 · 536 · 585 | Verde | Dia de semana | 27ª Semana do Tempo Comum | — | 8aeaec4c
+2028-10-11 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São João XXIII | c0ebf73d
+2028-10-12 | 430 · 827 · 828 · 545 · 585 | Branca | Solenidade | Bem-aventurada Virgem Maria da Conceição Aparecida | Bem-aventurada Virgem Maria da Conceição Aparecida | 3548ea02
+2028-10-13 | 430 · 409 · 509 · 536 · 585 | Verde | Dia de semana | 27ª Semana do Tempo Comum | — | 183c6e3b
+2028-10-14 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São Calisto I; Santa Maria no Sábado | b572a7dd
+2028-10-15 | 430 · 410 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 28º Domingo do Tempo Comum | Santa Teresa de Jesus — memória omitida | cf779bb7
+2028-10-16 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | Santa Edviges; Santa Margarida Maria Alacoque | be62db08
+2028-10-17 | 430 · 832 · 502 · 536 · 587 | Vermelha | Memória | Santo Inácio de Antioquia, bispo e mártir | Santo Inácio de Antioquia | 5239a750
+2028-10-18 | 430 · 833 · 499 · 545 · 587 | Vermelha | Festa | São Lucas, Evangelista | São Lucas, Evangelista | 9caa7c83
+2028-10-19 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | São Pedro de Alcântara; Santos João de Brébeuf e Isaac Jogues e companheiros; São Paulo da Cruz | a81079a9
+2028-10-20 | 430 · 410 · 509 · 536 · 585 | Verde | Dia de semana | 28ª Semana do Tempo Comum | — | 90267230
+2028-10-21 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | Santa Maria no Sábado | 89d09877
+2028-10-22 | 430 · 411 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 29º Domingo do Tempo Comum | São João Paulo II | 5edb0986
+2028-10-23 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | São João de Capistrano | 3d672b78
+2028-10-24 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | Santo Antônio Maria Claret | b7ff02a8
+2028-10-25 | 430 · 838 · 508 · 536 · 587 | Branca | Memória | Santo Antônio de Sant'Ana Galvão, religioso | Santo Antônio de Sant'Ana Galvão | 5ec3dc82
+2028-10-26 | 430 · 411 · 509 · 536 · 585 | Verde | Dia de semana | 29ª Semana do Tempo Comum | — | 0228b2b3
+2028-10-27 | 430 · 411 · 509 · 536 · 585 | Verde | Dia de semana | 29ª Semana do Tempo Comum | — | d766fc88
+2028-10-28 | 430 · 839 · 498 · 545 · 586 | Vermelha | Festa | Santos Simão e Judas, Apóstolos | Santos Simão e Judas, Apóstolos | 2e492d20
+2028-10-29 | 430 · 412 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 30º Domingo do Tempo Comum | — | 2e7d17a7
+2028-10-30 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | a5012711
+2028-10-31 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 69647dd8
+2028-11-01 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 0e600afb
+2028-11-02 | 430 · 846 / 847 / 848 · 521 · 545 · 588 | Preta ou roxa | Comemoração | Comemoração de Todos os Fiéis Defuntos | — | df1ddc10
+2028-11-03 | 430 · 412 · 509 · 536 · 585 | Verde | Memória facultativa | 30ª Semana do Tempo Comum | São Martinho (de Lima) | 76d8ee53
+2028-11-04 | 430 · 849 · 504 · 536 · 587 | Branca | Memória | São Carlos Borromeu, bispo | São Carlos Borromeu | c2b306bc
+2028-11-05 | 430 · 842 · 843 · 545 · 587 | Branca | Solenidade | Todos os Santos | Todos os Santos | e2868daf
+2028-11-06 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | f4f2096c
+2028-11-07 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 512085d5
+2028-11-08 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 035c2caa
+2028-11-09 | 430 · 850 · 852 · 545 · 588 | Branca | Festa | Dedicação da Basílica do Latrão | Dedicação da Basílica do Latrão | 4a966035
+2028-11-10 | 430 · 853 · 506 · 536 · 587 | Branca | Memória | São Leão Magno, papa e doutor da Igreja | São Leão Magno | 91a01a5b
+2028-11-11 | 430 · 854 · 504 · 536 · 587 | Branca | Memória | São Martinho de Tours, bispo | São Martinho de Tours | 1ba4dab0
+2028-11-12 | 430 · 414 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 32º Domingo do Tempo Comum | São Josafá — memória omitida | 6f331baa
+2028-11-13 | 430 · 414 · 509 · 536 · 585 | Verde | Dia de semana | 32ª Semana do Tempo Comum | — | b0ada9f0
+2028-11-14 | 430 · 414 · 509 · 536 · 585 | Verde | Dia de semana | 32ª Semana do Tempo Comum | — | f6347764
+2028-11-15 | 430 · 414 · 509 · 536 · 585 | Verde | Memória facultativa | 32ª Semana do Tempo Comum | Santo Alberto Magno | 31e29e40
+2028-11-16 | 430 · 414 · 509 · 536 · 585 | Verde | Memória facultativa | 32ª Semana do Tempo Comum | Santa Margarida da Escócia; Santa Gertrudes | 9da0309d
+2028-11-17 | 430 · 858 · 508 · 536 · 587 | Branca | Memória | Santa Isabel da Hungria, religiosa | Santa Isabel da Hungria | 7ce87e30
+2028-11-18 | 430 · 414 · 509 · 536 · 585 | Verde | Memória facultativa | 32ª Semana do Tempo Comum | Dedicação das basílicas dos Santos Pedro e Paulo; Santa Maria no Sábado | 54fd4e6e
+2028-11-19 | 430 · 415 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 33º Domingo do Tempo Comum | Santos Roque González, Afonso Rodríguez e João del Castillo — memória omitida | afd68a3d
+2028-11-20 | 430 · 415 · 509 · 536 · 585 | Verde | Dia de semana | 33ª Semana do Tempo Comum | — | e36abcb6
+2028-11-21 | 430 · 861 · 493 · 536 · 585 | Branca | Memória | Apresentação da Bem-aventurada Virgem Maria | Apresentação da Bem-aventurada Virgem Maria | d86f20de
+2028-11-22 | 430 · 861 · 502 · 536 · 587 | Vermelha | Memória | Santa Cecília, virgem e mártir | Santa Cecília | 64803f2d
+2028-11-23 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | São Clemente I; São Columbano | 2908bd49
+2028-11-24 | 430 · 863 · 502 · 536 · 587 | Vermelha | Memória | Santo André Dung-Lac, presbítero, e companheiros, mártires | Santo André Dung-Lac e companheiros | 1969ac38
+2028-11-25 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | Santa Catarina de Alexandria; Santa Maria no Sábado | a29860ef
+2028-11-26 | 430 · 425 · 426 · 545 · 585 | Branca | Solenidade | Nosso Senhor Jesus Cristo, Rei do Universo | — | 99da6432
+2028-11-27 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 48415061
+2028-11-28 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | ceacacdb
+2028-11-29 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | bf8f3c2f
+2028-11-30 | 430 · 865 · 498 · 545 · 586 | Vermelha | Festa | Santo André, Apóstolo | Santo André, Apóstolo | 340c6e97
+2028-12-01 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 318fc554
+2028-12-02 | 430 · 416 · 509 · 536 · 585 | Verde | Memória facultativa | 34ª Semana do Tempo Comum | Santa Maria no Sábado | 5afc7c29
+2028-12-03 | 430 · 96 · 451 · 545 · 578 | Roxa | Domingo do Advento | 1º Domingo do Advento | São Francisco Xavier — memória omitida | 9f2b2551
+2028-12-04 | 430 · 97 · 451 · 536 · 578 | Roxa | Memória facultativa | Segunda-feira da 1ª Semana do Advento | São João Damasceno | be245241
+2028-12-05 | 430 · 98 · 451 · 536 · 578 | Roxa | Dia de semana | Terça-feira da 1ª Semana do Advento | — | 8edfc02c
+2028-12-06 | 430 · 99 · 451 · 536 · 578 | Roxa | Memória facultativa | Quarta-feira da 1ª Semana do Advento | São Nicolau | 94149b0e
+2028-12-07 | 430 · 869 · 451 · 536 · 578 | Branca | Memória | Santo Ambrósio, bispo e doutor da Igreja | Santo Ambrósio | 80dfe614
+2028-12-08 | 430 · 872 · 873 · 545 · 585 | Branca | Solenidade | Imaculada Conceição da Bem-aventurada Virgem Maria | Imaculada Conceição da Bem-aventurada Virgem Maria | dd19989d
+2028-12-09 | 430 · 102 · 451 · 536 · 578 | Roxa | Memória facultativa | Sábado da 1ª Semana do Advento | São João Diego Cuauhtlatoatzin | 4ac784f3
+2028-12-10 | 430 · 103 · 451 · 545 · 578 | Roxa | Domingo do Advento | 2º Domingo do Advento | Bem-aventurada Virgem Maria de Loreto | 752b8fc0
+2028-12-11 | 430 · 104 · 451 · 536 · 578 | Roxa | Memória facultativa | Segunda-feira da 2ª Semana do Advento | São Dâmaso I | 6dad23fc
+2028-12-12 | 430 · 876 · 493 · 545 · 585 | Branca | Festa | Bem-aventurada Virgem Maria de Guadalupe | Bem-aventurada Virgem Maria de Guadalupe | 6e0ea890
+2028-12-13 | 430 · 877 · 451 · 536 · 578 | Vermelha | Memória | Santa Luzia, virgem e mártir | Santa Luzia | e4b709ed
+2028-12-14 | 430 · 877 · 451 · 536 · 578 | Branca | Memória | São João da Cruz, presbítero e doutor da Igreja | São João da Cruz | 0efd3f27
+2028-12-15 | 430 · 108 · 451 · 536 · 578 | Roxa | Dia de semana | Sexta-feira da 2ª Semana do Advento | — | f876c622
+2028-12-16 | 430 · 109 · 451 · 536 · 578 | Roxa | Dia de semana | Sábado da 2ª Semana do Advento | — | 7ee44e32
+2028-12-17 | 430 · 110 · 453 · 545 · 578 | Roxa (ou rósea) | Domingo do Advento | 3º Domingo do Advento — Gaudete | — | e9d785d8
+2028-12-18 | 430 · 118 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 18 de dezembro — Féria privilegiada do Advento | — | 19d63d94
+2028-12-19 | 430 · 119 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 19 de dezembro — Féria privilegiada do Advento | — | d1f224c9
+2028-12-20 | 430 · 120 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 20 de dezembro — Féria privilegiada do Advento | — | aa979f9f
+2028-12-21 | 430 · 121 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 21 de dezembro — Féria privilegiada do Advento | São Pedro Canísio | 66840a0c
+2028-12-22 | 430 · 122 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 22 de dezembro — Féria privilegiada do Advento | — | 1e753b03
+2028-12-23 | 430 · 123 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 23 de dezembro — Féria privilegiada do Advento | São João Câncio | 9958550b
+2028-12-24 | 430 · 116 / 126 · 453 / 455 · 545 · 578 / 579 | Roxa de manhã / Branca à tarde | Domingo do Advento | 4º Domingo do Advento / Vigília do Natal | — | 4c50871a
+2028-12-25 | 430 · 128 / 130 / 132 · 455 · 545 · 579 | Branca | Solenidade | Natal do Senhor | — | f1a256fc
+2028-12-26 | 430 · 880 · 455 · 545 · 579 | Vermelha | Festa | Santo Estêvão, Protomártir | Santo Estêvão, Protomártir | e48c071e
+2028-12-27 | 430 · 881 · 455 · 545 · 579 | Branca | Festa | São João, Apóstolo e Evangelista | São João, Apóstolo e Evangelista | c49f5196
+2028-12-28 | 430 · 882 · 455 · 545 · 579 | Vermelha | Festa | Os Santos Inocentes, Mártires | Os Santos Inocentes, Mártires | 748f8092
+2028-12-29 | 430 · 135 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Quinto dia na Oitava do Natal | São Tomás Becket | 0c28e8dc
+2028-12-30 | 430 · 136 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Sexto dia na Oitava do Natal | — | 00aee515
+2028-12-31 | 430 · 134 · 455 · 545 · 579 | Branca | Festa | Sagrada Família de Jesus, Maria e José | São Silvestre I | 75c01ee1
+2029-01-01 | 430 · 138 · 493 · 545 · 139 | Branca | Solenidade | Santa Maria, Mãe de Deus | Oitava do Natal do Senhor | 8087a8e4
+2029-01-02 | 430 · 659 · 455 · 536 · 579 | Branca | Memória | Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores da Igreja | Santos Basílio Magno e Gregório Nazianzeno | c92a7d9d
+2029-01-03 | 430 · 150 · 455 · 536 · 579 | Branca | Memória facultativa | Quarta-feira do Tempo do Natal, antes da Epifania | Santíssimo Nome de Jesus | 176e050b
+2029-01-04 | 430 · 152 · 455 · 536 · 579 | Branca | Dia de semana | Quinta-feira do Tempo do Natal, antes da Epifania | — | fd63b6ed
+2029-01-05 | 430 · 154 · 455 · 536 · 579 | Branca | Dia de semana | Sexta-feira do Tempo do Natal, antes da Epifania | — | 354740eb
+2029-01-06 | 430 · 156 · 455 · 536 · 579 | Branca | Dia de semana | Sábado do Tempo do Natal, antes da Epifania | — | 244e3eb4
+2029-01-07 | 430 · 144 · 458 · 545 · 145 | Branca | Solenidade | Epifania do Senhor | São Raimundo de Penhaforte | e14a00d4
+2029-01-08 | 430 · 158 · 159 · 545 · 579 | Branca | Festa | Batismo do Senhor | — | 38fd66a6
+2029-01-09 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | ba9797d2
+2029-01-10 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 69090aa3
+2029-01-11 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 6806a5ca
+2029-01-12 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | bca699c7
+2029-01-13 | 430 · 383 · 509 · 536 · 585 | Verde | Memória facultativa | 1ª Semana do Tempo Comum | Santo Hilário; Santa Maria no Sábado | 6953107b
+2029-01-14 | 430 · 384 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 2º Domingo do Tempo Comum | — | 0c536dd0
+2029-01-15 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | e3ef4744
+2029-01-16 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | bf2bec7a
+2029-01-17 | 430 · 662 · 508 · 536 · 587 | Branca | Memória | Santo Antão, abade | Santo Antão | de10503c
+2029-01-18 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | fa0b23cb
+2029-01-19 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | 59326154
+2029-01-20 | 430 · 384 · 509 · 536 · 585 | Verde | Memória facultativa | 2ª Semana do Tempo Comum | São Fabiano; São Sebastião; Santa Maria no Sábado | d4d9ebf3
+2029-01-21 | 430 · 385 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 3º Domingo do Tempo Comum | Santa Inês — memória omitida | 5490c81d
+2029-01-22 | 430 · 385 · 509 · 536 · 585 | Verde | Memória facultativa | 3ª Semana do Tempo Comum | São Vicente | 6c633f98
+2029-01-23 | 430 · 385 · 509 · 536 · 585 | Verde | Dia de semana | 3ª Semana do Tempo Comum | — | 6362ad72
+2029-01-24 | 430 · 665 · 506 · 536 · 587 | Branca | Memória | São Francisco de Sales, bispo e doutor da Igreja | São Francisco de Sales | ad997058
+2029-01-25 | 430 · 666 · 498 · 545 · 586 | Branca | Festa | Conversão de São Paulo, Apóstolo | Conversão de São Paulo, Apóstolo | 2f0bad30
+2029-01-26 | 430 · 667 · 504 · 536 · 587 | Branca | Memória | Santos Timóteo e Tito, bispos | Santos Timóteo e Tito | 28b097a3
+2029-01-27 | 430 · 385 · 509 · 536 · 585 | Verde | Memória facultativa | 3ª Semana do Tempo Comum | Santa Ângela Mérici; Santa Maria no Sábado | ddd43b09
+2029-01-28 | 430 · 386 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 4º Domingo do Tempo Comum | Santo Tomás de Aquino — memória omitida | b8760ba4
+2029-01-29 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | 4dd975cc
+2029-01-30 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | a8880f3b
+2029-01-31 | 430 · 669 · 504 · 536 · 587 | Branca | Memória | São João Bosco, presbítero | São João Bosco | 15ef3691
+2029-02-01 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | b1551939
+2029-02-02 | 430 · 671 · 674 · 545 · 585 | Branca | Festa | Apresentação do Senhor | Apresentação do Senhor | 88e71cb1
+2029-02-03 | 430 · 386 · 509 · 536 · 585 | Verde | Memória facultativa | 4ª Semana do Tempo Comum | São Brás; Santo Oscar; Santa Maria no Sábado | 34225ae9
+2029-02-04 | 430 · 387 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 5º Domingo do Tempo Comum | — | 8f5cf9e6
+2029-02-05 | 430 · 676 · 502 · 536 · 587 | Vermelha | Memória | Santa Águeda, virgem e mártir | Santa Águeda | 63b06a58
+2029-02-06 | 430 · 677 · 502 · 536 · 587 | Vermelha | Memória | São Paulo Miki e companheiros, mártires | São Paulo Miki e companheiros | 6beb7951
+2029-02-07 | 430 · 387 · 509 · 536 · 585 | Verde | Dia de semana | 5ª Semana do Tempo Comum | — | 3d25fb0e
+2029-02-08 | 430 · 387 · 509 · 536 · 585 | Verde | Memória facultativa | 5ª Semana do Tempo Comum | São Jerônimo Emiliani; Santa Josefina Bakhita | d26354d4
+2029-02-09 | 430 · 387 · 509 · 536 · 585 | Verde | Dia de semana | 5ª Semana do Tempo Comum | — | 4e9ddb85
+2029-02-10 | 430 · 678 · 508 · 536 · 587 | Branca | Memória | Santa Escolástica, virgem | Santa Escolástica | 6f099198
+2029-02-11 | 430 · 388 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 6º Domingo do Tempo Comum | Bem-aventurada Virgem Maria de Lourdes | e0708c1c
+2029-02-12 | 430 · 388 · 509 · 536 · 585 | Verde | Dia de semana | 6ª Semana do Tempo Comum | — | 798b76c3
+2029-02-13 | 430 · 388 · 509 · 536 · 585 | Verde | Dia de semana | 6ª Semana do Tempo Comum | — | e70f2efd
+2029-02-14 | 430 · 163 · 461 · 545 · 166 | Roxa | Quarta-feira de Cinzas | Quarta-feira de Cinzas | Santos Cirilo e Metódio — memória omitida | 8a29eb91
+2029-02-15 | 430 · 167 · 459 · 536 · 167 | Roxa | Dia de semana | Quinta-feira depois das Cinzas | — | c2f926a1
+2029-02-16 | 430 · 168 · 459 · 536 · 168 | Roxa | Dia de semana | Sexta-feira depois das Cinzas | — | dba032df
+2029-02-17 | 430 · 169 · 459 · 536 · 169 | Roxa | Dia de semana | Sábado depois das Cinzas | Os sete Santos Fundadores da Ordem dos Servos de Maria | 81c90815
+2029-02-18 | 430 · 170 · 171 · 545 · 171 | Roxa | Domingo da Quaresma | 1º Domingo da Quaresma | — | b927007f
+2029-02-19 | 430 · 172 · 459 · 536 · 172 | Roxa | Dia de semana | Segunda-feira da 1ª Semana da Quaresma | — | c725cd72
+2029-02-20 | 430 · 173 · 459 · 536 · 173 | Roxa | Dia de semana | Terça-feira da 1ª Semana da Quaresma | — | e94df9b4
+2029-02-21 | 430 · 174 · 459 · 536 · 174 | Roxa | Dia de semana | Quarta-feira da 1ª Semana da Quaresma | São Pedro Damião | 615637b9
+2029-02-22 | 430 · 682 · 498 · 545 · 586 | Branca | Festa | Cátedra de São Pedro, Apóstolo | Cátedra de São Pedro, Apóstolo | 5a19055c
+2029-02-23 | 430 · 176 · 459 · 536 · 176 | Roxa | Dia de semana | Sexta-feira da 1ª Semana da Quaresma | São Policarpo | 9b8ab3c4
+2029-02-24 | 430 · 177 · 459 · 536 · 177 | Roxa | Dia de semana | Sábado da 1ª Semana da Quaresma | — | fb967170
+2029-02-25 | 430 · 178 · 178 · 545 · 179 | Roxa | Domingo da Quaresma | 2º Domingo da Quaresma | — | 0c9fd277
+2029-02-26 | 430 · 180 · 459 · 536 · 180 | Roxa | Dia de semana | Segunda-feira da 2ª Semana da Quaresma | — | 8b9093f9
+2029-02-27 | 430 · 181 · 459 · 536 · 181 | Roxa | Dia de semana | Terça-feira da 2ª Semana da Quaresma | São Gregório de Narek | 10d568f3
+2029-02-28 | 430 · 182 · 459 · 536 · 182 | Roxa | Dia de semana | Quarta-feira da 2ª Semana da Quaresma | — | 39569638
+2029-03-01 | 430 · 183 · 459 · 536 · 183 | Roxa | Dia de semana | Quinta-feira da 2ª Semana da Quaresma | — | c5845b64
+2029-03-02 | 430 · 184 · 459 · 536 · 184 | Roxa | Dia de semana | Sexta-feira da 2ª Semana da Quaresma | — | f3e7613a
+2029-03-03 | 430 · 185 · 459 · 536 · 185 | Roxa | Dia de semana | Sábado da 2ª Semana da Quaresma | — | 123fdd48
+2029-03-04 | 430 · 186 · 187 · 545 · 188 | Roxa | Domingo da Quaresma | 3º Domingo da Quaresma | São Casimiro | 4c6b830c
+2029-03-05 | 430 · 189 · 459 · 536 · 189 | Roxa | Dia de semana | Segunda-feira da 3ª Semana da Quaresma | — | 42572f50
+2029-03-06 | 430 · 190 · 459 · 536 · 190 | Roxa | Dia de semana | Terça-feira da 3ª Semana da Quaresma | — | 8d3bce94
+2029-03-07 | 430 · 191 · 459 · 536 · 191 | Roxa | Dia de semana | Quarta-feira da 3ª Semana da Quaresma | Santas Perpétua e Felicidade | 6af7ea5e
+2029-03-08 | 430 · 192 · 459 · 536 · 192 | Roxa | Dia de semana | Quinta-feira da 3ª Semana da Quaresma | São João de Deus | 9ea7e87b
+2029-03-09 | 430 · 193 · 459 · 536 · 193 | Roxa | Dia de semana | Sexta-feira da 3ª Semana da Quaresma | Santa Francisca Romana | 97d57d35
+2029-03-10 | 430 · 194 · 459 · 536 · 194 | Roxa | Dia de semana | Sábado da 3ª Semana da Quaresma | — | 11e73294
+2029-03-11 | 430 · 195 · 196 · 545 · 197 | Roxa (ou rósea) | Domingo da Quaresma | 4º Domingo da Quaresma — Laetare | — | a22e7bd1
+2029-03-12 | 430 · 198 · 459 · 536 · 198 | Roxa | Dia de semana | Segunda-feira da 4ª Semana da Quaresma | — | 4a37242d
+2029-03-13 | 430 · 199 · 459 · 536 · 199 | Roxa | Dia de semana | Terça-feira da 4ª Semana da Quaresma | — | 33d4357a
+2029-03-14 | 430 · 200 · 459 · 536 · 200 | Roxa | Dia de semana | Quarta-feira da 4ª Semana da Quaresma | — | 49f20848
+2029-03-15 | 430 · 201 · 459 · 536 · 201 | Roxa | Dia de semana | Quinta-feira da 4ª Semana da Quaresma | — | 95d74bfb
+2029-03-16 | 430 · 202 · 459 · 536 · 202 | Roxa | Dia de semana | Sexta-feira da 4ª Semana da Quaresma | — | aff9abc2
+2029-03-17 | 430 · 203 · 459 · 536 · 203 | Roxa | Dia de semana | Sábado da 4ª Semana da Quaresma | São Patrício | 82a3403c
+2029-03-18 | 430 · 204 · 204 · 545 · 206 | Roxa | Domingo da Quaresma | 5º Domingo da Quaresma | São Cirilo de Jerusalém | f50bd26f
+2029-03-19 | 430 · 689 · 690 · 545 · 587 | Branca | Solenidade | São José, Esposo da Bem-aventurada Virgem Maria | São José, Esposo da Bem-aventurada Virgem Maria | e71af4cd
+2029-03-20 | 430 · 209 · 464 · 536 · 209 | Roxa | Dia de semana | Terça-feira da 5ª Semana da Quaresma | — | f3507972
+2029-03-21 | 430 · 210 · 464 · 536 · 210 | Roxa | Dia de semana | Quarta-feira da 5ª Semana da Quaresma | — | ae06f826
+2029-03-22 | 430 · 211 · 464 · 536 · 211 | Roxa | Dia de semana | Quinta-feira da 5ª Semana da Quaresma | — | c7283848
+2029-03-23 | 430 · 212 · 464 · 536 · 213 | Roxa | Dia de semana | Sexta-feira da 5ª Semana da Quaresma | São Turíbio de Mogrovejo | 4eed0a86
+2029-03-24 | 430 · 214 · 464 · 536 · 215 | Roxa | Dia de semana | Sábado da 5ª Semana da Quaresma | — | 247566a7
+2029-03-25 | 430 · 216 · 226 · 545 · 226 | Vermelha | Domingo de Ramos | Domingo de Ramos da Paixão do Senhor | — | cc8a266b
+2029-03-26 | 430 · 227 · 465 · 545 · 228 | Roxa | Semana Santa | Segunda-feira da Semana Santa | — | 185aa4fe
+2029-03-27 | 430 · 229 · 465 · 545 · 229 | Roxa | Semana Santa | Terça-feira da Semana Santa | — | 2ab364cc
+2029-03-28 | 430 · 230 · 465 · 545 · 231 | Roxa | Semana Santa | Quarta-feira da Semana Santa | — | 6c4fef18
+2029-03-29 | 430 · 246 · 486 · 545 · — | Branca | Tríduo Pascal | Quinta-feira da Ceia do Senhor | — | 5b9c1deb
+2029-03-30 | — · 257 · — · — · — | Vermelha | Tríduo Pascal | Sexta-feira da Paixão do Senhor | — | 5cbbfa88
+2029-03-31 | — · 275 · 466 · 545 · 312 | Branca | Tríduo Pascal | Sábado Santo — Vigília Pascal na Noite Santa | — | 64e6c137
+2029-04-01 | 430 · 313 · 466 · 545 · 314 | Branca | Solenidade | Domingo da Páscoa na Ressurreição do Senhor | — | 70a2e143
+2029-04-02 | 430 · 315 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Segunda-feira na Oitava da Páscoa | São Francisco de Paula | 0d8d3349
+2029-04-03 | 430 · 316 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Terça-feira na Oitava da Páscoa | — | 4a6f1a59
+2029-04-04 | 430 · 317 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Quarta-feira na Oitava da Páscoa | Santo Isidoro | 501e1c52
+2029-04-05 | 430 · 318 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Quinta-feira na Oitava da Páscoa | São Vicente Ferrer | a827c6c2
+2029-04-06 | 430 · 319 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Sexta-feira na Oitava da Páscoa | — | fa58d632
+2029-04-07 | 430 · 320 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Sábado na Oitava da Páscoa | São João Batista de la Salle — memória omitida | ce1fea5e
+2029-04-08 | 430 · 321 · 466 · 545 · 322 | Branca | Domingo da Páscoa | 2º Domingo da Páscoa — Divina Misericórdia | — | 821506d1
+2029-04-09 | 430 · 693 · 694 · 545 · 581 | Branca | Solenidade | Anunciação do Senhor | Anunciação do Senhor | 889e988a
+2029-04-10 | 430 · 324 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 2ª Semana da Páscoa | — | dfe27708
+2029-04-11 | 430 · 698 · 466 · 536 · 581 | Vermelha | Memória | Santo Estanislau, bispo e mártir | Santo Estanislau | 68dfc157
+2029-04-12 | 430 · 326 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 2ª Semana da Páscoa | — | 3851075b
+2029-04-13 | 430 · 327 · 466 · 536 · 581 | Branca | Memória facultativa | Sexta-feira da 2ª Semana da Páscoa | São Martinho I | 97976a78
+2029-04-14 | 430 · 328 · 466 · 536 · 581 | Branca | Dia de semana | Sábado da 2ª Semana da Páscoa | — | 700158f9
+2029-04-15 | 430 · 330 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 3º Domingo da Páscoa | — | d4ed09e7
+2029-04-16 | 430 · 331 · 466 · 536 · 581 | Branca | Dia de semana | Segunda-feira da 3ª Semana da Páscoa | — | b5e9a357
+2029-04-17 | 430 · 332 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 3ª Semana da Páscoa | — | 52c18b63
+2029-04-18 | 430 · 333 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 3ª Semana da Páscoa | — | 877ab394
+2029-04-19 | 430 · 334 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 3ª Semana da Páscoa | — | 258bdf44
+2029-04-20 | 430 · 335 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 3ª Semana da Páscoa | — | 49730f77
+2029-04-21 | 430 · 336 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 3ª Semana da Páscoa | Santo Anselmo | 9d6b7531
+2029-04-22 | 430 · 337 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 4º Domingo da Páscoa | — | 8afa7278
+2029-04-23 | 430 · 338 · 466 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 4ª Semana da Páscoa | São Jorge; Santo Adalberto | 025921cd
+2029-04-24 | 430 · 339 · 466 · 536 · 581 | Branca | Memória facultativa | Terça-feira da 4ª Semana da Páscoa | São Fidélis de Sigmaringa | 533ecebd
+2029-04-25 | 430 · 701 · 499 · 545 · 587 | Vermelha | Festa | São Marcos, Evangelista | São Marcos, Evangelista | 43b32823
+2029-04-26 | 430 · 341 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 4ª Semana da Páscoa | — | 5976e5b6
+2029-04-27 | 430 · 342 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 4ª Semana da Páscoa | — | b35e82e1
+2029-04-28 | 430 · 343 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 4ª Semana da Páscoa | São Pedro Chanel; São Luís Maria Grignion de Montfort | f50db625
+2029-04-29 | 430 · 344 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 5º Domingo da Páscoa | Santa Catarina de Sena — memória omitida | 63e86a85
+2029-04-30 | 430 · 345 · 466 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 5ª Semana da Páscoa | São Pio V | e0a874c8
+2029-05-01 | 430 · 346 · 466 · 536 · 581 | Branca | Memória facultativa | Terça-feira da 5ª Semana da Páscoa | São José Operário | 2480f820
+2029-05-02 | 430 · 708 · 466 · 536 · 581 | Branca | Memória | Santo Atanásio, bispo e doutor da Igreja | Santo Atanásio | 354d1dc6
+2029-05-03 | 430 · 709 · 498 · 545 · 586 | Vermelha | Festa | Santos Filipe e Tiago, Apóstolos | Santos Filipe e Tiago, Apóstolos | 22b17aad
+2029-05-04 | 430 · 349 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 5ª Semana da Páscoa | — | 9ac16df3
+2029-05-05 | 430 · 350 · 466 · 536 · 581 | Branca | Dia de semana | Sábado da 5ª Semana da Páscoa | — | 76c27ad4
+2029-05-06 | 430 · 351 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 6º Domingo da Páscoa | — | cac941d4
+2029-05-07 | 430 · 352 · 466 · 536 · 581 | Branca | Dia de semana | Segunda-feira da 6ª Semana da Páscoa | — | 99e7b66a
+2029-05-08 | 430 · 353 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 6ª Semana da Páscoa | — | 6bc3a34e
+2029-05-09 | 430 · 354 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 6ª Semana da Páscoa | — | 614e6ff2
+2029-05-10 | 430 · 360 · 466 · 536 · 581 | Branca | Memória facultativa | Quinta-feira da 6ª Semana da Páscoa | São João de Ávila | 239e61f4
+2029-05-11 | 430 · 361 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 6ª Semana da Páscoa | — | 7151c231
+2029-05-12 | 430 · 363 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 6ª Semana da Páscoa | Santos Nereu e Aquiles; São Pancrácio | f14cb67f
+2029-05-13 | 430 · 358 · 471 · 545 · 359 | Branca | Solenidade | Ascensão do Senhor | Bem-aventurada Virgem Maria de Fátima | 7f47acb0
+2029-05-14 | 430 · 712 · 498 · 545 · 586 | Vermelha | Festa | São Matias, Apóstolo | São Matias, Apóstolo | 5b3cb89d
+2029-05-15 | 430 · 367 · 473 · 536 · 581 | Branca | Dia de semana | Terça-feira da 7ª Semana da Páscoa | — | a67dd377
+2029-05-16 | 430 · 368 · 473 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 7ª Semana da Páscoa | — | 627620a7
+2029-05-17 | 430 · 369 · 473 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 7ª Semana da Páscoa | — | 05dc8d59
+2029-05-18 | 430 · 370 · 473 · 536 · 581 | Branca | Memória facultativa | Sexta-feira da 7ª Semana da Páscoa | São João I | 4bbf76c4
+2029-05-19 | 430 · 371 · 473 · 536 · 581 | Branca | Dia de semana | Sábado da 7ª Semana da Páscoa | — | 4b7409bc
+2029-05-20 | 430 · 378 · 379 · 545 · 380 | Vermelha | Solenidade | Domingo de Pentecostes | São Bernardino de Sena | ae2e3dd2
+2029-05-21 | 430 · 720 · 721 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria, Mãe da Igreja | Bem-aventurada Virgem Maria, Mãe da Igreja | 6e4bf705
+2029-05-22 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | Santa Rita de Cássia | 43e8df07
+2029-05-23 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | f69b452f
+2029-05-24 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | 759d0dcd
+2029-05-25 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | São Beda; São Gregório VII; Santa Maria Madalena de Pazzi | 19c51e97
+2029-05-26 | 430 · 717 · 504 · 536 · 587 | Branca | Memória | São Filipe Néri, presbítero | São Filipe Néri | 8849f7a9
+2029-05-27 | 430 · 417 · 418 · 545 · 585 | Branca | Solenidade | Santíssima Trindade | Santo Agostinho de Cantuária | 27acb49a
+2029-05-28 | 430 · 390 · 509 · 536 · 585 | Verde | Dia de semana | 8ª Semana do Tempo Comum | — | ec48ea32
+2029-05-29 | 430 · 390 · 509 · 536 · 585 | Verde | Memória facultativa | 8ª Semana do Tempo Comum | São Paulo VI | 1c93487d
+2029-05-30 | 430 · 390 · 509 · 536 · 585 | Verde | Dia de semana | 8ª Semana do Tempo Comum | — | 3b2acab5
+2029-05-31 | 430 · 420 · 486 · 545 · 585 | Branca | Solenidade | Santíssimo Corpo e Sangue de Cristo | Visitação da Bem-aventurada Virgem Maria — festa omitida | 8b2daeb4
+2029-06-01 | 430 · 724 · 502 · 536 · 587 | Vermelha | Memória | São Justino, mártir | São Justino | 5741bc3f
+2029-06-02 | 430 · 390 · 509 · 536 · 585 | Verde | Memória facultativa | 8ª Semana do Tempo Comum | Santos Marcelino e Pedro; Santa Maria no Sábado | 4ba152a1
+2029-06-03 | 430 · 391 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 9º Domingo do Tempo Comum | São Carlos Lwanga e companheiros — memória omitida | f7d8b447
+2029-06-04 | 430 · 391 · 509 · 536 · 585 | Verde | Dia de semana | 9ª Semana do Tempo Comum | — | 9ac1322f
+2029-06-05 | 430 · 727 · 502 · 536 · 587 | Vermelha | Memória | São Bonifácio, bispo e mártir | São Bonifácio | 10b38046
+2029-06-06 | 430 · 391 · 509 · 536 · 585 | Verde | Memória facultativa | 9ª Semana do Tempo Comum | São Norberto | 74d51b7a
+2029-06-07 | 430 · 391 · 509 · 536 · 585 | Verde | Dia de semana | 9ª Semana do Tempo Comum | — | 2c660bb3
+2029-06-08 | 430 · 422 · 423 · 545 · 585 | Branca | Solenidade | Sagrado Coração de Jesus | Santo Efrém | 2340cd4c
+2029-06-09 | 430 · 391 · 509 · 536 · 585 | Verde | Memória facultativa | 9ª Semana do Tempo Comum | São José de Anchieta; Imaculado Coração da Bem-aventurada Virgem Maria; Santa Maria no Sábado | ef7a0dda
+2029-06-10 | 430 · 392 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 10º Domingo do Tempo Comum | — | 4d5f6822
+2029-06-11 | 430 · 729 · 498 · 536 · 586 | Vermelha | Memória | São Barnabé, apóstolo | São Barnabé | 848bebb7
+2029-06-12 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | 9bad28d5
+2029-06-13 | 430 · 730 · 506 · 536 · 587 | Branca | Memória | Santo Antônio de Pádua, presbítero e doutor da Igreja | Santo Antônio de Pádua | 79cd15aa
+2029-06-14 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | 9fd172f6
+2029-06-15 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | 6d30e6c1
+2029-06-16 | 430 · 392 · 509 · 536 · 585 | Verde | Memória facultativa | 10ª Semana do Tempo Comum | Santa Maria no Sábado | 13bb6f12
+2029-06-17 | 430 · 393 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 11º Domingo do Tempo Comum | — | 29f465c1
+2029-06-18 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | 2fad1e97
+2029-06-19 | 430 · 393 · 509 · 536 · 585 | Verde | Memória facultativa | 11ª Semana do Tempo Comum | São Romualdo | 7781ef42
+2029-06-20 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | babf9612
+2029-06-21 | 430 · 731 · 508 · 536 · 587 | Branca | Memória | São Luís Gonzaga, religioso | São Luís Gonzaga | 83356b22
+2029-06-22 | 430 · 393 · 509 · 536 · 585 | Verde | Memória facultativa | 11ª Semana do Tempo Comum | São Paulino de Nola; Santos João Fisher e Tomás More | bb00d852
+2029-06-23 | 430 · 393 · 509 · 536 · 585 | Verde | Memória facultativa | 11ª Semana do Tempo Comum | Santa Maria no Sábado | bcdaa579
+2029-06-24 | 430 · 734 · 735 · 545 · 587 | Branca | Solenidade | Natividade de São João Batista | Natividade de São João Batista | 35d60488
+2029-06-25 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | 1179fc0e
+2029-06-26 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | 353e5ef4
+2029-06-27 | 430 · 394 · 509 · 536 · 585 | Verde | Memória facultativa | 12ª Semana do Tempo Comum | São Cirilo de Alexandria | 94813882
+2029-06-28 | 430 · 737 · 502 · 536 · 587 | Vermelha | Memória | Santo Irineu, bispo e mártir | Santo Irineu | e3c64616
+2029-06-29 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | 671b88de
+2029-06-30 | 430 · 394 · 509 · 536 · 585 | Verde | Memória facultativa | 12ª Semana do Tempo Comum | Santos Protomártires da Igreja de Roma; Santa Maria no Sábado | 19a49705
+2029-07-01 | 430 · 740 · 741 · 545 · 586 | Vermelha | Solenidade | Santos Pedro e Paulo, Apóstolos | Santos Pedro e Paulo, Apóstolos | fa8eddaa
+2029-07-02 | 430 · 395 · 509 · 536 · 585 | Verde | Dia de semana | 13ª Semana do Tempo Comum | — | dd3a8125
+2029-07-03 | 430 · 743 · 498 · 545 · 586 | Vermelha | Festa | São Tomé, Apóstolo | São Tomé, Apóstolo | 1bf113d7
+2029-07-04 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santa Isabel de Portugal | ba1c4f34
+2029-07-05 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santo Antônio Maria Zaccaria | 01b1db1b
+2029-07-06 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santa Maria Goretti | 04ca0c35
+2029-07-07 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santa Maria no Sábado | 21ec5b26
+2029-07-08 | 430 · 396 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 14º Domingo do Tempo Comum | Santos Agostinho Zhao Rong e companheiros | a0c37edb
+2029-07-09 | 430 · 746 · 508 · 536 · 587 | Branca | Memória | Santa Paulina do Coração Agonizante de Jesus, virgem | Santa Paulina do Coração Agonizante de Jesus | 6dae64c6
+2029-07-10 | 430 · 396 · 509 · 536 · 585 | Verde | Dia de semana | 14ª Semana do Tempo Comum | — | e666f80c
+2029-07-11 | 430 · 748 · 508 · 536 · 587 | Branca | Memória | São Bento, abade | São Bento | 2ac99fcc
+2029-07-12 | 430 · 396 · 509 · 536 · 585 | Verde | Dia de semana | 14ª Semana do Tempo Comum | — | ecd5e998
+2029-07-13 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | Santo Henrique | e20845f2
+2029-07-14 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | São Camilo de Lellis; Santa Maria no Sábado | 137a4b62
+2029-07-15 | 430 · 397 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 15º Domingo do Tempo Comum | São Boaventura — memória omitida | 27abd3f0
+2029-07-16 | 430 · 750 · 493 · 545 · 585 | Branca | Festa | Bem-aventurada Virgem Maria do Monte Carmelo | Bem-aventurada Virgem Maria do Monte Carmelo | 495e17a5
+2029-07-17 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | Bem-aventurado Inácio de Azevedo e companheiros | 8b89da90
+2029-07-18 | 430 · 397 · 509 · 536 · 585 | Verde | Dia de semana | 15ª Semana do Tempo Comum | — | d7910646
+2029-07-19 | 430 · 397 · 509 · 536 · 585 | Verde | Dia de semana | 15ª Semana do Tempo Comum | — | 48ecead1
+2029-07-20 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | Santo Apolinário | 06ee6eac
+2029-07-21 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | São Lourenço de Bríndisi; Santa Maria no Sábado | 66a38ae6
+2029-07-22 | 430 · 398 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 16º Domingo do Tempo Comum | Santa Maria Madalena — festa omitida | 98bb1baf
+2029-07-23 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | Santa Brígida | f77b4512
+2029-07-24 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | São Charbel Makhluf | ee8f656f
+2029-07-25 | 430 · 757 · 498 · 545 · 586 | Vermelha | Festa | São Tiago, Apóstolo | São Tiago, Apóstolo | 96971baf
+2029-07-26 | 430 · 758 · 500 · 536 · 587 | Branca | Memória | Santos Joaquim e Ana, pais da Bem-aventurada Virgem Maria | Santos Joaquim e Ana | 414499b0
+2029-07-27 | 430 · 398 · 509 · 536 · 585 | Verde | Dia de semana | 16ª Semana do Tempo Comum | — | b6cd4ac8
+2029-07-28 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | Santa Maria no Sábado | bc785220
+2029-07-29 | 430 · 399 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 17º Domingo do Tempo Comum | Santos Marta, Maria e Lázaro — memória omitida | 511ab0c1
+2029-07-30 | 430 · 399 · 509 · 536 · 585 | Verde | Memória facultativa | 17ª Semana do Tempo Comum | São Pedro Crisólogo | 09cf8769
+2029-07-31 | 430 · 761 · 504 · 536 · 587 | Branca | Memória | Santo Inácio de Loyola, presbítero | Santo Inácio de Loyola | 8be2a1ab
+2029-08-01 | 430 · 763 · 506 · 536 · 587 | Branca | Memória | Santo Afonso Maria de Ligório, bispo e doutor da Igreja | Santo Afonso Maria de Ligório | f15d68ed
+2029-08-02 | 430 · 399 · 509 · 536 · 585 | Verde | Memória facultativa | 17ª Semana do Tempo Comum | Santo Eusébio de Vercelli; São Pedro Julião Eymard | d4984154
+2029-08-03 | 430 · 399 · 509 · 536 · 585 | Verde | Dia de semana | 17ª Semana do Tempo Comum | — | afcadfa1
+2029-08-04 | 430 · 765 · 504 · 536 · 587 | Branca | Memória | São João Maria Vianney, presbítero | São João Maria Vianney | 1d728395
+2029-08-05 | 430 · 400 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 18º Domingo do Tempo Comum | Dedicação da Basílica de Santa Maria | ee031565
+2029-08-06 | 430 · 768 · 768 · 545 · 585 | Branca | Festa | Transfiguração do Senhor | Transfiguração do Senhor | 623ee596
+2029-08-07 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | São Sisto II e companheiros; São Caetano | 1c2f509c
+2029-08-08 | 430 · 771 · 504 · 536 · 587 | Branca | Memória | São Domingos, presbítero | São Domingos | f6a1952e
+2029-08-09 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | Santa Teresa Benedita da Cruz | 352234e5
+2029-08-10 | 430 · 773 · 502 · 545 · 587 | Vermelha | Festa | São Lourenço, Diácono e Mártir | São Lourenço, Diácono e Mártir | 9b82fcd2
+2029-08-11 | 430 · 774 · 508 · 536 · 587 | Branca | Memória | Santa Clara, virgem | Santa Clara | ad1814ea
+2029-08-12 | 430 · 401 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 19º Domingo do Tempo Comum | Santa Joana Francisca de Chantal; Santos Ponciano e Hipólito | e516e5d4
+2029-08-13 | 430 · 775 · 508 · 536 · 587 | Branca | Memória | Santa Dulce Lopes Pontes, virgem | Santa Dulce Lopes Pontes | 32be9385
+2029-08-14 | 430 · 777 · 502 · 536 · 587 | Vermelha | Memória | São Maximiliano Maria Kolbe, presbítero e mártir | São Maximiliano Maria Kolbe | e09a237c
+2029-08-15 | 430 · 401 · 509 · 536 · 585 | Verde | Dia de semana | 19ª Semana do Tempo Comum | — | 517b2354
+2029-08-16 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | Santo Estêvão da Hungria | 7573f97a
+2029-08-17 | 430 · 401 · 509 · 536 · 585 | Verde | Dia de semana | 19ª Semana do Tempo Comum | — | 11a80764
+2029-08-18 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | Santa Maria no Sábado | 721f6377
+2029-08-19 | 430 · 780 · 781 · 545 · 585 | Branca | Solenidade | Assunção da Bem-aventurada Virgem Maria | Assunção da Bem-aventurada Virgem Maria | c8a8273a
+2029-08-20 | 430 · 783 · 506 · 536 · 587 | Branca | Memória | São Bernardo, abade e doutor da Igreja | São Bernardo | a55a8732
+2029-08-21 | 430 · 785 · 504 · 536 · 587 | Branca | Memória | São Pio X, papa | São Pio X | cf24407a
+2029-08-22 | 430 · 785 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria Rainha | Bem-aventurada Virgem Maria Rainha | 2898d0c0
+2029-08-23 | 430 · 787 · 508 · 545 · 587 | Branca | Festa | Santa Rosa de Lima, virgem | Santa Rosa de Lima | 628fb8cf
+2029-08-24 | 430 · 788 · 498 · 545 · 586 | Vermelha | Festa | São Bartolomeu, Apóstolo | São Bartolomeu, Apóstolo | 52fec82a
+2029-08-25 | 430 · 402 · 509 · 536 · 585 | Verde | Memória facultativa | 20ª Semana do Tempo Comum | São Luís de França; São José de Calazans; Santa Maria no Sábado | f07a86d9
+2029-08-26 | 430 · 403 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 21º Domingo do Tempo Comum | — | 780e002e
+2029-08-27 | 430 · 790 · 500 · 536 · 587 | Branca | Memória | Santa Mônica | Santa Mônica | ee33af53
+2029-08-28 | 430 · 791 · 506 · 536 · 587 | Branca | Memória | Santo Agostinho, bispo e doutor da Igreja | Santo Agostinho | 6e200959
+2029-08-29 | 430 · 792 · 793 · 536 · 587 | Vermelha | Memória | Martírio de São João Batista | Martírio de São João Batista | 44318753
+2029-08-30 | 430 · 403 · 509 · 536 · 585 | Verde | Dia de semana | 21ª Semana do Tempo Comum | — | 2bdda4e7
+2029-08-31 | 430 · 403 · 509 · 536 · 585 | Verde | Dia de semana | 21ª Semana do Tempo Comum | — | 88c7d4ca
+2029-09-01 | 430 · 403 · 509 · 536 · 585 | Verde | Memória facultativa | 21ª Semana do Tempo Comum | Santa Maria no Sábado | fbcfd699
+2029-09-02 | 430 · 404 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 22º Domingo do Tempo Comum | — | 59a0d256
+2029-09-03 | 430 · 795 · 506 · 536 · 587 | Branca | Memória | São Gregório Magno, papa e doutor da Igreja | São Gregório Magno | cd44daff
+2029-09-04 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | feef6471
+2029-09-05 | 430 · 404 · 509 · 536 · 585 | Verde | Memória facultativa | 22ª Semana do Tempo Comum | Santa Teresa de Calcutá | fd261c7f
+2029-09-06 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | 893e8dfd
+2029-09-07 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | 4ab43461
+2029-09-08 | 430 · 796 · 493 · 545 · 585 | Branca | Festa | Natividade da Bem-aventurada Virgem Maria | Natividade da Bem-aventurada Virgem Maria | ed2c90a9
+2029-09-09 | 430 · 405 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 23º Domingo do Tempo Comum | São Pedro Claver | 57afd2de
+2029-09-10 | 430 · 405 · 509 · 536 · 585 | Verde | Dia de semana | 23ª Semana do Tempo Comum | — | 065a73b0
+2029-09-11 | 430 · 405 · 509 · 536 · 585 | Verde | Dia de semana | 23ª Semana do Tempo Comum | — | 6966d9c1
+2029-09-12 | 430 · 405 · 509 · 536 · 585 | Verde | Memória facultativa | 23ª Semana do Tempo Comum | Santíssimo Nome de Maria | 86ad9eeb
+2029-09-13 | 430 · 799 · 506 · 536 · 587 | Branca | Memória | São João Crisóstomo, bispo e doutor da Igreja | São João Crisóstomo | 9a70afa3
+2029-09-14 | 430 · 800 · 801 · 545 · 580 | Vermelha | Festa | Exaltação da Santa Cruz | Exaltação da Santa Cruz | 93b78b7e
+2029-09-15 | 430 · 802 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria das Dores | Bem-aventurada Virgem Maria das Dores | 1a5c62c6
+2029-09-16 | 430 · 406 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 24º Domingo do Tempo Comum | Santos Cornélio e Cipriano — memória omitida | f7330d01
+2029-09-17 | 430 · 406 · 509 · 536 · 585 | Verde | Memória facultativa | 24ª Semana do Tempo Comum | São Roberto Belarmino; Santa Hildegarda de Bingen | 912c0055
+2029-09-18 | 430 · 406 · 509 · 536 · 585 | Verde | Dia de semana | 24ª Semana do Tempo Comum | — | bbae96c1
+2029-09-19 | 430 · 406 · 509 · 536 · 585 | Verde | Memória facultativa | 24ª Semana do Tempo Comum | São Januário | 0c275025
+2029-09-20 | 430 · 806 · 502 · 536 · 587 | Vermelha | Memória | Santos André Kim Tae-gon, presbítero, Paulo Chóng Hasang e companheiros, mártires | Santos André Kim Tae-gon, Paulo Chóng Hasang e companheiros | 86469113
+2029-09-21 | 430 · 807 · 498 · 545 · 586 | Vermelha | Festa | São Mateus, Apóstolo e Evangelista | São Mateus, Apóstolo e Evangelista | a600602e
+2029-09-22 | 430 · 406 · 509 · 536 · 585 | Verde | Memória facultativa | 24ª Semana do Tempo Comum | Santa Maria no Sábado | 46ff017d
+2029-09-23 | 430 · 407 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 25º Domingo do Tempo Comum | São Pio de Pietrelcina — memória omitida | af7ad4f1
+2029-09-24 | 430 · 407 · 509 · 536 · 585 | Verde | Dia de semana | 25ª Semana do Tempo Comum | — | a6ade012
+2029-09-25 | 430 · 407 · 509 · 536 · 585 | Verde | Dia de semana | 25ª Semana do Tempo Comum | — | 38d0d86a
+2029-09-26 | 430 · 407 · 509 · 536 · 585 | Verde | Memória facultativa | 25ª Semana do Tempo Comum | Santos Cosme e Damião | a9b4125d
+2029-09-27 | 430 · 810 · 504 · 536 · 587 | Branca | Memória | São Vicente de Paulo, presbítero | São Vicente de Paulo | 456594d2
+2029-09-28 | 430 · 407 · 509 · 536 · 585 | Verde | Memória facultativa | 25ª Semana do Tempo Comum | São Venceslau; São Lourenço Ruiz e companheiros | 618fe4a4
+2029-09-29 | 430 · 812 · 813 · 545 · 587 | Branca | Festa | Santos Miguel, Gabriel e Rafael, Arcanjos | Santos Miguel, Gabriel e Rafael, Arcanjos | 74fb3f2d
+2029-09-30 | 430 · 408 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 26º Domingo do Tempo Comum | São Jerônimo — memória omitida | 0dfffb1d
+2029-10-01 | 430 · 816 · 506 · 536 · 587 | Branca | Memória | Santa Teresa do Menino Jesus, virgem e doutora da Igreja | Santa Teresa do Menino Jesus | 37e4e7f8
+2029-10-02 | 430 · 817 · 818 · 536 · 587 | Branca | Memória | Santos Anjos da Guarda | Santos Anjos da Guarda | 5cde3e03
+2029-10-03 | 430 · 819 · 502 · 536 · 587 | Vermelha | Memória | Santos André de Soveral e Ambrósio Francisco Ferro, presbíteros, Mateus Moreira e companheiros, mártires | Santos André de Soveral e Ambrósio Francisco Ferro, Mateus Moreira e companheiros | cbacc375
+2029-10-04 | 430 · 820 · 500 · 536 · 587 | Branca | Memória | São Francisco de Assis | São Francisco de Assis | ef5a49dd
+2029-10-05 | 430 · 408 · 509 · 536 · 585 | Verde | Memória facultativa | 26ª Semana do Tempo Comum | São Benedito | 0e21f8d2
+2029-10-06 | 430 · 408 · 509 · 536 · 585 | Verde | Memória facultativa | 26ª Semana do Tempo Comum | São Bruno; Santa Faustina Kowalska; Santa Maria no Sábado | 38d6a8e2
+2029-10-07 | 430 · 409 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 27º Domingo do Tempo Comum | Bem-aventurada Virgem Maria do Rosário — memória omitida | b658dfd8
+2029-10-08 | 430 · 409 · 509 · 536 · 585 | Verde | Dia de semana | 27ª Semana do Tempo Comum | — | 586f3765
+2029-10-09 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São Dionísio e companheiros; São João Leonardi; São João Henrique Newman | d4279f5c
+2029-10-10 | 430 · 409 · 509 · 536 · 585 | Verde | Dia de semana | 27ª Semana do Tempo Comum | — | 0835ce26
+2029-10-11 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São João XXIII | 4570762d
+2029-10-12 | 430 · 827 · 828 · 545 · 585 | Branca | Solenidade | Bem-aventurada Virgem Maria da Conceição Aparecida | Bem-aventurada Virgem Maria da Conceição Aparecida | c3b4a1a5
+2029-10-13 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | Santa Maria no Sábado | 1a7cafe9
+2029-10-14 | 430 · 410 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 28º Domingo do Tempo Comum | São Calisto I | dce48773
+2029-10-15 | 430 · 830 · 506 · 536 · 587 | Branca | Memória | Santa Teresa de Jesus, virgem e doutora da Igreja | Santa Teresa de Jesus | ccffdbc9
+2029-10-16 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | Santa Edviges; Santa Margarida Maria Alacoque | b939228e
+2029-10-17 | 430 · 832 · 502 · 536 · 587 | Vermelha | Memória | Santo Inácio de Antioquia, bispo e mártir | Santo Inácio de Antioquia | b51fa0f5
+2029-10-18 | 430 · 833 · 499 · 545 · 587 | Vermelha | Festa | São Lucas, Evangelista | São Lucas, Evangelista | bc37d692
+2029-10-19 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | São Pedro de Alcântara; Santos João de Brébeuf e Isaac Jogues e companheiros; São Paulo da Cruz | 07534779
+2029-10-20 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | Santa Maria no Sábado | 00468bc7
+2029-10-21 | 430 · 411 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 29º Domingo do Tempo Comum | — | 33bbf8cd
+2029-10-22 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | São João Paulo II | 79d5b650
+2029-10-23 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | São João de Capistrano | 93612049
+2029-10-24 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | Santo Antônio Maria Claret | fab3a1d5
+2029-10-25 | 430 · 838 · 508 · 536 · 587 | Branca | Memória | Santo Antônio de Sant'Ana Galvão, religioso | Santo Antônio de Sant'Ana Galvão | a9e900fe
+2029-10-26 | 430 · 411 · 509 · 536 · 585 | Verde | Dia de semana | 29ª Semana do Tempo Comum | — | 6dfb18a8
+2029-10-27 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | Santa Maria no Sábado | 362b6355
+2029-10-28 | 430 · 412 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 30º Domingo do Tempo Comum | Santos Simão e Judas, Apóstolos — festa omitida | 252de4ef
+2029-10-29 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | df3de3d7
+2029-10-30 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | e3e938e1
+2029-10-31 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 17c56385
+2029-11-01 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 27b13ebc
+2029-11-02 | 430 · 846 / 847 / 848 · 521 · 545 · 588 | Preta ou roxa | Comemoração | Comemoração de Todos os Fiéis Defuntos | — | ec4893b2
+2029-11-03 | 430 · 412 · 509 · 536 · 585 | Verde | Memória facultativa | 30ª Semana do Tempo Comum | São Martinho (de Lima); Santa Maria no Sábado | 35aa1147
+2029-11-04 | 430 · 842 · 843 · 545 · 587 | Branca | Solenidade | Todos os Santos | Todos os Santos | 16bd4b4c
+2029-11-05 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 4add555f
+2029-11-06 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 8610cae1
+2029-11-07 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 3d2bee45
+2029-11-08 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 15b7135f
+2029-11-09 | 430 · 850 · 852 · 545 · 588 | Branca | Festa | Dedicação da Basílica do Latrão | Dedicação da Basílica do Latrão | c63b8c9c
+2029-11-10 | 430 · 853 · 506 · 536 · 587 | Branca | Memória | São Leão Magno, papa e doutor da Igreja | São Leão Magno | 0a5bced3
+2029-11-11 | 430 · 414 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 32º Domingo do Tempo Comum | São Martinho de Tours — memória omitida | 58f58f2e
+2029-11-12 | 430 · 855 · 502 · 536 · 587 | Vermelha | Memória | São Josafá, bispo e mártir | São Josafá | c4561e1f
+2029-11-13 | 430 · 414 · 509 · 536 · 585 | Verde | Dia de semana | 32ª Semana do Tempo Comum | — | ce13ab4e
+2029-11-14 | 430 · 414 · 509 · 536 · 585 | Verde | Dia de semana | 32ª Semana do Tempo Comum | — | 874890f3
+2029-11-15 | 430 · 414 · 509 · 536 · 585 | Verde | Memória facultativa | 32ª Semana do Tempo Comum | Santo Alberto Magno | e2db4dd8
+2029-11-16 | 430 · 414 · 509 · 536 · 585 | Verde | Memória facultativa | 32ª Semana do Tempo Comum | Santa Margarida da Escócia; Santa Gertrudes | c7097eb5
+2029-11-17 | 430 · 858 · 508 · 536 · 587 | Branca | Memória | Santa Isabel da Hungria, religiosa | Santa Isabel da Hungria | 21b2fafc
+2029-11-18 | 430 · 415 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 33º Domingo do Tempo Comum | Dedicação das basílicas dos Santos Pedro e Paulo | ca3eccaa
+2029-11-19 | 430 · 860 · 502 · 536 · 587 | Vermelha | Memória | Santos Roque González, Afonso Rodríguez e João del Castillo, presbíteros e mártires | Santos Roque González, Afonso Rodríguez e João del Castillo | 671ef5eb
+2029-11-20 | 430 · 415 · 509 · 536 · 585 | Verde | Dia de semana | 33ª Semana do Tempo Comum | — | 0fd64c49
+2029-11-21 | 430 · 861 · 493 · 536 · 585 | Branca | Memória | Apresentação da Bem-aventurada Virgem Maria | Apresentação da Bem-aventurada Virgem Maria | 88440758
+2029-11-22 | 430 · 861 · 502 · 536 · 587 | Vermelha | Memória | Santa Cecília, virgem e mártir | Santa Cecília | 2ceed127
+2029-11-23 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | São Clemente I; São Columbano | 67f4a63e
+2029-11-24 | 430 · 863 · 502 · 536 · 587 | Vermelha | Memória | Santo André Dung-Lac, presbítero, e companheiros, mártires | Santo André Dung-Lac e companheiros | 9dc0c01d
+2029-11-25 | 430 · 425 · 426 · 545 · 585 | Branca | Solenidade | Nosso Senhor Jesus Cristo, Rei do Universo | Santa Catarina de Alexandria | 56faed66
+2029-11-26 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 31491eb3
+2029-11-27 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 0264788c
+2029-11-28 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 9ef2751c
+2029-11-29 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | a17f3a62
+2029-11-30 | 430 · 865 · 498 · 545 · 586 | Vermelha | Festa | Santo André, Apóstolo | Santo André, Apóstolo | d7be2b92
+2029-12-01 | 430 · 416 · 509 · 536 · 585 | Verde | Memória facultativa | 34ª Semana do Tempo Comum | Santa Maria no Sábado | 5499e1ec
+2029-12-02 | 430 · 96 · 451 · 545 · 578 | Roxa | Domingo do Advento | 1º Domingo do Advento | — | ce403eba
+2029-12-03 | 430 · 867 · 451 · 536 · 578 | Branca | Memória | São Francisco Xavier, presbítero | São Francisco Xavier | d29ddc23
+2029-12-04 | 430 · 98 · 451 · 536 · 578 | Roxa | Memória facultativa | Terça-feira da 1ª Semana do Advento | São João Damasceno | 50bc37cf
+2029-12-05 | 430 · 99 · 451 · 536 · 578 | Roxa | Dia de semana | Quarta-feira da 1ª Semana do Advento | — | 643b5576
+2029-12-06 | 430 · 100 · 451 · 536 · 578 | Roxa | Memória facultativa | Quinta-feira da 1ª Semana do Advento | São Nicolau | aa4db2ca
+2029-12-07 | 430 · 869 · 451 · 536 · 578 | Branca | Memória | Santo Ambrósio, bispo e doutor da Igreja | Santo Ambrósio | c9226e76
+2029-12-08 | 430 · 872 · 873 · 545 · 585 | Branca | Solenidade | Imaculada Conceição da Bem-aventurada Virgem Maria | Imaculada Conceição da Bem-aventurada Virgem Maria | aa7a14a3
+2029-12-09 | 430 · 103 · 451 · 545 · 578 | Roxa | Domingo do Advento | 2º Domingo do Advento | São João Diego Cuauhtlatoatzin | c138dbb3
+2029-12-10 | 430 · 104 · 451 · 536 · 578 | Roxa | Memória facultativa | Segunda-feira da 2ª Semana do Advento | Bem-aventurada Virgem Maria de Loreto | bd68ca97
+2029-12-11 | 430 · 105 · 451 · 536 · 578 | Roxa | Memória facultativa | Terça-feira da 2ª Semana do Advento | São Dâmaso I | 2ef15077
+2029-12-12 | 430 · 876 · 493 · 545 · 585 | Branca | Festa | Bem-aventurada Virgem Maria de Guadalupe | Bem-aventurada Virgem Maria de Guadalupe | dc4ed7b9
+2029-12-13 | 430 · 877 · 451 · 536 · 578 | Vermelha | Memória | Santa Luzia, virgem e mártir | Santa Luzia | ebb7042e
+2029-12-14 | 430 · 877 · 451 · 536 · 578 | Branca | Memória | São João da Cruz, presbítero e doutor da Igreja | São João da Cruz | c459184f
+2029-12-15 | 430 · 109 · 451 · 536 · 578 | Roxa | Dia de semana | Sábado da 2ª Semana do Advento | — | b206d682
+2029-12-16 | 430 · 110 · 451 · 545 · 578 | Roxa (ou rósea) | Domingo do Advento | 3º Domingo do Advento — Gaudete | — | 4a3e7bd4
+2029-12-17 | 430 · 117 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 17 de dezembro — Féria privilegiada do Advento | — | cd792766
+2029-12-18 | 430 · 118 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 18 de dezembro — Féria privilegiada do Advento | — | 45ed42a9
+2029-12-19 | 430 · 119 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 19 de dezembro — Féria privilegiada do Advento | — | cb4e62a3
+2029-12-20 | 430 · 120 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 20 de dezembro — Féria privilegiada do Advento | — | 11e23ec4
+2029-12-21 | 430 · 121 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 21 de dezembro — Féria privilegiada do Advento | São Pedro Canísio | 20b0d62e
+2029-12-22 | 430 · 122 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 22 de dezembro — Féria privilegiada do Advento | — | 49fdb5f0
+2029-12-23 | 430 · 116 · 453 · 545 · 578 | Roxa | Domingo do Advento | 4º Domingo do Advento | São João Câncio | e827ee9a
+2029-12-24 | 430 · 124 / 126 · 453 / 455 · 545 · 578 / 579 | Roxa de manhã / Branca à tarde | Féria privilegiada do Advento | 24 de dezembro — Féria privilegiada do Advento / Vigília do Natal | — | ca8e6fef
+2029-12-25 | 430 · 128 / 130 / 132 · 455 · 545 · 579 | Branca | Solenidade | Natal do Senhor | — | 99cb7396
+2029-12-26 | 430 · 880 · 455 · 545 · 579 | Vermelha | Festa | Santo Estêvão, Protomártir | Santo Estêvão, Protomártir | 99ea7965
+2029-12-27 | 430 · 881 · 455 · 545 · 579 | Branca | Festa | São João, Apóstolo e Evangelista | São João, Apóstolo e Evangelista | e0fa683b
+2029-12-28 | 430 · 882 · 455 · 545 · 579 | Vermelha | Festa | Os Santos Inocentes, Mártires | Os Santos Inocentes, Mártires | 0dc738d4
+2029-12-29 | 430 · 135 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Quinto dia na Oitava do Natal | São Tomás Becket | 21dc3cd4
+2029-12-30 | 430 · 134 · 455 · 545 · 579 | Branca | Festa | Sagrada Família de Jesus, Maria e José | — | d3748a5d
+2029-12-31 | 430 · 137 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Sétimo dia na Oitava do Natal | São Silvestre I | 99e4ee03
+2030-01-01 | 430 · 138 · 493 · 545 · 139 | Branca | Solenidade | Santa Maria, Mãe de Deus | Oitava do Natal do Senhor | aecb1006
+2030-01-02 | 430 · 659 · 455 · 536 · 579 | Branca | Memória | Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores da Igreja | Santos Basílio Magno e Gregório Nazianzeno | 199eef6d
+2030-01-03 | 430 · 152 · 455 · 536 · 579 | Branca | Memória facultativa | Quinta-feira do Tempo do Natal, antes da Epifania | Santíssimo Nome de Jesus | 35f22af1
+2030-01-04 | 430 · 154 · 455 · 536 · 579 | Branca | Dia de semana | Sexta-feira do Tempo do Natal, antes da Epifania | — | 8a8978c2
+2030-01-05 | 430 · 156 · 455 · 536 · 579 | Branca | Dia de semana | Sábado do Tempo do Natal, antes da Epifania | — | b6c88146
+2030-01-06 | 430 · 144 · 458 · 545 · 145 | Branca | Solenidade | Epifania do Senhor | — | 35ebcdca
+2030-01-07 | 430 · 146 · 458 · 536 · 579 | Branca | Memória facultativa | Segunda-feira do Tempo do Natal, depois da Epifania | São Raimundo de Penhaforte | 632cd892
+2030-01-08 | 430 · 148 · 458 · 536 · 579 | Branca | Dia de semana | Terça-feira do Tempo do Natal, depois da Epifania | — | 4aa7f3e8
+2030-01-09 | 430 · 150 · 458 · 536 · 579 | Branca | Dia de semana | Quarta-feira do Tempo do Natal, depois da Epifania | — | 47d25d2c
+2030-01-10 | 430 · 152 · 458 · 536 · 579 | Branca | Dia de semana | Quinta-feira do Tempo do Natal, depois da Epifania | — | dd9f2c27
+2030-01-11 | 430 · 154 · 458 · 536 · 579 | Branca | Dia de semana | Sexta-feira do Tempo do Natal, depois da Epifania | — | f2158225
+2030-01-12 | 430 · 156 · 458 · 536 · 579 | Branca | Dia de semana | Sábado do Tempo do Natal, depois da Epifania | — | d651c722
+2030-01-13 | 430 · 158 · 159 · 545 · 579 | Branca | Festa | Batismo do Senhor | Santo Hilário | 48964cb4
+2030-01-14 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 8c4e9cf7
+2030-01-15 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 63cf67b6
+2030-01-16 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | 2b907b9a
+2030-01-17 | 430 · 662 · 508 · 536 · 587 | Branca | Memória | Santo Antão, abade | Santo Antão | 87636194
+2030-01-18 | 430 · 383 · 509 · 536 · 585 | Verde | Dia de semana | 1ª Semana do Tempo Comum | — | ef375b61
+2030-01-19 | 430 · 383 · 509 · 536 · 585 | Verde | Memória facultativa | 1ª Semana do Tempo Comum | Santa Maria no Sábado | b29550b2
+2030-01-20 | 430 · 384 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 2º Domingo do Tempo Comum | São Fabiano; São Sebastião | 8d8aeb92
+2030-01-21 | 430 · 664 · 502 · 536 · 587 | Vermelha | Memória | Santa Inês, virgem e mártir | Santa Inês | 0ae83051
+2030-01-22 | 430 · 384 · 509 · 536 · 585 | Verde | Memória facultativa | 2ª Semana do Tempo Comum | São Vicente | c07ad54d
+2030-01-23 | 430 · 384 · 509 · 536 · 585 | Verde | Dia de semana | 2ª Semana do Tempo Comum | — | 55bf5be0
+2030-01-24 | 430 · 665 · 506 · 536 · 587 | Branca | Memória | São Francisco de Sales, bispo e doutor da Igreja | São Francisco de Sales | 78a07206
+2030-01-25 | 430 · 666 · 498 · 545 · 586 | Branca | Festa | Conversão de São Paulo, Apóstolo | Conversão de São Paulo, Apóstolo | b99875d2
+2030-01-26 | 430 · 667 · 504 · 536 · 587 | Branca | Memória | Santos Timóteo e Tito, bispos | Santos Timóteo e Tito | 7da757d1
+2030-01-27 | 430 · 385 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 3º Domingo do Tempo Comum | Santa Ângela Mérici | 7729e3c4
+2030-01-28 | 430 · 669 · 506 · 536 · 587 | Branca | Memória | Santo Tomás de Aquino, presbítero e doutor da Igreja | Santo Tomás de Aquino | 5ab1f95e
+2030-01-29 | 430 · 385 · 509 · 536 · 585 | Verde | Dia de semana | 3ª Semana do Tempo Comum | — | e8b0fc42
+2030-01-30 | 430 · 385 · 509 · 536 · 585 | Verde | Dia de semana | 3ª Semana do Tempo Comum | — | 8eadad34
+2030-01-31 | 430 · 669 · 504 · 536 · 587 | Branca | Memória | São João Bosco, presbítero | São João Bosco | a5d434bb
+2030-02-01 | 430 · 385 · 509 · 536 · 585 | Verde | Dia de semana | 3ª Semana do Tempo Comum | — | 61c96aa9
+2030-02-02 | 430 · 671 · 674 · 545 · 585 | Branca | Festa | Apresentação do Senhor | Apresentação do Senhor | 8d352d64
+2030-02-03 | 430 · 386 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 4º Domingo do Tempo Comum | São Brás; Santo Oscar | 07eaf691
+2030-02-04 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | 1a40860b
+2030-02-05 | 430 · 676 · 502 · 536 · 587 | Vermelha | Memória | Santa Águeda, virgem e mártir | Santa Águeda | 9c68130f
+2030-02-06 | 430 · 677 · 502 · 536 · 587 | Vermelha | Memória | São Paulo Miki e companheiros, mártires | São Paulo Miki e companheiros | 8748e0dc
+2030-02-07 | 430 · 386 · 509 · 536 · 585 | Verde | Dia de semana | 4ª Semana do Tempo Comum | — | 045c0c31
+2030-02-08 | 430 · 386 · 509 · 536 · 585 | Verde | Memória facultativa | 4ª Semana do Tempo Comum | São Jerônimo Emiliani; Santa Josefina Bakhita | 12c4c4bc
+2030-02-09 | 430 · 386 · 509 · 536 · 585 | Verde | Memória facultativa | 4ª Semana do Tempo Comum | Santa Maria no Sábado | fc480f6f
+2030-02-10 | 430 · 387 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 5º Domingo do Tempo Comum | Santa Escolástica — memória omitida | 08f5f60c
+2030-02-11 | 430 · 387 · 509 · 536 · 585 | Verde | Memória facultativa | 5ª Semana do Tempo Comum | Bem-aventurada Virgem Maria de Lourdes | bc9f9acd
+2030-02-12 | 430 · 387 · 509 · 536 · 585 | Verde | Dia de semana | 5ª Semana do Tempo Comum | — | df1ecfb5
+2030-02-13 | 430 · 387 · 509 · 536 · 585 | Verde | Dia de semana | 5ª Semana do Tempo Comum | — | 583f1228
+2030-02-14 | 430 · 679 · 508 · 536 · 587 | Branca | Memória | Santos Cirilo, monge, e Metódio, bispo | Santos Cirilo e Metódio | 06921403
+2030-02-15 | 430 · 387 · 509 · 536 · 585 | Verde | Dia de semana | 5ª Semana do Tempo Comum | — | 9b469ae4
+2030-02-16 | 430 · 387 · 509 · 536 · 585 | Verde | Memória facultativa | 5ª Semana do Tempo Comum | Santa Maria no Sábado | 810cfec6
+2030-02-17 | 430 · 388 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 6º Domingo do Tempo Comum | Os sete Santos Fundadores da Ordem dos Servos de Maria | 2e0f7c39
+2030-02-18 | 430 · 388 · 509 · 536 · 585 | Verde | Dia de semana | 6ª Semana do Tempo Comum | — | 1b475ea3
+2030-02-19 | 430 · 388 · 509 · 536 · 585 | Verde | Dia de semana | 6ª Semana do Tempo Comum | — | 11fd4348
+2030-02-20 | 430 · 388 · 509 · 536 · 585 | Verde | Dia de semana | 6ª Semana do Tempo Comum | — | 2750a2bd
+2030-02-21 | 430 · 388 · 509 · 536 · 585 | Verde | Memória facultativa | 6ª Semana do Tempo Comum | São Pedro Damião | c8c4696f
+2030-02-22 | 430 · 682 · 498 · 545 · 586 | Branca | Festa | Cátedra de São Pedro, Apóstolo | Cátedra de São Pedro, Apóstolo | cf12453a
+2030-02-23 | 430 · 683 · 502 · 536 · 587 | Vermelha | Memória | São Policarpo, bispo e mártir | São Policarpo | 0b007763
+2030-02-24 | 430 · 389 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 7º Domingo do Tempo Comum | — | 81bd0181
+2030-02-25 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | 4d3e5719
+2030-02-26 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | 2731bdea
+2030-02-27 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | São Gregório de Narek | 773ef7f1
+2030-02-28 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | 9dd27a0e
+2030-03-01 | 430 · 389 · 509 · 536 · 585 | Verde | Dia de semana | 7ª Semana do Tempo Comum | — | 043e91d1
+2030-03-02 | 430 · 389 · 509 · 536 · 585 | Verde | Memória facultativa | 7ª Semana do Tempo Comum | Santa Maria no Sábado | d625ea8f
+2030-03-03 | 430 · 390 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 8º Domingo do Tempo Comum | — | 312be7d6
+2030-03-04 | 430 · 390 · 509 · 536 · 585 | Verde | Memória facultativa | 8ª Semana do Tempo Comum | São Casimiro | 2d1dd544
+2030-03-05 | 430 · 390 · 509 · 536 · 585 | Verde | Dia de semana | 8ª Semana do Tempo Comum | — | 73a78641
+2030-03-06 | 430 · 163 · 461 · 545 · 166 | Roxa | Quarta-feira de Cinzas | Quarta-feira de Cinzas | — | 8b54cc29
+2030-03-07 | 430 · 167 · 459 · 536 · 167 | Roxa | Dia de semana | Quinta-feira depois das Cinzas | Santas Perpétua e Felicidade | 4164902c
+2030-03-08 | 430 · 168 · 459 · 536 · 168 | Roxa | Dia de semana | Sexta-feira depois das Cinzas | São João de Deus | dc45ccad
+2030-03-09 | 430 · 169 · 459 · 536 · 169 | Roxa | Dia de semana | Sábado depois das Cinzas | Santa Francisca Romana | 7b44df7d
+2030-03-10 | 430 · 170 · 171 · 545 · 171 | Roxa | Domingo da Quaresma | 1º Domingo da Quaresma | — | 95b62353
+2030-03-11 | 430 · 172 · 459 · 536 · 172 | Roxa | Dia de semana | Segunda-feira da 1ª Semana da Quaresma | — | 24abe03b
+2030-03-12 | 430 · 173 · 459 · 536 · 173 | Roxa | Dia de semana | Terça-feira da 1ª Semana da Quaresma | — | 141c97a6
+2030-03-13 | 430 · 174 · 459 · 536 · 174 | Roxa | Dia de semana | Quarta-feira da 1ª Semana da Quaresma | — | 1ea19bb7
+2030-03-14 | 430 · 175 · 459 · 536 · 175 | Roxa | Dia de semana | Quinta-feira da 1ª Semana da Quaresma | — | a3f06a10
+2030-03-15 | 430 · 176 · 459 · 536 · 176 | Roxa | Dia de semana | Sexta-feira da 1ª Semana da Quaresma | — | e5db3360
+2030-03-16 | 430 · 177 · 459 · 536 · 177 | Roxa | Dia de semana | Sábado da 1ª Semana da Quaresma | — | 712282d6
+2030-03-17 | 430 · 178 · 178 · 545 · 179 | Roxa | Domingo da Quaresma | 2º Domingo da Quaresma | São Patrício | 3e36f54a
+2030-03-18 | 430 · 180 · 459 · 536 · 180 | Roxa | Dia de semana | Segunda-feira da 2ª Semana da Quaresma | São Cirilo de Jerusalém | 6e53f6ef
+2030-03-19 | 430 · 689 · 690 · 545 · 587 | Branca | Solenidade | São José, Esposo da Bem-aventurada Virgem Maria | São José, Esposo da Bem-aventurada Virgem Maria | f60341e5
+2030-03-20 | 430 · 182 · 459 · 536 · 182 | Roxa | Dia de semana | Quarta-feira da 2ª Semana da Quaresma | — | 6cb86ec1
+2030-03-21 | 430 · 183 · 459 · 536 · 183 | Roxa | Dia de semana | Quinta-feira da 2ª Semana da Quaresma | — | de697dee
+2030-03-22 | 430 · 184 · 459 · 536 · 184 | Roxa | Dia de semana | Sexta-feira da 2ª Semana da Quaresma | — | 59ed1a06
+2030-03-23 | 430 · 185 · 459 · 536 · 185 | Roxa | Dia de semana | Sábado da 2ª Semana da Quaresma | São Turíbio de Mogrovejo | 1758b7b7
+2030-03-24 | 430 · 186 · 459 · 545 · 188 | Roxa | Domingo da Quaresma | 3º Domingo da Quaresma | — | 71c92c13
+2030-03-25 | 430 · 693 · 694 · 545 · 589 | Branca | Solenidade | Anunciação do Senhor | Anunciação do Senhor | 4633fa48
+2030-03-26 | 430 · 190 · 459 · 536 · 190 | Roxa | Dia de semana | Terça-feira da 3ª Semana da Quaresma | — | 59972ff5
+2030-03-27 | 430 · 191 · 459 · 536 · 191 | Roxa | Dia de semana | Quarta-feira da 3ª Semana da Quaresma | — | edd42bc7
+2030-03-28 | 430 · 192 · 459 · 536 · 192 | Roxa | Dia de semana | Quinta-feira da 3ª Semana da Quaresma | — | c9885083
+2030-03-29 | 430 · 193 · 459 · 536 · 193 | Roxa | Dia de semana | Sexta-feira da 3ª Semana da Quaresma | — | 2f4df934
+2030-03-30 | 430 · 194 · 459 · 536 · 194 | Roxa | Dia de semana | Sábado da 3ª Semana da Quaresma | — | f772e019
+2030-03-31 | 430 · 195 · 459 · 545 · 197 | Roxa (ou rósea) | Domingo da Quaresma | 4º Domingo da Quaresma — Laetare | — | 3d87e98d
+2030-04-01 | 430 · 198 · 459 · 536 · 198 | Roxa | Dia de semana | Segunda-feira da 4ª Semana da Quaresma | — | a699814a
+2030-04-02 | 430 · 199 · 459 · 536 · 199 | Roxa | Dia de semana | Terça-feira da 4ª Semana da Quaresma | São Francisco de Paula | 3430ebf3
+2030-04-03 | 430 · 200 · 459 · 536 · 200 | Roxa | Dia de semana | Quarta-feira da 4ª Semana da Quaresma | — | ff54962a
+2030-04-04 | 430 · 201 · 459 · 536 · 201 | Roxa | Dia de semana | Quinta-feira da 4ª Semana da Quaresma | Santo Isidoro | b39dc565
+2030-04-05 | 430 · 202 · 459 · 536 · 202 | Roxa | Dia de semana | Sexta-feira da 4ª Semana da Quaresma | São Vicente Ferrer | 4d4cdb09
+2030-04-06 | 430 · 203 · 459 · 536 · 203 | Roxa | Dia de semana | Sábado da 4ª Semana da Quaresma | — | 7a8e765b
+2030-04-07 | 430 · 204 · 459 · 545 · 206 | Roxa | Domingo da Quaresma | 5º Domingo da Quaresma | São João Batista de la Salle — memória omitida | 975005d4
+2030-04-08 | 430 · 207 · 464 · 536 · 208 | Roxa | Dia de semana | Segunda-feira da 5ª Semana da Quaresma | — | f04a2262
+2030-04-09 | 430 · 209 · 464 · 536 · 209 | Roxa | Dia de semana | Terça-feira da 5ª Semana da Quaresma | — | ebc4fe84
+2030-04-10 | 430 · 210 · 464 · 536 · 210 | Roxa | Dia de semana | Quarta-feira da 5ª Semana da Quaresma | — | c219051f
+2030-04-11 | 430 · 211 · 464 · 536 · 211 | Roxa | Dia de semana | Quinta-feira da 5ª Semana da Quaresma | Santo Estanislau | 6748145f
+2030-04-12 | 430 · 212 · 464 · 536 · 213 | Roxa | Dia de semana | Sexta-feira da 5ª Semana da Quaresma | — | afcd711a
+2030-04-13 | 430 · 214 · 464 · 536 · 215 | Roxa | Dia de semana | Sábado da 5ª Semana da Quaresma | São Martinho I | 7cdac39d
+2030-04-14 | 430 · 216 · 226 · 545 · 226 | Vermelha | Domingo de Ramos | Domingo de Ramos da Paixão do Senhor | — | d4043890
+2030-04-15 | 430 · 227 · 465 · 545 · 228 | Roxa | Semana Santa | Segunda-feira da Semana Santa | — | 7f1ed550
+2030-04-16 | 430 · 229 · 465 · 545 · 229 | Roxa | Semana Santa | Terça-feira da Semana Santa | — | 4730dae4
+2030-04-17 | 430 · 230 · 465 · 545 · 231 | Roxa | Semana Santa | Quarta-feira da Semana Santa | — | 15699c3f
+2030-04-18 | 430 · 246 · 486 · 545 · — | Branca | Tríduo Pascal | Quinta-feira da Ceia do Senhor | — | fc7ed8b1
+2030-04-19 | — · 257 · — · — · — | Vermelha | Tríduo Pascal | Sexta-feira da Paixão do Senhor | — | 79793d01
+2030-04-20 | — · 275 · 466 · 545 · 312 | Branca | Tríduo Pascal | Sábado Santo — Vigília Pascal na Noite Santa | — | a3993207
+2030-04-21 | 430 · 313 · 466 · 545 · 314 | Branca | Solenidade | Domingo da Páscoa na Ressurreição do Senhor | Santo Anselmo | 64f7198a
+2030-04-22 | 430 · 315 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Segunda-feira na Oitava da Páscoa | — | a0ba91ce
+2030-04-23 | 430 · 316 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Terça-feira na Oitava da Páscoa | São Jorge; Santo Adalberto | 7e60535a
+2030-04-24 | 430 · 317 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Quarta-feira na Oitava da Páscoa | São Fidélis de Sigmaringa | 45964e34
+2030-04-25 | 430 · 318 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Quinta-feira na Oitava da Páscoa | São Marcos, Evangelista — festa omitida | 4763183f
+2030-04-26 | 430 · 319 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Sexta-feira na Oitava da Páscoa | — | f0b97cea
+2030-04-27 | 430 · 320 · 466 · 545 · 581 | Branca | Oitava da Páscoa | Sábado na Oitava da Páscoa | — | b51788bc
+2030-04-28 | 430 · 321 · 466 · 545 · 322 | Branca | Domingo da Páscoa | 2º Domingo da Páscoa — Divina Misericórdia | São Pedro Chanel; São Luís Maria Grignion de Montfort | 5c991041
+2030-04-29 | 430 · 703 · 466 · 536 · 581 | Branca | Memória | Santa Catarina de Sena, virgem e doutora da Igreja | Santa Catarina de Sena | 1a368df9
+2030-04-30 | 430 · 324 · 466 · 536 · 581 | Branca | Memória facultativa | Terça-feira da 2ª Semana da Páscoa | São Pio V | eb17e968
+2030-05-01 | 430 · 325 · 466 · 536 · 581 | Branca | Memória facultativa | Quarta-feira da 2ª Semana da Páscoa | São José Operário | 0a1788c0
+2030-05-02 | 430 · 708 · 466 · 536 · 581 | Branca | Memória | Santo Atanásio, bispo e doutor da Igreja | Santo Atanásio | 6b89539c
+2030-05-03 | 430 · 709 · 498 · 545 · 586 | Vermelha | Festa | Santos Filipe e Tiago, Apóstolos | Santos Filipe e Tiago, Apóstolos | 3b033485
+2030-05-04 | 430 · 328 · 466 · 536 · 581 | Branca | Dia de semana | Sábado da 2ª Semana da Páscoa | — | edb3f27c
+2030-05-05 | 430 · 330 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 3º Domingo da Páscoa | — | 43968293
+2030-05-06 | 430 · 331 · 466 · 536 · 581 | Branca | Dia de semana | Segunda-feira da 3ª Semana da Páscoa | — | 90c01fa7
+2030-05-07 | 430 · 332 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 3ª Semana da Páscoa | — | 10f6cc16
+2030-05-08 | 430 · 333 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 3ª Semana da Páscoa | — | 1fdb03f7
+2030-05-09 | 430 · 334 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 3ª Semana da Páscoa | — | 4573871b
+2030-05-10 | 430 · 335 · 466 · 536 · 581 | Branca | Memória facultativa | Sexta-feira da 3ª Semana da Páscoa | São João de Ávila | b180f2ca
+2030-05-11 | 430 · 336 · 466 · 536 · 581 | Branca | Dia de semana | Sábado da 3ª Semana da Páscoa | — | 98bf0431
+2030-05-12 | 430 · 337 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 4º Domingo da Páscoa | Santos Nereu e Aquiles; São Pancrácio | 35da9858
+2030-05-13 | 430 · 338 · 466 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 4ª Semana da Páscoa | Bem-aventurada Virgem Maria de Fátima | 1ef7f997
+2030-05-14 | 430 · 712 · 498 · 545 · 586 | Vermelha | Festa | São Matias, Apóstolo | São Matias, Apóstolo | 4e0a8d61
+2030-05-15 | 430 · 340 · 466 · 536 · 581 | Branca | Dia de semana | Quarta-feira da 4ª Semana da Páscoa | — | b4a7870a
+2030-05-16 | 430 · 341 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 4ª Semana da Páscoa | — | 497d6ac5
+2030-05-17 | 430 · 342 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 4ª Semana da Páscoa | — | 03e9b259
+2030-05-18 | 430 · 343 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 4ª Semana da Páscoa | São João I | 961bec8e
+2030-05-19 | 430 · 344 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 5º Domingo da Páscoa | — | fe0e9f91
+2030-05-20 | 430 · 345 · 466 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 5ª Semana da Páscoa | São Bernardino de Sena | 706b17a3
+2030-05-21 | 430 · 346 · 466 · 536 · 581 | Branca | Memória facultativa | Terça-feira da 5ª Semana da Páscoa | São Cristóvão Magalhães e companheiros | 386d8891
+2030-05-22 | 430 · 347 · 466 · 536 · 581 | Branca | Memória facultativa | Quarta-feira da 5ª Semana da Páscoa | Santa Rita de Cássia | fd2b52da
+2030-05-23 | 430 · 348 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 5ª Semana da Páscoa | — | 6c4b6b20
+2030-05-24 | 430 · 349 · 466 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 5ª Semana da Páscoa | — | 469161d5
+2030-05-25 | 430 · 350 · 466 · 536 · 581 | Branca | Memória facultativa | Sábado da 5ª Semana da Páscoa | São Beda; São Gregório VII; Santa Maria Madalena de Pazzi | 4ffc5d8f
+2030-05-26 | 430 · 351 · 466 · 545 · 581 | Branca | Domingo da Páscoa | 6º Domingo da Páscoa | São Filipe Néri — memória omitida | 062c8a3f
+2030-05-27 | 430 · 352 · 466 · 536 · 581 | Branca | Memória facultativa | Segunda-feira da 6ª Semana da Páscoa | Santo Agostinho de Cantuária | 4f09c97f
+2030-05-28 | 430 · 353 · 466 · 536 · 581 | Branca | Dia de semana | Terça-feira da 6ª Semana da Páscoa | — | 3ee7fb54
+2030-05-29 | 430 · 354 · 466 · 536 · 581 | Branca | Memória facultativa | Quarta-feira da 6ª Semana da Páscoa | São Paulo VI | 9143f838
+2030-05-30 | 430 · 360 · 466 · 536 · 581 | Branca | Dia de semana | Quinta-feira da 6ª Semana da Páscoa | — | 6060d7c4
+2030-05-31 | 430 · 719 · 494 · 545 · 585 | Branca | Festa | Visitação da Bem-aventurada Virgem Maria | Visitação da Bem-aventurada Virgem Maria | 8302bb43
+2030-06-01 | 430 · 724 · 466 · 536 · 581 | Vermelha | Memória | São Justino, mártir | São Justino | 88ebe893
+2030-06-02 | 430 · 358 · 471 · 545 · 359 | Branca | Solenidade | Ascensão do Senhor | Santos Marcelino e Pedro | 33c0eec8
+2030-06-03 | 430 · 725 · 473 · 536 · 581 | Vermelha | Memória | São Carlos Lwanga e companheiros, mártires | São Carlos Lwanga e companheiros | 0f7b8e7f
+2030-06-04 | 430 · 367 · 473 · 536 · 581 | Branca | Dia de semana | Terça-feira da 7ª Semana da Páscoa | — | 3d19a24b
+2030-06-05 | 430 · 727 · 473 · 536 · 581 | Vermelha | Memória | São Bonifácio, bispo e mártir | São Bonifácio | e0fd8402
+2030-06-06 | 430 · 369 · 473 · 536 · 581 | Branca | Memória facultativa | Quinta-feira da 7ª Semana da Páscoa | São Norberto | bdaf5ba0
+2030-06-07 | 430 · 370 · 473 · 536 · 581 | Branca | Dia de semana | Sexta-feira da 7ª Semana da Páscoa | — | cfd74859
+2030-06-08 | 430 · 371 · 473 · 536 · 581 | Branca | Memória facultativa | Sábado da 7ª Semana da Páscoa | Santo Efrém | d6b2c48b
+2030-06-09 | 430 · 378 · 379 · 545 · 380 | Vermelha | Solenidade | Domingo de Pentecostes | São José de Anchieta — memória omitida | d621e7e7
+2030-06-10 | 430 · 720 · 721 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria, Mãe da Igreja | Bem-aventurada Virgem Maria, Mãe da Igreja | 90aec6a2
+2030-06-11 | 430 · 729 · 498 · 536 · 586 | Vermelha | Memória | São Barnabé, apóstolo | São Barnabé | d1e4a127
+2030-06-12 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | e358fbb7
+2030-06-13 | 430 · 730 · 506 · 536 · 587 | Branca | Memória | Santo Antônio de Pádua, presbítero e doutor da Igreja | Santo Antônio de Pádua | c4cc1aa3
+2030-06-14 | 430 · 392 · 509 · 536 · 585 | Verde | Dia de semana | 10ª Semana do Tempo Comum | — | 08daafa6
+2030-06-15 | 430 · 392 · 509 · 536 · 585 | Verde | Memória facultativa | 10ª Semana do Tempo Comum | Santa Maria no Sábado | fcbfa792
+2030-06-16 | 430 · 417 · 418 · 545 · 585 | Branca | Solenidade | Santíssima Trindade | — | 41de316d
+2030-06-17 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | 16bac201
+2030-06-18 | 430 · 393 · 509 · 536 · 585 | Verde | Dia de semana | 11ª Semana do Tempo Comum | — | a2849610
+2030-06-19 | 430 · 393 · 509 · 536 · 585 | Verde | Memória facultativa | 11ª Semana do Tempo Comum | São Romualdo | 2f08124e
+2030-06-20 | 430 · 420 · 486 · 545 · 585 | Branca | Solenidade | Santíssimo Corpo e Sangue de Cristo | — | e7fb96a2
+2030-06-21 | 430 · 731 · 508 · 536 · 587 | Branca | Memória | São Luís Gonzaga, religioso | São Luís Gonzaga | 9b564b4e
+2030-06-22 | 430 · 393 · 509 · 536 · 585 | Verde | Memória facultativa | 11ª Semana do Tempo Comum | São Paulino de Nola; Santos João Fisher e Tomás More; Santa Maria no Sábado | fdc34a5b
+2030-06-23 | 430 · 394 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 12º Domingo do Tempo Comum | — | 718eacdd
+2030-06-24 | 430 · 734 · 735 · 545 · 587 | Branca | Solenidade | Natividade de São João Batista | Natividade de São João Batista | 40d3c9b5
+2030-06-25 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | 1f9de20d
+2030-06-26 | 430 · 394 · 509 · 536 · 585 | Verde | Dia de semana | 12ª Semana do Tempo Comum | — | 6cd2a26d
+2030-06-27 | 430 · 394 · 509 · 536 · 585 | Verde | Memória facultativa | 12ª Semana do Tempo Comum | São Cirilo de Alexandria | 49a164db
+2030-06-28 | 430 · 422 · 423 · 545 · 585 | Branca | Solenidade | Sagrado Coração de Jesus | Santo Irineu — memória omitida | fc1d5b56
+2030-06-29 | 430 · 722 · 493 · 536 · 585 | Branca | Memória | Imaculado Coração da Bem-aventurada Virgem Maria | Imaculado Coração da Bem-aventurada Virgem Maria | 80aba076
+2030-06-30 | 430 · 740 · 741 · 545 · 586 | Vermelha | Solenidade | Santos Pedro e Paulo, Apóstolos | Santos Pedro e Paulo, Apóstolos | 90fc93b2
+2030-07-01 | 430 · 395 · 509 · 536 · 585 | Verde | Dia de semana | 13ª Semana do Tempo Comum | — | 92a0db57
+2030-07-02 | 430 · 395 · 509 · 536 · 585 | Verde | Dia de semana | 13ª Semana do Tempo Comum | — | 4d8b231f
+2030-07-03 | 430 · 743 · 498 · 545 · 586 | Vermelha | Festa | São Tomé, Apóstolo | São Tomé, Apóstolo | c9bd9dac
+2030-07-04 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santa Isabel de Portugal | 273e7a40
+2030-07-05 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santo Antônio Maria Zaccaria | 3fbf92e6
+2030-07-06 | 430 · 395 · 509 · 536 · 585 | Verde | Memória facultativa | 13ª Semana do Tempo Comum | Santa Maria Goretti; Santa Maria no Sábado | 7f009576
+2030-07-07 | 430 · 396 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 14º Domingo do Tempo Comum | — | 5ff14e56
+2030-07-08 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | Santos Agostinho Zhao Rong e companheiros | d2e7aaea
+2030-07-09 | 430 · 746 · 508 · 536 · 587 | Branca | Memória | Santa Paulina do Coração Agonizante de Jesus, virgem | Santa Paulina do Coração Agonizante de Jesus | 83545b39
+2030-07-10 | 430 · 396 · 509 · 536 · 585 | Verde | Dia de semana | 14ª Semana do Tempo Comum | — | 1c9e7ec5
+2030-07-11 | 430 · 748 · 508 · 536 · 587 | Branca | Memória | São Bento, abade | São Bento | 63550764
+2030-07-12 | 430 · 396 · 509 · 536 · 585 | Verde | Dia de semana | 14ª Semana do Tempo Comum | — | 79deaf41
+2030-07-13 | 430 · 396 · 509 · 536 · 585 | Verde | Memória facultativa | 14ª Semana do Tempo Comum | Santo Henrique; Santa Maria no Sábado | 105a7e62
+2030-07-14 | 430 · 397 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 15º Domingo do Tempo Comum | São Camilo de Lellis | 88d53228
+2030-07-15 | 430 · 750 · 506 · 536 · 587 | Branca | Memória | São Boaventura, bispo e doutor da Igreja | São Boaventura | 107c5ad7
+2030-07-16 | 430 · 750 · 493 · 545 · 585 | Branca | Festa | Bem-aventurada Virgem Maria do Monte Carmelo | Bem-aventurada Virgem Maria do Monte Carmelo | 2c2d24db
+2030-07-17 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | Bem-aventurado Inácio de Azevedo e companheiros | 60ccaced
+2030-07-18 | 430 · 397 · 509 · 536 · 585 | Verde | Dia de semana | 15ª Semana do Tempo Comum | — | e8e97a44
+2030-07-19 | 430 · 397 · 509 · 536 · 585 | Verde | Dia de semana | 15ª Semana do Tempo Comum | — | 7cd0f08b
+2030-07-20 | 430 · 397 · 509 · 536 · 585 | Verde | Memória facultativa | 15ª Semana do Tempo Comum | Santo Apolinário; Santa Maria no Sábado | 33bccbd0
+2030-07-21 | 430 · 398 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 16º Domingo do Tempo Comum | São Lourenço de Bríndisi | 96448088
+2030-07-22 | 430 · 754 · 755 · 545 · 587 | Branca | Festa | Santa Maria Madalena | Santa Maria Madalena | 04da4bc7
+2030-07-23 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | Santa Brígida | eda45f59
+2030-07-24 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | São Charbel Makhluf | 6cd0cde4
+2030-07-25 | 430 · 757 · 498 · 545 · 586 | Vermelha | Festa | São Tiago, Apóstolo | São Tiago, Apóstolo | 22e19a09
+2030-07-26 | 430 · 758 · 500 · 536 · 587 | Branca | Memória | Santos Joaquim e Ana, pais da Bem-aventurada Virgem Maria | Santos Joaquim e Ana | c693ed49
+2030-07-27 | 430 · 398 · 509 · 536 · 585 | Verde | Memória facultativa | 16ª Semana do Tempo Comum | Santa Maria no Sábado | 9fd11941
+2030-07-28 | 430 · 399 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 17º Domingo do Tempo Comum | — | a1a47fc5
+2030-07-29 | 430 · 759 · 500 · 536 · 587 | Branca | Memória | Santos Marta, Maria e Lázaro | Santos Marta, Maria e Lázaro | 0726cb9f
+2030-07-30 | 430 · 399 · 509 · 536 · 585 | Verde | Memória facultativa | 17ª Semana do Tempo Comum | São Pedro Crisólogo | dbd813d3
+2030-07-31 | 430 · 761 · 504 · 536 · 587 | Branca | Memória | Santo Inácio de Loyola, presbítero | Santo Inácio de Loyola | cf237b4f
+2030-08-01 | 430 · 763 · 506 · 536 · 587 | Branca | Memória | Santo Afonso Maria de Ligório, bispo e doutor da Igreja | Santo Afonso Maria de Ligório | 9a482b44
+2030-08-02 | 430 · 399 · 509 · 536 · 585 | Verde | Memória facultativa | 17ª Semana do Tempo Comum | Santo Eusébio de Vercelli; São Pedro Julião Eymard | 6da6109c
+2030-08-03 | 430 · 399 · 509 · 536 · 585 | Verde | Memória facultativa | 17ª Semana do Tempo Comum | Santa Maria no Sábado | c8e5a789
+2030-08-04 | 430 · 400 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 18º Domingo do Tempo Comum | São João Maria Vianney — memória omitida | 51339f7b
+2030-08-05 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | Dedicação da Basílica de Santa Maria | 5c65ede4
+2030-08-06 | 430 · 768 · 768 · 545 · 585 | Branca | Festa | Transfiguração do Senhor | Transfiguração do Senhor | 3fc879d7
+2030-08-07 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | São Sisto II e companheiros; São Caetano | ce8e7904
+2030-08-08 | 430 · 771 · 504 · 536 · 587 | Branca | Memória | São Domingos, presbítero | São Domingos | 757c3878
+2030-08-09 | 430 · 400 · 509 · 536 · 585 | Verde | Memória facultativa | 18ª Semana do Tempo Comum | Santa Teresa Benedita da Cruz | aafa4774
+2030-08-10 | 430 · 773 · 502 · 545 · 587 | Vermelha | Festa | São Lourenço, Diácono e Mártir | São Lourenço, Diácono e Mártir | cb35a36e
+2030-08-11 | 430 · 401 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 19º Domingo do Tempo Comum | Santa Clara — memória omitida | 5b4a6ed0
+2030-08-12 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | Santa Joana Francisca de Chantal; Santos Ponciano e Hipólito | 1257424e
+2030-08-13 | 430 · 775 · 508 · 536 · 587 | Branca | Memória | Santa Dulce Lopes Pontes, virgem | Santa Dulce Lopes Pontes | 6bb29267
+2030-08-14 | 430 · 777 · 502 · 536 · 587 | Vermelha | Memória | São Maximiliano Maria Kolbe, presbítero e mártir | São Maximiliano Maria Kolbe | 3e4863fe
+2030-08-15 | 430 · 401 · 509 · 536 · 585 | Verde | Dia de semana | 19ª Semana do Tempo Comum | — | 968e06f2
+2030-08-16 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | Santo Estêvão da Hungria | afaa7497
+2030-08-17 | 430 · 401 · 509 · 536 · 585 | Verde | Memória facultativa | 19ª Semana do Tempo Comum | Santa Maria no Sábado | f1434f36
+2030-08-18 | 430 · 780 · 781 · 545 · 585 | Branca | Solenidade | Assunção da Bem-aventurada Virgem Maria | Assunção da Bem-aventurada Virgem Maria | 34de7a71
+2030-08-19 | 430 · 402 · 509 · 536 · 585 | Verde | Memória facultativa | 20ª Semana do Tempo Comum | São João Eudes | 9e491339
+2030-08-20 | 430 · 783 · 506 · 536 · 587 | Branca | Memória | São Bernardo, abade e doutor da Igreja | São Bernardo | f5f57a94
+2030-08-21 | 430 · 785 · 504 · 536 · 587 | Branca | Memória | São Pio X, papa | São Pio X | 2fb2536a
+2030-08-22 | 430 · 785 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria Rainha | Bem-aventurada Virgem Maria Rainha | 380b5fac
+2030-08-23 | 430 · 787 · 508 · 545 · 587 | Branca | Festa | Santa Rosa de Lima, virgem | Santa Rosa de Lima | 34d82f71
+2030-08-24 | 430 · 788 · 498 · 545 · 586 | Vermelha | Festa | São Bartolomeu, Apóstolo | São Bartolomeu, Apóstolo | 601a176c
+2030-08-25 | 430 · 403 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 21º Domingo do Tempo Comum | São Luís de França; São José de Calazans | c3172fbb
+2030-08-26 | 430 · 403 · 509 · 536 · 585 | Verde | Dia de semana | 21ª Semana do Tempo Comum | — | b6310dd3
+2030-08-27 | 430 · 790 · 500 · 536 · 587 | Branca | Memória | Santa Mônica | Santa Mônica | ad9baafb
+2030-08-28 | 430 · 791 · 506 · 536 · 587 | Branca | Memória | Santo Agostinho, bispo e doutor da Igreja | Santo Agostinho | 7911c7b4
+2030-08-29 | 430 · 792 · 793 · 536 · 587 | Vermelha | Memória | Martírio de São João Batista | Martírio de São João Batista | 5528c0f4
+2030-08-30 | 430 · 403 · 509 · 536 · 585 | Verde | Dia de semana | 21ª Semana do Tempo Comum | — | 1a398ec8
+2030-08-31 | 430 · 403 · 509 · 536 · 585 | Verde | Memória facultativa | 21ª Semana do Tempo Comum | Santa Maria no Sábado | b6807f56
+2030-09-01 | 430 · 404 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 22º Domingo do Tempo Comum | — | dc27908c
+2030-09-02 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | d5a7c031
+2030-09-03 | 430 · 795 · 506 · 536 · 587 | Branca | Memória | São Gregório Magno, papa e doutor da Igreja | São Gregório Magno | 17500699
+2030-09-04 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | 5c3e5752
+2030-09-05 | 430 · 404 · 509 · 536 · 585 | Verde | Memória facultativa | 22ª Semana do Tempo Comum | Santa Teresa de Calcutá | 0654c42f
+2030-09-06 | 430 · 404 · 509 · 536 · 585 | Verde | Dia de semana | 22ª Semana do Tempo Comum | — | f9a92294
+2030-09-07 | 430 · 404 · 509 · 536 · 585 | Verde | Memória facultativa | 22ª Semana do Tempo Comum | Santa Maria no Sábado | 2304cbf1
+2030-09-08 | 430 · 405 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 23º Domingo do Tempo Comum | Natividade da Bem-aventurada Virgem Maria — festa omitida | 4d08e6cd
+2030-09-09 | 430 · 405 · 509 · 536 · 585 | Verde | Memória facultativa | 23ª Semana do Tempo Comum | São Pedro Claver | e1e001ef
+2030-09-10 | 430 · 405 · 509 · 536 · 585 | Verde | Dia de semana | 23ª Semana do Tempo Comum | — | 29eac2ec
+2030-09-11 | 430 · 405 · 509 · 536 · 585 | Verde | Dia de semana | 23ª Semana do Tempo Comum | — | 6a0823ce
+2030-09-12 | 430 · 405 · 509 · 536 · 585 | Verde | Memória facultativa | 23ª Semana do Tempo Comum | Santíssimo Nome de Maria | 424eb838
+2030-09-13 | 430 · 799 · 506 · 536 · 587 | Branca | Memória | São João Crisóstomo, bispo e doutor da Igreja | São João Crisóstomo | e84cdcb0
+2030-09-14 | 430 · 800 · 801 · 545 · 580 | Vermelha | Festa | Exaltação da Santa Cruz | Exaltação da Santa Cruz | 0ff93679
+2030-09-15 | 430 · 406 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 24º Domingo do Tempo Comum | Bem-aventurada Virgem Maria das Dores — memória omitida | fc956622
+2030-09-16 | 430 · 803 · 502 · 536 · 587 | Vermelha | Memória | Santos Cornélio, papa, e Cipriano, bispo, mártires | Santos Cornélio e Cipriano | 0dd2a8c3
+2030-09-17 | 430 · 406 · 509 · 536 · 585 | Verde | Memória facultativa | 24ª Semana do Tempo Comum | São Roberto Belarmino; Santa Hildegarda de Bingen | 9f3c6151
+2030-09-18 | 430 · 406 · 509 · 536 · 585 | Verde | Dia de semana | 24ª Semana do Tempo Comum | — | 73f72d1f
+2030-09-19 | 430 · 406 · 509 · 536 · 585 | Verde | Memória facultativa | 24ª Semana do Tempo Comum | São Januário | 4c45a586
+2030-09-20 | 430 · 806 · 502 · 536 · 587 | Vermelha | Memória | Santos André Kim Tae-gon, presbítero, Paulo Chóng Hasang e companheiros, mártires | Santos André Kim Tae-gon, Paulo Chóng Hasang e companheiros | 78ff7a4f
+2030-09-21 | 430 · 807 · 498 · 545 · 586 | Vermelha | Festa | São Mateus, Apóstolo e Evangelista | São Mateus, Apóstolo e Evangelista | 513cd54e
+2030-09-22 | 430 · 407 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 25º Domingo do Tempo Comum | — | 220dea65
+2030-09-23 | 430 · 808 · 504 · 536 · 587 | Branca | Memória | São Pio de Pietrelcina, presbítero | São Pio de Pietrelcina | 22b409b8
+2030-09-24 | 430 · 407 · 509 · 536 · 585 | Verde | Dia de semana | 25ª Semana do Tempo Comum | — | 3f48d024
+2030-09-25 | 430 · 407 · 509 · 536 · 585 | Verde | Dia de semana | 25ª Semana do Tempo Comum | — | c5f2b7a9
+2030-09-26 | 430 · 407 · 509 · 536 · 585 | Verde | Memória facultativa | 25ª Semana do Tempo Comum | Santos Cosme e Damião | 7316babd
+2030-09-27 | 430 · 810 · 504 · 536 · 587 | Branca | Memória | São Vicente de Paulo, presbítero | São Vicente de Paulo | b0c03d2e
+2030-09-28 | 430 · 407 · 509 · 536 · 585 | Verde | Memória facultativa | 25ª Semana do Tempo Comum | São Venceslau; São Lourenço Ruiz e companheiros; Santa Maria no Sábado | cb935d48
+2030-09-29 | 430 · 408 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 26º Domingo do Tempo Comum | Santos Miguel, Gabriel e Rafael, Arcanjos — festa omitida | 3691677b
+2030-09-30 | 430 · 814 · 506 · 536 · 587 | Branca | Memória | São Jerônimo, presbítero e doutor da Igreja | São Jerônimo | c5b2c404
+2030-10-01 | 430 · 816 · 506 · 536 · 587 | Branca | Memória | Santa Teresa do Menino Jesus, virgem e doutora da Igreja | Santa Teresa do Menino Jesus | 6ec54a97
+2030-10-02 | 430 · 817 · 818 · 536 · 587 | Branca | Memória | Santos Anjos da Guarda | Santos Anjos da Guarda | 32a1858c
+2030-10-03 | 430 · 819 · 502 · 536 · 587 | Vermelha | Memória | Santos André de Soveral e Ambrósio Francisco Ferro, presbíteros, Mateus Moreira e companheiros, mártires | Santos André de Soveral e Ambrósio Francisco Ferro, Mateus Moreira e companheiros | 63519feb
+2030-10-04 | 430 · 820 · 500 · 536 · 587 | Branca | Memória | São Francisco de Assis | São Francisco de Assis | 43136f60
+2030-10-05 | 430 · 408 · 509 · 536 · 585 | Verde | Memória facultativa | 26ª Semana do Tempo Comum | São Benedito; Santa Maria no Sábado | f336be4f
+2030-10-06 | 430 · 409 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 27º Domingo do Tempo Comum | São Bruno; Santa Faustina Kowalska | 0d8c98f7
+2030-10-07 | 430 · 823 · 493 · 536 · 585 | Branca | Memória | Bem-aventurada Virgem Maria do Rosário | Bem-aventurada Virgem Maria do Rosário | f1106dff
+2030-10-08 | 430 · 409 · 509 · 536 · 585 | Verde | Dia de semana | 27ª Semana do Tempo Comum | — | e9ed109a
+2030-10-09 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São Dionísio e companheiros; São João Leonardi; São João Henrique Newman | f0bec8ff
+2030-10-10 | 430 · 409 · 509 · 536 · 585 | Verde | Dia de semana | 27ª Semana do Tempo Comum | — | ede76b75
+2030-10-11 | 430 · 409 · 509 · 536 · 585 | Verde | Memória facultativa | 27ª Semana do Tempo Comum | São João XXIII | 656e791b
+2030-10-12 | 430 · 827 · 828 · 545 · 585 | Branca | Solenidade | Bem-aventurada Virgem Maria da Conceição Aparecida | Bem-aventurada Virgem Maria da Conceição Aparecida | aa978ea7
+2030-10-13 | 430 · 410 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 28º Domingo do Tempo Comum | — | baf3ae45
+2030-10-14 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | São Calisto I | f6d3c474
+2030-10-15 | 430 · 830 · 506 · 536 · 587 | Branca | Memória | Santa Teresa de Jesus, virgem e doutora da Igreja | Santa Teresa de Jesus | b229fb3b
+2030-10-16 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | Santa Edviges; Santa Margarida Maria Alacoque | c620e0d2
+2030-10-17 | 430 · 832 · 502 · 536 · 587 | Vermelha | Memória | Santo Inácio de Antioquia, bispo e mártir | Santo Inácio de Antioquia | e019be98
+2030-10-18 | 430 · 833 · 499 · 545 · 587 | Vermelha | Festa | São Lucas, Evangelista | São Lucas, Evangelista | 9315d636
+2030-10-19 | 430 · 410 · 509 · 536 · 585 | Verde | Memória facultativa | 28ª Semana do Tempo Comum | São Pedro de Alcântara; Santos João de Brébeuf e Isaac Jogues e companheiros; São Paulo da Cruz; Santa Maria no Sábado | efea2d41
+2030-10-20 | 430 · 411 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 29º Domingo do Tempo Comum | — | 63709b2b
+2030-10-21 | 430 · 411 · 509 · 536 · 585 | Verde | Dia de semana | 29ª Semana do Tempo Comum | — | 329a4fcc
+2030-10-22 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | São João Paulo II | cae4d211
+2030-10-23 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | São João de Capistrano | f2b207c5
+2030-10-24 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | Santo Antônio Maria Claret | 1698de03
+2030-10-25 | 430 · 838 · 508 · 536 · 587 | Branca | Memória | Santo Antônio de Sant'Ana Galvão, religioso | Santo Antônio de Sant'Ana Galvão | ebda5d44
+2030-10-26 | 430 · 411 · 509 · 536 · 585 | Verde | Memória facultativa | 29ª Semana do Tempo Comum | Santa Maria no Sábado | 98f9607e
+2030-10-27 | 430 · 412 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 30º Domingo do Tempo Comum | — | 128cec7b
+2030-10-28 | 430 · 839 · 498 · 545 · 586 | Vermelha | Festa | Santos Simão e Judas, Apóstolos | Santos Simão e Judas, Apóstolos | a1f9fc04
+2030-10-29 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 79b088af
+2030-10-30 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 91eac957
+2030-10-31 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 115dce9e
+2030-11-01 | 430 · 412 · 509 · 536 · 585 | Verde | Dia de semana | 30ª Semana do Tempo Comum | — | 5701e31d
+2030-11-02 | 430 · 846 / 847 / 848 · 521 · 545 · 588 | Preta ou roxa | Comemoração | Comemoração de Todos os Fiéis Defuntos | — | e1f61c0a
+2030-11-03 | 430 · 842 · 843 · 545 · 587 | Branca | Solenidade | Todos os Santos | Todos os Santos | 73eaf28e
+2030-11-04 | 430 · 849 · 504 · 536 · 587 | Branca | Memória | São Carlos Borromeu, bispo | São Carlos Borromeu | 275ed956
+2030-11-05 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | e3013047
+2030-11-06 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 9b69ee94
+2030-11-07 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | e7e77e20
+2030-11-08 | 430 · 413 · 509 · 536 · 585 | Verde | Dia de semana | 31ª Semana do Tempo Comum | — | 3c9dc26b
+2030-11-09 | 430 · 850 · 852 · 545 · 588 | Branca | Festa | Dedicação da Basílica do Latrão | Dedicação da Basílica do Latrão | 2f307390
+2030-11-10 | 430 · 414 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 32º Domingo do Tempo Comum | São Leão Magno — memória omitida | a8ef430a
+2030-11-11 | 430 · 854 · 504 · 536 · 587 | Branca | Memória | São Martinho de Tours, bispo | São Martinho de Tours | 9210812d
+2030-11-12 | 430 · 855 · 502 · 536 · 587 | Vermelha | Memória | São Josafá, bispo e mártir | São Josafá | 5e930406
+2030-11-13 | 430 · 414 · 509 · 536 · 585 | Verde | Dia de semana | 32ª Semana do Tempo Comum | — | 76e55634
+2030-11-14 | 430 · 414 · 509 · 536 · 585 | Verde | Dia de semana | 32ª Semana do Tempo Comum | — | 22718820
+2030-11-15 | 430 · 414 · 509 · 536 · 585 | Verde | Memória facultativa | 32ª Semana do Tempo Comum | Santo Alberto Magno | 7fcb40db
+2030-11-16 | 430 · 414 · 509 · 536 · 585 | Verde | Memória facultativa | 32ª Semana do Tempo Comum | Santa Margarida da Escócia; Santa Gertrudes; Santa Maria no Sábado | 58c97bec
+2030-11-17 | 430 · 415 · 477 · 545 · 585 | Verde | Domingo do Tempo Comum | 33º Domingo do Tempo Comum | Santa Isabel da Hungria — memória omitida | a2222308
+2030-11-18 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | Dedicação das basílicas dos Santos Pedro e Paulo | 56593e1c
+2030-11-19 | 430 · 860 · 502 · 536 · 587 | Vermelha | Memória | Santos Roque González, Afonso Rodríguez e João del Castillo, presbíteros e mártires | Santos Roque González, Afonso Rodríguez e João del Castillo | d42ec5b6
+2030-11-20 | 430 · 415 · 509 · 536 · 585 | Verde | Dia de semana | 33ª Semana do Tempo Comum | — | 2f6b8c9b
+2030-11-21 | 430 · 861 · 493 · 536 · 585 | Branca | Memória | Apresentação da Bem-aventurada Virgem Maria | Apresentação da Bem-aventurada Virgem Maria | 6af4a83e
+2030-11-22 | 430 · 861 · 502 · 536 · 587 | Vermelha | Memória | Santa Cecília, virgem e mártir | Santa Cecília | cc04f63c
+2030-11-23 | 430 · 415 · 509 · 536 · 585 | Verde | Memória facultativa | 33ª Semana do Tempo Comum | São Clemente I; São Columbano; Santa Maria no Sábado | 887fb1a7
+2030-11-24 | 430 · 425 · 426 · 545 · 585 | Branca | Solenidade | Nosso Senhor Jesus Cristo, Rei do Universo | Santo André Dung-Lac e companheiros — memória omitida | 3f4d3867
+2030-11-25 | 430 · 416 · 509 · 536 · 585 | Verde | Memória facultativa | 34ª Semana do Tempo Comum | Santa Catarina de Alexandria | 6e5a8226
+2030-11-26 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 90d5dce4
+2030-11-27 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 92573f2f
+2030-11-28 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 9c045e61
+2030-11-29 | 430 · 416 · 509 · 536 · 585 | Verde | Dia de semana | 34ª Semana do Tempo Comum | — | 120b19cf
+2030-11-30 | 430 · 865 · 498 · 545 · 586 | Vermelha | Festa | Santo André, Apóstolo | Santo André, Apóstolo | 2102ba9b
+2030-12-01 | 430 · 96 · 451 · 545 · 578 | Roxa | Domingo do Advento | 1º Domingo do Advento | — | f6baa4e8
+2030-12-02 | 430 · 97 · 451 · 536 · 578 | Roxa | Dia de semana | Segunda-feira da 1ª Semana do Advento | — | 6c738d71
+2030-12-03 | 430 · 867 · 451 · 536 · 578 | Branca | Memória | São Francisco Xavier, presbítero | São Francisco Xavier | cf057229
+2030-12-04 | 430 · 99 · 451 · 536 · 578 | Roxa | Memória facultativa | Quarta-feira da 1ª Semana do Advento | São João Damasceno | a8354a39
+2030-12-05 | 430 · 100 · 451 · 536 · 578 | Roxa | Dia de semana | Quinta-feira da 1ª Semana do Advento | — | d2027bdf
+2030-12-06 | 430 · 101 · 451 · 536 · 578 | Roxa | Memória facultativa | Sexta-feira da 1ª Semana do Advento | São Nicolau | 90922d9f
+2030-12-07 | 430 · 869 · 451 · 536 · 578 | Branca | Memória | Santo Ambrósio, bispo e doutor da Igreja | Santo Ambrósio | dab9b3c1
+2030-12-08 | 430 · 872 · 873 · 545 · 585 | Branca | Solenidade | Imaculada Conceição da Bem-aventurada Virgem Maria | Imaculada Conceição da Bem-aventurada Virgem Maria | 515c2152
+2030-12-09 | 430 · 104 · 451 · 536 · 578 | Roxa | Memória facultativa | Segunda-feira da 2ª Semana do Advento | São João Diego Cuauhtlatoatzin | 228f0ed7
+2030-12-10 | 430 · 105 · 451 · 536 · 578 | Roxa | Memória facultativa | Terça-feira da 2ª Semana do Advento | Bem-aventurada Virgem Maria de Loreto | 333fde0b
+2030-12-11 | 430 · 106 · 451 · 536 · 578 | Roxa | Memória facultativa | Quarta-feira da 2ª Semana do Advento | São Dâmaso I | 0e94986b
+2030-12-12 | 430 · 876 · 493 · 545 · 585 | Branca | Festa | Bem-aventurada Virgem Maria de Guadalupe | Bem-aventurada Virgem Maria de Guadalupe | ce1ece63
+2030-12-13 | 430 · 877 · 451 · 536 · 578 | Vermelha | Memória | Santa Luzia, virgem e mártir | Santa Luzia | 9b7325b5
+2030-12-14 | 430 · 877 · 451 · 536 · 578 | Branca | Memória | São João da Cruz, presbítero e doutor da Igreja | São João da Cruz | 163dc317
+2030-12-15 | 430 · 110 · 451 · 545 · 578 | Roxa (ou rósea) | Domingo do Advento | 3º Domingo do Advento — Gaudete | — | 1f2c9d5c
+2030-12-16 | 430 · 111 · 451 · 536 · 578 | Roxa | Dia de semana | Segunda-feira da 3ª Semana do Advento | — | 90a8d50d
+2030-12-17 | 430 · 117 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 17 de dezembro — Féria privilegiada do Advento | — | e4245faf
+2030-12-18 | 430 · 118 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 18 de dezembro — Féria privilegiada do Advento | — | 1de78af8
+2030-12-19 | 430 · 119 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 19 de dezembro — Féria privilegiada do Advento | — | 2129ccfa
+2030-12-20 | 430 · 120 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 20 de dezembro — Féria privilegiada do Advento | — | 597b6860
+2030-12-21 | 430 · 121 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 21 de dezembro — Féria privilegiada do Advento | São Pedro Canísio | d3cf757c
+2030-12-22 | 430 · 116 · 453 · 545 · 578 | Roxa | Domingo do Advento | 4º Domingo do Advento | — | 0248062f
+2030-12-23 | 430 · 123 · 453 · 536 · 578 | Roxa | Féria privilegiada do Advento | 23 de dezembro — Féria privilegiada do Advento | São João Câncio | f8f698a5
+2030-12-24 | 430 · 124 / 126 · 453 / 455 · 545 · 578 / 579 | Roxa de manhã / Branca à tarde | Féria privilegiada do Advento | 24 de dezembro — Féria privilegiada do Advento / Vigília do Natal | — | fd29157b
+2030-12-25 | 430 · 128 / 130 / 132 · 455 · 545 · 579 | Branca | Solenidade | Natal do Senhor | — | e0a45d16
+2030-12-26 | 430 · 880 · 455 · 545 · 579 | Vermelha | Festa | Santo Estêvão, Protomártir | Santo Estêvão, Protomártir | 950de820
+2030-12-27 | 430 · 881 · 455 · 545 · 579 | Branca | Festa | São João, Apóstolo e Evangelista | São João, Apóstolo e Evangelista | 724e3f59
+2030-12-28 | 430 · 882 · 455 · 545 · 579 | Vermelha | Festa | Os Santos Inocentes, Mártires | Os Santos Inocentes, Mártires | b441e188
+2030-12-29 | 430 · 134 · 455 · 545 · 579 | Branca | Festa | Sagrada Família de Jesus, Maria e José | São Tomás Becket | c307d843
+2030-12-30 | 430 · 136 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Sexto dia na Oitava do Natal | — | acadbb01
+2030-12-31 | 430 · 137 · 455 · 536 · 579 | Branca | Dia na Oitava do Natal | Sétimo dia na Oitava do Natal | São Silvestre I | dd2af3bf

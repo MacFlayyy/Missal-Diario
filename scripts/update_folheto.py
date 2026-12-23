@@ -28,8 +28,8 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 import liturgical_calendar as lc
-from ritos_texts import (absent_part, apply_rite_suggestions, fill_folheto_gaps, leaflet_complete,
-                         leaflet_required_parts, quick_from_tapes)
+from ritos_texts import (ATO_PENITENCIAL as LEAFLET_ATO_OPENINGS, SAUDACOES as LEAFLET_OPENINGS,
+                         absent_part, fill_folheto_gaps, leaflet_complete, leaflet_required_parts, quick_from_tapes)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data.js"
@@ -50,17 +50,6 @@ def norm(s: str) -> str:
     s = s.lower().replace("–","-").replace("—","-")
     s = re.sub(r"\s+", " ", s)
     return s.strip()
-
-SAUDACOES = [
-    ("A", "a graca de nosso senhor jesus cristo, o amor do pai e a comunhao do espirito santo"),
-    ("B", "a graca e a paz de deus, nosso pai, e de jesus cristo, nosso senhor"),
-    ("C", "o senhor, que encaminha os nossos coracoes para o amor de deus e a constancia de cristo"),
-    ("D", "o deus da esperanca, que nos cumula de toda alegria e paz em nossa fe"),
-    ("E", "a vos, irmaos, paz e fe da parte de deus, o pai, e do senhor jesus cristo"),
-    ("F", "irmaos eleitos segundo a presciencia de deus pai"),
-    ("G", "a graca e a paz daquele que e, que era e que vem"),
-    ("H", "o senhor esteja convosco"),
-]
 
 def load_data():
     raw = DATA_FILE.read_text(encoding="utf-8")
@@ -470,29 +459,6 @@ def detect_missal_page(text):
     return m.group(1) if not m.group(2) else f"{m.group(1)}-{m.group(2)}"
 
 
-LEAFLET_OPENINGS = {
-    "A": "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.",
-    "B": "A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.",
-    "C": "O Senhor, que encaminha os nossos corações para o amor de Deus e a constância de Cristo, esteja convosco.",
-    "D": "O Deus da esperança, que nos cumula de toda alegria e paz em nossa fé, pela ação do Espírito Santo, esteja convosco.",
-    "E": "A vós, irmãos, paz e fé da parte de Deus, o Pai, e do Senhor Jesus Cristo.",
-    "F": "Irmãos eleitos segundo a presciência de Deus Pai, pela santificação do Espírito para obedecer a Jesus Cristo e participar da bênção da aspersão do seu sangue, graça e paz vos sejam concedidas abundantemente.",
-    "G": "A graça e a paz daquele que é, que era e que vem, estejam convosco.",
-    "H": "O Senhor esteja convosco.",
-}
-_INTRO_1 = "Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios."
-LEAFLET_ATO_OPENINGS = {
-    "Primeira fórmula, 1ª opção": _INTRO_1,
-    "Primeira fórmula, 2ª opção": "O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai.",
-    "Primeira fórmula, 3ª opção": "No dia em que celebramos a vitória de Cristo sobre o pecado e a morte, também nós somos convidados a morrer para o pecado e ressurgir para uma vida nova. Reconheçamo-nos necessitados da misericórdia do Pai.",
-    "Segunda fórmula, 1ª opção": _INTRO_1,
-    "Segunda fórmula, 2ª opção": "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs.",
-    "Segunda fórmula, 3ª opção": "De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.",
-    "Terceira fórmula, 1ª opção": _INTRO_1,
-    "Terceira fórmula, 2ª opção": "Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.",
-    "Terceira fórmula, 3ª opção": "O Senhor disse: “Quem dentre vós estiver sem pecado, atire a primeira pedra”. Reconheçamo-nos todos pecadores e perdoemo-nos mutuamente do fundo do coração.",
-}
-
 # Páginas de início das Orações Eucarísticas conferidas no PDF do Missal 2023.
 OE_BY_PAGE = {
     "523": "Oração Eucarística I", "536": "Oração Eucarística II",
@@ -552,7 +518,7 @@ def leaflet_initial_choices(text):
     sa = leaflet_compact(sa_raw).replace("irmaoseirmas", "irmaos")
     at = leaflet_compact(at_raw)
     greeting = next(
-        (letter for letter, opening in SAUDACOES
+        (letter for letter, opening in LEAFLET_OPENINGS.items()
          if letter != "H" and leaflet_compact(opening)[:18] in sa), None
     )
     # "O Senhor esteja convosco" aparece na Missa toda: só é a saudação quando vem logo
@@ -630,14 +596,14 @@ def _words(value):
     return [w for w in re.split(r"[^a-z0-9]+", norm(value)) if w and w != "prefacio"]
 
 
-def _similar(a, b):
+def _similar(a, b, least=.82):
     """Dois nomes curtos são o mesmo, apesar de algumas letras trocadas pelo OCR?"""
     a, b = sorted((leaflet_compact(a), leaflet_compact(b)), key=len)
     if len(a) < 6:
         return bool(a) and a == b
     if b.startswith(a) and len(a) >= 10 or a in b and len(a) >= .6 * len(b):
         return True
-    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= .82
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= least
 
 
 # Algarismos romanos dos prefácios e palavras que o folheto às vezes omite
@@ -648,13 +614,14 @@ _FILLER = {"do", "da", "dos", "das", "de", "o", "a", "os", "as", "e", "bem", "av
 
 
 def _name_and_number(name):
-    """("Prefácio da Quaresma, lV") -> ("quaresma", "iv"), corrigindo os erros de OCR nos romanos."""
+    """("Prefácio da Quaresma, lV") -> ("quaresma", "iv", "daquaresma"), corrigindo os erros de OCR
+    nos romanos. O último é o nome com todas as palavras, para quando o OCR come os espaços."""
     name = re.sub(r"[|!]", "I", name)
     name = re.sub(r"\b[IVXl1]{1,5}\b", lambda m: m.group(0).replace("l", "I").replace("1", "I"), name)
     name = re.sub(r"\b([IVX]+)[\s-]+A\b(?!\s+[a-zà-ÿ])", r"\1A", name)       # "Advento II A" = "Advento IIA"
-    words = [w for w in _words(name) if w not in _FILLER]
-    at = next((k for k, w in enumerate(words) if k and w in _ROMANS), None)
-    return "".join(words[:at]), words[at] if at else None
+    every = _words(name)
+    at = next((k for k, w in enumerate(every) if k and w in _ROMANS), None)
+    return "".join(w for w in every[:at] if w not in _FILLER), every[at] if at else None, "".join(every[:at])
 
 
 def _preface_rows():
@@ -678,8 +645,8 @@ def _preface_signals(row, name, sub, printed, own_page):
                 or len(said & real) >= max(min(2, len(real)), .7 * len(said))):
             signals += 3
     else:
-        (want, want_number), (key, key_number) = _name_and_number(name), _name_and_number(title)
-        same_group = _similar(want, key)
+        (want, want_number, said), (key, key_number, full) = _name_and_number(name), _name_and_number(title)
+        same_group = _similar(want, key) or _similar(said, full, .93)
         if same_group and want_number == key_number:
             signals += 2 if key_number else 3
         elif (same_group or len(want) >= 5 and key.startswith(want)) \
@@ -1339,8 +1306,6 @@ def main():
     for key, entry in data.items():
         if only and key not in only:
             continue
-        if apply_rite_suggestions(entry):
-            changed_any = True
         # Reaplica sugestões nas lacunas mesmo em folhetos já cadastrados.
         if fill_folheto_gaps(entry):
             changed_any = True
