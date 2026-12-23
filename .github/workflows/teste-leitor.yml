@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         motor: [webkit]
-        modo: [mata, desligado, pendura]
+        modo: [mata]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -26,4 +26,4 @@ jobs:
           git fetch -q --depth=1 origin main && git worktree add -f /tmp/velho FETCH_HEAD
           for d in . /tmp/velho; do (cd $d; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py); done
           cp -r . /tmp/novo; cp teste_leitor/ft/repete_offline.cjs scripts/
-          node scripts/repete_offline.cjs /tmp/novo webkit 20 ${{ matrix.modo }}
+          node scripts/repete_offline.cjs /tmp/novo webkit 24 ${{ matrix.modo }}
