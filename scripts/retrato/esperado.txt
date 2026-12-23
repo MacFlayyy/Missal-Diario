@@ -369,6 +369,8 @@ copia: Data selecionada — 24/12/2026
 rola para [{"top":0,"behavior":"instant"}]
 foco em button.v3-gt.on Início
 (foto inteira: 170 linhas, código 141v8g1; data-theme-pref=claro)
+== Celebração e logo Início: vale o último toque
+(foto inteira: 170 linhas, código 141v8g1; data-theme-pref=claro)
 == toca na página do prefácio
 rola até #v3-row-3 {"behavior":"auto","block":"center"}
 #v3-row-3.v3-r.v3-r-static.v3-flash {data-tape=3}
@@ -804,11 +806,23 @@ div › h3 “Prefácio” › p “Comum I — o Missal não indica” › em �
 span.v3-num “509” › small “PÁGINA”
 p.v3-vnote “Não pode ser celebrada no 2º Domingo da Páscoa.”
 div.v3-vg “Santos e devoções por data”
+#vot-s-01-21-6.v3-vt
+span.v3-o.v3-od › b “21” › small “JAN”
+b “Santa Inês, virgem e mártir”
+small “Memória”
+small “Vermelha” › i {background: #c8283a;}
+small.v3-vwhen “Pode celebrar”
+small “Próxima data: quinta-feira, 21/01/2027 · Tempo Comum”
+span.v3-num “664” › small “PÁGINA”
+div › h3 “Memória” › p “Santa Inês, virgem e mártir” › em.ok “Indicada no Missal”
+div › h3 “Prefácio” › p “Santos Mártires I” › em “Sugestão”
+span.v3-num “502” › small “PÁGINA”
+div › h3 “Bênção Solene” › p “Na festa de um Santo” › em “Sugestão”
+span.v3-num “587” › small “PÁGINA”
 #vot-s-01-25-7.v3-vt
 span.v3-o.v3-od › b “25” › small “JAN”
 b “Conversão de São Paulo, Apóstolo”
 small “Festa”
-small.v3-vwhen “Pode celebrar”
 small “Próxima data: segunda-feira, 25/01/2027 · Tempo Comum”
 span.v3-num “666” › small “PÁGINA”
 div › h3 “Festa” › p “Conversão de São Paulo, Apóstolo” › em.ok “Indicada no Missal”
@@ -851,6 +865,7 @@ jeito de div.v3-shh fundo #ffffff
 jeito de div.v3-vg letra #71665f; 12px 700 Crimson Pro; uppercase
 jeito de div.v3-vls fundo #ffffff
 jeito de i fundo #3f3646
+jeito de i fundo #c8283a
 jeito de p.v3-vnote letra #5f5550; 14px 400 Crimson Pro
 jeito de small letra #71665f; 10px 700 Crimson Pro
 jeito de small letra #71665f; 14px 400 Crimson Pro
@@ -860,7 +875,7 @@ jeito de span.v3-num letra #7a1824; 26px 700 Crimson Pro
 jeito de span.v3-num.sm letra #7a1824; 20px 700 Crimson Pro
 jeito de span.v3-o {aria-hidden=true} letra #7a1824; 17px 800 Crimson Pro; fundo #ffffff
 jeito de span.v3-o.v3-od {aria-hidden=true} letra #7a1824; 17px 800 Crimson Pro; fundo #ffffff
-(foto inteira: 213 linhas, código osctbi)
+(foto inteira: 245 linhas, código 1jhn7zm)
 == a lista toda
 v3-vg Missas votivas do Missal
 vot-m-1-0 Santíssima Trindade | Branca url("data:image/sv | [v3-num] PÁGINA1131 | PÁGINA
@@ -1127,6 +1142,74 @@ jeito de span.v3-num.sm letra #7a1824; 19px 700 Crimson Pro
 == janela estreita
 (foto inteira: 64 linhas, código kq3klp)
 
+#### Com as animações ligadas
+== abre
+(foto inteira: 23 linhas, código 1ao26y8)
+== outro dia da semana
+anima #v3Quick [{"opacity":0.4},{"opacity":1}] {"duration":200,"easing":"ease-out"}
+(foto inteira: 23 linhas, código 1wfbmit)
+== outra semana
+rola para [0,0]
+anima #v3Quick [{"opacity":0.4},{"opacity":1}] {"duration":200,"easing":"ease-out"}
+(foto inteira: 22 linhas, código 1fnlkro)
+== modo Celebração
+rola para [{"top":0,"behavior":"instant"}]
+anima #v3Cel [{"opacity":0,"transform":"translateY(8px)"},{"opacity":1,"transform":"none"}] {"duration":260,"easing":"cubic-bezier(.22,.8,.24,1)"}
+(foto inteira: 0 linhas, código 7)
+== início
+rola para [{"top":0,"behavior":"instant"}]
+anima #v3Home [{"opacity":0,"transform":"translateY(8px)"},{"opacity":1,"transform":"none"}] {"duration":260,"easing":"cubic-bezier(.22,.8,.24,1)"}
+(foto inteira: 22 linhas, código 1fnlkro)
+== página do prefácio
+rola até #v3-row-3 {"behavior":"smooth","block":"center"}
+(foto inteira: 22 linhas, código 1fnlkro)
+== ir para hoje
+rola para [0,0]
+anima #v3Quick [{"opacity":0.4},{"opacity":1}] {"duration":200,"easing":"ease-out"}
+rola para [{"top":0,"behavior":"smooth"}]
+(foto inteira: 23 linhas, código dilc3k)
+
+#### Botão "voltar" do celular
+== abre o Mais
+histórico: pushState {"v3sheet":"v3MoreSheet"}
+v3MoreSheet; no histórico: {"v3sheet":"v3MoreSheet"}
+== voltar: fecha
+histórico: chegou
+rola para [0,0]
+nada aberto; no histórico: null
+== Mais e Missas votivas
+histórico: pushState {"v3sheet":"v3MoreSheet"}
+rola para [0,0]
+histórico: replaceState {"v3sheet":"v3VotSheet"}
+v3VotSheet; no histórico: {"v3sheet":"v3VotSheet"}
+== um voltar só fecha tudo
+histórico: chegou
+rola para [0,0]
+nada aberto; no histórico: null
+== fecha no X: nada sobra
+histórico: pushState {"v3sheet":"v3CalSheet"}
+histórico: volta
+rola para [0,0]
+histórico: chegou
+nada aberto; no histórico: null
+== fecha uma e abre outra no mesmo instante
+histórico: pushState {"v3sheet":"v3MoreSheet"}
+histórico: volta
+rola para [0,0]
+histórico: chegou
+histórico: pushState {"v3sheet":"v3CalSheet"}
+v3CalSheet; no histórico: {"v3sheet":"v3CalSheet"}
+== voltar: fecha a que ficou
+histórico: chegou
+rola para [0,0]
+nada aberto; no histórico: null
+
+#### A logo não baixou
+== gerar imagem
+“Missal Diário” 56,118 #ffffff bold 56px Cormorant Garamond
+“Missal Diário” 56,2028 #71665f 600 30px Crimson Pro
+imagem 1080×2072 image/png
+
 #### No endereço de verdade
 == compartilhar
 compartilha {"url":"https://missaldiario.com.br/"}
@@ -1145,6 +1228,10 @@ div.v3-num “129” › small “PÁGINA”
 (foto inteira: 148 linhas, código 17pqz2c; data-theme-pref=claro v3-cel)
 
 #### Lugar guardado há mais de um minuto não vale
+== abre
+(foto inteira: 164 linhas, código 2kczsy; data-theme-pref=claro)
+
+#### Lugar guardado num dia que não está liberado não vale
 == abre
 (foto inteira: 164 linhas, código 2kczsy; data-theme-pref=claro)
 
@@ -1241,7 +1328,7 @@ aviso: (nenhum)
 2027-02-10 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf
 2027-03-21 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf
 2027-03-25 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf
-2027-03-26 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf
+2027-03-26 abre https://arqbrasilia.com.br/wp-content/uploads/2027/03/sexta-da-paixao.pdf
 2027-03-27 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf
 2027-03-28 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf
 2027-05-15 abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf
@@ -1267,7 +1354,8 @@ div › h3 “Prefácio” › p “Domingos do Tempo Comum IV” › em.ok “C
 span.v3-num “477” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Tempo Comum VI” › em.ok “Conferido no folheto”
 #v3NoteHome.v3-note “Memória de São Francisco de Assis omitida por coincidir com o domingo.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
-(foto inteira: 66 linhas, código xkyz8)
+#v3NoteCel.v3-note “Memória de São Francisco de Assis omitida por coincidir com o domingo.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
+(foto inteira: 67 linhas, código alzo8v)
 == 2026-10-04 texto copiado
 copia: Hoje — 04/10/2026
        
@@ -1317,9 +1405,10 @@ span.v3-num “—” › span.v3-sr “página ”
 div › h3 “Bênção Solene” › p “Do Tempo Comum — fórmula própria” › em “Sugestão”
 span.v3-num.sm “585 / 586” › small “PÁGINA”
 #v3NoteHome.v3-note “Observação do dia, sem ponto no fim.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Outra observação, diferente da primeira!”
+#v3NoteCel.v3-note “Observação do dia, sem ponto no fim.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Outra observação, diferente da primeira!”
 jeito de i {aria-hidden=true} fundo #d92c3a; pintura desenho(#d92c3a M0 0h50v100h-50z; #f4f1ea M50 0h50v100h-50z)
 jeito de i.v3-rib {aria-hidden=true} fundo #d92c3a; pintura desenho(#d92c3a M0 0h50v100h-50z; #f4f1ea M50 0h50v100h-50z)
-(foto inteira: 69 linhas, código 1tjds3e)
+(foto inteira: 70 linhas, código y9orn3)
 == 2026-10-05 celebração
 rola para [{"top":0,"behavior":"instant"}]
 #v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Segunda-feira • 05/10/2026”
@@ -1345,7 +1434,7 @@ div.v3-num.sm “585 / 586” › small “PÁGINA”
 div.v3-d › b “Uso” › span “Sugestão adequada ao tempo ou à celebração”
 jeito de em.inline-suggestion letra #71665f; 16px 500 Crimson Pro
 jeito de span.v3-tg letra #5f5550; 12.5px 700 Crimson Pro; fundo #f1ebe3
-(foto inteira: 109 linhas, código yc6361)
+(foto inteira: 110 linhas, código 157mn0e)
 == 2026-10-05 imagem
 traço retângulo 0,0,1080,2219 #f3efe9
 traço retângulo 0,0,1080,889 degradê(0,0,864,889) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -1697,8 +1786,9 @@ copia: Hoje — 07/10/2026
 #v3Grade “Dia de semana”
 #v3Quick.v3-q {aria-label=Páginas das fitas, na ordem da Missa} › div.v3-empty “As marcações deste dia ainda não foram preparadas”
 #v3NoteHome.v3-note › span “As marcações deste dia ainda não foram preparadas.”
+#v3NoteCel.v3-note › span “As marcações deste dia ainda não foram preparadas.”
 jeito de div.v3-empty letra #5f5550; 16.5px 400 Crimson Pro
-(foto inteira: 32 linhas, código 16y7djp)
+(foto inteira: 33 linhas, código 1erv8bu)
 == 2026-10-08 texto copiado
 copia: Hoje — 08/10/2026
        
@@ -1720,7 +1810,8 @@ div › h3 “Missa do dia” › p “Dia com o mínimo” › em.ok “Própri
 div › h3 “Prefácio” › p “Comum I” › em “Sugestão”
 div › h3 “Oração Eucarística II” › em “Sugestão”
 #v3NoteHome.v3-note › span “Só a observação geral.”
-(foto inteira: 66 linhas, código 6orrzv)
+#v3NoteCel.v3-note › span “Só a observação geral.”
+(foto inteira: 67 linhas, código pqbvgv)
 == 2026-10-09 texto copiado
 copia: Hoje — 09/10/2026
        
@@ -1763,7 +1854,8 @@ div › h3 “Prefácio” › p “Bem-aventurada Virgem Maria II, com um títu
 span.v3-num “489” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Bem-aventurada Virgem Maria, com o mesmo exagero de comprimento das outras fitas, para passar de duas linhas” › em “Sugestão”
 #v3NoteHome.v3-note “Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida.” › b “Observação litúrgica”
-(foto inteira: 69 linhas, código 1adrs71)
+#v3NoteCel.v3-note “Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida. Uma observação comprida.” › b “Observação litúrgica”
+(foto inteira: 70 linhas, código 1y1a5zl)
 == 2026-10-10 celebração
 rola para [{"top":0,"behavior":"instant"}]
 #v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Sábado • 10/10/2026”
@@ -1779,7 +1871,7 @@ div.v3-d › b “Título” › span “A Igreja louva o Senhor, usando as pala
 div.v3-d › b “Uso” › span “Sugestão. O Missal permite outro prefácio, conforme a Missa que for celebrada”
 div › small “Bênção” › h3 “Bênção Solene — Bem-aventurada Virgem Maria, com o mesmo exagero de comprimento das outras fitas, para passar de duas linhas”
 div.v3-num “588” › small “PÁGINA”
-(foto inteira: 112 linhas, código 4bp2kl)
+(foto inteira: 113 linhas, código ptm3o9)
 == 2026-10-10 imagem
 traço retângulo 0,0,1080,2331 #f3efe9
 traço retângulo 0,0,1080,889 degradê(0,0,864,889) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -1890,7 +1982,8 @@ copia: Hoje — 10/10/2026
        
        Separação rápida: 430 → 1036 / 1038 → 489 → 545 → 588
 == 2026-10-11
-(foto inteira: 120 linhas, código 19evycs)
+#v3NoteCel.v3-note “São João XXIII — memória facultativa omitida por coincidir com domingo.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
+(foto inteira: 121 linhas, código m6d2v5)
 == 2026-11-01
 #v3MonthLabel “Novembro de 2026”
 #v3Title.v3-title “Todos os Santos”
@@ -1903,8 +1996,7 @@ span.v3-num “842” › small “PÁGINA”
 div › h3 “Prefácio” › p “Todos os Santos — A Glória de Jerusalém, nossa mãe” › em.ok “Conferido no folheto”
 span.v3-num “843” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Na festa de um Santo” › em.ok “Conferido no folheto”
-span.v3-num “587” › small “PÁGINA”
-(foto inteira: 115 linhas, código n6u5ec)
+(foto inteira: 116 linhas, código an37ks)
 == 2026-11-02
 #v3Rib.v3-rib {background: linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%);}
 #v3Title.v3-title “Comemoração de Todos os Fiéis Defuntos”
@@ -1921,9 +2013,10 @@ div › h3 “Oração Eucarística II” › p “Mistério da fé!” › em.o
 span.v3-num “537” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Celebração pelos Fiéis Defuntos” › em.ok “Conferido no folheto”
 #v3NoteHome.v3-note “Comemoração celebrada neste dia.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
+#v3NoteCel.v3-note “Comemoração celebrada neste dia.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
 jeito de i {aria-hidden=true} pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
 jeito de i.v3-rib {aria-hidden=true} pintura linear-gradient(90deg, #3a3536 50%, #7b3fb0 50%)
-(foto inteira: 121 linhas, código os97mc)
+(foto inteira: 122 linhas, código juuheq)
 == 2026-11-02 celebração
 rola para [{"top":0,"behavior":"instant"}]
 #v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Segunda-feira • 02/11/2026”
@@ -1939,7 +2032,7 @@ div.v3-d › b “Atenção” › span “O folheto indica p. 518; no Missal Ro
 div › small “Oração Eucarística” › h3 “Oração Eucarística II”
 div.v3-num “537” › small “PÁGINA”
 div › small “Bênção” › h3 “Bênção Solene — Celebração pelos Fiéis Defuntos”
-(foto inteira: 106 linhas, código 1hmqmj8)
+(foto inteira: 107 linhas, código 1ecrrby)
 == 2026-11-02 imagem
 traço retângulo 0,0,1080,2072 #f3efe9
 traço retângulo 0,0,1080,750 degradê(0,0,864,750) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -2057,9 +2150,10 @@ span.v3-num “110” › small “PÁGINA”
 div › h3 “Prefácio” › p “Advento II — A dupla espera de Cristo” › em.ok “Conferido no folheto”
 div › h3 “Bênção Solene” › p “Advento” › em.ok “Conferido no folheto”
 #v3NoteHome.v3-note “Santa Luzia — memória omitida por coincidir com domingo.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
+#v3NoteCel.v3-note “Santa Luzia — memória omitida por coincidir com domingo.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
 jeito de i {aria-hidden=true} pintura linear-gradient(90deg, #7b3fb0 50%, #e58fb0 50%)
 jeito de i.v3-rib {aria-hidden=true} pintura linear-gradient(90deg, #7b3fb0 50%, #e58fb0 50%)
-(foto inteira: 114 linhas, código hrr79r)
+(foto inteira: 115 linhas, código tg3ck9)
 == 2026-12-13 celebração
 rola para [{"top":0,"behavior":"instant"}]
 #v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Domingo • 13/12/2026”
@@ -2072,7 +2166,7 @@ div.v3-num “453” › small “PÁGINA”
 div.v3-num “536” › small “PÁGINA”
 div › small “Bênção” › h3 “Bênção Solene — Advento”
 div.v3-num “578” › small “PÁGINA”
-(foto inteira: 101 linhas, código wodt3b)
+(foto inteira: 102 linhas, código 1j70sdb)
 == 2026-12-13 imagem
 traço retângulo 0,0,1080,2032 #f3efe9
 traço retângulo 940,0,76,176 #7b3fb0
@@ -2149,12 +2243,13 @@ copia: Hoje — 13/12/2026
        
        Separação rápida: 430 → 110 → 453 → 536 → 578
 == 2026-12-23
-(foto inteira: 116 linhas, código n3rr7g)
+#v3NoteCel.v3-note “São João Câncio — neste dia pode-se fazer apenas a comemoração (Coleta do santo), mantendo a Missa do dia.” › b “Observação litúrgica”
+(foto inteira: 117 linhas, código 1i8hpbn)
 == 2026-12-24
-(foto inteira: 121 linhas, código 11jxuvz)
+(foto inteira: 122 linhas, código 10o9cqj)
 == 2026-12-24 celebração
 rola para [{"top":0,"behavior":"instant"}]
-(foto inteira: 118 linhas, código 3mssr0)
+(foto inteira: 119 linhas, código 1tyfpwc)
 == 2026-12-24 imagem
 traço retângulo 0,0,1080,2160 #f3efe9
 traço retângulo 0,0,1080,838 degradê(0,0,864,838) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -2260,7 +2355,8 @@ copia: Hoje — 24/12/2026
        
        Separação rápida: 430 → 124 / 128 → 453 / 455 → 523 → 578 / 129
 == 2026-12-24 morning
-(foto inteira: 127 linhas, código 43ewwa)
+#v3NoteCel.v3-note “Missa da manhã do dia 24, ainda no Advento. O folheto deste dia é o da Missa da Noite.” › b “Observação litúrgica”
+(foto inteira: 128 linhas, código zocbwu)
 == 2026-12-24 morning celebração
 rola para [{"top":0,"behavior":"instant"}]
 b “Ato Penitencial — Terceira fórmula, 1ª opção ” › em.inline-suggestion “(sugestão)”
@@ -2270,7 +2366,7 @@ div.v3-num “124” › small “PÁGINA”
 div › small “Prefácio” › h3 “Prefácio do Advento II”
 span “Mistério da fé! ” › em.inline-suggestion “(sugestão)”
 div.v3-d › b “Uso” › span “Livre escolha na Missa da manhã; o folheto deste dia é o da Missa da Noite.”
-(foto inteira: 120 linhas, código 1nrg05v)
+(foto inteira: 121 linhas, código o534wz)
 == 2026-12-24 morning imagem
 traço retângulo 0,0,1080,2032 #f3efe9
 traço retângulo 0,0,1080,750 degradê(0,0,864,750) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -2368,10 +2464,10 @@ copia: Hoje — 24/12/2026
        
        Separação rápida: 430 → 124 → 453 → 545 → 578
 == 2026-12-24 vigil
-(foto inteira: 129 linhas, código 513bh3)
+(foto inteira: 130 linhas, código w9l1y8)
 == 2026-12-24 vigil celebração
 rola para [{"top":0,"behavior":"instant"}]
-(foto inteira: 110 linhas, código 1vfriqd)
+(foto inteira: 111 linhas, código xsckny)
 == 2026-12-24 vigil imagem
 traço retângulo 940,0,76,176 #f4f1ea
 traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 414,266,414,328,31 canto 414,328,56,328,31 canto 56,328,56,266,31 canto 56,266,414,266,31 Z
@@ -2431,10 +2527,10 @@ copia: Hoje — 24/12/2026
        
        Separação rápida: 430 → 128 → 455 → 523 → 129
 == 2026-12-25
-(foto inteira: 118 linhas, código 1n1zjry)
+(foto inteira: 119 linhas, código 1hzo2g6)
 == 2026-12-25 celebração
 rola para [{"top":0,"behavior":"instant"}]
-(foto inteira: 112 linhas, código 59ittt)
+(foto inteira: 113 linhas, código 97zn9l)
 == 2026-12-25 imagem
 traço retângulo 0,0,1080,1984 #f3efe9
 traço retângulo 0,0,1080,662 degradê(0,0,864,662) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -2530,7 +2626,7 @@ copia: Hoje — 25/12/2026
        
        Separação rápida: 430 → 128 / 130 / 132 → 457 → 523 → 133
 == 2026-12-27
-(foto inteira: 116 linhas, código 12q4e5f)
+(foto inteira: 117 linhas, código 1l8zl0x)
 == 2027-01-01
 #v3MonthLabel “Janeiro de 2027”
 #v3Title.v3-title “Santa Maria, Mãe de Deus”
@@ -2545,7 +2641,8 @@ div › h3 “Prefácio” › p “Bem-aventurada Virgem Maria I — A maternid
 span.v3-num “493” › small “PÁGINA”
 span.v3-num “139” › small “PÁGINA”
 #v3NoteHome.v3-note “Santa Maria, Mãe de Deus.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
-(foto inteira: 116 linhas, código 1kctf1x)
+#v3NoteCel.v3-note “Santa Maria, Mãe de Deus.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
+(foto inteira: 117 linhas, código 1tgwhg1)
 == 2027-01-03
 #v3Title.v3-title “Epifania do Senhor”
 #v3SaintName “Santíssimo Nome de Jesus”
@@ -2559,7 +2656,8 @@ span.v3-num “458” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Própria desta celebração” › em.ok “Indicada no Missal”
 span.v3-num “145” › small “PÁGINA”
 #v3NoteHome.v3-note “Santíssimo Nome de Jesus — memória facultativa omitida neste dia.” › b “Observação litúrgica”
-(foto inteira: 117 linhas, código lpzjfu)
+#v3NoteCel.v3-note “Santíssimo Nome de Jesus — memória facultativa omitida neste dia.” › b “Observação litúrgica”
+(foto inteira: 118 linhas, código 1jxtx6q)
 == 2027-01-15
 #v3Title.v3-title “1ª Semana do Tempo Comum”
 #v3Sub “Tempo Comum · Ano I”
@@ -2568,11 +2666,13 @@ button {data-tape=2} › b “383” › small “Missa” › span.v3-sr “: p
 div › h3 “Missa do dia” › p “1ª Semana do Tempo Comum” › em “Missa do domingo da semana”
 span.v3-num “383” › small “PÁGINA”
 #v3NoteHome.v3-note “Dia de semana — Tempo Comum: Missa do dia.” › b “Observação litúrgica”
-(foto inteira: 116 linhas, código 66dp13)
+#v3NoteCel.v3-note “Dia de semana — Tempo Comum: Missa do dia.” › b “Observação litúrgica”
+(foto inteira: 117 linhas, código 1t4whrp)
 == 2027-01-16
 #v3SaintName “Santa Maria no Sábado”
 #v3NoteHome.v3-note “Santa Maria no Sábado — memória facultativa.” › b “Observação litúrgica”
-(foto inteira: 116 linhas, código 1aj81ll)
+#v3NoteCel.v3-note “Santa Maria no Sábado — memória facultativa.” › b “Observação litúrgica”
+(foto inteira: 117 linhas, código auh1kl)
 == 2027-01-16 texto copiado
 copia: Hoje — 16/01/2027
        
@@ -2608,7 +2708,8 @@ button {data-tape=2} › b “384” › small “Missa” › span.v3-sr “: p
 div › h3 “Missa do dia” › p “2ª Semana do Tempo Comum” › em “Missa do domingo da semana”
 span.v3-num “384” › small “PÁGINA”
 #v3NoteHome.v3-note “São Fabiano; São Sebastião — memórias facultativas.” › b “Observação litúrgica”
-(foto inteira: 116 linhas, código kyx8hn)
+#v3NoteCel.v3-note “São Fabiano; São Sebastião — memórias facultativas.” › b “Observação litúrgica”
+(foto inteira: 117 linhas, código 1bbr6b)
 == 2027-01-25
 #v3Title.v3-title “Conversão de São Paulo, Apóstolo”
 button {data-tape=2} › b “666” › small “Missa” › span.v3-sr “: página da fita 2, Missa do dia. Mostra a fita na lista”
@@ -2616,7 +2717,8 @@ button {data-tape=3} › b “498” › small “Prefácio” › span.v3-sr �
 button {data-tape=5} › b “586” › small “Bênção” › span.v3-sr “: página da fita 5, Bênção. Mostra a fita na lista”
 div › h3 “Missa do dia” › p “Conversão de São Paulo, Apóstolo” › em.ok “Própria do dia”
 #v3NoteHome.v3-note “Festa celebrada neste dia.” › b “Observação litúrgica”
-(foto inteira: 113 linhas, código styvp)
+#v3NoteCel.v3-note “Festa celebrada neste dia.” › b “Observação litúrgica”
+(foto inteira: 114 linhas, código bb6gaa)
 == 2027-02-02
 #v3MonthLabel “Fevereiro de 2027”
 #v3Title.v3-title “Apresentação do Senhor”
@@ -2628,7 +2730,7 @@ div › h3 “Missa do dia” › p “Apresentação do Senhor” › em.ok “
 span.v3-num “671” › small “PÁGINA”
 div › h3 “Prefácio” › p “Próprio — O mistério da Apresentação do Senhor” › em.ok “Indicado no Missal”
 span.v3-num “674” › small “PÁGINA”
-(foto inteira: 117 linhas, código hkryn7)
+(foto inteira: 118 linhas, código utujms)
 == 2027-02-10
 #v3Title.v3-title “Quarta-feira de Cinzas”
 #v3Grade “Quarta-feira de Cinzas”
@@ -2645,7 +2747,8 @@ span.v3-num “461” › small “PÁGINA”
 div › h3 “Bênção: Oração sobre o povo” › p “Própria do dia” › em.ok “Indicada no Missal”
 span.v3-num “166” › small “PÁGINA”
 #v3NoteHome.v3-note “Santa Escolástica — memória omitida neste ano.” › b “Observação litúrgica”
-(foto inteira: 117 linhas, código nn73bu)
+#v3NoteCel.v3-note “Santa Escolástica — memória omitida neste ano.” › b “Observação litúrgica”
+(foto inteira: 118 linhas, código agnmji)
 == 2027-03-25
 #v3MonthLabel “Março de 2027”
 #v3Title.v3-title “Quinta-feira da Ceia do Senhor”
@@ -2660,7 +2763,8 @@ div › h3 “Prefácio” › p “Santíssima Eucaristia I” › em.ok “Ind
 span.v3-num “486” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Não há neste dia”
 #v3NoteHome.v3-note “Missa vespertina da Ceia do Senhor. Diz-se o Glória; não há bênção final.” › b “Observação litúrgica”
-(foto inteira: 117 linhas, código ubneva)
+#v3NoteCel.v3-note “Missa vespertina da Ceia do Senhor. Diz-se o Glória; não há bênção final.” › b “Observação litúrgica”
+(foto inteira: 118 linhas, código 120rzrp)
 == 2027-03-26
 #v3Rib.v3-rib {background: #d92c3a;}
 #v3Title.v3-title “Sexta-feira da Paixão do Senhor”
@@ -2675,9 +2779,10 @@ span.v3-num “257” › small “PÁGINA”
 div › h3 “Prefácio” › p “Não há neste dia”
 div › h3 “Oração Eucarística” › p “Não há neste dia”
 #v3NoteHome.v3-note “Não há Missa: Celebração da Paixão do Senhor. Sem ritos iniciais (entrada em silêncio e prostração).” › b “Observação litúrgica”
+#v3NoteCel.v3-note “Não há Missa: Celebração da Paixão do Senhor. Sem ritos iniciais (entrada em silêncio e prostração).” › b “Observação litúrgica”
 jeito de i {aria-hidden=true} fundo #d92c3a
 jeito de i.v3-rib {aria-hidden=true} fundo #d92c3a
-(foto inteira: 116 linhas, código 1x85juf)
+(foto inteira: 117 linhas, código 1olh67c)
 == 2027-03-26 celebração
 rola para [{"top":0,"behavior":"instant"}]
 #v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Sexta-feira • 26/03/2027”
@@ -2693,7 +2798,7 @@ div › small “Oração Eucarística” › h3 “Oração Eucarística — n�
 div.v3-d › b “Indicação” › span “Neste dia não se celebra a Eucaristia; distribui-se a Comunhão consagrada na véspera.”
 div › small “Bênção” › h3 “Bênção Solene — não há neste dia”
 div.v3-d › b “Indicação” › span “A celebração termina com a oração sobre o povo, no próprio formulário.”
-(foto inteira: 96 linhas, código 1waycol)
+(foto inteira: 97 linhas, código tpe6ms)
 == 2027-03-26 imagem
 traço retângulo 0,0,1080,1832 #f3efe9
 traço retângulo 0,0,1080,750 degradê(0,0,864,750) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -2798,7 +2903,8 @@ div › h3 “Prefácio” › p “Páscoa I” › em.ok “Indicado no Missal
 span.v3-num “466” › small “PÁGINA”
 span.v3-num “312” › small “PÁGINA”
 #v3NoteHome.v3-note “Não há Missa durante o dia. À noite: Vigília Pascal (bênção do fogo, Precônio, leituras, liturgia batismal e eucarística).” › b “Observação litúrgica”
-(foto inteira: 107 linhas, código 1c602y0)
+#v3NoteCel.v3-note “Não há Missa durante o dia. À noite: Vigília Pascal (bênção do fogo, Precônio, leituras, liturgia batismal e eucarística).” › b “Observação litúrgica”
+(foto inteira: 108 linhas, código 1bbb01x)
 == 2027-03-27 texto copiado
 copia: Hoje — 27/03/2027
        
@@ -2842,7 +2948,8 @@ span.v3-num “473” › small “PÁGINA”
 div › h3 “Bênção Solene” › p “Tempo Pascal” › em “Sugestão”
 span.v3-num “581” › small “PÁGINA”
 #v3NoteHome.v3-note “Dia de semana — Páscoa: Missa do dia.” › b “Observação litúrgica”
-(foto inteira: 107 linhas, código 16cmrgj)
+#v3NoteCel.v3-note “Dia de semana — Páscoa: Missa do dia.” › b “Observação litúrgica”
+(foto inteira: 108 linhas, código vzkid8)
 == 2027-12-04
 #v3MonthLabel “Dezembro de 2027”
 #v3Title.v3-title “Sábado da 1ª Semana do Advento”
@@ -2854,7 +2961,8 @@ span.v3-num “102” › small “PÁGINA”
 div › h3 “Prefácio” › p “Advento I” › em “Sugestão”
 span.v3-num “451” › small “PÁGINA”
 #v3NoteHome.v3-note “São João Damasceno — memória facultativa.” › b “Observação litúrgica”
-(foto inteira: 107 linhas, código 1l3zt6t)
+#v3NoteCel.v3-note “São João Damasceno — memória facultativa.” › b “Observação litúrgica”
+(foto inteira: 108 linhas, código jzitla)
 == 2027-12-24
 #v3Title.v3-title “24 de dezembro — Féria privilegiada do Advento / Vigília do Natal”
 #v3Dec24.v3-dec24 {aria-label=Escolher celebração de 24 de dezembro} › button {data-dec24-mass=combined aria-pressed=true} “Visão geral” › button {data-dec24-mass=morning aria-pressed=false} “Missa da manhã” › button {data-dec24-mass=vigil aria-pressed=false} “Vigília do Natal”
@@ -2866,11 +2974,13 @@ div › h3 “Prefácio” › p “Advento II / Prefácio do Natal do Senhor I�
 div › h3 “Bênção Solene” › p “Advento / Natal” › em “Sugestão”
 span.v3-num.sm “578 / 579” › small “PÁGINA”
 #v3NoteHome.v3-note “Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.” › b “Observação litúrgica”
-(foto inteira: 113 linhas, código sowlep)
+#v3NoteCel.v3-note “Manhã: Missa do dia 24, Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.” › b “Observação litúrgica”
+(foto inteira: 114 linhas, código 32jofg)
 == 2027-12-24 morning
 #v3Dec24.v3-dec24 {aria-label=Escolher celebração de 24 de dezembro} › button {data-dec24-mass=combined aria-pressed=false} “Visão geral” › button {data-dec24-mass=morning aria-pressed=true} “Missa da manhã” › button {data-dec24-mass=vigil aria-pressed=false} “Vigília do Natal”
 #v3NoteHome.v3-note “Missa da manhã do dia 24, ainda no Advento.” › b “Observação litúrgica”
-(foto inteira: 111 linhas, código of75yv)
+#v3NoteCel.v3-note “Missa da manhã do dia 24, ainda no Advento.” › b “Observação litúrgica”
+(foto inteira: 112 linhas, código 1b5vr5s)
 == 2027-12-24 vigil
 #v3Title.v3-title “Vigília do Natal do Senhor”
 #v3Grade “Solenidade — Missa da Vigília”
@@ -2881,12 +2991,14 @@ span.v3-num “126” › small “PÁGINA”
 div › h3 “Prefácio” › p “Natal do Senhor I” › em “Sugestão”
 div › h3 “Bênção Solene” › p “Natal” › em “Sugestão”
 #v3NoteHome.v3-note “Missa da Vigília de Natal.” › b “Observação litúrgica”
-(foto inteira: 111 linhas, código 108vbqh)
+#v3NoteCel.v3-note “Missa da Vigília de Natal.” › b “Observação litúrgica”
+(foto inteira: 112 linhas, código 1m6egpr)
 == 2027-12-25
 div › h3 “Missa do dia” › p “Natal do Senhor” › em.ok “Própria do dia”
 div › h3 “Bênção Solene” › p “Natal” › em.ok “Indicada no Missal”
 #v3NoteHome.v3-note “Solenidade celebrada neste dia.” › b “Observação litúrgica”
-(foto inteira: 109 linhas, código xi0h27)
+#v3NoteCel.v3-note “Solenidade celebrada neste dia.” › b “Observação litúrgica”
+(foto inteira: 110 linhas, código eonm7j)
 == 2028-12-24
 #v3MonthLabel “Dezembro de 2028”
 #v3Title.v3-title “4º Domingo do Advento / Vigília do Natal”
@@ -2895,32 +3007,34 @@ button {data-tape=2} › b.sm “116 / 126” › small “Missa” › span.v3-
 div › h3 “Missa do dia” › p “4º Domingo do Advento / Vigília do Natal” › em.ok “Própria do dia”
 span.v3-num.sm “116 / 126” › small “PÁGINA”
 #v3NoteHome.v3-note “Manhã: Missa do 4º Domingo do Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.” › b “Observação litúrgica”
-(foto inteira: 113 linhas, código 2oknp6)
+#v3NoteCel.v3-note “Manhã: Missa do 4º Domingo do Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.” › b “Observação litúrgica”
+(foto inteira: 114 linhas, código 85lx6r)
 == 2028-12-24 morning
 #v3Title.v3-title “4º Domingo do Advento”
 button {data-tape=2} › b “116” › small “Missa” › span.v3-sr “: página da fita 2, Missa do dia. Mostra a fita na lista”
 div › h3 “Missa do dia” › p “Missa do 4º Domingo do Advento” › em.ok “Própria do dia”
 span.v3-num “116” › small “PÁGINA”
 #v3NoteHome.v3-note “Missa do 4º Domingo do Advento. À tarde e à noite celebra-se a Vigília do Natal.” › b “Observação litúrgica”
-(foto inteira: 111 linhas, código gtcgq4)
+#v3NoteCel.v3-note “Missa do 4º Domingo do Advento. À tarde e à noite celebra-se a Vigília do Natal.” › b “Observação litúrgica”
+(foto inteira: 112 linhas, código ii11s9)
 == 2028-12-24 vigil
 #v3Sub “Natal · Ano A”
-(foto inteira: 111 linhas, código 1kpm8jo)
+(foto inteira: 112 linhas, código 293tt0)
 == 2031-12-24
 #v3MonthLabel “Dezembro de 2031”
 div › h3 “Ritos Iniciais” › p “Saudação A · Ato Penitencial — Segunda fórmula, 2ª opção” › em.ok “Conferido no folheto (Missa da Vigília)”
 div › h3 “Missa do dia” › p “24 de dezembro — manhã / Vigília do Natal” › em.ok “Conferido no folheto (Missa da Vigília)”
 div › h3 “Prefácio” › p “Advento II / Prefácio do Natal do Senhor I” › em.ok “Conferido no folheto (Missa da Vigília)”
 div › h3 “Oração Eucarística III” › p “Mistério da fé!” › em.ok “Conferido no folheto (Missa da Vigília)”
-(foto inteira: 113 linhas, código lr96xl)
+(foto inteira: 114 linhas, código 1ju2yk4)
 == 2031-12-24 morning
-(foto inteira: 111 linhas, código 1n95urz)
+(foto inteira: 112 linhas, código 1icc8dx)
 == 2031-12-24 vigil
 div › h3 “Ritos Iniciais” › p “Saudação A · Ato Penitencial — Segunda fórmula, 2ª opção” › em.ok “Conferido no folheto”
 div › h3 “Missa do dia” › p “Missa da Vigília do Natal” › em.ok “Conferido no folheto”
 div › h3 “Prefácio” › p “Natal do Senhor I” › em.ok “Conferido no folheto”
 div › h3 “Oração Eucarística III” › p “Mistério da fé!” › em.ok “Conferido no folheto”
-(foto inteira: 111 linhas, código wjfuvt)
+(foto inteira: 112 linhas, código 11dbh2n)
 == 2034-12-24
 #v3MonthLabel “Dezembro de 2034”
 div › h3 “Ritos Iniciais” › p “Saudação A · Ato Penitencial — Segunda fórmula, 2ª opção” › em.ok “Conferido no folheto (Missa da manhã)”
@@ -2929,7 +3043,8 @@ div › h3 “Prefácio” › p “Advento II / Prefácio do Natal do Senhor I�
 div › h3 “Oração Eucarística III” › p “Mistério da fé!” › em.ok “Conferido no folheto (Missa da manhã)”
 div › h3 “Bênção Solene” › p “Advento / Natal” › em.ok “Conferido no folheto (Missa da manhã)”
 #v3NoteHome.v3-note “Manhã: Missa do 4º Domingo do Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
-(foto inteira: 112 linhas, código atj09g)
+#v3NoteCel.v3-note “Manhã: Missa do 4º Domingo do Advento, cor roxa. Tarde/noite: Vigília de Natal, cor branca. Escolher o prefácio e a bênção adequados à celebração.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
+(foto inteira: 113 linhas, código 1ypqmqd)
 == 2034-12-24 celebração
 rola para [{"top":0,"behavior":"instant"}]
 #v3Kick.v3-kick “Modo Celebração · ” › span.v3-nw “Domingo • 24/12/2034”
@@ -2943,7 +3058,7 @@ div.v3-d › b “Vigília do Natal” › span “Prefácio do Natal do Senhor 
 div.v3-d › b “Uso” › span “Sugestão enquanto não houver indicação do folheto”
 div.v3-num.sm “578 / 579” › small “PÁGINA”
 div.v3-d › b “Vigília” › span “Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127”
-(foto inteira: 113 linhas, código uaf3ou)
+(foto inteira: 114 linhas, código g76iut)
 == 2034-12-24 imagem
 traço retângulo 0,0,1080,2112 #f3efe9
 traço retângulo 940,0,76,176 #7b3fb0
@@ -3040,12 +3155,13 @@ copia: Hoje — 24/12/2034
 div › h3 “Missa do dia” › p “Missa do 4º Domingo do Advento” › em.ok “Conferido no folheto”
 div › h3 “Prefácio” › p “Advento II” › em.ok “Conferido no folheto”
 #v3NoteHome.v3-note “Missa do 4º Domingo do Advento. À tarde e à noite celebra-se a Vigília do Natal.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
-(foto inteira: 121 linhas, código 1k7wsqt)
+#v3NoteCel.v3-note “Missa do 4º Domingo do Advento. À tarde e à noite celebra-se a Vigília do Natal.” › b “Observação litúrgica” › span {display: block; margin-top: 6px;} “Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.”
+(foto inteira: 122 linhas, código 1qpuefk)
 == 2034-12-24 morning celebração
 rola para [{"top":0,"behavior":"instant"}]
 div › small “Missa do dia” › h3 “Missa do 4º Domingo do Advento”
 div.v3-num “116” › small “PÁGINA”
-(foto inteira: 106 linhas, código 10f2r2a)
+(foto inteira: 107 linhas, código dz2xpd)
 == 2034-12-24 morning imagem
 traço retângulo 0,0,1080,1944 #f3efe9
 traço retângulo 0,0,1080,662 degradê(0,0,864,662) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -3143,7 +3259,8 @@ copia: Hoje — 24/12/2034
        Separação rápida: 430 → 116 → 453 → 545 → 578
 == 2034-12-24 vigil
 #v3NoteHome.v3-note “Missa da Vigília de Natal. O folheto deste dia é o do 4º Domingo do Advento.” › b “Observação litúrgica”
-(foto inteira: 117 linhas, código 1aw4vsd)
+#v3NoteCel.v3-note “Missa da Vigília de Natal. O folheto deste dia é o do 4º Domingo do Advento.” › b “Observação litúrgica”
+(foto inteira: 118 linhas, código frkt3u)
 == 2034-12-24 vigil celebração
 rola para [{"top":0,"behavior":"instant"}]
 b “Ato Penitencial — Segunda fórmula, 2ª opção ” › em.inline-suggestion “(sugestão)”
@@ -3152,7 +3269,7 @@ div › small “Missa do dia” › h3 “Missa da Vigília do Natal”
 div.v3-num “126” › small “PÁGINA”
 div › small “Prefácio” › h3 “Prefácio do Natal do Senhor I”
 div.v3-d › b “Uso” › span “Livre escolha na Missa da Vigília; o folheto deste dia é o do 4º Domingo do Advento.”
-(foto inteira: 116 linhas, código e8c1rs)
+(foto inteira: 117 linhas, código vty4pb)
 == 2034-12-24 vigil imagem
 traço retângulo 0,0,1080,2032 #f3efe9
 traço retângulo 0,0,1080,750 degradê(0,0,864,750) 0=#5e121c 0.6=#8f2030 1=#a8323c
@@ -3653,6 +3770,22 @@ aviso: Abra o menu do navegador e escolha “Instalar app” ou “Adicionar à 
 abre blob | target= rel= download=missal-diario-2026-12-23.png
 aviso: Gerando imagem…
 
+#### navegador que só compartilha links
+== share
+compartilha {"url":"https://missaldiario.com.br/"}
+aviso: 
+== image
+abre blob | target= rel= download=missal-diario-2026-12-23.png
+aviso: Gerando imagem…
+
+#### navegador antigo, que não diz o que compartilha
+== share
+compartilha {"url":"https://missaldiario.com.br/"}
+aviso: 
+== image
+abre blob | target= rel= download=missal-diario-2026-12-23.png
+aviso: Gerando imagem…
+
 #### O servidor muda com o site aberto
 == nada muda em dois minutos
 recarregou 0 vez(es)
@@ -3751,6 +3884,32 @@ recarregou 1 vez(es)
 == abre
 button {data-date=2026-12-26 aria-pressed=false} › small “sáb” › b “26” › span.v3-sr “, sábado, 26 de dezembro”
 (foto inteira: 158 linhas, código 1flbwfb; data-theme-pref=claro)
+== o folheto é o de hoje
+abre https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf | target=_blank rel=noopener noreferrer download=
+
+#### Domingo, com o robô parado desde sexta
+== abre
+(foto inteira: 158 linhas, código 1flbwfb; data-theme-pref=claro)
+
+#### Quinta-feira Santa: a Celebração da Paixão já preparada
+== abre
+span › small “seg” › b “22”
+span › small “ter” › b “23”
+span › small “qua” › b “24”
+span › small “qui” › b “25”
+span › small “sex” › b “26”
+span › small “sáb” › b “27”
+span › small “dom” › b “28”
+button {data-date=2027-03-22 disabled aria-pressed=false} › small “seg” › b “22” › span.v3-sr “, segunda-feira, 22 de março (ainda não disponível)”
+button {data-date=2027-03-23 disabled aria-pressed=false} › small “ter” › b “23” › span.v3-sr “, terça-feira, 23 de março (ainda não disponível)”
+button {data-date=2027-03-24 disabled aria-pressed=false} › small “qua” › b “24” › span.v3-sr “, quarta-feira, 24 de março (ainda não disponível)”
+button {data-date=2027-03-25 aria-pressed=true} › small “qui” › b “25” › span.v3-sr “, quinta-feira, 25 de março”
+button {data-date=2027-03-26 aria-pressed=false} › small “sex” › b “26” › span.v3-sr “, sexta-feira, 26 de março”
+button {data-date=2027-03-27 disabled aria-pressed=false} › small “sáb” › b “27” › span.v3-sr “, sábado, 27 de março (ainda não disponível)”
+button {data-date=2027-03-28 disabled aria-pressed=false} › small “dom” › b “28” › span.v3-sr “, domingo, 28 de março (ainda não disponível)”
+#v3SundayBtn {data-target=2027-03-26} “Celebração de 26/03 disponível — Sexta-feira da Paixão do Senhor” › i
+small.v3-copy “© 2026–2027 Ronielly Macflay. Todos os direitos reservados.”
+(foto inteira: 164 linhas, código 1ii9e0u; data-theme-pref=claro)
 
 #### Sábado: domingo sem folheto já liberado
 == abre
@@ -3770,7 +3929,6 @@ button {data-date=2027-01-15 aria-pressed=false} › small “sex” › b “15
 button {data-date=2027-01-16 aria-pressed=true} › small “sáb” › b “16” › span.v3-sr “, sábado, 16 de janeiro”
 button {data-date=2027-01-17 aria-pressed=false} › small “dom” › b “17” › span.v3-sr “, domingo, 17 de janeiro”
 #v3SundayBtn {data-target=2027-01-17} “Domingo disponível — Missa dominical já preparada” › i
-small.v3-copy “© 2026–2027 Ronielly Macflay. Todos os direitos reservados.”
 (foto inteira: 162 linhas, código 1yzf3nj; data-theme-pref=claro)
 
 #### Robô parado: hoje pronto só pelo Missal
@@ -3857,9 +4015,13 @@ div › h3 “Prefácio” › p “Domingos do Tempo Comum IV” › em “Suge
 body is-ready v3 v3-ready v3-rolou data-liturgical-color=verde
 (foto inteira: 160 linhas, código 2qdb81; data-theme-pref=claro v3-rolou)
 == mais, sem Instalar
-body is-ready v3 v3-ready v3-rolou data-liturgical-color=verde position: fixed; top: -200px; left: 0px; right: 0px; width: 100%;
+body is-ready v3 v3-ready v3-rolou data-liturgical-color=verde position: fixed; top: -6px; left: 0px; right: 0px; width: 100%;
 button {data-v3-act=install hidden} “Instalar app” › svg 1slsi3f
-(foto inteira: 183 linhas, código zvvmj4; data-theme-pref=claro v3-rolou)
+(foto inteira: 183 linhas, código mmaris; data-theme-pref=claro v3-rolou)
+== imagem: baixa, sem mandar abrir o navegador
+rola para [0,6]
+abre blob | target= rel= download=missal-diario-2027-01-17.png
+(foto inteira: 2 linhas, código 1cuw8jk)
 
 #### Domingo ainda sem folheto: só no sábado
 == abre
@@ -3899,8 +4061,19 @@ rola para [0,0]
 p.v3-vnote “A internet falhou ao baixar a lista completa de santos e devoções. O site tenta de novo sozinho.”
 small “Branca · 27/11” › i {background: desenho(#f4f1ea M0 0h100v100h-100z) 0px 0px / 100% 100% no-repeat #f4f1ea;}
 (foto inteira: 48 linhas, código 1scyd5y)
+== espera cinco segundos antes de tentar de novo
+pedidos sem resposta: 4
 == os arquivos voltaram a responder
 (foto inteira: 4 linhas, código 16juacd)
 == tela completa
 rola para [0,0]
 (foto inteira: 165 linhas, código 1v7kc45; data-theme-pref=claro)
+
+#### A lista de devoções só baixa quando a internet volta
+== cansou de tentar
+pedidos sem resposta: 7
+== não tenta para sempre
+#v3SaintName “São Dionísio”
+(foto inteira: 4 linhas, código 35m2dh)
+== a internet voltou
+(foto inteira: 4 linhas, código 12tw66v)

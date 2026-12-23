@@ -15,8 +15,8 @@ jobs:
     timeout-minutes: 70
     strategy:
       fail-fast: false
-      max-parallel: 13
-      matrix: {p: ["1/13", "2/13", "3/13", "4/13", "5/13", "6/13", "7/13", "8/13", "9/13", "10/13", "11/13", "12/13", "13/13"]}
+      max-parallel: 9
+      matrix: {p: ["1/9", "2/9", "3/9", "4/9", "5/9", "6/9", "7/9", "8/9", "9/9"]}
     env:
       SO: retrato-audit
       MINUTOS: "55"
@@ -29,5 +29,23 @@ jobs:
       - run: |
           npm install --no-save playwright@latest acorn@8 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
           (python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
-          node analise/mutantes_pagina.cjs roda teste_leitor/lista_mud.json ${{ matrix.p }} 9999 4 || true
           (node scripts/retrato-audit.cjs | grep -vE '^OK|^$' | cut -c1-400; true)
+          node analise/mutantes_pagina.cjs roda teste_leitor/lista_mud.json ${{ matrix.p }} 9999 4 || true
+  robos:
+    name: robos ${{ matrix.p }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: {p: ["1/10", "2/10", "3/10", "4/10", "5/10", "6/10", "7/10", "8/10", "9/10", "10/10"]}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          python3 -m pip install -q -r requirements.txt >/dev/null 2>&1
+          timeout 3600 python3 analise/mutantes_robos.py liturgical_calendar.py update_folheto.py ritos_texts.py votive_devotions.py auto_fix.py generate_daily.py validate_daily.py build_devotions.py PARTE=${{ matrix.p }} || true
