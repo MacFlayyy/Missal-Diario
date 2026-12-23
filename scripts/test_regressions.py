@@ -1030,8 +1030,14 @@ def check_leaflet_preface_names():
         "Prefácio dos Fiéis Defuntos IV": "521",
     }
     for title, page in cases.items():
-        got = U._match_preface(title)
+        got, _ = U.leaflet_oe_prefacio(f"Oração Eucarística II - MR., p.536 — {title} - MR., p.{page}")
         assert got and got[1] == page, (title, got)
+        # Só o nome, sem página nem subtítulo, não basta: o OCR come um "I" com facilidade.
+        got, _ = U.leaflet_oe_prefacio(f"Oração Eucarística II - MR., p.536 — {title}")
+        assert (got[1] if got else None) == (page if " — " in title else None), (title, got)
+    # Número do prefácio e página em conflito, sem subtítulo: dúvida, fica como sugestão.
+    for text in ("Prefácio da Santíssima Eucaristia II - MR., p.486", "Prefácio dos Domingos do Tempo Comum IV - MR., p.471"):
+        assert U.leaflet_oe_prefacio("Oração Eucarística II - MR., p.536 — " + text)[0] is None, text
     leaflets = {
         "Prefácio do Advento IA — Cristo, Se-\nnhor e Juiz da História - MR., p.452 Oração Eucarística III - MR, p.545": "452",
         "Oração Eucarística II - MR., p.536 — Prefácio do Advento Il - A\ndupla espera de Cristo - MR., p.453": "453",
@@ -1049,7 +1055,7 @@ def check_leaflet_preface_names():
         return _re.sub(r"\bIII\b", "Ill", _re.sub(r"\bII\b", "Il", _re.sub(r"\bIV\b", "lV", t)))
     verified = U._verified_prefaces()
     assert len(verified) >= 70, len(verified)
-    # (os dois da Ascensão têm o mesmo subtítulo: ali, com número e página em conflito, vale a página)
+    # (os dois da Ascensão têm o mesmo subtítulo: com número e página em conflito, fica a dúvida)
     subs = [i.get("subtitle", "") for i in verified.values()]
     for title, info in verified.items():
         page, sub = str(info["page"]), info.get("subtitle", "")

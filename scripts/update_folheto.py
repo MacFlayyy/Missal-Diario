@@ -422,9 +422,10 @@ def detect_acclamation(text):
     answered = {label for label, _, answers in ACCLAMATIONS if any(a in part for a in answers for part in after)}
     if len(answered) == 1:
         return answered.pop()
-    # Sem a resposta, "Mistério da fé" só vale se a frase terminar ali mesmo.
+    # Sem a resposta, "Mistério da fé" só vale no lugar dela (começo de linha ou depois
+    # de "em memória de mim") e se a frase terminar ali mesmo.
     plain = joined.translate(_ACCENT_MAP)
-    if not answered and re.search(r"(?i:misterio\s*da\s*fe)\s*(?:[!.:;]|$|\n\s*(?![a-z]))", plain):
+    if not answered and re.search(r"(?:^|\n|(?i:\bmim)\W{1,5})[ \t]*(?:[PS]\.?:\s*)?(?i:misterio\s*da\s*fe)\s*(?:[!.:;]|\n\s*(?![a-z]))", plain):
         return "Mistério da fé!"
     return None
 
@@ -445,7 +446,7 @@ def leaflet_mass_pages(text):
     """(primeira, última) página da Missa impressa no cabeçalho do folheto:
     "Cor litúrgica: roxo — Formulário de Missa — Missal Romano, p.170-171"."""
     m = re.search(r"formul[a-z]{2,7}\s+d[aeo]\s+missa\s*[-–—]*\s*(?:missal\s+romano|m\.?\s?r\.?)[\s.,;:]*"
-                  r"p(?:ag)?\.?\s*(\d{2,4})(?![a-z\d]|\s\d)(?:\s*[-–—]\s*(\d{2,4}))?", _plain(_flat_leaflet_text(text)))
+                  r"p(?:ag)?\.?\s*(\d{3,4}|\d{2}(?!\s\d))(?![a-z\d])(?:\s*[-–—]\s*(\d{2,4}))?", _plain(_flat_leaflet_text(text)))
     if not m:
         return None
     first = int(m.group(1))
@@ -572,11 +573,16 @@ def leaflet_initial_choices(text):
         penitential = "Primeira fórmula, 2ª opção"
     elif "irmaoseirmasreconhecamososnossospecados" in at:
         # A introdução da 1ª opção é comum às três fórmulas: o que vem depois decide.
-        if "confessemososnossospecados" in at or "confessoadeus" in at:
-            penitential = "Primeira fórmula, 1ª opção"
-        elif "tendecompaixaodenossenhor" in at:
-            penitential = "Segunda fórmula, 1ª opção"
-        elif re.search(r"(?:senhor|cristo)que.{5,110}?tendepiedadedenos", at):
+        first = any(x in at for x in ("confessemososnossospecados", "confessoadeus", "pequeimuitasvezes",
+                                      "minhaculpa", "rogueispormim"))
+        second = any(x in at for x in ("tendecompaixaodenossenhor", "porquesomospecadores",
+                                       "manifestaisenhoravossamisericordia"))
+        # As invocações mudam com o tempo litúrgico ("Senhor, Filho de Deus, que, nascendo da
+        # Virgem Maria…, tende piedade de nós"); o Kyrie sozinho não basta.
+        third = bool(re.search(r"que.{8,120}?tendepiedadedenos", at))
+        if first != second:
+            penitential = "Primeira fórmula, 1ª opção" if first else "Segunda fórmula, 1ª opção"
+        elif third and not first:
             penitential = "Terceira fórmula, 1ª opção"
     return greeting, penitential
 
@@ -658,57 +664,45 @@ def _preface_rows():
 
 
 def _preface_signals(row, name, sub, printed, own_page):
-    """Quantas indicações do folheto apontam para este prefácio (nome 3, subtítulo 3, página 2)."""
+    """Força das indicações do folheto a favor deste prefácio: subtítulo 3, nome 2 (3 se
+    não tem número), página 2, só o grupo ("Tempo Comum", sem o número) 1."""
     title, page, subtitle, proper = row
     signals = 0
     if proper:
         said = {w for w in _words(name + " " + sub) if len(w) > 3 and w != "proprio"}
         real = {w for w in _words(subtitle) if len(w) > 3}
         if (_similar(name, subtitle) or _similar(sub, subtitle)
-                or len(said) <= 8 and len(said & real) >= min(2, len(real))):
+                or len(said & real) >= max(min(2, len(real)), .7 * len(said))):
             signals += 3
     else:
         (want, want_number), (key, key_number) = _name_and_number(name), _name_and_number(title)
         same_group = _similar(want, key)
-        if same_group:
-            signals += 3 if want_number == key_number else 1
-        elif len(want) >= 5 and key.startswith(want):     # nome cortado: "Prefácio dos domin"
-            signals += 1
+        if same_group and want_number == key_number:
+            signals += 2 if key_number else 3
+        elif (same_group or len(want) >= 5 and key.startswith(want)) \
+                and (not want_number or {want_number, key_number} in ({"i", "ia"}, {"ii", "iia"})):
+            signals += 1         # número ilegível, nome cortado ou "Advento I A" sem o "A"
         if subtitle and (_similar(sub, subtitle) or not same_group and _similar(name, subtitle)):
             signals += 3
     if printed == page:
         signals += 2
     if signals and proper and own_page == page:          # é o prefácio próprio deste dia
-        signals += 1
+        signals += 2
     return signals
 
 
 def _choose_preface(written, printed=None, own=None):
-    """O prefácio do Missal que o folheto indica, ou None na dúvida.
+    """O prefácio do Missal que o folheto indica, ou None na dúvida (fica como sugestão).
 
     ``written``: o que vem depois da palavra "Prefácio"; ``printed``: página impressa.
-    Só a página, com o nome ilegível, não basta: um algarismo mal lido vira outro prefácio."""
+    Uma pista só não basta: o OCR come um "I" ("III" vira "II") e troca algarismos."""
     parts = [x.strip(" .,") for x in re.split(r"\s*(?:\s[-–—=]+|[-–—=]+\s|:)\s*", written) if x.strip(" .,")]
     name, sub = (parts + ["", ""])[0], " ".join(parts[1:])
     own_page = str(own[1]) if own else None
-    ranked = sorted(((_preface_signals(row, name, sub, printed, own_page), row[1] == printed, row)
-                     for row in _preface_rows()), key=lambda x: x[:2], reverse=True)
-    (best, best_printed, row), (second, _, other) = ranked[0], ranked[1]
-    if best < 3:
-        return None
-    if best == second and row[1] != other[1]:
-        # Empate entre o número romano e a página ("Advento I", p. 452, que é o IA): o OCR
-        # come um "I" com facilidade, então vale a página; em qualquer outro empate, dúvida.
-        (_, a), (_, b) = _name_and_number(row[0]), _name_and_number(other[0])
-        if not (best_printed and a and b and a != b and (a in b or b in a)):
-            return None
-    return row
-
-
-def _match_preface(folheto_title):
-    """Prefácio do Missal pelo nome escrito no folheto: (título, página, subtítulo) ou None."""
-    row = _choose_preface(re.sub(r"^\s*Pref[áa]cio\s*:?\s*", "", folheto_title))
-    return row[:3] if row and not row[3] else None
+    ranked = sorted(((_preface_signals(row, name, sub, printed, own_page), row) for row in _preface_rows()),
+                    key=lambda x: x[0], reverse=True)
+    (best, row), (second, other) = ranked[0], ranked[1]
+    return row if best >= 3 and (best > second or row[1] == other[1]) else None
 
 
 _ACCENT_MAP = str.maketrans("ÁÀÂÃÄáàâãäÉÈÊËéèêëÍÌÎÏíìîïÓÒÔÕÖóòôõöÚÙÛÜúùûüÇç",
@@ -945,10 +939,9 @@ def read_blessing(text):
     return None
 
 
-# Bênçãos que cabem em qualquer tempo: Virgem Maria, Apóstolos, Santos, Dedicação e Defuntos.
-ANY_SEASON_BLESSINGS = {"585", "586", "587", "588"}
-SEASON_BLESSINGS = {"Advento": {"578"}, "Natal": {"579", "580"}, "Quaresma": {"580"} | {str(n) for n in range(589, 594)},
-                    "Páscoa": {"581", "582"}, "Tríduo Pascal": {"581"}, "Tempo Comum": {"583", "584"}}
+# Bênçãos gerais de cada tempo: o formulário do dia, quando traz a sua, repete o texto de uma destas.
+SEASON_BLESSINGS = {"Advento": {"578"}, "Natal": {"579", "580"}, "Quaresma": {"580"},
+                    "Páscoa": {"581", "582"}, "Tríduo Pascal": {"581"}}
 CHRISTMAS_BLESSINGS = {"127", "129", "131", "133"}         # a mesma, no fim de cada Missa do Natal
 
 
@@ -971,7 +964,8 @@ def blessing_page(blessing, own, day):
         return by_text[0]
     if not printed:
         return own.get("page")
-    return printed if printed in ANY_SEASON_BLESSINGS | of_season else None
+    # Só o número, sem o texto da bênção: vale se for a que o Missal sugere para o dia.
+    return printed if printed in str(own.get("page")).split(" / ") else None
 
 
 def ato_replacement(text, cal):
