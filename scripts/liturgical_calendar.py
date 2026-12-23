@@ -15,6 +15,8 @@ from pathlib import Path
 import json
 import unicodedata
 
+from ritos_texts import OWN_BLESSINGS
+
 ROOT = Path(__file__).resolve().parents[1]
 _INDEX = json.loads((ROOT / "missal-calendar-index.json").read_text(encoding="utf-8"))
 TEMPORAL = _INDEX["temporal"]
@@ -590,6 +592,8 @@ def blessing_title(page, day):
         return "Bênção Solene — " + by_page[page]
     if page in ("589", "590", "591", "592", "593"):
         return "Bênção: Oração sobre o povo — à escolha"
+    if page in OWN_BLESSINGS:                   # a mesma, no fim do formulário de outra Missa (Natal, p. 131)
+        return "Bênção Solene — " + OWN_BLESSINGS[page]
     return "Bênção Solene — conforme o folheto"
 
 
@@ -874,3 +878,22 @@ def build_entry(day):
         "tapes": [tape1, tape2, tape3, tape4, tape5],
         "generated": "calendario-perpetuo",
     }
+
+
+def kept_with_leaflet(day, christmas_night=False):
+    """O que um dia com folheto continua tirando do calendário: nome, grau, santo, observação, e a
+    página e o título da Missa. O folheto só confirma; não muda nenhum deles.
+
+    ``christmas_night``: 24/12 com o folheto da Missa da Noite (p. 128), e não o da Vigília (p. 126)."""
+    entry = build_entry(day)
+    kept = {field: entry[field] for field in ("celebration", "grade", "saint", "liturgicalNote")}
+    kept["page"], kept["title"] = entry["tapes"][1]["page"], entry["tapes"][1]["title"]
+    if christmas_night:
+        kept["page"] = kept["page"].replace("126", "128")
+        kept["title"] = kept["title"].replace("Vigília do Natal", "Noite de Natal")
+        kept["celebration"] = kept["celebration"].replace("Vigília do Natal", "Noite de Natal")
+        kept["liturgicalNote"] = kept["liturgicalNote"].replace(
+            "Tarde/noite: Vigília de Natal, cor branca.",
+            "Noite: Missa da Noite de Natal, a do folheto, cor branca. "
+            "Se à tarde for celebrada a Missa da Vigília: pág. 126.")
+    return kept

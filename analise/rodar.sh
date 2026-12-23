@@ -6,14 +6,21 @@ faz() {   # faz MINUTOS comando…
   local m="$1"; shift; echo "== $*"; echo "== $*" >> "$R"
   timeout "$((m*60))" "$@" 2>&1 | tee /tmp/saida-"$G".txt; local c="${PIPESTATUS[0]}"
   grep -aE '^(PROBLEMA|PONTO CEGO|FIM|FALHA|FAIL|A ANÁLISE|A CONFERÊNCIA)' /tmp/saida-"$G".txt | cut -c1-600 >> "$R"
+  [ "$c" != 0 ] || grep -aq '^FIM' /tmp/saida-"$G".txt || echo "FIM (terminou bem): $(grep -acE '^(OK|PASS|PASSOU)' /tmp/saida-"$G".txt) conferência(s)" >> "$R"   # as auditorias não escrevem FIM
   [ "$c" = 0 ] || echo "PROBLEMA: não terminou direito (código $c; 124 = passou do tempo): $*" | tee -a "$R"
 }
 pip_() { python3 -c "import $1" 2>/dev/null || python3 -m pip install -q "$2" >/dev/null 2>&1; }
 # (Tudo de uma vez: um segundo "npm install --no-save" apaga o que o primeiro trouxe.)
 npm_() { local falta=""; for p in "$@"; do node -e "require.resolve('${p%@*}/package.json')" 2>/dev/null || falta="sim"; done; [ -z "$falta" ] || for i in 1 2 3; do npm install --no-save "$@" >/dev/null 2>&1 && break; sleep 20; done; }
 navegador() {   # navegador MOTORES…: Playwright mais novo (é o que os aparelhos usam hoje), ícones gerados e o site numa porta desta máquina
-  npm_ playwright@latest ${EXTRAS:-}; [ -n "${SEM_INSTALAR:-}" ] || for i in 1 2 3; do timeout 900 npx playwright install --with-deps "$@" >/dev/null 2>&1 && break; sleep 20; done
-  node -e 'const p=require("playwright");(async()=>{for(const n of process.argv.slice(1)){const b=await p[n].launch();console.log("navegador",n,b.version());await b.close();}})()' "$@"
+  local n i ok; npm_ playwright@latest ${EXTRAS:-}
+  for n in "$@"; do   # um de cada vez, com novas tentativas; se não vier, a análise diz (sem navegador, "0 problemas" não valeria nada)
+    for i in 1 2 3 4; do
+      ok="$(node -e 'const p=require("playwright");p[process.argv[1]].launch().then(async b=>{console.log(b.version());await b.close()}).catch(()=>process.exit(1))' "$n" 2>/dev/null)" && { echo "navegador $n $ok"; break; }
+      [ -n "${SEM_INSTALAR:-}" ] && break; timeout 900 npx playwright install --with-deps "$n" > /tmp/instala.txt 2>&1 || sleep 20
+    done
+    [ -n "$ok" ] || { echo "PROBLEMA: o navegador $n não veio, e as análises dele não valem: $(tail -3 /tmp/instala.txt 2>/dev/null | tr '\n' ' ' | cut -c1-300)" | tee -a "$R"; }
+  done
   [ -f app-icon-192.png ] && [ -f brand-logo.webp ] || { python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 scripts/build_app_icons.py; python3 scripts/build_brand_logo.py; } >/dev/null
   if [ -z "${ORIGEM:-}" ]; then export ORIGEM=http://127.0.0.1:8765/; python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 & sleep 2; fi
 }
@@ -35,9 +42,9 @@ case "$G" in
   toques)       navegador $M; faz 14 node analise/toques.cjs 500 1,2,3 chromium 1; faz 9 node analise/toques.cjs 400 4,5 chromium 0; case "$M" in *firefox*) faz 9 node analise/toques.cjs 400 6,7 firefox 1 ;; esac
                 case "$M" in *webkit*) SEM=voltar,avancar,recarregar NOHIST=1 faz 9 node analise/toques.cjs 400 8,9 webkit 1 ;; esac ;;   # (o WebKit do Linux cai ao voltar e recarregar, até numa página de 10 linhas)
   antigas)      navegador $M; for m in $M; do IMAGENS="$PWD" faz 22 node analise/versoes_antigas.cjs . $m "$P"; done ;;
-  porteiro)     python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 scripts/build_standalone.py >/dev/null; faz 45 python3 analise/porteiro.py . 200 "${P%%/*}" ;;
-  folhetos)     leitor; faz 50 python3 analise/folhetos_reais.py "$P" 220 ;;
-  futuro)       python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; navegador chromium; read -r I F <<< "$(trimestre)"; faz 30 python3 analise/robo_no_futuro.py "$I" "$F"; faz 20 python3 analise/pagina_no_futuro.py "$I" "$F" 7; faz 6 python3 analise/meia_noite.py "$F" ;;
+  porteiro)     python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 scripts/build_standalone.py >/dev/null; faz 45 python3 analise/porteiro.py . 200 "${P%%/*}"; faz 25 python3 analise/leitor_e_porteiro.py "$P" ;;
+  folhetos)     leitor; [ "${P%%/*}" != 1 ] || faz 10 python3 analise/leituras_cortadas.py; faz 50 python3 analise/folhetos_reais.py "$P" "${VERSOES:-220}" ;;
+  futuro)       python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; navegador chromium; read -r I F <<< "$(trimestre)"; faz 45 python3 analise/robo_no_futuro.py "$I" "$F"; faz 20 python3 analise/pagina_no_futuro.py "$I" "$F" 7; faz 6 python3 analise/meia_noite.py "$F" ;;
   robos)        python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; faz 65 python3 analise/mutantes_robos.py "PARTE=$P" ;;
   mutacao)      # primeiro "mutacao lista" (deixa mudancas.json), depois "mutacao 1/14"…
                 EXTRAS="acorn@8"; navegador chromium; python3 scripts/build_standalone.py >/dev/null

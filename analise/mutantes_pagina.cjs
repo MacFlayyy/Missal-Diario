@@ -3,7 +3,7 @@
    ou o trecho não faz diferença, ou falta um teste ali. Só muda o que as auditorias executam (o resto sai na lista de cobertura).
    Primeiro passa tudo pelo retrato (segundos cada); no tempo que sobra, o que ele não percebeu vai para as outras auditorias.
    Os que já foram lidos e não fazem diferença estão em pontos_conhecidos.txt (pelo código no fim da linha) e não saem de novo.
-   Uso:  node analise/mutantes_pagina.cjs lista mudancas.json            (mede a cobertura e lista todas as mudanças possíveis)
+   Uso:  node analise/mutantes_pagina.cjs lista mudancas.json            (mede a cobertura e lista todas as mudanças possíveis; SEM_COBERTURA=1 lista sem medir)
          node analise/mutantes_pagina.cjs roda mudancas.json 3/14 60 3   (parte 3 de 14, 60 mudanças, 3 de cada vez) */
 const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto'), {spawn} = require('child_process'), acorn = require('acorn');
 const RAIZ = path.resolve(__dirname, '..'), [, , MODO, ARQ, PARTE = '1/1', QUANTOS = '40', JUNTOS = '2'] = process.argv;
@@ -11,6 +11,19 @@ const AUDITORIAS = (process.env.SO || 'retrato-audit,today-public-audit,behavior
 const TIPOS = {html: 'text/html', js: 'text/javascript', json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', jpg: 'image/jpeg', ico: 'image/x-icon', txt: 'text/plain', xml: 'text/xml'};
 const conhecidos = new Set(fs.readFileSync(path.join(__dirname, 'pontos_conhecidos.txt'), 'utf8').split(/\s+/));
 const original = {'index.html': fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8'), 'sw.js': fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8')};
+
+// O desenho antigo, que ninguém vê (de … até …): mudar ali não muda nada na tela. Quando for apagado da página, tirar daqui.
+const DESENHO_ANTIGO = [['const liturgicalPalettes = {', 'rosa:     {accent:"#a95870"'], ['function applyLiturgicalColor(', 'target.textContent=pretty;'],
+  ['function formatCelebrationModeDate(', 'return displayWeekday+" • "+formatSelectedDate(dateKey);'], ['document.getElementById("dec24MassChoice")?.addEventListener(', 'if(legacyUi) requestAnimationFrame(()=>{'],
+  ['function updateSundayPreviewNote(){', 'note.hidden=!sundayPreview ||'], ['const dateMenuHome=', 'document.getElementById("nextBtn").addEventListener("click"'],
+  ['if(window.matchMedia("(hover: none) and (pointer: coarse)").matches){', 'const prepareLabels='], ['function prepareEscapeHtml(', 'document.getElementById("prepareMissalOverlay")?.addEventListener("click",e=>'],
+  ['let leafletReaderPreviousFocus=null;', 'const LEAFLET_OPENS_ORIGINAL_TAB=true;'], ['document.getElementById("leafletReaderClose")?.addEventListener(', 'btn.disabled=window.currentDateKey===brasiliaTodayKey();'],
+  ['function updateMobileHeader(){', '\nupdateMobileHeader();'], ['const backToTop = document.getElementById("backToTop");', "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();"]];
+const escondido = DESENHO_ANTIGO.map(([de, ate]) => {
+  const h = original['index.html'], i = h.indexOf(de), f = h.indexOf(ate, i);
+  if (i < 0 || f < 0 || h.indexOf(de, i + 1) > 0) { console.log(`PROBLEMA: não achei na página este trecho do desenho antigo (mudou ou foi apagado): ${de}`); return [0, 0]; }
+  return [i, h.indexOf('\n', f + 1)];
+});
 
 function scripts() {   // pedaços de JavaScript: [arquivo, onde começa, texto]
   const out = [['sw.js', 0, original['sw.js']]], h = original['index.html'];
@@ -92,37 +105,43 @@ async function lista() {
   };
   const todas = [];
   for (const [arquivo, base, src] of scripts()) {
-    // (o navegador não mede o Service Worker: ali entra tudo, com as auditorias que o usam)
+    if (process.env.SEM_COBERTURA) { todas.push(...mudancas(arquivo, base, src).map(x => ({...x, em: arquivo === 'sw.js' ? ['test_sw'] : AUDITORIAS}))); continue; }
+    // (o navegador não mede o Service Worker: ali entra tudo; quem confere é o teste próprio dele, e depois as auditorias que o usam)
     const por = AUDITORIAS.map(a => arquivo === 'sw.js' ? new Uint8Array(src.length).fill(+['behavior-audit', 'full-site-audit'].includes(a)) : executado(a, src));
     const m = mudancas(arquivo, base, src).map(x => ({...x, em: AUDITORIAS.filter((_, k) => por[k][x.a - base])})), dentro = m.filter(x => x.em.length); todas.push(...dentro);
     let letras = 0; for (let i = 0; i < src.length; i++) letras += por.some(u => u[i]);
     console.log(`${arquivo} linha ${original[arquivo].slice(0, base).split('\n').length}: ${src.length} letras, ${(100 * letras / Math.max(1, src.length)).toFixed(1)}% executadas, ${dentro.length} mudanças possíveis (${m.length - dentro.length} em trecho que nenhuma auditoria executa)`);
   }
+  const visiveis = todas.filter(m => m.arquivo !== 'index.html' || !escondido.some(([i, f]) => m.a >= i && m.a < f));
+  console.log(`${todas.length - visiveis.length} mudanças no desenho antigo, que ninguém vê: ficam de fora`); todas.splice(0, todas.length, ...visiveis);
   // sempre na mesma ordem embaralhada, para poder repetir
   let x = 23; const sorte = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
   for (let i = todas.length - 1; i > 0; i--) { const j = Math.floor(sorte() * (i + 1)); [todas[i], todas[j]] = [todas[j], todas[i]]; }
   fs.writeFileSync(ARQ, JSON.stringify(todas)); console.log(`FIM lista: ${todas.length} mudanças possíveis`); process.exit(0);
 }
 
+const linhaDe = m => original[m.arquivo].slice(0, m.a).split('\n').length, limpo = s => s.replace(/\s+/g, ' ').slice(0, 110);
+const texto = m => { const o = original[m.arquivo]; return `${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`; };
+const codigo = m => crypto.createHash('sha1').update(m.arquivo + ' ' + texto(m)).digest('hex').slice(0, 8), descreve = m => `${m.arquivo}:${linhaDe(m)} ${texto(m)} [${codigo(m)}]`;   // (o código não depende do número da linha)
+
 async function roda() {
-  const [n, de] = PARTE.split('/').map(Number), minhas = JSON.parse(fs.readFileSync(ARQ, 'utf8')).filter((_, i) => i % de === n - 1).slice(0, +QUANTOS), t0 = Date.now(), MIN = +(process.env.MINUTOS || 50);
+  const so = process.env.SO_ESTES && new Set(fs.readFileSync(process.env.SO_ESTES, 'utf8').split(/[\s[\]]+/));   // só os pontos com estes códigos: para ver se um teste novo os percebe
+  const [n, de] = PARTE.split('/').map(Number), minhas = JSON.parse(fs.readFileSync(ARQ, 'utf8')).filter(m => !so || so.has(codigo(m))).filter((_, i) => i % de === n - 1).slice(0, +QUANTOS), t0 = Date.now(), MIN = +(process.env.MINUTOS || 50);
   { // Antes de tudo: sem mudança nenhuma, a primeira auditoria tem de passar; senão pareceria que todos os defeitos são percebidos.
     const s = await servidor({mudado: {}}), f = await auditar(AUDITORIAS[0], s.address().port); s.close();
     if (f.length) { console.log(`PROBLEMA: ${AUDITORIAS[0]} já falha sem mudança nenhuma; o resultado não valeria nada: ${f[0]}`); process.exit(0); }
   }
-  const linhaDe = m => original[m.arquivo].slice(0, m.a).split('\n').length, limpo = s => s.replace(/\s+/g, ' ').slice(0, 110);
   const total = minhas.length, resto = [], quem = {}, cedo = MIN * (AUDITORIAS.length > 1 ? 0.7 : 1); let feitas = 0, cegos = 0, lidos = 0;
-  const texto = m => { const o = original[m.arquivo]; return `${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`; };
-  const codigo = m => crypto.createHash('sha1').update(m.arquivo + ' ' + texto(m)).digest('hex').slice(0, 8), descreve = m => `${m.arquivo}:${linhaDe(m)} ${texto(m)} [${codigo(m)}]`;   // (o código não depende do número da linha)
   await Promise.all(Array.from({length: +JUNTOS}, async () => {
     const estado = {mudado: {}}, s = await servidor(estado), porta = s.address().port;
     const percebe = async (m, quais) => {
       const o = original[m.arquivo]; estado.mudado = {[m.arquivo]: o.slice(0, m.a) + m.novo + o.slice(m.b)};
-      for (const a of quais) if (m.em.includes(a) || a === AUDITORIAS[0]) { const f = await auditar(a, porta); if (f.length) { quem[a] = (quem[a] || 0) + 1; return true; } }
+      // (behavior-audit confere sempre: ele recarrega a página muitas vezes, e a medida do que cada auditoria executa se perde na recarga)
+      for (const a of quais) if (m.em.includes(a) || a === quais[0] || a === 'behavior-audit') { const f = await auditar(a, porta); if (f.length) { quem[a] = (quem[a] || 0) + 1; return true; } }
       return false;
     };
     const minutos = () => (Date.now() - t0) / 60000;
-    while (minhas.length && minutos() < cedo) { const m = minhas.shift(); feitas++; if (!await percebe(m, AUDITORIAS.slice(0, 1))) conhecidos.has(codigo(m)) ? lidos++ : resto.push(m); }
+    while (minhas.length && minutos() < cedo) { const m = minhas.shift(); feitas++; if (!await percebe(m, m.arquivo === 'sw.js' ? ['test_sw'] : AUDITORIAS.slice(0, 1))) conhecidos.has(codigo(m)) ? lidos++ : resto.push(m); }
     while (resto.length && minutos() < MIN) { const m = resto.shift(); if (AUDITORIAS.length > 1 && await percebe(m, AUDITORIAS.slice(1))) continue; cegos++; console.log('PONTO CEGO: ' + descreve(m)); }
     s.close();
   }));

@@ -7,8 +7,9 @@ Junta numa só rede as conferências que antes eram feitas à mão:
    rápido × páginas das fitas, cor × código da cor, textos quebrados
    (undefined, espaços duplos, palavra repetida, parênteses/aspas abertos).
 2. Calendário: de hoje em diante, cada dia precisa bater com o motor do
-   calendário litúrgico (cor, tempo, página da Missa e do Prefácio), a não ser
-   nas partes conferidas no folheto oficial.
+   calendário litúrgico (cor, tempo, página da Missa e do Prefácio). Nas partes
+   conferidas no folheto oficial, a escolha é dele, mas a página e o título têm
+   de andar juntos no Missal; nome, santo, observação e Missa são os do calendário.
 3. Página HTML: um único <main>, nenhum id repetido, toda referência ARIA e
    todo label apontando para um id que existe, nenhum link interno quebrado.
 
@@ -28,7 +29,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import liturgical_calendar as lc  # noqa: E402
-from ritos_texts import ACLAMACOES, ATO_PENITENCIAL, SAUDACOES, has_leaflet, leaflet_verified_parts  # noqa: E402
+from ritos_texts import (ACLAMACOES, ATO_PENITENCIAL, BLESSING_OPENINGS, OE_BY_PAGE, SAUDACOES,  # noqa: E402
+                         christmas_night, has_leaflet, leaflet_verified_parts, link_of_day)
 
 WEEKDAYS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira",
             "Sexta-feira", "Sábado", "Domingo"]
@@ -49,6 +51,7 @@ problems: list[str] = []
 
 # Como começa o título de cada fita (a da Missa leva o nome do dia) e o tipo de cada campo dela.
 TITLE_STARTS = {1: "Ritos Iniciais", 3: "Prefácio", 4: "Oração Eucarística", 5: ("Bênção Solene", "Bênção: Oração")}
+MUST_SAY = {1: ("Saudação", "Ato Penitencial"), 4: ("Aclamação",)}      # linhas que não podem faltar na explicação da fita
 TAPE_KINDS = {"page": str, "title": str, "details": list, "verifiedByFolheto": bool, "suggestion": bool, "notIndicated": bool, "pageUnverified": bool}
 
 
@@ -124,8 +127,13 @@ def check_data(data: dict, status: dict) -> None:
                     fail(key, f"fita {t.get('n')}: {field} com valor inesperado: {t[field]!r}")
             if not t.get("details"):
                 fail(key, f"fita {t.get('n')} sem explicação nenhuma")
+            else:
+                labels = [str(row[0]) for row in t["details"] if isinstance(row, list) and row]
+                for needed in MUST_SAY.get(t.get("n"), ()) if t.get("page") not in ("—", None) else ():
+                    if not any(x.startswith(needed) for x in labels):
+                        fail(key, f"fita {t.get('n')} sem a linha “{needed}”")
             for row in t.get("details", []):
-                if not (isinstance(row, list) and len(row) == 2 and all(isinstance(x, str) and x.strip() for x in row)):
+                if not (isinstance(row, list) and len(row) == 2 and all(isinstance(x, str) and re.search(r"[A-Za-zÀ-ÿ]{2}", x) for x in row)):
                     fail(key, f"fita {t.get('n')} com detalhe malformado: {row!r}")
                     break
             else:
@@ -155,11 +163,61 @@ def check_data(data: dict, status: dict) -> None:
         for field in ("folhetoUrl", "folhetoDesktopUrl", "folhetoMobileUrl"):
             if d.get(field) and not str(d[field]).startswith("https://"):
                 fail(key, f"endereço do folheto estranho em {field}: {d[field]!r}")
+            elif d.get(field) and not link_of_day(d[field], day):
+                fail(key, f"folheto de outro dia em {field}: {d[field]}")
         walk_text(d, key)
 
+    sunday = status.get("sundayLeafletDate")
+    for field in ("sundayLeafletDesktopUrl", "sundayLeafletMobileUrl", "sundayLeafletUrl"):
+        if sunday and status.get(field) and (date.fromisoformat(sunday).weekday() != 6 or not link_of_day(status[field], date.fromisoformat(sunday))):
+            fail("status.js", f"folheto do domingo {sunday} com o arquivo de outro dia: {status[field]}")
     through = status.get("availableThrough", "")
     if through not in data:
         fail("status.js", f"availableThrough {through} não existe em data.js")
+
+
+def known_pair(n: int, page: str, title: str, day: date, own: dict) -> bool:
+    """A página e o título dessa fita andam juntos no Missal? Serve para o que veio do folheto: a escolha é
+    dele, mas o par tem de existir (o prefácio X está na p. Y)."""
+    if (page, title) == (own.get("page"), own.get("title")):
+        return True
+    if n == 3:
+        eucharistic = OE_BY_PAGE.get(page, "")
+        names = {name for title_, info in lc._PREFACES.items() if str(info["page"]) == page
+                 for name in (title_, f"{title_} — {info.get('subtitle')}")}
+        return title in names | {"Prefácio próprio — " + lc.PROPER_PREFACE_NAMES.get(page, "?"), "Prefácio próprio da " + eucharistic,
+                                 "Prefácio próprio — " + eucharistic.partition(" — ")[2]} - {"Prefácio próprio da ", "Prefácio próprio — "}
+    if n == 4:
+        return title == OE_BY_PAGE.get(page)
+    if n == 5:
+        return title in {f"Bênção Solene — {name}" for at, name, _ in BLESSING_OPENINGS if at == page} \
+            or title == lc.blessing_title(page, day) and "conforme o folheto" not in title
+    return False
+
+
+def check_leaflet_day(key: str, d: dict, e: dict) -> None:
+    """Dia com folheto: o que ele não muda é igual ao calendário; o que ele escolhe existe no Missal."""
+    day = date.fromisoformat(key)
+    night = christmas_night(d)
+    kept = lc.kept_with_leaflet(day, night)
+    for field in ("celebration", "grade", "saint", "liturgicalNote"):
+        if d.get(field) != kept[field]:
+            fail(key, f"{field} '{d.get(field)}' ≠ calendário '{kept[field]}'")
+    tapes = d["tapes"]
+    if (tapes[1]["page"], tapes[1]["title"]) != (kept["page"], kept["title"]):
+        fail(key, f"Missa p. {tapes[1]['page']} ({tapes[1]['title']}) ≠ calendário p. {kept['page']} ({kept['title']})")
+    for t in tapes:
+        n, own = t["n"], e["tapes"][t["n"] - 1]
+        if n == 2 or not t.get("verifiedByFolheto") and (t["page"], t["title"]) == (own["page"], own["title"]):
+            continue
+        pairs = [(t["page"], t["title"])]
+        if (day.month, day.day) == (12, 24) and n == 3 and " / " in t["page"]:
+            pairs = list(zip(t["page"].split(" / "), t["title"].split(" / ")))      # a da manhã e a do Natal
+        elif night and n == 5 and t["page"] == "578 / 129":
+            pairs = [("578 / 579", t["title"])]                                     # a mesma bênção, no fim da Missa da Noite
+        for page, title in pairs:
+            if not known_pair(n, page, title, day, own):
+                fail(key, f"fita {n}: p. {page} e «{title}» não combinam no Missal")
 
 
 def check_calendar(data: dict) -> None:
@@ -178,6 +236,8 @@ def check_calendar(data: dict) -> None:
             got, want = str(d["tapes"][i]["page"]), str(e["tapes"][i]["page"])
             if got != want and part not in verified:
                 fail(key, f"fita {i + 1} p. {got} ≠ calendário p. {want} (sem folheto que justifique)")
+        if has_leaflet(d):
+            check_leaflet_day(key, d, e)
 
 
 VERIFIED_PAIRS = ROOT / "scripts" / "missal_pages_verified.json"

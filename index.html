@@ -4216,14 +4216,14 @@ body.v3 .prepare-missal-overlay,body.v3 .back-to-top,body.v3 .celebration-exit,b
 body.v3>#dateMenu{display:none!important}
 body.v3{--v-bg:#f3efe9;--v-card:#fff;--v-ink:#241c1a;--v-soft:#5f5550;--v-faint:#71665f;--v-line:#efe7de;--v-num:#7a1824;
   --v-tint:#f7eaea;--v-ok:#2f6a37;--v-okbg:#e7f1e6;--v-tag:#f1ebe3;--v-sh:0 8px 24px rgba(60,30,20,.07);
-  --gl-sat:135%;--gl-t:rgba(255,255,255,.26);--gl-b:rgba(255,255,255,.10);--gl-br:1.02;--gl-line:rgba(255,255,255,.7);--gl-hi:rgba(255,255,255,.95);
+  --gl-sat:135%;--gl-t:rgba(255,255,255,.62);--gl-b:rgba(255,255,255,.52);--gl-br:1.02;--gl-line:rgba(255,255,255,.7);--gl-hi:rgba(255,255,255,.95);
   --gl-ind:rgba(255,255,255,.42);--gl-indl:rgba(255,255,255,.85);--gl-ink:#3d3532;--gl-on:#7a1824;--gl-hole:#fff;--gl-ts:rgba(255,255,255,.5);
   --v-ease:cubic-bezier(.22,.8,.24,1);
   background:var(--v-bg)!important;color:var(--v-ink)!important;margin:0!important;padding:0!important;min-height:100vh;
   font:400 17px/1.5 "Crimson Pro","Crimson Fallback",Georgia,serif!important;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
 html.theme-dark body.v3{--v-bg:#000;--v-card:#1c1c1e;--v-ink:#fff;--v-soft:#b8b8bf;--v-faint:#98989f;--v-line:#38383a;--v-num:#fff;
   --v-tint:#2c2c2e;--v-ok:#8fd19a;--v-okbg:#1f3323;--v-tag:#2c2c2e;--v-sh:none;
-  --gl-sat:180%;--gl-t:rgba(60,60,64,.42);--gl-b:rgba(30,30,32,.38);--gl-br:.92;--gl-line:rgba(255,255,255,.22);--gl-hi:rgba(255,255,255,.28);
+  --gl-sat:180%;--gl-t:rgba(60,60,64,.42);--gl-b:rgba(30,30,32,.38);--gl-br:.55;--gl-line:rgba(255,255,255,.22);--gl-hi:rgba(255,255,255,.28);
   --gl-ind:rgba(255,255,255,.16);--gl-indl:rgba(255,255,255,.22);--gl-ink:#e5e5ea;--gl-on:#fff;--gl-hole:#4a4a4e;--gl-ts:rgba(0,0,0,.4)}
 html.v3-html{background:#f3efe9!important}
 html.theme-dark.v3-html{background:#000!important}
@@ -4275,6 +4275,7 @@ body.v3::before,body.v3::after{display:none!important}
 .v3-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:18px;position:relative}
 #v3 .v3-week button{height:54px;border-radius:16px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 .v3-week small{font-size:12px;font-weight:700;text-transform:uppercase;opacity:.82;line-height:1.3}
+html.theme-dark #v3 .v3-week button small{color:#fff!important}
 .v3-week b{font-size:19px;line-height:1.2;font-weight:700}
 #v3 .v3-week button:disabled{opacity:.42}
 .v3-wi{position:absolute;top:0;left:0;height:54px;width:calc((100% - 24px)/7);border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);overflow:hidden;pointer-events:none;z-index:1;will-change:transform;
@@ -4989,9 +4990,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261223-020003987f57"></script>
-<script src="status.js?v=20261223-020003987f57"></script>
-<script src="devocoes.js?v=20261223-020003987f57"></script>
+<script src="data.js?v=20261223-27d8c2716518"></script>
+<script src="status.js?v=20261223-27d8c2716518"></script>
+<script src="devocoes.js?v=20261223-27d8c2716518"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -7436,7 +7437,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-020003987f57",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-27d8c2716518",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);

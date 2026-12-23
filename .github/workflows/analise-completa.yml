@@ -39,7 +39,8 @@ jobs:
           - {g: toques, p: 1/1}
           - {g: antigas, p: 1/2}
           - {g: antigas, p: 2/2}
-          - {g: porteiro, p: 1/1}
+          - {g: porteiro, p: 1/2}
+          - {g: porteiro, p: 2/2}
           - {g: folhetos, p: 1/4}
           - {g: folhetos, p: 2/4}
           - {g: folhetos, p: 3/4}

@@ -31,8 +31,8 @@ Cada análise escreve linhas `PROBLEMA: …` ou `PONTO CEGO: …` e termina com 
 | `uso` | Outros fusos e idiomas, horas de uso, dados estragados, armazenamento cheio, relógio errado, botões sem internet |
 | `toques` | Milhares de toques, teclas, voltar, girar a tela e recarregar, ao acaso |
 | `antigas` | Quem tem salva qualquer versão já publicada recebe a de hoje? |
-| `porteiro` | Dado estragado de propósito consegue ser publicado? |
-| `folhetos` | Todos os folhetos reais do último ano, lidos de novo; e milhares de leituras ruins: alguma parte errada sai como "Conferido no folheto"? |
+| `porteiro` | Dado estragado de propósito consegue ser publicado? E o contrário: tudo o que o leitor pode aceitar num folheto passa, ou algum folheto certo ficaria de fora? |
+| `folhetos` | Todos os folhetos reais do último ano, lidos de novo; milhares de leituras ruins ao acaso; e cada nome, subtítulo, aclamação e saudação do Missal cortado em cada palavra: alguma parte errada sai como "Conferido no folheto"? |
 | `futuro` | O robô e a página, um dia depois do outro, nos próximos doze meses, com folhetos inventados; e a meia-noite no meio da execução |
 | `robos` | Estragar o código dos robôs, um ponto de cada vez (mais de 3 mil): os testes percebem? |
 | `mutacao` | Estragar o JavaScript da página, um ponto de cada vez (mais de 5 mil): o retrato e as auditorias percebem? |
@@ -49,6 +49,11 @@ Roda sozinho quando a página muda. Não pode depender da velocidade da máquina
 Para conferir isso depois de mexer nele, rodar seis de uma vez. Mudança de propósito: `node scripts/retrato-audit.cjs --gravar` e **ler a diferença** (`git diff scripts/retrato`):
 só pode ter mudado o que era para mudar.
 
+Os robôs têm o deles, `scripts/retrato_robos.py`: folhetos inventados (completos, pela metade, mal lidos, com página errada), um site da arquidiocese de mentira
+(aberto, fechado, fora do ar, com arquivo trocado), devoções, consertos e status, com o relógio parado, comparados com `scripts/retrato/robos_esperado.txt`. Roda junto com os testes. Mudança de propósito: `--gravar` e ler a diferença.
+
+A cópia salva no aparelho (`sw.js`) tem um teste só dela, `scripts/test_sw.cjs`, sem navegador e com o relógio na mão: roda em menos de um segundo, em toda publicação.
+
 ## O que já se sabe (não é defeito)
 
 - **5/6/2027 e outros anos:** Imaculado Coração de Maria no mesmo dia de outra memória obrigatória: as duas ficam facultativas. **17/7:** o Beato Inácio de Azevedo é memória facultativa no Missal (p. 84 e 751).
@@ -58,7 +63,7 @@ só pode ter mudado o que era para mudar.
   análise só mostra os pontos **novos**.
 - **WebKit do Linux:** cai ao recarregar com uma janela aberta e quando o servidor corta a conexão, até numa página de dez linhas. Safari de verdade não foi testado: tudo aqui é simulado.
 - **Chave Pix e código da Cloudflare** aparecem como "senha" no histórico; os dois são públicos.
-- O desenho antigo, que ninguém vê, ainda está no `index.html`: metade do JavaScript que nenhuma auditoria executa é dele.
+- **O desenho antigo**, que ninguém vê, ainda está no `index.html`. Ele fica de fora do grupo `mutacao` (os trechos estão em `DESENHO_ANTIGO`, em `mutantes_pagina.cjs`); quando for apagado, a lista sai junto.
 
 ## O que depende do livro
 

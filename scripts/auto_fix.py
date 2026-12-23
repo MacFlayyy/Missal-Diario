@@ -10,9 +10,10 @@ conferidas no Missal:
    Os dias são gerados com 40 dias de antecedência; assim, uma correção no
    calendário vale também para os que já estavam prontos.
 2. Dia com folheto, correções pontuais: rótulo (dia da semana e data), linha
-   abaixo do título, ciclo, tempo litúrgico, cor e código da cor, ordem das
-   fitas, páginas de Missa e Prefácio sem folheto que as justifique, resumo
-   rápido, espaços duplos ou nas pontas dos textos e campos vazios.
+   abaixo do título, ciclo, tempo litúrgico, cor e código da cor, nome, grau,
+   santo, observação e Missa (o folheto só os confirma), ordem das fitas, página
+   de Prefácio sem folheto que a justifique, resumo rápido, espaços duplos ou nas
+   pontas dos textos e campos vazios.
 3. Se depois disso um dia ainda tiver qualquer problema nas verificações de
    qualidade, o dia inteiro é refeito do zero pelo Missal (sem o folheto) e
    verificado de novo.
@@ -33,8 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import liturgical_calendar as lc  # noqa: E402
-from ritos_texts import (fill_folheto_gaps, has_leaflet,  # noqa: E402
-                         leaflet_verified_parts, quick_from_tapes)
+from ritos_texts import (LEAFLET_LINKS, absent_part, christmas_night, fill_folheto_gaps, has_leaflet,  # noqa: E402
+                         leaflet_verified_parts, link_of_day, quick_from_tapes)
 from validate_daily import load_js_object, save_data  # noqa: E402
 
 DATA_FILE = ROOT / "data.js"
@@ -89,6 +90,12 @@ def refresh_day(key: str, old: dict) -> tuple[dict, list[str]]:
     return new, [f"{key}: dia sem folheto igualado ao calendário do Missal ({', '.join(changed)})"]
 
 
+def drop_wrong_links(key: str, d: dict) -> list[str]:
+    """O botão "Folheto" nunca pode abrir o folheto de outro dia."""
+    wrong = [f for f in LEAFLET_LINKS if d.get(f) and not link_of_day(d[f], date.fromisoformat(key))]
+    return [f"{key}: tirado o folheto de outro dia: {d.pop(f)}" for f in wrong]
+
+
 def fix_entry(key: str, d: dict) -> list[str]:
     day = date.fromisoformat(key)
     e = lc.build_entry(day)
@@ -122,6 +129,31 @@ def fix_entry(key: str, d: dict) -> list[str]:
         d["tapes"] = [by_n.get(n) or e["tapes"][n - 1] for n in range(1, 6)]
         fixes.append(f"{key}: fitas reorganizadas na ordem 1 a 5")
         tapes = d["tapes"]
+
+    # Dia com folheto: nome, grau, santo, observação e Missa continuam sendo os do calendário, que o
+    # folheto só confirma. Assim, uma correção no calendário também chega a um dia com folheto já aplicado.
+    if has_leaflet(d):
+        night = christmas_night(d)
+        kept = lc.kept_with_leaflet(day, night)
+        for field in ("celebration", "grade", "saint", "liturgicalNote"):
+            if d.get(field) != kept[field]:
+                fixes.append(f"{key}: {field} '{d.get(field)}' → '{kept[field]}'")
+                d[field] = kept[field]
+        rites = e["tapes"][0]
+        if (tapes[0].get("page"), tapes[0].get("title")) != (rites["page"], rites["title"]):
+            fixes.append(f"{key}: fita 1 p. {tapes[0].get('page')} ({tapes[0].get('title')}) → p. {rites['page']} ({rites['title']}) (Missal)")
+            if absent_part(rites):           # Sexta-feira Santa e Vigília Pascal: o dia não tem essa parte
+                tapes[0] = rites
+            else:                            # a saudação e o ato penitencial do folheto ficam
+                tapes[0].update(page=rites["page"], title=rites["title"])
+                tapes[0].pop("notIndicated", None)
+        if (tapes[1].get("page"), tapes[1].get("title")) != (kept["page"], kept["title"]):
+            fixes.append(f"{key}: Missa p. {tapes[1].get('page')} ({tapes[1].get('title')}) → p. {kept['page']} ({kept['title']}) (Missal)")
+            if night or tapes[1].get("page") == kept["page"]:
+                tapes[1].update(page=kept["page"], title=kept["title"])
+            else:                            # a página certa ainda precisa ser confirmada na próxima leitura do folheto
+                tapes[1] = e["tapes"][1]
+                d["officialVerifiedParts"] = [n for n in d.get("officialVerifiedParts") or [] if n != 2]
 
     # Missa (fita 2) e Prefácio (fita 3): sem folheto que confirme, seguem o Missal.
     for i in (1, 2):
@@ -172,6 +204,7 @@ def main() -> int:
     fixes: list[str] = []
 
     for key in sorted(k for k in data if k >= today):
+        fixes += drop_wrong_links(key, data[key])
         if not has_leaflet(data[key]):
             data[key], changed = refresh_day(key, data[key])
             fixes += changed

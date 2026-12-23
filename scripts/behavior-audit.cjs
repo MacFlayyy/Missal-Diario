@@ -31,6 +31,7 @@
       escondem o site nem prendem a pessoa numa versão antiga.
   17. Celular deitado: a barra de baixo não esconde botão nenhum, e os nomes dela dão para ler.
   18. Impressão: a data por extenso, o nome livre da fitinha e as marcações em uma folha.
+  20. Barra de baixo: os nomes dos botões dão para ler em qualquer altura da página, nos dois temas.
   19. iPhone que volta de outro site sem avisar os quadros da tela: tudo continua respondendo ao toque.
   20. App instalado no iPhone e no iPad: relógio e bateria legíveis por cima da página, e a câmera não cobre botões.
   21. iPhone antigo (iOS até 14.4), que não separa com "gap" os itens em linha: tudo no mesmo lugar.
@@ -423,6 +424,31 @@ async function phoneOnItsSide() {
   }
   ok(`celular deitado: a barra não esconde nada do painel (${screens} telas)`, screens > 5 && bad.length === 0, JSON.stringify(bad.slice(0, 6)));
   ok('celular deitado: nomes da barra legíveis sobre o vinho', weak.length === 0, JSON.stringify(weak.slice(0, 8)));
+  await b.close();
+}
+
+async function barStaysReadable() {
+  // A barra de baixo é de vidro: ao passar por cima do cartão do Pix (vinho, com o QR code claro), os nomes dos botões sumiam (visto em 23/12/2026).
+  const b = await chromium.launch(), low = [];
+  const lum = c => c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  const ratio = (x, y) => { const [p, q] = [lum(x), lum(y)].sort((m, n) => n - m); return (p + .05) / (q + .05); };
+  for (const theme of ['claro', 'escuro']) {
+    const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/Sao_Paulo'});
+    await blockBeacon(ctx); const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.evaluate(t => setMissalTheme(t), theme); await page.waitForTimeout(400);
+    const names = await page.evaluate(() => [...document.querySelectorAll('.v3-gt span')].map(e => { const r = e.getBoundingClientRect(); return {name: e.textContent, x: r.left, y: r.top, w: r.width, h: r.height, color: getComputedStyle(e).color.match(/\d+/g).slice(0, 3).map(Number)}; }));
+    await page.addStyleTag({content: '.v3-gt span{color:transparent!important;text-shadow:none!important}'});
+    const card = await page.evaluate(() => { const r = document.querySelector('.v3-qrcard').getBoundingClientRect(); return {from: r.top + scrollY - innerHeight + 10, to: r.bottom + scrollY - innerHeight + 90}; });
+    for (let y = Math.max(0, card.from); y < card.to; y += 20) {
+      await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(40);
+      const shot = await page.screenshot({clip: {x: 0, y: 744, width: 390, height: 100}});
+      const seen = await page.evaluate(async ([d, names]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode();
+        const c = Object.assign(document.createElement('canvas'), {width: 390, height: 100}).getContext('2d'); c.drawImage(i, 0, 0);
+        return names.map(n => { const p = c.getImageData(Math.floor(n.x), Math.floor(n.y - 744), Math.floor(n.w), Math.floor(n.h)).data, out = []; for (let k = 0; k < p.length; k += 12) out.push([p[k], p[k + 1], p[k + 2]]); return out; }); }, [shot.toString('base64'), names]);
+      names.forEach((n, i) => { const r = seen[i].map(c => ratio(n.color, c)).sort((p, q) => p - q), v = r[Math.floor(r.length / 10)]; if (v < 4.5) low.push(`${theme} ${n.name} ${Math.round(y)}: ${v.toFixed(2)}`); });
+    }
+    await ctx.close();
+  }
+  ok('barra de baixo: nomes legíveis também por cima do cartão do Pix, nos dois temas', low.length === 0, low.slice(0, 5).join(' | '));
   await b.close();
 }
 
@@ -985,6 +1011,7 @@ async function weakSignal() {
   await copiedText();
   await copyAndImageMatchScreen();
   await forcedDark();
+  await barStaysReadable();
   await insideApps();
   await phoneOnItsSide();
   await installedOnIphone();

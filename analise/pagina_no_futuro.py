@@ -35,9 +35,10 @@ desde = (date.fromisoformat(max(reais)) + timedelta(days=1)).isoformat() if reai
 dia, dias, ruins = inicio, 0, 0
 while dia <= fim:
     achados = rf.um_dia(pasta, f"{dia}T06:00:00", desde)
-    env = dict(os.environ, FAKE_ISO=f"{dia}T09:00:00-03:00", NODE_OPTIONS=f"--require {rf.AQUI / 'relogio' / 'navegador.cjs'}", AUDIT_CHROMIUM_ONLY="1", AUDIT_SKIP_PUBLIC="1", AUDIT_SKIP_PDF="1", AUDIT_ORIGIN=origem)
+    # (A cópia fica em outra pasta: sem o NODE_PATH, o Node não acha o Playwright instalado aqui.)
+    env = dict(os.environ, NODE_PATH=os.environ.get("NODE_PATH") or str(rf.AQUI.parent / "node_modules"), FAKE_ISO=f"{dia}T09:00:00-03:00", NODE_OPTIONS=f"--require {rf.AQUI / 'relogio' / 'navegador.cjs'}", AUDIT_CHROMIUM_ONLY="1", AUDIT_SKIP_PUBLIC="1", AUDIT_SKIP_PDF="1", AUDIT_ORIGIN=origem)
     r = subprocess.run(["node", "scripts/auditoria-do-dia.cjs"], cwd=pasta, env=env, capture_output=True, text=True, timeout=1500)
-    achados += [x[:260] for x in r.stdout.splitlines() if re.match(r"FAIL|FALHA", x)] or ([f"a auditoria parou: {r.stderr[-300:]}"] if r.returncode else [])
+    achados += [x[:260] for x in r.stdout.splitlines() if re.match(r"FAIL|FALHA", x)] or ([f"a auditoria parou: {next((x for x in r.stderr.splitlines() if 'Error' in x), r.stderr[-300:])}"] if r.returncode else [])
     for a in achados[:5]:
         print(f"PROBLEMA: {dia}: {a}", flush=True)
     ruins, dias, dia = ruins + len(achados), dias + 1, dia + timedelta(days=passo)

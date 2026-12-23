@@ -22,15 +22,16 @@ def ler(pasta):
 
 
 def copia_para_teste():
-    """Cópia do repositório em que as conferências "para sempre" (iguais todo dia, e demoradas) só rodam com SEMPRE=1."""
+    """Cópia do repositório em que as conferências "para sempre" (iguais todo dia, e demoradas) só rodam com SEMPRE=1, e as que têm relógio próprio, com SEMANA=1."""
     pasta = Path(tempfile.mkdtemp(prefix="futuro-")) / "site"
     shutil.copytree(RAIZ, pasta, ignore=shutil.ignore_patterns(".git", "node_modules", "analise"))
-    for nome, chamadas in (("check_quality", ["check_engine_forever()", "check_cycle_400_years()", "check_devotions_forever()"]), ("test_special_days", ["check_future_days()"])):
+    for nome, quando, chamadas in (("check_quality", "SEMPRE", ["check_engine_forever()", "check_cycle_400_years()", "check_devotions_forever()"]),
+                                   ("test_special_days", "SEMPRE", ["check_future_days()"]), ("test_special_days", "SEMANA", ["check_robot_portrait()", "check_saved_copy()"])):
         arq = pasta / "scripts" / f"{nome}.py"
         s = arq.read_text(encoding="utf-8")
         for c in chamadas:
             assert f"\n    {c}\n" in s, f"não achei {c} em {nome}.py"
-            s = s.replace(f"\n    {c}\n", f"\n    __import__('os').environ.get('SEMPRE') and {c}\n", 1)
+            s = s.replace(f"\n    {c}\n", f"\n    __import__('os').environ.get('{quando}') and {c}\n", 1)
         arq.write_text(s, encoding="utf-8")
     return pasta
 
@@ -57,6 +58,8 @@ def diferencas(pasta):
 def um_dia(pasta, quando, desde, ate=None):
     """Roda o robô nesse instante; devolve a lista de problemas."""
     env = dict(os.environ, PYTHONPATH=str(AQUI / "relogio"), FAKE_NOW=quando, FOLHETOS_DESDE=desde, FOLHETOS_ENCONTRADOS=str(pasta.parent / "encontrados.txt"))
+    if date.fromisoformat(quando[:10]).toordinal() % 7 == 0:
+        env["SEMANA"] = "1"   # os retratos têm de dar o mesmo em qualquer dia
     for passo in PASSOS:
         if passo == "comparar":
             ruins = diferencas(pasta)

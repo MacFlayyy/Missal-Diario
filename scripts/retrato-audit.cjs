@@ -361,6 +361,13 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.p.evaluate(() => render('2026-12-23')); await t.p.clock.runFor(1000); await t.p.clock.pauseAt(new Date('2026-12-23T23:59:50-03:00')); await t.feito(); await passo('passa da meia-noite', 20000);
   });
 
+  // Quem está vendo outro dia continua nele quando vira o dia; quem está no de hoje passa para o novo, com ou sem internet.
+  for (const [nome, rede, dia] of [['no Natal, com internet', {}, '2026-12-25'], ['no Natal, sem internet', {fora: true}, '2026-12-25'], ['no dia de hoje, sem internet', {fora: true}, '']])
+    await sessao(b, 'Meia-noite ' + nome, {hoje: '2026-12-23T23:59:40', status: {availableThrough: '2026-12-24', leafletPreviews: ['2026-12-24', '2026-12-25'], contentVersion: 'a', lastSuccessfulUpdateAt: '1'}, antes: servidor}, async t => {
+      await t.abre(); await t.p.evaluate(s => sessionStorage.setItem('servidor', JSON.stringify(s)), {...rede, ate: '2026-12-24'}); if (dia) await t.dia(dia); await t.p.evaluate(() => dispatchEvent(new Event('pointerdown'))); await t.feito();
+      relato.push('== vira o dia'); await t.recarregou(30000); relato.push(...await t.feito(), await t.p.evaluate(() => 'mostra ' + window.currentDateKey));
+    });
+
   await sessao(b, 'Aberta antes de o robô publicar o dia', {hoje: '2026-12-23T00:10:00', status: {availableThrough: '2026-12-22', contentVersion: 'a', lastSuccessfulUpdateAt: '1'}, antes: servidor}, async t => {
     await t.abre(); await t.foto('abre'); await t.p.evaluate(() => sessionStorage.setItem('servidor', JSON.stringify({ate: '2026-12-22'}))); await t.recarregou(61000); relato.push(...await t.feito());
     await t.p.evaluate(() => sessionStorage.setItem('servidor', JSON.stringify({ate: '2026-12-23'}))); await t.recarregou(61000); await t.feito();

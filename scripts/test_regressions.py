@@ -1025,13 +1025,14 @@ def check_leaflet_preface_names():
         got, _ = U.leaflet_oe_prefacio(f"Oração Eucarística II - MR., p.536 — {title}")
         assert (got[1] if got else None) == (page if " — " in title else None), (title, got)
     # Número do prefácio e página em conflito, sem subtítulo: dúvida, fica como sugestão.
-    for text in ("Prefácio da Santíssima Eucaristia II - MR., p.486", "Prefácio dos Domingos do Tempo Comum IV - MR., p.471"):
+    # ("Advento I" na p. 452: ou é o IA, sem o "A", ou é o I, com o 451 mal lido.)
+    for text in ("Prefácio da Santíssima Eucaristia II - MR., p.486", "Prefácio dos Domingos do Tempo Comum IV - MR., p.471", "Prefácio do Advento I - M.R., p.452"):
         assert U.leaflet_oe_prefacio("Oração Eucarística II - MR., p.536 — " + text)[0] is None, text
     leaflets = {
         "Prefácio do Advento IA — Cristo, Se-\nnhor e Juiz da História - MR., p.452 Oração Eucarística III - MR, p.545": "452",
         "Oração Eucarística II - MR., p.536 — Prefácio do Advento Il - A\ndupla espera de Cristo - MR., p.453": "453",
         "Prefácio dos Fiéis De-\nfuntos IV - Da vida terrena à glória\ndo céu - MR,., p.518": "521",
-        "Prefácio do Advento I - M.R., p.452": "452",
+        "Prefácio do Advento I - Cristo, Senhor e Juiz - M.R., p.452": "452",
     }
     for text, page in leaflets.items():
         pref, _ = U.leaflet_oe_prefacio(text)
