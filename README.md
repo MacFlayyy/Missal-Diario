@@ -5,7 +5,7 @@ Site preparado para funcionar sem atualização manual.
 ## O que ele faz
 
 - abre automaticamente na data atual (fuso de Brasília);
-- preserva o histórico desde 30/09/2026 e gera novas datas automaticamente, com 40 dias de antecedência;
+- guarda os últimos 400 dias (e de 30/09 a 31/12/2026) e gera novas datas automaticamente, com 40 dias de antecedência;
 - usa o Missal Romano CNBB 2023 como base das páginas;
 - mantém marcações futuras como **sugestão** quando ainda não há folheto oficial;
 - prepara e confere o dia seguinte às 18h, 21h, 22h, 22h20, 22h40, 23h, 23h20 e 23h40, e confere de novo o dia já publicado às 04h, 04h30, 04h50, 05h, 05h10, 05h30 e 06h (horário de Brasília); o GitHub pode atrasar o início real;
@@ -269,3 +269,7 @@ Estas verificações aumentam a segurança, mas não garantem acerto litúrgico 
 - **"Reduzir movimento" ligado no aparelho:** a página aparecia por partes, de cima para baixo, porque uma regra dava uma transição mínima a tudo. Agora aparece de uma vez.
 - **Endereço errado:** `404.html` mostra "Página não encontrada" em português, com o botão para o Missal de hoje. Todos os caminhos dela partem da raiz (`/`).
 - **Quem instalou pelo endereço antigo (github.io, até 17/11/2026):** com internet, o ícone abre o site novo. Sem internet, abre a cópia de novembro, e isso não dá para corrigir daqui: é preciso apagar o ícone e instalar de novo pelo `missaldiario.com.br`.
+- **Servidor com problema, com o site já salvo no aparelho:** uma página de erro do GitHub (404, 500, 503) tomava o lugar do site, e um celular sem espaço ficava preso na versão antiga. Agora vale a cópia salva, e a versão nova entra mesmo sem espaço para guardar (`sw.js`).
+- **Celular deitado:** a barra de baixo escondia o botão "Noite de Natal" em 24/12, e "Celebração" e "Calendário" sumiam sobre o vinho (contraste 2,4). O painel ganhou espaço no fim e, em tela baixa, o vidro da barra é mais cheio.
+- **24/12:** na "Visão geral", a etiqueta diz de qual Missa é o folheto ("Conferido no folheto (Missa da Noite)"); na "Missa da manhã", nada manda conferir um folheto que não é o dela, e só aparecem as linhas da Missa escolhida. Em 25/12 e em Finados, a etiqueta traz a página que está no folheto.
+- **Instalar app:** se o Android recusa a janela de instalação, aparece a explicação de como fazer pelo menu.

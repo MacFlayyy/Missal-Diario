@@ -26,6 +26,9 @@
   13. Site aberto dentro do Instagram, do Facebook etc.: Gerar imagem e Instalar dizem o que fazer.
   14. Em todos os dias, o texto copiado e a imagem trazem o que a tela mostra.
   15. Com "Reduzir movimento" ligado no aparelho, a página aparece de uma vez.
+  16. Com o site salvo: servidor fora do ar, um arquivo que falha ou aparelho sem espaço não
+      escondem o site nem prendem a pessoa numa versão antiga.
+  17. Celular deitado: a barra de baixo não esconde botão nenhum, e os nomes dela dão para ler.
    Sai com código 1 se qualquer verificação falhar. */
 // Permite simular rede lenta também nas buscas feitas pelo Service Worker.
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
@@ -143,6 +146,38 @@ async function serviceWorker() {
   await ctx.setOffline(true); await page.reload(); await page.waitForTimeout(1500);
   const title = await page.evaluate(() => (document.getElementById('v3Title') || {}).textContent || '');
   ok('offline: abre com o dia', title.trim().length > 3 && !/carregando/i.test(title), title);
+  await b.close();
+}
+
+async function savedCopyBeatsErrors() {
+  // Com o site salvo no aparelho, um problema no servidor (GitHub fora do ar, um arquivo que falha) não pode
+  // aparecer para a pessoa: vale a cópia salva. Antes, a página de erro do servidor tomava o lugar do site.
+  const b = await chromium.launch();
+  for (const [name, broken, sick] of [
+    ['servidor fora do ar (503)', () => true, null],
+    ['só as marcações falham (500)', u => /data\.js/.test(u), null],
+    ['aparelho sem espaço, versão nova do sw.js', () => false, 'const cheio=async()=>{throw new DOMException("sem espaço","QuotaExceededError");};Cache.prototype.put=cheio;Cache.prototype.addAll=cheio;']]) {
+    const ctx = await b.newContext({viewport: {width: 390, height: 844}, timezoneId: 'America/Sao_Paulo'}); await blockBeacon(ctx);
+    let on = false, newer = false;
+    await ctx.route(ORIGIN + '**', async r => {
+      const u = r.request().url();
+      if (on && broken(u)) return r.fulfill({status: 503, contentType: 'text/html', body: '<title>Erro</title><h1>Serviço indisponível</h1>'});
+      if (newer && /sw\.js/.test(u)) { const f = await r.fetch(); return r.fulfill({response: f, body: sick + (await f.text()).replace(/(missal-diario-)[^"]+/, '$1nova')}); }
+      if (newer && (/index\.html/.test(u) || u === ORIGIN)) { const f = await r.fetch(); return r.fulfill({response: f, body: (await f.text()).replace('<title>', '<title>NOVA ')}); }
+      return r.continue().catch(() => {});
+    });
+    const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(2500); await page.reload({waitUntil: 'load'}); await page.waitForTimeout(800);
+    if (sick) {   // o espaço acaba com o site já salvo, sai uma página nova e depois um sw.js novo
+      newer = true; await ctx.serviceWorkers()[0].evaluate(code => { (0, eval)(code); }, sick);
+      await page.goto(URL, {waitUntil: 'load'}).catch(() => {}); const first = await page.title();
+      ok('site salvo: aparelho sem espaço recebe a página nova', first.startsWith('NOVA'), first);
+      await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await page.waitForTimeout(2500);
+    } else on = true;
+    await page.goto(URL, {waitUntil: 'load'}).catch(() => {}); await page.waitForTimeout(1200);
+    const got = await page.evaluate(() => ({aba: document.title, titulo: (document.getElementById('v3Title') || {}).textContent, dias: Object.keys(window.MISSAL_DATA || {}).length}));
+    ok(`site salvo: ${name}`, !!got.titulo && got.dias > 30 && !/não carregaram|cadastrada|Carregando/.test(got.titulo) && (!sick || got.aba.startsWith('NOVA')), JSON.stringify(got));
+    await ctx.close();
+  }
   await b.close();
 }
 
@@ -343,6 +378,38 @@ async function forcedDark() {
   ok('sem poder guardar no aparelho, o tema escolhido vale na hora', await page.evaluate(() => document.documentElement.classList.contains('theme-dark')
     && document.querySelector('#v3MoreSheet [data-theme-choice="escuro"]').getAttribute('aria-pressed') === 'true'));
   await ctx.close();
+  await b.close();
+}
+
+async function phoneOnItsSide() {
+  // Celular deitado: a barra de baixo passa por cima do painel vinho. Em 24/12 ela escondia o botão "Noite de Natal",
+  // e as palavras "Celebração" e "Calendário" sumiam no vinho (contraste 2,4; o mínimo é 4,5).
+  const b = await chromium.launch(), bad = [], weak = []; let screens = 0;
+  for (const [w, h] of [[568, 320], [667, 375], [740, 360], [844, 390], [390, 420]]) {
+    const ctx = await b.newContext({viewport: {width: w, height: h}, isMobile: true, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/Sao_Paulo'});
+    await blockBeacon(ctx); const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(500);
+    const days = await page.evaluate(() => [Object.keys(data).filter(k => k.endsWith('-12-24')).pop(), window.currentDateKey].filter(Boolean));
+    for (const day of days) { screens++;
+      const hidden = await page.evaluate(async k => { render(k); const hero = document.getElementById('v3Hero'), out = []; await new Promise(r => setTimeout(r, 150));
+        for (const e of hero.querySelectorAll('button:not([disabled]),#v3Title,.v3-ii')) { if (!e.getClientRects().length) continue;
+          e.scrollIntoView({block: 'center', behavior: 'instant'}); await new Promise(r => requestAnimationFrame(r));
+          const q = e.getBoundingClientRect(), at = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+          if (!at || at.closest('.v3-glass') || !hero.contains(at)) out.push(k + ' ' + e.textContent.trim().slice(0, 24)); }
+        hero.scrollTop = 0; window.scrollTo(0, 0); return out; }, day);
+      bad.push(...hidden.map(x => `${w}x${h} ${x}`)); }
+    const tabs = await page.evaluate(() => [...document.querySelectorAll('.v3-gt')].map(t => { const q = (t.querySelector('span') || t).getBoundingClientRect(); return {n: t.textContent.trim(), x: q.left, y: q.top, w: q.width, h: q.height, c: getComputedStyle(t).color}; }));
+    const style = await page.addStyleTag({content: '.v3-gt,.v3-gt *{color:transparent!important;stroke:transparent!important;fill:transparent!important}'});
+    const shot = (await page.screenshot()).toString('base64'); await style.evaluate(e => e.remove());
+    weak.push(...(await page.evaluate(async ([d, tabs]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode();
+      const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+      const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, lum = a => .2126 * f(a[0]) + .7152 * f(a[1]) + .0722 * f(a[2]);
+      return tabs.map(t => { const ink = lum(t.c.match(/[\d.]+/g).map(Number)), px = g.getImageData(t.x, t.y, Math.max(1, t.w), Math.max(1, t.h)).data; let low = 99;
+        for (let k = 0; k < px.length; k += 16) { const back = lum([px[k], px[k + 1], px[k + 2]]); low = Math.min(low, (Math.max(ink, back) + .05) / (Math.min(ink, back) + .05)); }
+        return low < 4.5 ? t.n + ' ' + low.toFixed(1) : ''; }).filter(Boolean); }, [shot, tabs])).map(x => `${w}x${h} ${x}`));
+    await ctx.close();
+  }
+  ok(`celular deitado: a barra não esconde nada do painel (${screens} telas)`, screens > 5 && bad.length === 0, JSON.stringify(bad.slice(0, 6)));
+  ok('celular deitado: nomes da barra legíveis sobre o vinho', weak.length === 0, JSON.stringify(weak.slice(0, 8)));
   await b.close();
 }
 
@@ -631,6 +698,15 @@ async function tools(browserType, label) {
     && /Link do site/.test(document.getElementById('v3Toast').textContent)), await now());
   await set('ok'); await tap('install');
   ok(`${label} botão Instalar explica como`, await until(() => /Adicionar à/.test(document.getElementById('v3Toast').textContent)), await now());
+  // Android: o navegador oferece a própria janela de instalação, uma vez só; se ela for recusada, vale a explicação.
+  await set('ok'); await page.evaluate(() => { window.T.invite = no => { const e = new Event('beforeinstallprompt', {cancelable: true});
+    e.prompt = () => { window.T.opened = (window.T.opened || 0) + 1; return no ? Promise.reject(new DOMException('teste', 'NotAllowedError')) : Promise.resolve({outcome: 'dismissed'}); };
+    e.userChoice = Promise.resolve({outcome: 'dismissed'}); window.dispatchEvent(e); }; window.T.invite(false); });
+  await tap('install'); await page.waitForTimeout(300); const asked = await page.evaluate(() => [window.T.opened, document.getElementById('v3Toast').textContent]);
+  await tap('install'); const again = await until(() => /Adicionar à/.test(document.getElementById('v3Toast').textContent) && window.T.opened === 1);
+  await page.evaluate(() => { document.getElementById('v3Toast').textContent = ''; window.T.invite(true); }); await tap('install');
+  ok(`${label} Instalar abre a janela do Android uma vez e, se recusada, explica`, asked[0] === 1 && asked[1] === '' && again
+    && await until(() => window.T.opened === 2 && /Adicionar à/.test(document.getElementById('v3Toast').textContent)), JSON.stringify([asked, again]) + await now());
   await set('ok'); await page.locator('#v3PixCopy').click();
   ok(`${label} chave Pix copiada é a que está escrita`, await until(() => window.T.copied && window.T.copied === document.querySelector('.v3-pixkey').textContent.trim()
     && /Chave Pix copiada/.test(document.getElementById('v3Toast').textContent)), await now());
@@ -725,11 +801,13 @@ async function weakSignal() {
   await layoutShift(chromium, 'Chromium', {width: 390, height: 844});
   await layoutShift(chromium, 'Chromium', {width: 1350, height: 940});
   await serviceWorker();
+  await savedCopyBeatsErrors();
   await leafletOfSelectedDay();
   await copiedText();
   await copyAndImageMatchScreen();
   await forcedDark();
   await insideApps();
+  await phoneOnItsSide();
   await backButton();
   await release();
   await lateRobot();

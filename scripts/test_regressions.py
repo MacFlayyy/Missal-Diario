@@ -355,7 +355,7 @@ def check_cache_safety():
             assert "\\\\s" not in line, "Regex de atualização com barras duplicadas"
     assert "tapes:[]" in html, "Fallback sem dados não deve inventar páginas do Missal"
     assert 'function cacheKey(url)' in sw and 'FILES.has(file)' in sw
-    assert 'await store.put(key,res.clone())' in sw
+    assert 'await store.put(key,copy);' in sw and 'if(res && res.status<400) return res;' in sw, "erro do servidor não pode tomar o lugar da cópia salva"
     assert 'missal-romano-2023-pdf-4' not in html
     assert ':focus-visible' in html
     for name in ("scripts/update_folheto.py","scripts/bump_daily_version.py",

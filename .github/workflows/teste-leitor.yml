@@ -1,0 +1,54 @@
+name: Teste do leitor de folhetos (temporário)
+on:
+  push:
+    branches: ["teste-leitor-folhetos"]
+permissions:
+  contents: read
+jobs:
+  codigo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: |
+          python -m pip install -q pyflakes==3.4.0
+          npm ci --prefix scripts/lint --no-audit --no-fund
+          python scripts/lint/lint_code.py
+  navegadores:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [tema, tres, comportamento, inteira, celular, servidor, macaco-chromium, macaco-webkit, macaco-firefox, macaco-computador]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          for i in 1 2 3; do npm install --no-save playwright@1.56.1 && break; sleep 20; done
+          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium webkit firefox && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
+          for i in 1 2 3; do python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0 && break; sleep 20; done
+          python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          cp teste_leitor/ft/*.cjs scripts/
+          U=http://127.0.0.1:8765/
+          case "${{ matrix.parte }}" in
+            tema) node scripts/tema.cjs $U webkit,firefox,chromium ;;
+            tres) node scripts/navegadores.cjs ${U}index.html ;;
+            comportamento) node scripts/behavior-audit.cjs ;;
+            inteira) node scripts/full-site-audit.cjs && node scripts/deep-visual-audit.cjs ;;
+            celular) node scripts/mobile-visual-audit.cjs && AUDIT_ORIGIN=$U node scripts/today-public-audit.cjs ;;
+            servidor) for m in chromium webkit firefox; do echo "== $m"; cp -r . /tmp/copia_$m; node scripts/sw_falhas.cjs /tmp/copia_$m $m; done ;;
+            macaco-chromium) node scripts/macaco.cjs $U 1000 11,12,13 chromium 1 ;;
+            macaco-webkit) node scripts/macaco.cjs $U 700 21,22,23 webkit 1 ;;
+            macaco-firefox) node scripts/macaco.cjs $U 700 31,32,33 firefox 1 ;;
+            macaco-computador) node scripts/macaco.cjs $U 1000 41,42 chromium 0; node scripts/macaco.cjs $U 500 43 webkit 0 ;;
+          esac

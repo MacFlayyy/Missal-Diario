@@ -4507,6 +4507,14 @@ html.theme-dark .v3-toast{background:rgba(72,72,76,.98)}
   .v3-glass{left:50%;right:auto;width:min(520px,calc(100% - 28px));transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));height:60px}
   .v3-sheet{max-height:94vh}
 }
+/* Tela baixa (celular deitado, tela dividida): a barra passa por cima do painel vinho; vidro mais cheio para as letras não sumirem. */
+@media (max-height:520px){
+  html:not(.theme-dark) .v3-glass{--gl-t:rgba(255,255,255,.92);--gl-b:rgba(255,255,255,.86)}
+}
+/* Deitado e com a barra de baixo: o fim do painel (em 24/12, o botão "Noite de Natal") não fica atrás dela. */
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:899px){
+  .v3-hero{padding-bottom:calc(80px + env(safe-area-inset-bottom));max-height:100dvh}
+}
 @media (max-width:359px){
   .v3-q b{font-size:22px}.v3-q small{font-size:11px}#v3 .v3-title{font-size:30px}
   #v3 .v3-gt{font-size:10.5px}#v3 .v3-r{gap:8px;padding:12px}
@@ -17868,10 +17876,9 @@ function setupInstallButton(){
   });
   btn.addEventListener("click",async()=>{
     if(installPromptEvent){
-      installPromptEvent.prompt();
-      try{await installPromptEvent.userChoice;}catch(e){}
-      installPromptEvent=null;
-      return;
+      const invite=installPromptEvent;
+      installPromptEvent=null;   // cada convite do navegador só pode ser aberto uma vez
+      try{await invite.prompt();return;}catch(_error){/* recusado: explica como fazer pelo menu */}
     }
     if(insideOtherApp()){
       notifyUser("Abra o site no navegador do celular (menu ••• ou ⋮ → “Abrir no navegador”). Lá dá para “Adicionar à tela inicial”.");
@@ -17983,14 +17990,21 @@ function getDisplayEntry(dateKey){
   // Advento. Na outra Missa, nada pode aparecer como "conferido no folheto".
   const folheto=String(base.folhetoDesktopUrl||base.folhetoUrl||base.folhetoMobileUrl||"").split("/").pop();
   const destaMissa=vigilia?/natal/i.test(folheto):(domingo && !!folheto);
+  const outraMissa=folheto && !destaMissa ? "O folheto deste dia é o "+(domingo?"do 4º Domingo do Advento.":"da Missa da Noite.") : "";
+  if(outraMissa) d.note="";   // a observação geral fala das partes conferidas no folheto: aqui não há nenhuma
+  const daOutra=vigilia?/^Manhã$/:/^(Noite de Natal|Vigília do Natal|Vigília|Tarde\/noite)$/;
   for(const t of d.tapes){
     const conferida=destaMissa && t.verifiedByFolheto;
+    // Com a Missa escolhida, as linhas que falam da outra só confundem.
+    if(t.n===2 || t.n===4) t.details=t.details.filter(row=>!daOutra.test(row[0]));
     if(t.verifiedByFolheto && !destaMissa){
       delete t.verifiedByFolheto;
       if(t.n!==2) t.suggestion=true;
+      if(t.n===1) t.details.forEach(row=>{if(!/sugestão$/.test(row[0])) row[0]+=" • sugestão";});
       if(t.n===4){
         t.page="545"; t.title="Oração Eucarística III";
         t.details=[["Aclamação","Mistério da fé! • sugestão"],
+          ["Resposta","Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"],
           ["Uso",vigilia?"Livre escolha na Missa da Vigília; o folheto deste dia é o do 4º Domingo do Advento."
             :"Livre escolha na Missa da manhã; o folheto deste dia é o da Missa da Noite."]];
       }
@@ -17999,17 +18013,17 @@ function getDisplayEntry(dateKey){
     // As duas opções vêm juntas ("453 / 455"): fica só a da Missa escolhida.
     t.page=parte(t.page,lado);
     t.title=titulo[t.n]||parte(t.title,lado);
-    if(t.n===3) t.details=conferida?[["Indicação","Prefácio indicado no folheto oficial"]]:[["Uso","Sugestão: conferir a escolha no folheto oficial."]];
-    if(t.n===5) t.details=conferida?[["Indicação","Bênção Solene indicada no folheto oficial."]]:[["Uso","Sugestão: conferir a escolha no folheto oficial."]];
+    if(t.n===3) t.details=conferida?[["Indicação","Prefácio indicado no folheto oficial"]]:[["Uso","Sugestão"]];
+    if(t.n===5) t.details=conferida?[["Indicação","Bênção Solene indicada no folheto oficial."]]:[["Uso","Sugestão"]];
   }
   d.quick=d.tapes.map(t=>String(t.page)).join(" → ");
   d.liturgicalNote=noite
     ?"Missa da Noite de Natal, a do folheto deste dia. Se à tarde for celebrada a Missa da Vigília: pág. 126."
     :vigilia
-    ?"Missa da Vigília de Natal. Conferir indicações do folheto antes da celebração."
+    ?("Missa da Vigília de Natal. "+outraMissa).trim()
     :domingo
     ?"Missa do 4º Domingo do Advento. À tarde e à noite celebra-se a Vigília do Natal."
-    :"Missa da manhã do dia 24, ainda no Advento. Conferir o folheto.";
+    :("Missa da manhã do dia 24, ainda no Advento. "+outraMissa).trim();
   return d;
 }
 // 24/12 com o folheto da Missa da Noite: a segunda opção é a pág. 128, não a 126.
@@ -19230,6 +19244,13 @@ document.addEventListener("visibilitychange",()=>{
     checkPublishedVersion(true);
   }
 });
+// Página devolvida pelo botão "voltar" sem recarregar (guardada inteira na memória do navegador).
+window.addEventListener("pageshow",event=>{
+  if(event.persisted){
+    refreshIfBrasiliaDayChanged();
+    checkPublishedVersion(true);
+  }
+});
 // A troca do dia (meia-noite) é agendada ao segundo, com checagem de segurança
 // após retorno à aba e a cada minuto (evita trabalho por segundo).
 function scheduleNextFiveAMRelease(){
@@ -19262,12 +19283,11 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-f3bbbd206b8a",{updateViaCache:"none"});
-      await reg.update();
-      window.addEventListener("focus",()=>reg.update());
-      document.addEventListener("visibilitychange",()=>{
-        if(!document.hidden) reg.update();
-      });
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-a9f48202d099",{updateViaCache:"none"});
+      const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
+      again();
+      window.addEventListener("focus",again);
+      document.addEventListener("visibilitychange",()=>{ if(!document.hidden) again(); });
     }catch(e){}
   });
 }
@@ -19385,8 +19405,19 @@ updateBackToTop();
     return "url('data:image/svg+xml,"+encodeURIComponent(svg)+"') 0 0/100% 100% no-repeat "+colors[0];
   }
 
+  /* Dia com mais de uma Missa: o folheto traz só uma, e a etiqueta diz qual (24/12: a da Noite; 25/12: a da pág. 132). */
+  function leafletMass(d,t){
+    var mass=String(((d.tapes||[])[1]||{}).page||"");
+    if(/ 24\/12\//.test(String(d.label||"")) && mass.indexOf(" / ")>0){
+      var file=String(d.folhetoDesktopUrl||d.folhetoUrl||d.folhetoMobileUrl||"").split("/").pop();
+      return " ("+(!/natal/i.test(file)?"Missa da manhã":december24HasNightMass(d)?"Missa da Noite":"Missa da Vigília")+")";
+    }
+    if(t.n!==2 || mass.indexOf(" / ")<0) return "";
+    var seen=/folheto oficial \((pág\. [\d a]+)\)/.exec((t.details||[]).map(function(row){return row[1];}).join(" "));
+    return seen?" ("+seen[1]+")":"";
+  }
   function origin(d,t){
-    if(t.verifiedByFolheto) return ["Conferido no folheto",true];
+    if(t.verifiedByFolheto) return ["Conferido no folheto"+leafletMass(d,t),true];
     if(t.fromMissal) return [t.n===3?"Indicado no Missal":"Indicada no Missal",true];
     if(t.suggestion) return ["Sugestão",false];
     if(t.n===2 && !t.pageUnverified && !noPageIndicated(t)){
