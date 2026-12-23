@@ -30,7 +30,7 @@ case "$G" in
                 python3 analise/nomes_dados.py /tmp/nomes.json; faz 10 node analise/nomes.cjs /tmp/nomes.json; faz 10 node analise/nomes_imagem.cjs /tmp/nomes.json ;;
   navegadores)  navegador $M; faz 20 node analise/navegadores.cjs "${M// /,}"; faz 10 node analise/temas.cjs "${M// /,}"; for m in $M; do faz 10 node analise/servidor_falha.cjs . $m; done ;;
   auditorias)   navegador $M; export AUDIT_ORIGIN="$ORIGEM" AUDIT_SKIP_PUBLIC=1; python3 scripts/build_standalone.py >/dev/null
-                for a in behavior-audit today-public-audit full-site-audit mobile-visual-audit deep-visual-audit; do faz 25 node "scripts/$a.cjs"; done ;;
+                for a in retrato-audit behavior-audit today-public-audit full-site-audit mobile-visual-audit deep-visual-audit; do faz 25 node "scripts/$a.cjs"; done ;;
   uso)          navegador $M; faz 10 node analise/fusos.cjs; faz 10 node analise/uso_longo.cjs; for m in $M; do faz 12 node analise/estragado.cjs $m 300; done ;;
   toques)       navegador $M; faz 14 node analise/toques.cjs 500 1,2,3 chromium 1; faz 9 node analise/toques.cjs 400 4,5 chromium 0; case "$M" in *firefox*) faz 9 node analise/toques.cjs 400 6,7 firefox 1 ;; esac
                 case "$M" in *webkit*) SEM=voltar,avancar,recarregar NOHIST=1 faz 9 node analise/toques.cjs 400 8,9 webkit 1 ;; esac ;;   # (o WebKit do Linux cai ao voltar e recarregar, até numa página de 10 linhas)

@@ -1144,7 +1144,7 @@ jeito de em.inline-suggestion letra #71665f; 16px 500 Crimson Pro
 jeito de span.v3-tg letra #5f5550; 12.5px 700 Crimson Pro; fundo #f1ebe3
 (foto inteira: 109 linhas, código yc6361)
 == 2026-10-05 imagem
-traço retângulo 0,0,1080,2171 #f3efe9
+traço retângulo 0,0,1080,2219 #f3efe9
 traço retângulo 0,0,1080,889 degradê(0,0,864,889) 0=#5e121c 0.6=#8f2030 1=#a8323c
 traço pinta rgba(255, 255, 255, 0.92) M936,0 L1020,0 L1020,184 L978,147 L936,184 Z
 traço guarda
@@ -1168,14 +1168,14 @@ traço devolve
 traço “Vermelha ou branca · Solenidade — exemplo de grau muito comprido para caber na etiqueta da imagem sem sair pela direita dela” 120,307,778 #ffffff 600 22px Crimson Pro
 traço “Nossa Senhora <b>Exemplo</b> &” 56,411 #ffffff bold 60px Cormorant Garamond
 traço contorno “Nossa Senhora <b>Exemplo</b> &” 56,411 #ffffff 1.7 round
-traço “"Padroeira" de um nome tão comprido” 56,474 #ffffff bold 60px Cormorant Garamond
-traço contorno “"Padroeira" de um nome tão comprido” 56,474 #ffffff 1.7 round
-traço “que não cabe em quatro linhas da” 56,537 #ffffff bold 60px Cormorant Garamond
-traço contorno “que não cabe em quatro linhas da” 56,537 #ffffff 1.7 round
-traço “imagem, nem com a letra menor de” 56,600 #ffffff bold 60px Cormorant Garamond
-traço contorno “imagem, nem com a letra menor de” 56,600 #ffffff 1.7 round
-traço “todas, e por isso termina com…” 56,663 #ffffff bold 60px Cormorant Garamond
-traço contorno “todas, e por isso termina com…” 56,663 #ffffff 1.7 round
+traço “"Padroeira" de um nome tão” 56,474 #ffffff bold 60px Cormorant Garamond
+traço contorno “"Padroeira" de um nome tão” 56,474 #ffffff 1.7 round
+traço “comprido que não cabe em quatro” 56,537 #ffffff bold 60px Cormorant Garamond
+traço contorno “comprido que não cabe em quatro” 56,537 #ffffff 1.7 round
+traço “linhas da imagem, nem com a letra” 56,600 #ffffff bold 60px Cormorant Garamond
+traço contorno “linhas da imagem, nem com a letra” 56,600 #ffffff 1.7 round
+traço “menor de todas, e por isso termin…” 56,663 #ffffff bold 60px Cormorant Garamond
+traço contorno “menor de todas, e por isso termin…” 56,663 #ffffff 1.7 round
 traço “Tempo Comum · Ano II” 56,729,968 #ffffff 34px Crimson Pro alfa 0.90
 traço guarda
 traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,797 canto 1040,797,1040,981,48 canto 1040,981,40,981,48 canto 40,981,40,797,48 canto 40,797,1040,797,48 Z
@@ -1196,7 +1196,7 @@ traço pinta #f7eaea M861,825 canto 1012,825,1012,953,28 canto 1012,953,833,953,
 traço “585 / 586” 922,887,167 #7a1824 bold 30px Crimson Pro center
 traço “Bênção” 922,931,171 #5f5550 600 26px Crimson Pro center
 traço guarda
-traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,1017 canto 1040,1017,1040,2057,48 canto 1040,2057,40,2057,48 canto 40,2057,40,1017,48 canto 40,1017,1040,1017,48 Z
+traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,1017 canto 1040,1017,1040,2105,48 canto 1040,2105,40,2105,48 canto 40,2105,40,1017,48 canto 40,1017,1040,1017,48 Z
 traço devolve
 traço pinta #f7eaea círculo 112,1117,36,0,6
 traço “1” 112,1129 #7a1824 800 34px Crimson Pro center
@@ -1210,7 +1210,7 @@ traço “2” 112,1369 #7a1824 800 34px Crimson Pro center
 traço “Missa do dia” 176,1305 #241c1a bold 44px Cormorant Garamond
 traço “Nossa Senhora <b>Exemplo</b> &” 176,1345 #5f5550 31px Crimson Pro
 traço “"Padroeira" de um nome tão comprido que” 176,1385 #5f5550 31px Crimson Pro
-traço “não cabe em quatro linhas da imagem, nem…” 176,1425 #5f5550 31px Crimson Pro
+traço “não cabe em quatro linhas da imagem,…” 176,1425 #5f5550 31px Crimson Pro
 traço “Própria do dia” 176,1463 #2f6a37 bold 25px Crimson Pro
 traço “1131” 1000,1379,230 #7a1824 bold 66px Crimson Pro right
 traço retângulo 40,1497,1000,2 #efe7de
@@ -1221,21 +1221,22 @@ traço “Bem-aventurada Virgem Maria I” 176,1625 #5f5550 31px Crimson Pro
 traço “Sugestão” 176,1663 #71665f bold 25px Crimson Pro
 traço “a conferir” 1000,1607,230 #7a1824 bold 30px Crimson Pro right
 traço retângulo 40,1697,1000,2 #efe7de
-traço pinta #f7eaea círculo 112,1777,36,0,6
-traço “4” 112,1789 #7a1824 800 34px Crimson Pro center
-traço “Oração Eucarística à escolha” 176,1785 #241c1a bold 44px Cormorant Garamond
-traço “Não há neste dia” 176,1825 #5f5550 31px Crimson Pro
-traço “—” 1000,1799,230 #7a1824 bold 66px Crimson Pro right
-traço retângulo 40,1857,1000,2 #efe7de
-traço pinta #f7eaea círculo 112,1957,36,0,6
-traço “5” 112,1969 #7a1824 800 34px Crimson Pro center
-traço “Bênção Solene” 176,1945 #241c1a bold 44px Cormorant Garamond
-traço “Do Tempo Comum — fórmula própria” 176,1985 #5f5550 31px Crimson Pro
-traço “Sugestão” 176,2023 #71665f bold 25px Crimson Pro
-traço “585 / 586” 1000,1967,230 #7a1824 bold 30px Crimson Pro right
-traço “Missal Diário” 56,2127 #71665f 600 30px Crimson Pro
-traço “criado por @macflayyy” 1024,2127 #71665f 600 30px Crimson Pro right
-traço imagem 1080×2171 image/png
+traço pinta #f7eaea círculo 112,1801,36,0,6
+traço “4” 112,1813 #7a1824 800 34px Crimson Pro center
+traço “Oração Eucarística à” 176,1785 #241c1a bold 44px Cormorant Garamond
+traço “escolha” 176,1833 #241c1a bold 44px Cormorant Garamond
+traço “Não há neste dia” 176,1873 #5f5550 31px Crimson Pro
+traço “—” 1000,1823,230 #7a1824 bold 66px Crimson Pro right
+traço retângulo 40,1905,1000,2 #efe7de
+traço pinta #f7eaea círculo 112,2005,36,0,6
+traço “5” 112,2017 #7a1824 800 34px Crimson Pro center
+traço “Bênção Solene” 176,1993 #241c1a bold 44px Cormorant Garamond
+traço “Do Tempo Comum — fórmula própria” 176,2033 #5f5550 31px Crimson Pro
+traço “Sugestão” 176,2071 #71665f bold 25px Crimson Pro
+traço “585 / 586” 1000,2015,230 #7a1824 bold 30px Crimson Pro right
+traço “Missal Diário” 56,2175 #71665f 600 30px Crimson Pro
+traço “criado por @macflayyy” 1024,2175 #71665f 600 30px Crimson Pro right
+traço imagem 1080×2219 image/png
 == 2026-10-05 texto copiado
 copia: Hoje — 05/10/2026
        
@@ -1300,9 +1301,9 @@ traço retângulo 0,0,1080,1864 #f3efe9
 traço retângulo 0,0,1080,662 degradê(0,0,864,662) 0=#5e121c 0.6=#8f2030 1=#a8323c
 traço retângulo 940,0,76,176 #e58fb0
 traço “TERÇA-FEIRA • 06/10/2026” 56,216 #ffffff bold 28px Crimson Pro espaço 3px alfa 0.92
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 224,266,224,328,31 canto 224,328,56,328,31 canto 56,328,56,266,31 canto 56,266,224,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 221,266,221,328,31 canto 221,328,56,328,31 canto 56,328,56,266,31 canto 56,266,221,266,31 Z
 traço retângulo 76,283,28,28 #e58fb0
-traço “Rósea” 120,307,88 #ffffff 600 30px Crimson Pro
+traço “Rósea” 120,307,85 #ffffff 600 30px Crimson Pro
 traço “Missa pelos doentes” 56,436 #ffffff bold 84px Cormorant Garamond
 traço contorno “Missa pelos doentes” 56,436 #ffffff 2.4 round
 traço “—” 56,502,968 #ffffff 34px Crimson Pro alfa 0.90
@@ -1346,8 +1347,8 @@ traço retângulo 40,1350,1000,2 #efe7de
 traço pinta #f7eaea círculo 112,1470,36,0,6
 traço “4” 112,1482 #7a1824 800 34px Crimson Pro center
 traço “Oração Eucarística VI-A” 176,1438 #241c1a bold 44px Cormorant Garamond
-traço “Diversas circunstâncias · Mistério da fé e do” 176,1478 #5f5550 31px Crimson Pro
-traço “amor! (sugestão)” 176,1518 #5f5550 31px Crimson Pro
+traço “Diversas circunstâncias · Mistério da” 176,1478 #5f5550 31px Crimson Pro
+traço “fé e do amor! (sugestão)” 176,1518 #5f5550 31px Crimson Pro
 traço “Conferido no folheto” 176,1556 #2f6a37 bold 25px Crimson Pro
 traço “614” 1000,1492,230 #7a1824 bold 66px Crimson Pro right
 traço retângulo 40,1590,1000,2 #efe7de
@@ -1359,7 +1360,7 @@ traço “585” 1000,1692,230 #7a1824 bold 66px Crimson Pro right
 traço “Missal Diário” 56,1820 #71665f 600 30px Crimson Pro
 traço “criado por @macflayyy” 1024,1820 #71665f 600 30px Crimson Pro right
 traço imagem 1080×1864 image/png
-(saíram 75 linhas)
+(saíram 76 linhas)
 == 2026-10-06 texto copiado
 copia: Hoje — 06/10/2026
        
@@ -1411,19 +1412,19 @@ div.v3-d › b “Resposta” › span “Salvador do mundo, salvai-nos, vós qu
 div › small “Bênção” › h3 “Bênção Solene — Tempo Comum VI”
 (foto inteira: 98 linhas, código 16jv90b)
 == 2026-10-07 imagem
-traço retângulo 0,0,1080,1944 #f3efe9
+traço retângulo 0,0,1080,1984 #f3efe9
 traço retângulo 940,0,76,176 #d4af37
 traço “QUARTA-FEIRA • 07/10/2026” 56,216 #ffffff bold 28px Crimson Pro espaço 3px alfa 0.92
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 344,266,344,328,31 canto 344,328,56,328,31 canto 56,328,56,266,31 canto 56,266,344,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 359,266,359,328,31 canto 359,328,56,328,31 canto 56,328,56,266,31 canto 56,266,359,266,31 Z
 traço retângulo 76,283,28,28 #d4af37
-traço “Dourada · Festa” 120,307,208 #ffffff 600 30px Crimson Pro
+traço “Dourada · Festa” 120,307,223 #ffffff 600 30px Crimson Pro
 traço “Dia de cor desconhecida” 56,436 #ffffff bold 84px Cormorant Garamond
 traço contorno “Dia de cor desconhecida” 56,436 #ffffff 2.4 round
 traço “Tempo Comum” 56,502,968 #ffffff 34px Crimson Pro alfa 0.90
 traço “409” 349,668,167 #7a1824 bold 62px Crimson Pro center
 traço “477” 540,668,167 #7a1824 bold 62px Crimson Pro center
 traço “545” 731,668,167 #7a1824 bold 62px Crimson Pro center
-traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,790 canto 1040,790,1040,1830,48 canto 1040,1830,40,1830,48 canto 40,1830,40,790,48 canto 40,790,1040,790,48 Z
+traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,790 canto 1040,790,1040,1870,48 canto 1040,1870,40,1870,48 canto 40,1870,40,790,48 canto 40,790,1040,790,48 Z
 traço pinta #f7eaea círculo 112,910,36,0,6
 traço “1” 112,922 #7a1824 800 34px Crimson Pro center
 traço “Saudação A · Ato Penitencial — Segunda” 176,918 #5f5550 31px Crimson Pro
@@ -1445,22 +1446,23 @@ traço “Domingos do Tempo Comum IV” 176,1358 #5f5550 31px Crimson Pro
 traço “Conferido no folheto” 176,1396 #2f6a37 bold 25px Crimson Pro
 traço “477” 1000,1352,230 #7a1824 bold 66px Crimson Pro right
 traço retângulo 40,1430,1000,2 #efe7de
-traço pinta #f7eaea círculo 112,1530,36,0,6
-traço “4” 112,1542 #7a1824 800 34px Crimson Pro center
+traço pinta #f7eaea círculo 112,1550,36,0,6
+traço “4” 112,1562 #7a1824 800 34px Crimson Pro center
 traço “Oração Eucarística III” 176,1518 #241c1a bold 44px Cormorant Garamond
-traço “Mistério da fé para a salvação do mundo!” 176,1558 #5f5550 31px Crimson Pro
-traço “Conferido no folheto” 176,1596 #2f6a37 bold 25px Crimson Pro
-traço “545” 1000,1552,230 #7a1824 bold 66px Crimson Pro right
-traço retângulo 40,1630,1000,2 #efe7de
-traço pinta #f7eaea círculo 112,1730,36,0,6
-traço “5” 112,1742 #7a1824 800 34px Crimson Pro center
-traço “Bênção Solene” 176,1718 #241c1a bold 44px Cormorant Garamond
-traço “Tempo Comum VI” 176,1758 #5f5550 31px Crimson Pro
-traço “Conferido no folheto” 176,1796 #2f6a37 bold 25px Crimson Pro
-traço “585” 1000,1752,230 #7a1824 bold 66px Crimson Pro right
-traço “Missal Diário” 56,1900 #71665f 600 30px Crimson Pro
-traço “criado por @macflayyy” 1024,1900 #71665f 600 30px Crimson Pro right
-traço imagem 1080×1944 image/png
+traço “Mistério da fé para a salvação do” 176,1558 #5f5550 31px Crimson Pro
+traço “mundo!” 176,1598 #5f5550 31px Crimson Pro
+traço “Conferido no folheto” 176,1636 #2f6a37 bold 25px Crimson Pro
+traço “545” 1000,1572,230 #7a1824 bold 66px Crimson Pro right
+traço retângulo 40,1670,1000,2 #efe7de
+traço pinta #f7eaea círculo 112,1770,36,0,6
+traço “5” 112,1782 #7a1824 800 34px Crimson Pro center
+traço “Bênção Solene” 176,1758 #241c1a bold 44px Cormorant Garamond
+traço “Tempo Comum VI” 176,1798 #5f5550 31px Crimson Pro
+traço “Conferido no folheto” 176,1836 #2f6a37 bold 25px Crimson Pro
+traço “585” 1000,1792,230 #7a1824 bold 66px Crimson Pro right
+traço “Missal Diário” 56,1940 #71665f 600 30px Crimson Pro
+traço “criado por @macflayyy” 1024,1940 #71665f 600 30px Crimson Pro right
+traço imagem 1080×1984 image/png
 (saíram 48 linhas)
 == 2026-10-07 texto copiado
 copia: Hoje — 07/10/2026
@@ -1568,10 +1570,10 @@ traço retângulo 0,0,1080,750 degradê(0,0,864,750) 0=#5e121c 0.6=#8f2030 1=#a8
 traço retângulo 940,0,76,176 #3a3536
 traço retângulo 978,0,38,176 #7b3fb0
 traço “SEGUNDA-FEIRA • 02/11/2026” 56,216 #ffffff bold 28px Crimson Pro espaço 3px alfa 0.92
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 514,266,514,328,31 canto 514,328,56,328,31 canto 56,328,56,266,31 canto 56,266,514,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 525,266,525,328,31 canto 525,328,56,328,31 canto 56,328,56,266,31 canto 56,266,525,266,31 Z
 traço retângulo 76,283,28,28 #3a3536
 traço retângulo 90,283,14,28 #7b3fb0
-traço “Preta ou roxa · Comemoração” 120,307,378 #ffffff 600 30px Crimson Pro
+traço “Preta ou roxa · Comemoração” 120,307,389 #ffffff 600 30px Crimson Pro
 traço “Comemoração de Todos os” 56,436 #ffffff bold 84px Cormorant Garamond
 traço contorno “Comemoração de Todos os” 56,436 #ffffff 2.4 round
 traço “Fiéis Defuntos” 56,524 #ffffff bold 84px Cormorant Garamond
@@ -1612,8 +1614,8 @@ traço retângulo 40,1318,1000,2 #efe7de
 traço pinta #f7eaea círculo 112,1438,36,0,6
 traço “3” 112,1450 #7a1824 800 34px Crimson Pro center
 traço “Prefácio” 176,1406 #241c1a bold 44px Cormorant Garamond
-traço “Defuntos IV — Da vida terrena à glória do” 176,1446 #5f5550 31px Crimson Pro
-traço “céu” 176,1486 #5f5550 31px Crimson Pro
+traço “Defuntos IV — Da vida terrena à glória” 176,1446 #5f5550 31px Crimson Pro
+traço “do céu” 176,1486 #5f5550 31px Crimson Pro
 traço “Conferido no folheto” 176,1524 #2f6a37 bold 25px Crimson Pro
 traço “521” 1000,1460,230 #7a1824 bold 66px Crimson Pro right
 traço retângulo 40,1558,1000,2 #efe7de
@@ -1633,7 +1635,7 @@ traço “588” 1000,1880,230 #7a1824 bold 66px Crimson Pro right
 traço “Missal Diário” 56,2028 #71665f 600 30px Crimson Pro
 traço “criado por @macflayyy” 1024,2028 #71665f 600 30px Crimson Pro right
 traço imagem 1080×2072 image/png
-(saíram 65 linhas)
+(saíram 66 linhas)
 == 2026-11-02 texto copiado
 copia: Hoje — 02/11/2026
        
@@ -1700,10 +1702,10 @@ traço retângulo 0,0,1080,2032 #f3efe9
 traço retângulo 940,0,76,176 #7b3fb0
 traço retângulo 978,0,38,176 #e58fb0
 traço “DOMINGO • 13/12/2026” 56,216 #ffffff bold 28px Crimson Pro espaço 3px alfa 0.92
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 626,266,626,328,31 canto 626,328,56,328,31 canto 56,328,56,266,31 canto 56,266,626,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 649,266,649,328,31 canto 649,328,56,328,31 canto 56,328,56,266,31 canto 56,266,649,266,31 Z
 traço retângulo 76,283,28,28 #7b3fb0
 traço retângulo 90,283,14,28 #e58fb0
-traço “Roxa (ou rósea) · Domingo do Advento” 120,307,490 #ffffff 600 30px Crimson Pro
+traço “Roxa (ou rósea) · Domingo do Advento” 120,307,513 #ffffff 600 30px Crimson Pro
 traço “3º Domingo do Advento —” 56,436 #ffffff bold 84px Cormorant Garamond
 traço contorno “3º Domingo do Advento —” 56,436 #ffffff 2.4 round
 traço “Gaudete” 56,524 #ffffff bold 84px Cormorant Garamond
@@ -1782,15 +1784,15 @@ traço retângulo 0,0,1080,2160 #f3efe9
 traço retângulo 0,0,1080,838 degradê(0,0,864,838) 0=#5e121c 0.6=#8f2030 1=#a8323c
 traço retângulo 978,0,38,176 #f4f1ea
 traço “QUINTA-FEIRA • 24/12/2026” 56,216 #ffffff bold 28px Crimson Pro espaço 3px alfa 0.92
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 899,266,899,328,31 canto 899,328,56,328,31 canto 56,328,56,266,31 canto 56,266,899,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 894,266,894,328,31 canto 894,328,56,328,31 canto 56,328,56,266,31 canto 56,266,894,266,31 Z
 traço retângulo 90,283,14,28 #f4f1ea
-traço “Roxa de manhã / Branca à tarde · Féria privilegiada do Advento” 120,307,763 #ffffff 600 29px Crimson Pro
+traço “Roxa de manhã / Branca à tarde · Féria privilegiada do Advento” 120,307,758 #ffffff 600 26px Crimson Pro
 traço “24 de dezembro — Féria” 56,436 #ffffff bold 84px Cormorant Garamond
 traço contorno “24 de dezembro — Féria” 56,436 #ffffff 2.4 round
-traço “privilegiada do Advento /” 56,524 #ffffff bold 84px Cormorant Garamond
-traço contorno “privilegiada do Advento /” 56,524 #ffffff 2.4 round
-traço “Noite de Natal” 56,612 #ffffff bold 84px Cormorant Garamond
-traço contorno “Noite de Natal” 56,612 #ffffff 2.4 round
+traço “privilegiada do Advento” 56,524 #ffffff bold 84px Cormorant Garamond
+traço contorno “privilegiada do Advento” 56,524 #ffffff 2.4 round
+traço “/ Noite de Natal” 56,612 #ffffff bold 84px Cormorant Garamond
+traço contorno “/ Noite de Natal” 56,612 #ffffff 2.4 round
 traço “Advento” 56,678,968 #ffffff 34px Crimson Pro alfa 0.90
 traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,746 canto 1040,746,1040,930,48 canto 1040,930,40,930,48 canto 40,930,40,746,48 canto 40,746,1040,746,48 Z
 traço pinta #f7eaea M96,774 canto 247,774,247,902,28 canto 247,902,68,902,28 canto 68,902,68,774,28 canto 68,774,247,774,28 Z
@@ -1827,8 +1829,8 @@ traço retângulo 40,1406,1000,2 #efe7de
 traço pinta #f7eaea círculo 112,1526,36,0,6
 traço “3” 112,1538 #7a1824 800 34px Crimson Pro center
 traço “Prefácio” 176,1494 #241c1a bold 44px Cormorant Garamond
-traço “Advento II / Prefácio do Natal do Senhor I —” 176,1534 #5f5550 31px Crimson Pro
-traço “Cristo luz” 176,1574 #5f5550 31px Crimson Pro
+traço “Advento II / Prefácio do Natal do” 176,1534 #5f5550 31px Crimson Pro
+traço “Senhor I — Cristo luz” 176,1574 #5f5550 31px Crimson Pro
 traço “Conferido no folheto (Missa da Noite)” 176,1612 #2f6a37 bold 25px Crimson Pro
 traço “453 / 455” 1000,1536,230 #7a1824 bold 30px Crimson Pro right
 traço retângulo 40,1646,1000,2 #efe7de
@@ -1896,12 +1898,12 @@ div.v3-d › b “Uso” › span “Livre escolha na Missa da manhã; o folheto
 == 2026-12-24 morning imagem
 traço retângulo 0,0,1080,2032 #f3efe9
 traço retângulo 0,0,1080,750 degradê(0,0,864,750) 0=#5e121c 0.6=#8f2030 1=#a8323c
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 596,266,596,328,31 canto 596,328,56,328,31 canto 56,328,56,266,31 canto 56,266,596,266,31 Z
-traço “Roxa · Féria privilegiada do Advento” 120,307,460 #ffffff 600 30px Crimson Pro
-traço “24 de dezembro — Missa da” 56,436 #ffffff bold 84px Cormorant Garamond
-traço contorno “24 de dezembro — Missa da” 56,436 #ffffff 2.4 round
-traço “manhã” 56,524 #ffffff bold 84px Cormorant Garamond
-traço contorno “manhã” 56,524 #ffffff 2.4 round
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 649,266,649,328,31 canto 649,328,56,328,31 canto 56,328,56,266,31 canto 56,266,649,266,31 Z
+traço “Roxa · Féria privilegiada do Advento” 120,307,513 #ffffff 600 30px Crimson Pro
+traço “24 de dezembro — Missa” 56,436 #ffffff bold 84px Cormorant Garamond
+traço contorno “24 de dezembro — Missa” 56,436 #ffffff 2.4 round
+traço “da manhã” 56,524 #ffffff bold 84px Cormorant Garamond
+traço contorno “da manhã” 56,524 #ffffff 2.4 round
 traço “Advento” 56,590,968 #ffffff 34px Crimson Pro alfa 0.90
 traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,658 canto 1040,658,1040,842,48 canto 1040,842,40,842,48 canto 40,842,40,658,48 canto 40,658,1040,658,48 Z
 traço pinta #f7eaea M96,686 canto 247,686,247,814,28 canto 247,814,68,814,28 canto 68,814,68,686,28 canto 68,686,247,686,28 Z
@@ -1996,13 +1998,13 @@ rola para [{"top":0,"behavior":"instant"}]
 (foto inteira: 110 linhas, código 1vfriqd)
 == 2026-12-24 vigil imagem
 traço retângulo 940,0,76,176 #f4f1ea
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 396,266,396,328,31 canto 396,328,56,328,31 canto 56,328,56,266,31 canto 56,266,396,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 414,266,414,328,31 canto 414,328,56,328,31 canto 56,328,56,266,31 canto 56,266,414,266,31 Z
 traço retângulo 76,283,28,28 #f4f1ea
-traço “Branca · Solenidade” 120,307,260 #ffffff 600 30px Crimson Pro
-traço “Natal do Senhor — Missa da” 56,436 #ffffff bold 84px Cormorant Garamond
-traço contorno “Natal do Senhor — Missa da” 56,436 #ffffff 2.4 round
-traço “Noite” 56,524 #ffffff bold 84px Cormorant Garamond
-traço contorno “Noite” 56,524 #ffffff 2.4 round
+traço “Branca · Solenidade” 120,307,278 #ffffff 600 30px Crimson Pro
+traço “Natal do Senhor — Missa” 56,436 #ffffff bold 84px Cormorant Garamond
+traço contorno “Natal do Senhor — Missa” 56,436 #ffffff 2.4 round
+traço “da Noite” 56,524 #ffffff bold 84px Cormorant Garamond
+traço contorno “da Noite” 56,524 #ffffff 2.4 round
 traço “Natal” 56,590,968 #ffffff 34px Crimson Pro alfa 0.90
 traço “128” 349,756,167 #7a1824 bold 62px Crimson Pro center
 traço “455” 540,756,167 #7a1824 bold 62px Crimson Pro center
@@ -2315,9 +2317,9 @@ traço retângulo 0,0,1080,1832 #f3efe9
 traço retângulo 0,0,1080,750 degradê(0,0,864,750) 0=#5e121c 0.6=#8f2030 1=#a8323c
 traço retângulo 940,0,76,176 #d92c3a
 traço “SEXTA-FEIRA • 26/03/2027” 56,216 #ffffff bold 28px Crimson Pro espaço 3px alfa 0.92
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 460,266,460,328,31 canto 460,328,56,328,31 canto 56,328,56,266,31 canto 56,266,460,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 483,266,483,328,31 canto 483,328,56,328,31 canto 56,328,56,266,31 canto 56,266,483,266,31 Z
 traço retângulo 76,283,28,28 #d92c3a
-traço “Vermelha · Tríduo Pascal” 120,307,324 #ffffff 600 30px Crimson Pro
+traço “Vermelha · Tríduo Pascal” 120,307,347 #ffffff 600 30px Crimson Pro
 traço “Sexta-feira da Paixão do” 56,436 #ffffff bold 84px Cormorant Garamond
 traço contorno “Sexta-feira da Paixão do” 56,436 #ffffff 2.4 round
 traço “Senhor” 56,524 #ffffff bold 84px Cormorant Garamond
@@ -2535,14 +2537,14 @@ div.v3-num.sm “578 / 579” › small “PÁGINA”
 div.v3-d › b “Vigília” › span “Bênção do Natal — pág. 579 (sugestão); a mesma está no fim da Missa da Vigília, pág. 127”
 (foto inteira: 113 linhas, código uaf3ou)
 == 2034-12-24 imagem
-traço retângulo 0,0,1080,2032 #f3efe9
+traço retângulo 0,0,1080,2112 #f3efe9
 traço retângulo 940,0,76,176 #7b3fb0
 traço retângulo 978,0,38,176 #f4f1ea
 traço “DOMINGO • 24/12/2034” 56,216 #ffffff bold 28px Crimson Pro espaço 3px alfa 0.92
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 824,266,824,328,31 canto 824,328,56,328,31 canto 56,328,56,266,31 canto 56,266,824,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 856,266,856,328,31 canto 856,328,56,328,31 canto 56,328,56,266,31 canto 56,266,856,266,31 Z
 traço retângulo 76,283,28,28 #7b3fb0
 traço retângulo 90,283,14,28 #f4f1ea
-traço “Roxa de manhã / Branca à tarde · Domingo do Advento” 120,307,688 #ffffff 600 30px Crimson Pro
+traço “Roxa de manhã / Branca à tarde · Domingo do Advento” 120,307,720 #ffffff 600 30px Crimson Pro
 traço “4º Domingo do Advento /” 56,436 #ffffff bold 84px Cormorant Garamond
 traço contorno “4º Domingo do Advento /” 56,436 #ffffff 2.4 round
 traço “Vigília do Natal” 56,524 #ffffff bold 84px Cormorant Garamond
@@ -2554,7 +2556,7 @@ traço “Missa” 349,792,171 #5f5550 600 26px Crimson Pro center
 traço “453 / 455” 540,748,167 #7a1824 bold 30px Crimson Pro center
 traço “545” 731,756,167 #7a1824 bold 62px Crimson Pro center
 traço “578 / 579” 922,748,167 #7a1824 bold 30px Crimson Pro center
-traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,878 canto 1040,878,1040,1918,48 canto 1040,1918,40,1918,48 canto 40,1918,40,878,48 canto 40,878,1040,878,48 Z
+traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,878 canto 1040,878,1040,1998,48 canto 1040,1998,40,1998,48 canto 40,1998,40,878,48 canto 40,878,1040,878,48 Z
 traço pinta #f7eaea círculo 112,998,36,0,6
 traço “1” 112,1010 #7a1824 800 34px Crimson Pro center
 traço “Saudação A · Ato Penitencial — Segunda” 176,1006 #5f5550 31px Crimson Pro
@@ -2562,37 +2564,38 @@ traço “fórmula, 2ª opção” 176,1046 #5f5550 31px Crimson Pro
 traço “Conferido no folheto (Missa da manhã)” 176,1084 #2f6a37 bold 25px Crimson Pro
 traço “430” 1000,1020,230 #7a1824 bold 66px Crimson Pro right
 traço retângulo 40,1118,1000,2 #efe7de
-traço pinta #f7eaea círculo 112,1218,36,0,6
-traço “2” 112,1230 #7a1824 800 34px Crimson Pro center
+traço pinta #f7eaea círculo 112,1238,36,0,6
+traço “2” 112,1250 #7a1824 800 34px Crimson Pro center
 traço “Missa do dia” 176,1206 #241c1a bold 44px Cormorant Garamond
-traço “4º Domingo do Advento / Vigília do Natal” 176,1246 #5f5550 31px Crimson Pro
-traço “Conferido no folheto (Missa da manhã)” 176,1284 #2f6a37 bold 25px Crimson Pro
-traço “116 / 126” 1000,1228,230 #7a1824 bold 30px Crimson Pro right
-traço retângulo 40,1318,1000,2 #efe7de
-traço pinta #f7eaea círculo 112,1418,36,0,6
-traço “3” 112,1430 #7a1824 800 34px Crimson Pro center
-traço “Prefácio” 176,1406 #241c1a bold 44px Cormorant Garamond
-traço “Advento II / Prefácio do Natal do Senhor I” 176,1446 #5f5550 31px Crimson Pro
-traço “Conferido no folheto (Missa da manhã)” 176,1484 #2f6a37 bold 25px Crimson Pro
-traço “453 / 455” 1000,1428,230 #7a1824 bold 30px Crimson Pro right
-traço retângulo 40,1518,1000,2 #efe7de
-traço pinta #f7eaea círculo 112,1618,36,0,6
-traço “4” 112,1630 #7a1824 800 34px Crimson Pro center
-traço “Oração Eucarística III” 176,1606 #241c1a bold 44px Cormorant Garamond
-traço “Mistério da fé!” 176,1646 #5f5550 31px Crimson Pro
-traço “Conferido no folheto (Missa da manhã)” 176,1684 #2f6a37 bold 25px Crimson Pro
-traço “545” 1000,1640,230 #7a1824 bold 66px Crimson Pro right
-traço retângulo 40,1718,1000,2 #efe7de
-traço pinta #f7eaea círculo 112,1818,36,0,6
-traço “5” 112,1830 #7a1824 800 34px Crimson Pro center
-traço “Bênção Solene” 176,1806 #241c1a bold 44px Cormorant Garamond
-traço “Advento / Natal” 176,1846 #5f5550 31px Crimson Pro
-traço “Conferido no folheto (Missa da manhã)” 176,1884 #2f6a37 bold 25px Crimson Pro
-traço “578 / 579” 1000,1828,230 #7a1824 bold 30px Crimson Pro right
-traço “Missal Diário” 56,1988 #71665f 600 30px Crimson Pro
-traço “criado por @macflayyy” 1024,1988 #71665f 600 30px Crimson Pro right
-traço imagem 1080×2032 image/png
-(saíram 50 linhas)
+traço “4º Domingo do Advento / Vigília do” 176,1246 #5f5550 31px Crimson Pro
+traço “Natal” 176,1286 #5f5550 31px Crimson Pro
+traço “Conferido no folheto (Missa da manhã)” 176,1324 #2f6a37 bold 25px Crimson Pro
+traço “116 / 126” 1000,1248,230 #7a1824 bold 30px Crimson Pro right
+traço retângulo 40,1358,1000,2 #efe7de
+traço “3” 112,1490 #7a1824 800 34px Crimson Pro center
+traço “Prefácio” 176,1446 #241c1a bold 44px Cormorant Garamond
+traço “Advento II / Prefácio do Natal do” 176,1486 #5f5550 31px Crimson Pro
+traço “Senhor I” 176,1526 #5f5550 31px Crimson Pro
+traço “Conferido no folheto (Missa da manhã)” 176,1564 #2f6a37 bold 25px Crimson Pro
+traço “453 / 455” 1000,1488,230 #7a1824 bold 30px Crimson Pro right
+traço retângulo 40,1598,1000,2 #efe7de
+traço pinta #f7eaea círculo 112,1698,36,0,6
+traço “4” 112,1710 #7a1824 800 34px Crimson Pro center
+traço “Oração Eucarística III” 176,1686 #241c1a bold 44px Cormorant Garamond
+traço “Mistério da fé!” 176,1726 #5f5550 31px Crimson Pro
+traço “Conferido no folheto (Missa da manhã)” 176,1764 #2f6a37 bold 25px Crimson Pro
+traço “545” 1000,1720,230 #7a1824 bold 66px Crimson Pro right
+traço retângulo 40,1798,1000,2 #efe7de
+traço pinta #f7eaea círculo 112,1898,36,0,6
+traço “5” 112,1910 #7a1824 800 34px Crimson Pro center
+traço “Bênção Solene” 176,1886 #241c1a bold 44px Cormorant Garamond
+traço “Advento / Natal” 176,1926 #5f5550 31px Crimson Pro
+traço “Conferido no folheto (Missa da manhã)” 176,1964 #2f6a37 bold 25px Crimson Pro
+traço “578 / 579” 1000,1908,230 #7a1824 bold 30px Crimson Pro right
+traço “Missal Diário” 56,2068 #71665f 600 30px Crimson Pro
+traço “criado por @macflayyy” 1024,2068 #71665f 600 30px Crimson Pro right
+traço imagem 1080×2112 image/png
+(saíram 49 linhas)
 == 2034-12-24 texto copiado
 copia: Hoje — 24/12/2034
        
@@ -2640,8 +2643,8 @@ div.v3-num “116” › small “PÁGINA”
 == 2034-12-24 morning imagem
 traço retângulo 0,0,1080,1944 #f3efe9
 traço retângulo 0,0,1080,662 degradê(0,0,864,662) 0=#5e121c 0.6=#8f2030 1=#a8323c
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 495,266,495,328,31 canto 495,328,56,328,31 canto 56,328,56,266,31 canto 56,266,495,266,31 Z
-traço “Roxa · Domingo do Advento” 120,307,359 #ffffff 600 30px Crimson Pro
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 497,266,497,328,31 canto 497,328,56,328,31 canto 56,328,56,266,31 canto 56,266,497,266,31 Z
+traço “Roxa · Domingo do Advento” 120,307,361 #ffffff 600 30px Crimson Pro
 traço “4º Domingo do Advento” 56,436 #ffffff bold 84px Cormorant Garamond
 traço contorno “4º Domingo do Advento” 56,436 #ffffff 2.4 round
 traço “Advento · Ano A” 56,502,968 #ffffff 34px Crimson Pro alfa 0.90
@@ -2700,7 +2703,7 @@ traço “578” 1000,1752,230 #7a1824 bold 66px Crimson Pro right
 traço “Missal Diário” 56,1900 #71665f 600 30px Crimson Pro
 traço “criado por @macflayyy” 1024,1900 #71665f 600 30px Crimson Pro right
 traço imagem 1080×1944 image/png
-(saíram 66 linhas)
+(saíram 68 linhas)
 == 2034-12-24 morning texto copiado
 copia: Hoje — 24/12/2034
        
@@ -2746,28 +2749,73 @@ div.v3-d › b “Uso” › span “Livre escolha na Missa da Vigília; o folhe
 div.v3-num “579” › small “PÁGINA”
 (foto inteira: 116 linhas, código e8c1rs)
 == 2034-12-24 vigil imagem
+traço retângulo 0,0,1080,2032 #f3efe9
+traço retângulo 0,0,1080,750 degradê(0,0,864,750) 0=#5e121c 0.6=#8f2030 1=#a8323c
 traço retângulo 940,0,76,176 #f4f1ea
-traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 630,266,630,328,31 canto 630,328,56,328,31 canto 56,328,56,266,31 canto 56,266,630,266,31 Z
+traço pinta rgba(255, 255, 255, 0.16) M87,266 canto 676,266,676,328,31 canto 676,328,56,328,31 canto 56,328,56,266,31 canto 56,266,676,266,31 Z
 traço retângulo 76,283,28,28 #f4f1ea
-traço “Branca · Solenidade — Missa da Vigília” 120,307,494 #ffffff 600 30px Crimson Pro
-traço “Vigília do Natal do Senhor” 56,436 #ffffff bold 84px Cormorant Garamond
-traço contorno “Vigília do Natal do Senhor” 56,436 #ffffff 2.4 round
-traço “Natal · Ano A” 56,502,968 #ffffff 34px Crimson Pro alfa 0.90
-traço “126” 349,668,167 #7a1824 bold 62px Crimson Pro center
-traço “455” 540,668,167 #7a1824 bold 62px Crimson Pro center
-traço “579” 922,668,167 #7a1824 bold 62px Crimson Pro center
-traço “Sugestão” 176,996 #71665f bold 25px Crimson Pro
-traço “Missa da Vigília do Natal” 176,1158 #5f5550 31px Crimson Pro
-traço “Própria do dia” 176,1196 #2f6a37 bold 25px Crimson Pro
-traço “126” 1000,1152,230 #7a1824 bold 66px Crimson Pro right
-traço “Natal do Senhor I” 176,1358 #5f5550 31px Crimson Pro
-traço “Sugestão” 176,1396 #71665f bold 25px Crimson Pro
-traço “455” 1000,1352,230 #7a1824 bold 66px Crimson Pro right
-traço “Sugestão” 176,1596 #71665f bold 25px Crimson Pro
-traço “Natal” 176,1758 #5f5550 31px Crimson Pro
-traço “Sugestão” 176,1796 #71665f bold 25px Crimson Pro
-traço “579” 1000,1752,230 #7a1824 bold 66px Crimson Pro right
-(saíram 21 linhas)
+traço “Branca · Solenidade — Missa da Vigília” 120,307,540 #ffffff 600 30px Crimson Pro
+traço “Vigília do Natal do” 56,436 #ffffff bold 84px Cormorant Garamond
+traço contorno “Vigília do Natal do” 56,436 #ffffff 2.4 round
+traço “Senhor” 56,524 #ffffff bold 84px Cormorant Garamond
+traço contorno “Senhor” 56,524 #ffffff 2.4 round
+traço “Natal · Ano A” 56,590,968 #ffffff 34px Crimson Pro alfa 0.90
+traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,658 canto 1040,658,1040,842,48 canto 1040,842,40,842,48 canto 40,842,40,658,48 canto 40,658,1040,658,48 Z
+traço pinta #f7eaea M96,686 canto 247,686,247,814,28 canto 247,814,68,814,28 canto 68,814,68,686,28 canto 68,686,247,686,28 Z
+traço “430” 158,756,167 #7a1824 bold 62px Crimson Pro center
+traço “Ritos” 158,792,171 #5f5550 600 26px Crimson Pro center
+traço pinta #f7eaea M287,686 canto 438,686,438,814,28 canto 438,814,259,814,28 canto 259,814,259,686,28 canto 259,686,438,686,28 Z
+traço “126” 349,756,167 #7a1824 bold 62px Crimson Pro center
+traço “Missa” 349,792,171 #5f5550 600 26px Crimson Pro center
+traço pinta #f7eaea M478,686 canto 630,686,630,814,28 canto 630,814,450,814,28 canto 450,814,450,686,28 canto 450,686,630,686,28 Z
+traço “455” 540,756,167 #7a1824 bold 62px Crimson Pro center
+traço “Prefácio” 540,792,171 #5f5550 600 26px Crimson Pro center
+traço pinta #f7eaea M670,686 canto 821,686,821,814,28 canto 821,814,642,814,28 canto 642,814,642,686,28 canto 642,686,821,686,28 Z
+traço “545” 731,756,167 #7a1824 bold 62px Crimson Pro center
+traço “Or. Euc.” 731,792,171 #5f5550 600 26px Crimson Pro center
+traço pinta #f7eaea M861,686 canto 1012,686,1012,814,28 canto 1012,814,833,814,28 canto 833,814,833,686,28 canto 833,686,1012,686,28 Z
+traço “579” 922,756,167 #7a1824 bold 62px Crimson Pro center
+traço “Bênção” 922,792,171 #5f5550 600 26px Crimson Pro center
+traço pinta #ffffff sombra rgba(60, 30, 20, 0.14) 40 0 16 M88,878 canto 1040,878,1040,1918,48 canto 1040,1918,40,1918,48 canto 40,1918,40,878,48 canto 40,878,1040,878,48 Z
+traço pinta #f7eaea círculo 112,998,36,0,6
+traço “1” 112,1010 #7a1824 800 34px Crimson Pro center
+traço “Ritos Iniciais” 176,966 #241c1a bold 44px Cormorant Garamond
+traço “Saudação A · Ato Penitencial — Segunda” 176,1006 #5f5550 31px Crimson Pro
+traço “fórmula, 2ª opção” 176,1046 #5f5550 31px Crimson Pro
+traço “Sugestão” 176,1084 #71665f bold 25px Crimson Pro
+traço “430” 1000,1020,230 #7a1824 bold 66px Crimson Pro right
+traço retângulo 40,1118,1000,2 #efe7de
+traço pinta #f7eaea círculo 112,1218,36,0,6
+traço “2” 112,1230 #7a1824 800 34px Crimson Pro center
+traço “Missa do dia” 176,1206 #241c1a bold 44px Cormorant Garamond
+traço “Missa da Vigília do Natal” 176,1246 #5f5550 31px Crimson Pro
+traço “Própria do dia” 176,1284 #2f6a37 bold 25px Crimson Pro
+traço “126” 1000,1240,230 #7a1824 bold 66px Crimson Pro right
+traço retângulo 40,1318,1000,2 #efe7de
+traço pinta #f7eaea círculo 112,1418,36,0,6
+traço “3” 112,1430 #7a1824 800 34px Crimson Pro center
+traço “Prefácio” 176,1406 #241c1a bold 44px Cormorant Garamond
+traço “Natal do Senhor I” 176,1446 #5f5550 31px Crimson Pro
+traço “Sugestão” 176,1484 #71665f bold 25px Crimson Pro
+traço “455” 1000,1440,230 #7a1824 bold 66px Crimson Pro right
+traço retângulo 40,1518,1000,2 #efe7de
+traço pinta #f7eaea círculo 112,1618,36,0,6
+traço “4” 112,1630 #7a1824 800 34px Crimson Pro center
+traço “Oração Eucarística III” 176,1606 #241c1a bold 44px Cormorant Garamond
+traço “Mistério da fé!” 176,1646 #5f5550 31px Crimson Pro
+traço “Sugestão” 176,1684 #71665f bold 25px Crimson Pro
+traço “545” 1000,1640,230 #7a1824 bold 66px Crimson Pro right
+traço retângulo 40,1718,1000,2 #efe7de
+traço pinta #f7eaea círculo 112,1818,36,0,6
+traço “5” 112,1830 #7a1824 800 34px Crimson Pro center
+traço “Bênção Solene” 176,1806 #241c1a bold 44px Cormorant Garamond
+traço “Natal” 176,1846 #5f5550 31px Crimson Pro
+traço “Sugestão” 176,1884 #71665f bold 25px Crimson Pro
+traço “579” 1000,1840,230 #7a1824 bold 66px Crimson Pro right
+traço “Missal Diário” 56,1988 #71665f 600 30px Crimson Pro
+traço “criado por @macflayyy” 1024,1988 #71665f 600 30px Crimson Pro right
+traço imagem 1080×2032 image/png
+(saíram 64 linhas)
 == 2034-12-24 vigil texto copiado
 copia: Hoje — 24/12/2034
        

@@ -30,6 +30,8 @@ function gravador() {
   for (const [m, curto] of Object.entries({moveTo: 'M', lineTo: 'L', arcTo: 'canto ', arc: 'círculo ', rect: 'rect ', closePath: 'Z', quadraticCurveTo: 'Q', bezierCurveTo: 'C', roundRect: 'rr '})) if (P[m]) {
     const f = P[m]; P[m] = function (...a) { caminho.set(this, (caminho.get(this) || '') + ` ${curto}${a.map(n).join(',')}`); return f.apply(this, a); };
   }
+  // A largura do texto muda um pouco de um navegador para outro; aqui é sempre a mesma conta (a de verdade é conferida em analise/nomes_imagem.cjs).
+  P.measureText = function (t) { return {width: String(t).length * parseFloat(/([\d.]+)px/.exec(this.font)[1]) * 0.46}; };
   const comeca = P.beginPath; P.beginPath = function () { caminho.set(this, ''); return comeca.call(this); };
   const linear = P.createLinearGradient, para = CanvasGradient.prototype.addColorStop;
   P.createLinearGradient = function (...a) { const g = linear.apply(this, a); degrade.set(g, `degradê(${a.map(n).join(',')})`); return g; };
@@ -94,7 +96,7 @@ function novas(antes, depois) {   // só as linhas que apareceram; das que saír
   return out.concat(saiu ? [`(saíram ${saiu} linhas)`] : []);
 }
 
-/* ---------- compara, parte por parte; na imagem, até 3 pontos de diferença não contam (letra medida por outra versão do navegador) ---------- */
+/* ---------- compara, parte por parte; na imagem, 1 ponto de diferença não conta (arredondamento) ---------- */
 function partes(linhas) {
   const m = new Map(); let sessao = '', k = '';
   for (const l of linhas) {
@@ -103,7 +105,7 @@ function partes(linhas) {
   return m;
 }
 const numeros = l => l.match(/-?\d+/g) || [];
-const igual = (x, y) => x === y || (x !== undefined && y !== undefined && x.startsWith('traço ') && x.replace(/-?\d+/g, '#') === y.replace(/-?\d+/g, '#') && numeros(x).every((v, i) => Math.abs(v - numeros(y)[i]) <= 3));
+const igual = (x, y) => x === y || (x !== undefined && y !== undefined && x.startsWith('traço ') && x.replace(/-?\d+/g, '#') === y.replace(/-?\d+/g, '#') && numeros(x).every((v, i) => Math.abs(v - numeros(y)[i]) <= 1));
 const esperado = GRAVAR ? new Map() : partes(fs.readFileSync(ESPERADO, 'utf8').split('\n')), conferidas = new Set(); let falhas = 0;
 const falha = (k, porque) => { falhas++; console.log(`FALHA ${k}: ${porque}`); };
 function confere(linhas, acabou) {   // chamada a cada foto, para reclamar logo; a última parte pode ainda estar pela metade
