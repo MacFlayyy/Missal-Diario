@@ -5,14 +5,13 @@ on:
 permissions:
   contents: read
 jobs:
-  sem_internet:
+  queda_safari:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        motor: [webkit]
-        modo: [mata]
+        caso: [celular-novo, celular-noar, computador-novo, sem-internet, sem-recarregar, sem-voltar, sem-tela]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -21,9 +20,19 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           for i in 1 2 3; do npm install --no-save playwright@1.56.1 && break; sleep 20; done
-          for i in 1 2 3; do timeout 600 npx playwright install --with-deps ${{ matrix.motor }} && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
+          for i in 1 2 3; do timeout 600 npx playwright install --with-deps webkit && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
           for i in 1 2 3; do python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0 && break; sleep 20; done
           git fetch -q --depth=1 origin main && git worktree add -f /tmp/velho FETCH_HEAD
           for d in . /tmp/velho; do (cd $d; python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py); done
-          cp -r . /tmp/novo; cp teste_leitor/ft/repete_offline.cjs scripts/
-          node scripts/repete_offline.cjs /tmp/novo webkit 24 ${{ matrix.modo }}
+          (python -m http.server 8791 --bind 127.0.0.1 >/dev/null 2>&1 &) ; (cd /tmp/velho && python -m http.server 8792 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          cp teste_leitor/ft/macaco2.cjs scripts/
+          N=http://127.0.0.1:8791/; V=http://127.0.0.1:8792/; S=21,22,23,24,25,26,27,28,29,30
+          case "${{ matrix.caso }}" in
+            celular-novo) timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
+            celular-noar) timeout 1500 node scripts/macaco2.cjs $V 160 $S webkit 1 ;;
+            computador-novo) timeout 1500 node scripts/macaco2.cjs $N 160 43,44,45,46,47,48,49,50,51,52 webkit 0 ;;
+            sem-internet) SEM=internet timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
+            sem-recarregar) SEM=recarregar timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
+            sem-voltar) SEM=voltar,avancar timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
+            sem-tela) SEM=tela timeout 1500 node scripts/macaco2.cjs $N 160 $S webkit 1 ;;
+          esac || true

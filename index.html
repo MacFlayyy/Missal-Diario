@@ -4941,9 +4941,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261223-a9f48202d099"></script>
-<script src="status.js?v=20261223-a9f48202d099"></script>
-<script src="devocoes.js?v=20261223-a9f48202d099"></script>
+<script src="data.js?v=20261223-7145b626e2e8"></script>
+<script src="status.js?v=20261223-7145b626e2e8"></script>
+<script src="devocoes.js?v=20261223-7145b626e2e8"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -4951,8 +4951,22 @@ const dataLoaded = Boolean(
   Object.keys(window.MISSAL_DATA).length
 );
 const data = dataLoaded ? window.MISSAL_DATA : {};
-// Ao recuperar a conexão, tenta novamente carregar os dados obrigatórios.
-if(!dataLoaded) window.addEventListener("online",()=>location.reload(),{once:true});
+if(!dataLoaded){
+  // Ao recuperar a conexão, tenta novamente carregar os dados obrigatórios.
+  window.addEventListener("online",()=>location.reload(),{once:true});
+  // Este arquivo também pode falhar sozinho, com internet ou com cópia salva: sinal que some por um
+  // instante, ou celular que encerra no meio da abertura quem entrega a cópia. Assim que ele volta a
+  // responder, a página reabre sozinha, uma vez só (depois disso fica o botão "Tentar de novo").
+  const opening=performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  const reopened=opening ? opening.type==="reload" : (performance.navigation||{}).type===1;
+  const source=(document.querySelector('script[src^="data.js"]')||{}).src;
+  let tries=0;
+  const retry=()=>fetch(source,{cache:"no-cache"}).then(res=>res.ok ? res.text() : "").catch(()=>"").then(text=>{
+    if(text.includes("MISSAL_DATA")) location.reload();
+    else if(++tries<6) setTimeout(retry,tries*4000);
+  });
+  if(source && !reopened) setTimeout(retry,1500);
+}
 
 const liturgicalPalettes = {
   verde:    {accent:"#2f6347", dot:"#2f6347", soft:"rgba(47,99,71,.16)",   deep:"#244e38", glow:"rgba(47,99,71,.30)"},
@@ -7334,7 +7348,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-a9f48202d099",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-7145b626e2e8",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);

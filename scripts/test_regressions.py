@@ -342,8 +342,10 @@ def check_cache_safety():
     assert "const statusDate=window.MISSAL_STATUS?.availableThrough || addDaysKey(today,-1);" in html
     # Recarga automática: compara a versão da tela com a publicada e guarda o lugar da pessoa.
     assert "if(remote && remote!==PAGE_VERSION) autoReload(" in html and "takeSavedPlace());" in html
-    # (As outras duas: site aberto sem internet, quando a conexão volta, e o botão "Tentar de novo", que a pessoa toca.)
-    assert html.count("location.reload()")==3 and html.count('onclick="location.reload()"')==1, "recarga automática só por autoReload"
+    # (As outras três: marcações que não baixaram, quando a conexão volta ou quando o arquivo volta a responder
+    # (uma vez só), e o botão "Tentar de novo", que a pessoa toca.)
+    assert html.count("location.reload()")==4 and html.count('onclick="location.reload()"')==1, "recarga automática só por autoReload"
+    assert "if(source && !reopened) setTimeout(retry,1500);" in html, "a página reaberta não pode reabrir de novo sozinha"
     assert re.search(r'const CACHE_NAME = "missal-diario-([^"]+)"', sw).group(1) in html, "sw.js e index.html com versões diferentes"
     assert 'const remoteVersion=raw.match(' in html
     assert 'const versionChanged=Boolean(remoteVersion && remoteVersion!==localVersion);' in html

@@ -18,6 +18,7 @@
       na Missa da Noite de Natal), e quem acabou de abrir não recarrega à toa.
   10. Site que não consegue abrir (navegador antigo demais, cópia salva pela metade):
       explica e oferece "Tentar de novo", em vez de ficar em "Carregando" para sempre.
+      Se foram só as marcações que não baixaram, a página reabre sozinha quando elas respondem.
   11. Cada botão, com o toque de verdade: Copiar, Gerar imagem (também com sinal fraco
       ou se o celular recusar o compartilhamento), Compartilhar, Instalar, chave Pix,
       calendário (meses, escolher dia, "Ir para hoje") e Missas votivas.
@@ -641,14 +642,28 @@ async function brokenPage() {
   const fixed = await seen();
   ok('"Tentar de novo" abre o site', !fixed.notice && fixed.page, JSON.stringify(fixed));
   // A página chegou, mas as marcações (data.js) não: foi a internet, não o robô nem o cadastro.
-  let lost = true; await ctx.route('**/data.js*', r => lost ? r.abort() : r.continue());
-  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(1500);
-  const empty = await page.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; };
+  let lost = true, half = false, opened = 0; page.on('load', () => opened++);
+  await ctx.route('**/data.js*', r => lost ? r.abort() : half ? r.fulfill({contentType: 'application/javascript', body: 'window.MISSAL_DATA = {'}) : r.continue());
+  const rows = () => page.evaluate(() => document.querySelectorAll('#v3List .v3-r').length === 5 && !document.querySelector('.v3-empty')).catch(() => false);
+  const returns = async ms => { for (const end = Date.now() + ms; Date.now() < end; await page.waitForTimeout(200)) if (await rows()) return true; return false; };
+  await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(700);
+  const notice = () => page.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; };
     return {title: document.getElementById('v3Title').textContent, button: v('.v3-empty button'), robot: v('#v3TodayPending'), info: v('#v3Info')}; });
-  ok('marcações que não baixaram: explica e oferece "Tentar de novo"', /não carregaram/.test(empty.title) && empty.button && !empty.robot && !empty.info, JSON.stringify(empty));
+  const explains = x => /não carregaram/.test(x.title) && x.button && !x.robot && !x.info;
+  const empty = await notice();
+  ok('marcações que não baixaram: explica e oferece "Tentar de novo"', explains(empty), JSON.stringify(empty));
   lost = false;
-  await Promise.all([page.waitForNavigation({waitUntil: 'load', timeout: 15000}), page.locator('.v3-empty button').click()]); await page.waitForTimeout(1200);
-  ok('"Tentar de novo" traz as marcações', await page.evaluate(() => document.querySelectorAll('#v3List .v3-r').length === 5 && !document.querySelector('.v3-empty')));
+  ok('marcações que não baixaram: quando o arquivo responde, a página reabre sozinha', await returns(12000));
+  // A página já foi recarregada uma vez: não recarrega mais sozinha, espera o toque da pessoa.
+  lost = true; await page.reload({waitUntil: 'load'}); lost = false; opened = 0; await page.waitForTimeout(4000);
+  const waiting = await notice();
+  ok('marcações que não baixaram de novo: espera o toque', opened === 0 && explains(waiting), opened + JSON.stringify(waiting));
+  await page.locator('.v3-empty button').click();
+  ok('"Tentar de novo" traz as marcações', await returns(12000));
+  // Arquivo estragado no servidor: reabre uma vez só, sem ficar em círculo.
+  half = true; opened = 0; await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(7000);
+  const stuck = await notice();
+  ok('arquivo de marcações estragado: não recarrega em círculo', opened === 2 && explains(stuck), opened + JSON.stringify(stuck));
   await ctx.close();
   const plain = await b.newContext({viewport: {width: 390, height: 844}, javaScriptEnabled: false}); await blockBeacon(plain);
   const p2 = await plain.newPage(); await p2.goto(URL, {waitUntil: 'load'});
