@@ -15,6 +15,8 @@ import copy
 import io
 import json
 import os
+import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -201,6 +203,100 @@ def check_leaflet_reading():
     # Título certo da bênção: a p. 579 é "Início do ano" em 1º/1 e "Natal" nos outros dias.
     assert "Natal" in lc.blessing_title("579", date(2027, 1, 3)) and "Início do ano" in lc.blessing_title("579", date(2027, 1, 1))
     print("PASSOU leitura do folheto: todas as Orações Eucarísticas, página da Missa, bênçãos e erros de impressão")
+
+
+def printed_leaflet(day, rng):
+    """Folheto de teste completo, com as duas pistas de cada parte (nome e página, frase e resposta…)."""
+    cal = tapes_of(new_entry(day))
+    letter = rng.choice([k for k in uf.LEAFLET_OPENINGS if k != "H"])
+    act = rng.choice(list(uf.LEAFLET_ATO_OPENINGS))
+    after = {"Primeira": "Confessemos os nossos pecados: Confesso a Deus todo-poderoso e a vós, irmãos e irmãs",
+             "Segunda": "Tende compaixão de nós, Senhor.\nPorque somos pecadores.\nManifestai, Senhor, a vossa misericórdia.",
+             "Terceira": "Senhor, que viestes salvar os corações arrependidos, tende piedade de nós.\nSenhor, tende piedade de nós."}
+    page = rng.choice(["523", "536", "545", "554", "564", "614", "626"])
+    number = {"523": "I", "536": "II", "545": "III", "554": "IV", "564": "V"}.get(page)
+    title = f"ORAÇÃO EUCARÍSTICA {number}" if number else \
+        "ORAÇÃO EUCARÍSTICA PARA DIVERSAS CIRCUNSTÂNCIAS " + {"614": "I - A Igreja a caminho da unidade", "626": "III - Jesus, caminho para o Pai"}[page]
+    phrase = {"523": "Na véspera de sua paixão, ele tomou o pão em suas santas e veneráveis mãos",
+              "536": "Estando para ser entregue e abraçando livremente a paixão", "545": "Na noite em que ia ser entregue, Jesus tomou o pão",
+              "554": "Quando, pois, chegou a hora em que por vós, ó Pai", "564": "Na noite em que ia ser entregue, ceando com seus Apóstolos"
+              }.get(page, "Na véspera de sua paixão, na noite da última Ceia")
+    lines = [f"Cor litúrgica: branco — Formulário de Missa — Missal Romano, p.{cal[2]['page'].split(' / ')[0]}", "SAUDAÇÃO INICIAL",
+             "Em nome do Pai e do Filho e do Espírito Santo. AMÉM.", uf.LEAFLET_OPENINGS[letter], "ATO PENITENCIAL",
+             uf.LEAFLET_ATO_OPENINGS[act], after[act.split()[0]], "HINO DO GLÓRIA", "COLETA"]
+    line, preface = f"{title} - MR., p.{page}", page
+    if page not in uf.OE_OWN_PREFACE:
+        name, info = rng.choice(sorted(uf._verified_prefaces().items()))
+        preface = str(info["page"])
+        line += f" — {name}: {info['subtitle']} - MR., p.{preface}"
+    said, _, _ = rng.choice([x for x in uf.ACCLAMATIONS if x[0] != "Tudo isto é mistério da fé!"]) if page != "564" else uf.ACCLAMATIONS[2]
+    lines += [line, phrase, "FAZEI ISTO EM MEMÓRIA DE MIM", said, uf.response_for_acclamation(said), "LEITURAS DA SEMANA"]
+    blessing = {"Advento": ("578", "O Deus onipotente e misericordioso vos santifique"), "Páscoa": ("581", "pela ressurreição do seu Filho único, vos deu"),
+                }.get(cal[1] and new_entry(day)["season"], ("585", "vos abençoe com toda bênção celeste"))
+    lines[-1:-1] = [f"BÊNÇÃO FINAL - MR., p.{blessing[0]}", "O Senhor esteja convosco.", blessing[1]]
+    return "\n".join(lines), {"saudação": "Saudação " + letter, "ato": "Ato Penitencial — " + act, "prefácio": preface,
+                              "oração": page, "aclamação": said, "bênção": blessing[0]}
+
+
+def read_parts(day, text):
+    """Só o que saiu marcado como conferido no folheto."""
+    t = tapes_of(apply(day, text))
+    out = {}
+    if t[1].get("verifiedByFolheto"):
+        out["saudação"], out["ato"] = t[1]["details"][0][0], t[1]["details"][1][0]
+    if t[3].get("verifiedByFolheto"):
+        out["prefácio"] = t[3]["page"]
+    if t[4].get("verifiedByFolheto"):
+        out["oração"] = t[4]["page"].replace("537", "536")      # a Oração II também se abre na 537
+        said = dict((r[0], r[1]) for r in t[4]["details"])["Aclamação"]
+        if "sugestão" not in said:
+            out["aclamação"] = said
+    if t[5].get("verifiedByFolheto"):
+        out["bênção"] = t[5]["page"]
+    return out
+
+
+def check_damaged_leaflets():
+    """Folheto mal impresso ou mal lido nunca sai marcado como "conferido" com a página errada.
+
+    Antes de 22/12/2026, um algarismo trocado virava outra Oração, prefácio ou bênção. A mesma
+    prova, com 38 mil versões estragadas dos 87 folhetos reais, foi feita no GitHub."""
+    def digit(x, r):          # um algarismo errado em um número de página
+        at = r.choice([m.start(1) + k for m in re.finditer(r"p\.(\d{3})", x) for k in range(3)])
+        return x[:at] + str((int(x[at]) + r.randrange(1, 10)) % 10) + x[at + 1:]
+
+    def letters(x, r):
+        return "".join(r.choice("abcdefgilmnoprstuv") if c.isalpha() and r.random() < .03 else c for c in x)
+
+    def lines(x, r):
+        return "\n".join(y for y in x.split("\n") if r.random() > .12)
+
+    def columns(x, r):        # duas colunas lidas como uma
+        y = x.split("\n")
+        half = len(y) // 2
+        return "\n".join(z for pair in zip(y[:half], y[half:]) for z in pair)
+
+    def cut(x, r):
+        return x[:int(len(x) * r.uniform(.3, .97))]
+
+    def roman(x, r):          # "III" lido como "II", "I" como "|"
+        return re.sub(r"\bIII\b", "II", x) if r.random() < .5 else re.sub(r"\bI\b", "|", x)
+
+    rng, wrong, kept, total = random.Random(22), [], 0, 0
+    days = [date(2027, 6, 6) + timedelta(days=7 * n) for n in range(12)] + [date(2027, 4, 11), date(2027, 4, 18), date(2027, 11, 28), date(2027, 12, 5)]
+    for day in days:
+        for _ in range(2):
+            text, right = printed_leaflet(day, rng)
+            clean = read_parts(day, text)
+            assert clean == right, (day, {k: (right[k], clean.get(k)) for k in right if right[k] != clean.get(k)})
+            for damage in (digit, digit, digit, letters, letters, lines, columns, cut, roman):
+                got = read_parts(day, damage(text, rng))
+                total += len(right)
+                kept += sum(got.get(k) == v for k, v in right.items())
+                wrong += [(str(day), damage.__name__, k, right[k], v) for k, v in got.items() if v != right[k]]
+    assert not wrong, wrong[:5]
+    assert kept > total * .6, f"leitor desconfiado demais: só {kept} de {total} partes reconhecidas"
+    print(f"PASSOU folheto estragado: {total} partes lidas em textos com erros, nenhuma conferida errada ({kept} reconhecidas)")
 
 
 def check_leaflet_on_special_days():
@@ -563,6 +659,7 @@ def run():
     check_special_days()
     check_leaflet_files()
     check_leaflet_reading()
+    check_damaged_leaflets()
     check_leaflet_on_special_days()
     check_prayer_pages()
     check_rite_texts()

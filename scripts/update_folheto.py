@@ -634,8 +634,8 @@ def _similar(a, b):
     a, b = sorted((leaflet_compact(a), leaflet_compact(b)), key=len)
     if len(a) < 6:
         return bool(a) and a == b
-    if a in b:
-        return len(a) >= 10 or len(a) >= .8 * len(b)
+    if b.startswith(a) and len(a) >= 10 or a in b and len(a) >= .6 * len(b):
+        return True
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= .82
 
 
@@ -668,6 +668,8 @@ def _preface_signals(row, name, sub, printed, own_page):
     não tem número), página 2, só o grupo ("Tempo Comum", sem o número) 1."""
     title, page, subtitle, proper = row
     signals = 0
+    if proper and page not in (own_page, printed):
+        return 0                 # prefácio próprio de outro dia, sem a página: não é ele
     if proper:
         said = {w for w in _words(name + " " + sub) if len(w) > 3 and w != "proprio"}
         real = {w for w in _words(subtitle) if len(w) > 3}
@@ -953,11 +955,11 @@ def blessing_page(blessing, own, day):
     printed, by_text = blessing["page"], blessing["text"]
     own_page = str(own.get("page")) if own.get("fromMissal") else None
     christmas = CHRISTMAS_BLESSINGS if day and (day.month, day.day) in ((12, 24), (12, 25)) else set()
-    if printed and (printed == own_page or printed in christmas or by_text and printed == by_text[0]):
-        return printed
     of_season = SEASON_BLESSINGS.get(lc.temporal(day)["season"] if day else "", set())
     if by_text and by_text[0] not in of_season:
-        return by_text[0]                 # o folheto traz outra bênção, não a do formulário
+        return by_text[0]                 # o texto é de outra bênção, não a do formulário
+    if printed and (printed == own_page or printed in christmas or by_text and printed == by_text[0]):
+        return printed
     if own_page and (by_text or not printed or misread_page(printed, own_page) or printed not in VALID_BLESSING_PAGES):
         return own_page                   # mesmo texto, impresso no próprio formulário do dia
     if by_text:
