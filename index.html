@@ -4969,9 +4969,9 @@ body.v3-quebrou #v3{display:none}
   <button class="celebration-exit" id="celebrationModeExit" type="button" aria-label="Sair do modo celebração">× Sair</button>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-<script src="data.js?v=20261223-7fd7689a0347"></script>
-<script src="status.js?v=20261223-7fd7689a0347"></script>
-<script src="devocoes.js?v=20261223-7fd7689a0347"></script>
+<script src="data.js?v=20261223-8ff11c7bf11b"></script>
+<script src="status.js?v=20261223-8ff11c7bf11b"></script>
+<script src="devocoes.js?v=20261223-8ff11c7bf11b"></script>
 <script>
 const dataLoaded = Boolean(
   window.MISSAL_DATA &&
@@ -7376,7 +7376,7 @@ if("serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-7fd7689a0347",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261223-8ff11c7bf11b",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);

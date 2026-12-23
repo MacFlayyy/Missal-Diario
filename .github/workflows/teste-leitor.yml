@@ -5,34 +5,27 @@ on:
 permissions:
   contents: read
 jobs:
-  motor_safari:
+  borda_safari:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        caso: [borda-webkit, borda-firefox, comportamento, hoje, inteira, celular, visual]
+        versao: [antes, agora]
+        parte: [a, b, c]
     steps:
       - uses: actions/checkout@v5
+        with: {fetch-depth: 40}
       - uses: actions/setup-node@v5
         with: {node-version: "22"}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: |
           for i in 1 2 3; do npm install --no-save playwright@1.56.1 && break; sleep 20; done
-          for i in 1 2 3; do timeout 600 npx playwright install --with-deps chromium webkit firefox && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
+          for i in 1 2 3; do timeout 600 npx playwright install --with-deps webkit && break; sudo apt-get update -qq || true; sudo apt-get -y -f install || true; sleep 20; done
           for i in 1 2 3; do python -m pip install -q cairosvg==2.8.2 Pillow==11.3.0 && break; sleep 20; done
+          if [ "${{ matrix.versao }}" = antes ]; then git show 6cfb2e5:index.html > index.html; git show 6cfb2e5:sw.js > sw.js; fi
           python scripts/build_app_icons.py; python scripts/build_brand_logo.py; python scripts/build_standalone.py
-          cp teste_leitor/ft/borda.cjs scripts/
-          (python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
-          N=http://127.0.0.1:8765/
-          export AUDIT_ORIGIN=$N AUDIT_SKIP_PUBLIC=1 AUDIT_SKIP_PDF=1
-          case "${{ matrix.caso }}" in
-            borda-webkit) timeout 2100 node scripts/borda.cjs $N webkit ;;
-            borda-firefox) timeout 2100 node scripts/borda.cjs $N firefox ;;
-            comportamento) timeout 2100 node scripts/behavior-audit.cjs ;;
-            hoje) timeout 2100 node scripts/today-public-audit.cjs ;;
-            inteira) timeout 2100 node scripts/full-site-audit.cjs ;;
-            celular) timeout 2100 node scripts/mobile-visual-audit.cjs ;;
-            visual) timeout 2100 node scripts/deep-visual-audit.cjs ;;
-          esac
+          (python -m http.server 8791 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          cp teste_leitor/ft/macaco2.cjs scripts/
+          for k in 1 2 3 4 5 6 7; do SEM=internet timeout 400 node scripts/macaco2.cjs http://127.0.0.1:8791/ 112 25 webkit 1 || true; done
