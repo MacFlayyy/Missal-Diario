@@ -5,7 +5,7 @@ const axe = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), '
 rodar(async () => {
   const r = relatorio('acessibilidade'), b = await pw.chromium.launch(), vistos = new Map(), duvida = new Map(); let telas = 0;
   for (const [nome, aparelho] of [['celular', CELULAR], ['computador', COMPUTADOR], ['celular pequeno', {viewport: {width: 320, height: 568}, isMobile: true, hasTouch: true}]])
-    for (const tema of ['light', 'dark']) {
+    for (const tema of ['claro', 'escuro']) {
       const c = await contexto(b, aparelho), p = await abrir(c, {tema}); await p.evaluate(axe);
       await passear(p, async tela => {
         const res = await p.evaluate(() => axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], resultTypes: ['violations', 'incomplete']})); telas++;

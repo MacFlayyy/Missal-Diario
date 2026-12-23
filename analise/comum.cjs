@@ -18,7 +18,7 @@ async function abrir(c, {tema, endereco = PAGINA} = {}) {
   p.on('pageerror', e => p.erros.push(e.message));
   p.on('dialog', d => { p.erros.push('janela do navegador: ' + d.message()); d.dismiss().catch(() => {}); });
   await p.goto(endereco, {waitUntil: 'load'}); await p.waitForTimeout(500);
-  if (tema) await p.evaluate(t => window.setMissalTheme(t), tema);
+  if (tema && !await p.evaluate(t => { window.setMissalTheme(t); return document.documentElement.classList.contains('theme-dark') === (t === 'escuro'); }, tema)) throw new Error('o tema "' + tema + '" não pegou (são: claro, escuro, auto)');
   return p;
 }
 const largo = p => p.evaluate(() => innerWidth >= 900);

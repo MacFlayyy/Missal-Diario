@@ -32,7 +32,9 @@ rodar(async () => {
         render(getVisibleDates().pop()); v3SetView('home'); return out; }, {n, semente: 1000 + feitas * 7919});
       feitas += n; const vistos = r.vistos = r.vistos || new Map(); for (const x of ruins) { if (!vistos.has(x)) { vistos.set(x, 0); } vistos.set(x, vistos.get(x) + 1); }
     }
-    for (const [x, n] of [...r.vistos].sort((a, z) => z[1] - a[1])) r.problema(`${x} (${n}×)`); if (p.erros.length) r.problema('erros soltos: ' + [...new Set(p.erros)].slice(0, 4).join(' | ')); await c.close();
+    // Defeito daqui é executar código que veio nos dados. O dado sem pé nem cabeça, que quebra a tela, não pode nem ser publicado: isso é com o porteiro.py.
+    let quebram = 0; for (const [x, n] of r.vistos) { if (/CÓDIGO DE FORA/.test(x)) r.problema(`${x} (${n}×)`); else quebram += n; }
+    console.log(`  ${feitas} estragos nos dados: ${quebram} mudariam a tela, e o porteiro.py confere que eles não são publicados`); if (p.erros.length) r.problema('erros soltos: ' + [...new Set(p.erros)].slice(0, 4).join(' | ')); await c.close();
   }
   // 2. Preferências corrompidas no aparelho, armazenamento cheio ou proibido.
   for (const [nome, prepara] of [
@@ -40,7 +42,7 @@ rodar(async () => {
     ['armazenamento cheio', () => { Storage.prototype.setItem = () => { throw new DOMException('cheio', 'QuotaExceededError'); }; }], ['armazenamento proibido', () => { for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, {get() { throw new DOMException('proibido', 'SecurityError'); }}); }]]) {
     const c = await contexto(b), fonte = await (await c.request.get(PAGINA)).text(), chaves = [...new Set([...fonte.matchAll(/(?:KEY|key|Key)\s*=\s*"(missal[\w:-]*)"/g)].map(m => m[1]).concat([...fonte.matchAll(/(?:local|session)Storage\.\w+\("([^"]+)"/g)].map(m => m[1])))];
     await c.addInitScript(k => { window.name = k; }, chaves.join('|')); await c.addInitScript(prepara); const p = await abrir(c);
-    const e = await p.evaluate(async () => { const w = ms => new Promise(k => setTimeout(k, ms)); const o = {titulo: document.getElementById('v3Title').textContent, linhas: document.querySelectorAll('#v3List .v3-r').length}; window.setMissalTheme('dark'); await w(50); o.escuro = document.documentElement.classList.contains('theme-dark'); window.setMissalTheme('light'); await w(50); o.claro = !document.documentElement.classList.contains('theme-dark'); return o; }).catch(x => ({erro: x.message.slice(0, 120)}));
+    const e = await p.evaluate(async () => { const w = ms => new Promise(k => setTimeout(k, ms)); const o = {titulo: document.getElementById('v3Title').textContent, linhas: document.querySelectorAll('#v3List .v3-r').length}; window.setMissalTheme('escuro'); await w(50); o.escuro = document.documentElement.classList.contains('theme-dark'); window.setMissalTheme('claro'); await w(50); o.claro = !document.documentElement.classList.contains('theme-dark'); return o; }).catch(x => ({erro: x.message.slice(0, 120)}));
     if (e.linhas !== 5 || !e.escuro || !e.claro || p.erros.length) r.problema(`${nome} [${chaves.join(', ')}]: ${JSON.stringify(e)} ${p.erros.slice(0, 2).join(' | ')}`); await c.close();
   }
   // 3. Endereços que chegam de fora (rede social, busca, link cortado).

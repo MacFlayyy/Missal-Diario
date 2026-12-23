@@ -1,11 +1,12 @@
 /* Os testes percebem quando a página quebra? Muda um pedacinho do JavaScript por vez (um "se" que nunca entra, um comando a
    menos, um texto trocado…) e roda as auditorias do site: alguma tem de reclamar. O que nenhuma percebe é um PONTO CEGO:
    ou o trecho não faz diferença, ou falta um teste ali. Só muda o que as auditorias executam (o resto sai na lista de cobertura).
+   Primeiro passa tudo pelo retrato (segundos cada); no tempo que sobra, o que ele não percebeu vai para as outras auditorias.
    Uso:  node analise/mutantes_pagina.cjs lista mudancas.json            (mede a cobertura e lista todas as mudanças possíveis)
          node analise/mutantes_pagina.cjs roda mudancas.json 3/14 60 3   (parte 3 de 14, 60 mudanças, 3 de cada vez) */
 const fs = require('fs'), path = require('path'), http = require('http'), {spawn} = require('child_process'), acorn = require('acorn');
 const RAIZ = path.resolve(__dirname, '..'), [, , MODO, ARQ, PARTE = '1/1', QUANTOS = '40', JUNTOS = '2'] = process.argv;
-const AUDITORIAS = ['today-public-audit', 'behavior-audit', 'mobile-visual-audit', 'full-site-audit', 'deep-visual-audit'];
+const AUDITORIAS = (process.env.SO || 'retrato-audit,today-public-audit,behavior-audit,mobile-visual-audit,full-site-audit,deep-visual-audit').split(',');
 const TIPOS = {html: 'text/html', js: 'text/javascript', json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', jpg: 'image/jpeg', ico: 'image/x-icon', txt: 'text/plain', xml: 'text/xml'};
 const original = {'index.html': fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8'), 'sw.js': fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8')};
 
@@ -104,18 +105,21 @@ async function lista() {
 async function roda() {
   const [n, de] = PARTE.split('/').map(Number), minhas = JSON.parse(fs.readFileSync(ARQ, 'utf8')).filter((_, i) => i % de === n - 1).slice(0, +QUANTOS), t0 = Date.now(), MIN = +(process.env.MINUTOS || 50);
   const linhaDe = m => original[m.arquivo].slice(0, m.a).split('\n').length, limpo = s => s.replace(/\s+/g, ' ').slice(0, 110);
-  let feitas = 0, cegos = 0; const quem = {};
+  const total = minhas.length, resto = [], quem = {}, cedo = MIN * (AUDITORIAS.length > 1 ? 0.7 : 1); let feitas = 0, cegos = 0;
+  const descreve = m => { const o = original[m.arquivo]; return `${m.arquivo}:${linhaDe(m)} ${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`; };
   await Promise.all(Array.from({length: +JUNTOS}, async () => {
     const estado = {mudado: {}}, s = await servidor(estado), porta = s.address().port;
-    while (minhas.length && (Date.now() - t0) / 60000 < MIN) {
-      const m = minhas.shift(), o = original[m.arquivo]; estado.mudado = {[m.arquivo]: o.slice(0, m.a) + m.novo + o.slice(m.b)};
-      let achou = null;
-      for (const a of m.em) { const f = await auditar(a, porta); if (f.length) { achou = a; quem[a] = (quem[a] || 0) + 1; break; } }
-      feitas++;
-      if (!achou) { cegos++; console.log(`PONTO CEGO: ${m.arquivo}:${linhaDe(m)} ${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`); }
-    }
+    const percebe = async (m, quais) => {
+      const o = original[m.arquivo]; estado.mudado = {[m.arquivo]: o.slice(0, m.a) + m.novo + o.slice(m.b)};
+      for (const a of quais) if (m.em.includes(a) || a === AUDITORIAS[0]) { const f = await auditar(a, porta); if (f.length) { quem[a] = (quem[a] || 0) + 1; return true; } }
+      return false;
+    };
+    const minutos = () => (Date.now() - t0) / 60000;
+    while (minhas.length && minutos() < cedo) { const m = minhas.shift(); feitas++; if (!await percebe(m, AUDITORIAS.slice(0, 1))) resto.push(m); }
+    while (resto.length && minutos() < MIN) { const m = resto.shift(); if (AUDITORIAS.length > 1 && await percebe(m, AUDITORIAS.slice(1))) continue; cegos++; console.log('PONTO CEGO: ' + descreve(m)); }
     s.close();
   }));
-  console.log(`FIM mutantes ${PARTE}: ${feitas} mudanças, ${feitas - cegos} percebidas, ${cegos} ponto(s) cego(s); quem percebeu: ${JSON.stringify(quem)}; ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exit(0);
+  for (const m of resto) console.log('SÓ O RETRATO CONFERIU (e não percebeu): ' + descreve(m));
+  console.log(`FIM mutantes ${PARTE}: ${feitas} de ${total} mudanças, ${feitas - cegos - resto.length} percebidas, ${cegos} ponto(s) cego(s), ${resto.length} sem tempo para as outras auditorias; quem percebeu: ${JSON.stringify(quem)}; ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exit(0);
 }
 (MODO === 'lista' ? lista : roda)().catch(e => { console.log('ERRO', e); process.exit(0); });

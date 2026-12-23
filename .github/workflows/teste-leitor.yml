@@ -4,26 +4,47 @@ on:
     branches: ["teste-leitor-folhetos"]
 permissions:
   contents: read
+concurrency:
+  group: teste-temporario
+  cancel-in-progress: true
 jobs:
-  leitor:
+  retrato:
+    name: retrato ${{ matrix.v }}
     runs-on: ubuntu-24.04
     continue-on-error: true
-    timeout-minutes: 45
+    timeout-minutes: 20
     strategy:
       fail-fast: false
-      max-parallel: 7
-      matrix: {parte: [0, 1, 2, 3, 4, 5, 6, 7]}
-    env:
-      SEM: "outra"
+      matrix: {v: ["1.56.1", "latest"]}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
-      - uses: actions/cache/restore@v5
-        with:
-          path: textos
-          key: textos-leitor-v2-${{ matrix.parte }}
       - run: |
-          pip install -q -r requirements.txt; cp teste_leitor/uf_antes.py scripts/uf_antes.py
-          python teste_leitor/novo_antes.py || true
-          N=1650 timeout 2400 python teste_leitor/porque.py || true
+          npm install --no-save playwright@${{ matrix.v }} >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          (python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          for i in 1 2 3 4 5; do node scripts/retrato-audit.cjs | grep -vE '^OK|^$' || true; done
+  muda:
+    name: muda ${{ matrix.p }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix: {p: ["1/13", "2/13", "3/13", "4/13", "5/13", "6/13", "7/13", "8/13", "9/13", "10/13", "11/13", "12/13", "13/13"]}
+    env:
+      SO: retrato-audit
+      MINUTOS: "55"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          npm install --no-save playwright@latest acorn@8 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          node analise/mutantes_pagina.cjs lista mudancas.json || true
+          node analise/mutantes_pagina.cjs roda mudancas.json ${{ matrix.p }} 9999 4 || true
