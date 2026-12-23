@@ -14,9 +14,8 @@ def sunday_on_or_after(d): return d+td((6-d.weekday())%7)
 def advent(y): return sunday_on_or_after(date(y,11,27))
 def year_table(y):
     """devolve {data: (nome, grau, cor, tempo)}"""
-    E=easter(y); ash=E-td(46); A=advent(y); Eprev=None
+    E=easter(y); ash=E-td(46); A=advent(y)
     epi=sunday_on_or_after(date(y,1,2)); bat=epi+td(7) if epi.day<7 else epi+td(1)
-    out={}
     pente=E+td(49)
     ordn=['','1º','2º','3º','4º','5º','6º','7º','8º','9º']+[f'{i}º' for i in range(10,35)]
     dias=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo']
@@ -35,7 +34,6 @@ def year_table(y):
     # semana do Tempo Comum
     def otweek(dt):
         if dt<ash:
-            first=bat+td(1) if bat.weekday()==6 else bat+td(1)
             wk1=bat if bat.weekday()==6 else epi   # domingo que abre a 1ª semana
             return (dt-wk1).days//7+1
         last=A-td(7)  # Cristo Rei = 34
@@ -93,7 +91,6 @@ def year_table(y):
     put(A-td(7),'Rei do Universo','Solenidade','Branco',3)
     # santoral
     moved=[]
-    MART=('mártir','mártires','apóstolo','apóstolos','apóstolos','evangelista')
     def color(name):
         n=name.lower()
         if 'joão, apóstolo' in n: return 'Branco'
@@ -104,7 +101,6 @@ def year_table(y):
         if 'santa cruz' in n: return 'Vermelho'
         if any(k in n for k in ('mártir','apóstolo','evangelista')) and 'rainha dos' not in n: return 'Vermelho'
         return 'Branco'
-    G={'S':'Solenidade','F':'Festa','M':'Memória','O':'Memória facultativa','C':'Comemoração'}
     lordfeasts=('Apresentação do Senhor','Transfiguração do Senhor','Exaltação da Santa Cruz','Dedicação da Basílica do Latrão')
     for k,items in S.items():
         m,dd=map(int,k.split('-'))

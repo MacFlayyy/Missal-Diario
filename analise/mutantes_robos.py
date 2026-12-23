@@ -46,7 +46,7 @@ for a in alvos:
     for i in esc:
         n,t,f=ps[i]; 
         try: desf=muta(n,t); novo=ast.unparse(tree); desf()
-        except Exception as e: continue
+        except Exception: continue
         jobs.append((nome,f,n.lineno,t[0],linhas[n.lineno-1].strip()[:150],novo))
 random.shuffle(jobs); fila=queue.Queue(); [fila.put(j) for j in jobs]; print('mutantes',len(jobs),flush=True)
 lock=threading.Lock(); cont={'morto':0,'vivo':0}; ini=time.time()

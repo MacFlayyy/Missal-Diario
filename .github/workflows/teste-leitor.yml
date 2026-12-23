@@ -5,14 +5,16 @@ on:
 permissions:
   contents: read
 jobs:
-  porque:
+  leitor:
     runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 7
       matrix: {parte: [0, 1, 2, 3, 4, 5, 6, 7]}
+    env:
+      SEM: "outra"
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -21,4 +23,7 @@ jobs:
         with:
           path: textos
           key: textos-leitor-v2-${{ matrix.parte }}
-      - run: pip install -q -r requirements.txt; timeout 2400 python teste_leitor/porque.py || true
+      - run: |
+          pip install -q -r requirements.txt; cp teste_leitor/uf_antes.py scripts/uf_antes.py
+          python teste_leitor/novo_antes.py || true
+          N=1650 timeout 2400 python teste_leitor/porque.py || true
