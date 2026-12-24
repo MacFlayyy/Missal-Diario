@@ -20,6 +20,8 @@ on:
       - 'scripts/deep-visual-audit.cjs'
       - 'scripts/today-public-audit.cjs'
       - 'scripts/behavior-audit.cjs'
+      - 'scripts/retrato-audit.cjs'
+      - 'scripts/retrato/**'
       - 'scripts/check_quality.py'
       - 'scripts/lint/**'
       - '.github/workflows/full-site-audit.yml'
@@ -31,6 +33,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false   # aqui nada é enviado ao repositório
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
@@ -79,7 +83,7 @@ jobs:
           python-version: '3.12'
       - name: Preparar imagens e HTML de teste igual ao site publicado
         run: |
-          for i in 1 2 3; do python -m pip install cairosvg==2.8.2 Pillow==11.3.0 && break; echo "pip: tentativa $i falhou"; sleep 20; done
+          for i in 1 2 3; do python -m pip install cairosvg==2.9.1 Pillow==13.0.0 && break; echo "pip: tentativa $i falhou"; sleep 20; done
           python scripts/build_app_icons.py
           python scripts/build_brand_logo.py
           python scripts/build_standalone.py
@@ -93,6 +97,10 @@ jobs:
       - name: Comportamento — todos os dias, pulos de layout, offline e virada da meia-noite
         if: always()
         run: node scripts/behavior-audit.cjs
+      - name: Retrato — qualquer diferença na tela, no texto copiado, nos avisos, nos links ou na imagem
+        # Os dias são de exemplo, sempre os mesmos: só muda quando a página muda. Todo dia não precisa.
+        if: always() && github.event_name != 'schedule'
+        run: node scripts/retrato-audit.cjs || { echo "--- de novo, para descartar um tropeço do navegador de teste ---"; node scripts/retrato-audit.cjs; }
       - name: Auditoria aprofundada de animação, datas especiais e acessibilidade
         if: always()
         run: node scripts/deep-visual-audit.cjs

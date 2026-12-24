@@ -19,13 +19,16 @@ jobs:
 
       - name: Alertar alteração externa em arquivos críticos
         shell: bash
+        env:
+          BASE: ${{ github.base_ref }}
+          AUTOR: ${{ github.event.pull_request.user.login }}
         run: |
-          git fetch origin "${{ github.base_ref }}" --depth=1
-          CHANGED="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")"
+          git fetch origin "$BASE" --depth=1
+          CHANGED="$(git diff --name-only "origin/$BASE...HEAD")"
           echo "$CHANGED"
 
-          if [ "${{ github.event.pull_request.user.login }}" != "MacFlayyy" ]; then
-            if echo "$CHANGED" | grep -Eq '^(index\.html|data\.js|status\.js|sw\.js|manifest\.webmanifest|scripts/|\.github/workflows/)'; then
+          if [ "$AUTOR" != "MacFlayyy" ]; then
+            if echo "$CHANGED" | grep -Eq '^([^/]+\.(html|js|json|txt|xml|webmanifest)|CNAME|scripts/|analise/|\.github/)'; then
               echo "::error::Este PR externo altera arquivos críticos do Missal Diário. Revise manualmente antes de aceitar."
               exit 1
             fi

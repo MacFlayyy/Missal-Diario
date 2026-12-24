@@ -1190,10 +1190,12 @@ def christmas_eve_merge(entry, url, text=""):
     if not day or (day.month, day.day) != (12, 24):
         return False
     name, plain = norm(unquote(url).rsplit("/", 1)[-1]), norm(text)
-    pages = leaflet_mass_numbers(text) + [int(x) for x in re.findall(r"bencao final.{0,40}?\bp(?:ag)?\.?\s*(\d{3})\b", plain)]
+    ending = [int(x) for x in re.findall(r"bencao final.{0,40}?\bp(?:ag)?\.?\s*(\d{3})\b", plain)]
+    pages = leaflet_mass_numbers(text) + ending
     of_vigil = ("vigilia" in name) + sum(x in (126, 127) for x in pages) + bool(re.search(r"missa da vigilia|vigilia d[eo] natal", plain))
     of_night = ("noite" in name) + sum(x in (128, 129) for x in pages) + bool(re.search(r"missa da noite|noite d[eo] natal", plain))
-    natal = "natal" in name or max(of_vigil, of_night) >= 2        # (um 124 lido como 126, sozinho, não basta)
+    # (Um 124 lido como 126, sozinho, não basta. A bênção na 127 ou na 129, sim: a da manhã é a da 578.)
+    natal = "natal" in name or max(of_vigil, of_night) >= 2 or bool({127, 129} & set(ending))
     night = natal and of_night >= of_vigil           # na dúvida, a da Noite: é a que a Arquidiocese publica
     motor = lc.build_entry(day)
     tapes = {t.get("n"): t for t in entry.get("tapes", [])}

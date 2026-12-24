@@ -1,0 +1,151 @@
+name: Análise completa (a pedido)
+
+# Tudo o que dá para conferir no site, de uma vez: código e pacotes, domínio, calendário contra outras contas, folhetos reais,
+# robô e página nos próximos doze meses, aparelhos antigos, três navegadores, toques ao acaso, site estragado de propósito e
+# "os testes percebem?". O que é cada grupo está em analise/LEIA-ME.md.
+#
+# Só roda quando alguém pede: Actions → "Análise completa (a pedido)" → Run workflow. (Ou um envio ao ramo de testes.)
+# Não publica nem muda nada. Termina verde mesmo quando acha problema, de propósito: execução vermelha manda aviso ao celular
+# do dono, e aqui quem lê o resultado é quem pediu. Ele fica no resumo da execução, no trabalho "resultado".
+on:
+  workflow_dispatch:
+  push:
+    branches: ["teste-leitor-folhetos"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analise-completa
+  cancel-in-progress: false   # execução cancelada também manda aviso ao celular do dono
+
+jobs:
+  grupo:
+    name: ${{ matrix.g }} ${{ matrix.p }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 12   # sobra lugar para os robôs do site (o GitHub roda 20 de cada vez, contando as outras partes)
+      matrix:
+        include:
+          - {g: codigo, p: 1/1}
+          - {g: regras, p: 1/1}
+          - {g: textos, p: 1/1}
+          - {g: navegadores, p: 1/1}
+          - {g: auditorias, p: 1/1}
+          - {g: uso, p: 1/1}
+          - {g: toques, p: 1/1}
+          - {g: antigas, p: 1/2}
+          - {g: antigas, p: 2/2}
+          - {g: porteiro, p: 1/2}
+          - {g: porteiro, p: 2/2}
+          - {g: folhetos, p: 1/4}
+          - {g: folhetos, p: 2/4}
+          - {g: folhetos, p: 3/4}
+          - {g: folhetos, p: 4/4}
+          - {g: futuro, p: 1/4}
+          - {g: futuro, p: 2/4}
+          - {g: futuro, p: 3/4}
+          - {g: futuro, p: 4/4}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/setup-java@v5
+        if: matrix.g == 'regras' || matrix.g == 'textos'
+        with: {distribution: temurin, java-version: "21"}
+      - run: bash analise/rodar.sh "$G" "$P" || true
+        env: {G: "${{ matrix.g }}", P: "${{ matrix.p }}"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "resultado-${{ matrix.g }}-${{ strategy.job-index }}", path: resultado-*.txt, if-no-files-found: ignore, retention-days: 7}
+
+  # Os testes percebem quando o código quebra? Estraga cada ponto dos robôs e da página, um por vez.
+  robos:
+    name: robôs ${{ matrix.p }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 4   # ao mesmo tempo que os grupos: o GitHub deixa 20 trabalhos de cada vez
+      matrix: {p: [1/8, 2/8, 3/8, 4/8, 5/8, 6/8, 7/8, 8/8]}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: bash analise/rodar.sh robos "$P" || true
+        env: {P: "${{ matrix.p }}"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "resultado-robos-${{ strategy.job-index }}", path: resultado-*.txt, if-no-files-found: ignore, retention-days: 7}
+
+  # Na página, primeiro a lista do que dá para mudar; depois tudo, em partes.
+  mudancas:
+    name: mutação, lista
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - run: bash analise/rodar.sh mutacao lista || true
+      - uses: actions/upload-artifact@v4
+        with: {name: mudancas, path: mudancas.json, retention-days: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: resultado-mutacao-lista, path: resultado-*.txt, if-no-files-found: ignore, retention-days: 7}
+
+  mutacao:
+    name: mutação ${{ matrix.p }}
+    needs: [mudancas, grupo, robos]   # por último: cada parte leva cerca de 40 minutos
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix: {p: [1/14, 2/14, 3/14, 4/14, 5/14, 6/14, 7/14, 8/14, 9/14, 10/14, 11/14, 12/14, 13/14, 14/14]}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v5
+        with: {node-version: "22"}
+      - uses: actions/download-artifact@v5
+        with: {name: mudancas}
+      - run: bash analise/rodar.sh mutacao "$P" || true
+        env: {P: "${{ matrix.p }}"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "resultado-mutacao-${{ strategy.job-index }}", path: resultado-*.txt, if-no-files-found: ignore, retention-days: 7}
+
+  resultado:
+    name: resultado
+    needs: [grupo, robos, mudancas, mutacao]
+    if: always()
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v5
+        with: {pattern: resultado-*, merge-multiple: true, path: r}
+      - run: |
+          cd r 2>/dev/null || { echo "Nenhum resultado."; exit 0; }
+          {
+            echo "# Análise completa"; echo
+            echo "**$(grep -hcE '^PROBLEMA' ./*.txt | paste -sd+ | bc) linha(s) de problema para ler** e $(grep -hcE '^PONTO CEGO' ./*.txt | paste -sd+ | bc) ponto(s) cego(s) dos testes, em $(ls | wc -l) partes. Cada linha precisa ser lida: nem todo achado é defeito do site (analise/LEIA-ME.md)."
+            for f in *.txt; do echo; echo "## ${f%.txt}" | sed 's/resultado-//'; echo '```'; grep -vE '^==' "$f" | cut -c1-500 | head -80; echo '```'; done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
