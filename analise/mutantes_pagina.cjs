@@ -90,7 +90,7 @@ function auditar(nome, porta, extra = {}, paraNaPrimeira = true) {   // {passou,
 
 async function lista() {
   const PASTA = fs.mkdtempSync('/tmp/cob-'), estado = {mudado: {}}, s = await servidor(estado), porta = s.address().port;
-  for (const a of AUDITORIAS) {
+  for (const a of process.env.SEM_COBERTURA ? [] : AUDITORIAS) {
     fs.mkdirSync(path.join(PASTA, a));
     const f = await auditar(a, porta, {COBERTURA: path.join(PASTA, a), NODE_OPTIONS: `--require ${path.join(__dirname, 'cobertura.cjs')}`}, false);
     console.log(a, f.length ? 'FALHOU SEM MUDANÇA NENHUMA: ' + f.join(' | ') : 'ok sem mudança nenhuma');
@@ -121,8 +121,10 @@ async function lista() {
 }
 
 const linhaDe = m => original[m.arquivo].slice(0, m.a).split('\n').length, limpo = s => s.replace(/\s+/g, ' ').slice(0, 110);
-const texto = m => { const o = original[m.arquivo]; return `${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`; };
-const codigo = m => crypto.createHash('sha1').update(m.arquivo + ' ' + texto(m)).digest('hex').slice(0, 8), descreve = m => `${m.arquivo}:${linhaDe(m)} ${texto(m)} [${codigo(m)}]`;   // (o código não depende do número da linha)
+// (para o código, a versão da página, que muda todo dia, vira zeros: senão o mesmo ponto voltaria com outro código no dia seguinte)
+const semVersao = Object.fromEntries(Object.entries(original).map(([k, s]) => [k, s.replace(/20\d{6}-[0-9a-f]{12}/g, '00000000-000000000000')]));
+const texto = (m, fonte = original) => { const o = fonte[m.arquivo]; return `${m.tipo}: «${limpo(o.slice(m.a, m.b))}» → «${limpo(m.novo)}» | …${limpo(o.slice(Math.max(0, m.a - 60), m.a))}⟦⟧${limpo(o.slice(m.b, m.b + 50))}…`; };
+const codigo = m => crypto.createHash('sha1').update(m.arquivo + ' ' + texto(m, semVersao)).digest('hex').slice(0, 8), descreve = m => `${m.arquivo}:${linhaDe(m)} ${texto(m)} [${codigo(m)}]`;   // (o código não depende do número da linha)
 
 async function roda() {
   const so = process.env.SO_ESTES && new Set(fs.readFileSync(process.env.SO_ESTES, 'utf8').split(/[\s[\]]+/));   // só os pontos com estes códigos: para ver se um teste novo os percebe

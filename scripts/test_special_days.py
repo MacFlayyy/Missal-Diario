@@ -366,9 +366,13 @@ def check_leaflet_notices():
     # 24/12: um algarismo mal lido no cabeçalho não troca a Missa da Noite pela da Vigília, nem a da manhã pela do Natal.
     for name, mass, blessing, want in (("24_12_NATAL-Noite", "128-129", "129", "124 / 128"), ("24_12_NATAL-Noite", "126-129", "129", "124 / 128"), ("24_12_NATAL-Noite", "126", "", "124 / 128"), ("24_12_NATAL", "126-127", "127", "124 / 126"),
                                        ("24_12_NATAL", "128-127", "127", "124 / 126"), ("24_12_NATAL", "", "", "124 / 128"), ("24_12_ADVENTO", "126", "578", "124 / 126"), ("24_12_ADVENTO", "124", "578", "124 / 126"), ("24_12_Missa", "128-129", "129", "124 / 128"),
-                                       ("24_12_Missa", "124", "129", "124 / 128"), ("24_12_Missa", "", "129", "124 / 128"), ("24_12_Missa", "124", "127", "124 / 126"), ("24_12_Missa", "128", "578", "124 / 126")):
+                                       ("24_12_Missa", "124", "129", "124 / 128"), ("24_12_Missa", "", "129", "124 / 128"), ("24_12_Missa", "124", "127", "124 / 126"), ("24_12_Missa", "128", "578", "124 / 126"),
+                                       ("24_12_Missa", "", "127", "124 / 126"), ("24_12_Missa", "128-129", "", "124 / 128"), ("24_12_Missa", "126-127", "", "124 / 126")):
         eve = apply(date(2027, 12, 24), leaflet(f"Formulário de Missa — Missal Romano, p.{mass}" if mass else "", blessing=f"BÊNÇÃO FINAL - MR., p.{blessing}" if blessing else ""), f"2027/12/05-Povo-Deus-63-{name}-Prova-Final.pdf")
         assert tapes_of(eve)[2]["page"] == want and ("Noite de Natal" in eve["celebration"]) is want.endswith("128"), (name, mass, blessing, eve["quick"], eve["celebration"])
+        # (e a bênção que o folheto indica fica escrita ao lado da Missa dele, não da outra)
+        said = [r[0] for r in tapes_of(eve)[5]["details"] if "o folheto indica" in r[1]]
+        assert said == (["Manhã" if blessing == "578" else "Noite de Natal" if want.endswith("128") else "Vigília do Natal"] if blessing else []), (name, mass, blessing, said)
     # Bênção que ficou como sugestão: a frase não diz mais do que se leu.
     for blessing, note in (("BÊNÇÃO FINAL\nO Senhor esteja convosco.", "O folheto não indica bênção solene específica."), ("BÊN-\nÇÃO FINAL\nAbençoe-vos Deus", "O folheto não indica bênção solene específica."),
                            ("BÊNÇÃO FINAL - MR., p.S8\nilegível", "O folheto cita uma bênção, mas não deu para ler qual é."), ("BÊNÇÃO SOLENE\nilegível", "O folheto cita uma bênção, mas não deu para ler qual é."),

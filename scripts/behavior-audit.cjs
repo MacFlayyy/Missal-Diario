@@ -382,6 +382,7 @@ async function forcedDark() {
   const ctx = await b.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, forcedColors: 'active', serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/Sao_Paulo'});
   await blockBeacon(ctx); await ctx.addInitScript(() => Object.defineProperty(window, 'localStorage', {get() { throw new DOMException('bloqueado', 'SecurityError'); }}));
   const page = await ctx.newPage(); await page.goto(URL, {waitUntil: 'load'}); await page.waitForTimeout(500); const wrong = [];
+  const theme = await page.evaluate(() => document.documentElement.dataset.themePref); ok('alto contraste do Windows não é tomado por navegador que escurece os sites', theme === 'claro', theme);
   for (const [name, hex] of [['Verde', '2e9b57'], ['Roxa', '7b3fb0'], ['Vermelha', 'd92c3a'], ['Branca', 'f4f1ea']]) {
     if (!await page.evaluate(n => { const k = Object.keys(data).filter(x => data[x].color === n).pop(); if (k) render(k); return !!k; }, name)) continue;
     await page.waitForTimeout(350);
@@ -641,6 +642,18 @@ async function keepsPlace() {
   s = await t.state();
   ok('depois da Missa, na tela inicial, passa para o dia novo', await t.loads() === 1 && s.view === 'home' && s.day === next, JSON.stringify([await t.loads(), s]));
   await t.ctx.close();
+  // Virada do dia sem os dados do dia novo (robô parado há semanas) e com o site sem responder: fica na última data que tem, em vez de uma tela vazia.
+  t = await open(day + 'T23:57:00-03:00', day);
+  await t.page.evaluate(k => { delete data[k]; }, next); await t.ctx.route('**/*app-refresh*', r => r.abort()); await t.pass(6 * 60000);
+  s = await t.state();
+  ok('meia-noite sem os dados do dia novo e sem internet: continua na última data que tem', await t.loads() === 0 && s.view === 'home' && s.day === day, JSON.stringify([await t.loads(), s]));
+  await t.ctx.close();
+  // Rede que responde outra coisa no lugar do site (ex.: a página de bloqueio de uma empresa): isso não é uma versão nova.
+  t = await open(day + 'T18:00:00-03:00', next);
+  await t.ctx.route('**/*app-refresh*', r => r.fulfill({status: 200, contentType: 'text/html', body: '<!doctype html><title>Acesso bloqueado</title>'}));
+  await t.page.evaluate(() => { checkPublishedVersion(true); }); await t.pass(125000);
+  ok('resposta que não é do site: não recarrega', await t.loads() === 0, 'recargas: ' + await t.loads());
+  await t.ctx.close();
   // Esquecido aberto no modo Celebração: depois de 3 horas sem toque, volta ao dia de hoje.
   t = await open(day + 'T20:00:00-03:00', next);
   await t.page.evaluate(() => v3SetView('cel')); await t.pass(5 * 3600000);
@@ -856,6 +869,12 @@ async function tools(browserType, label) {
     && document.getElementById('v3Toast').textContent === 'Separação copiada' && !document.querySelector('.v3-sheet.open')), await now());
   await tap('image'); await until(() => window.T.shared);
   const img = await file(); ok(`${label} botão Gerar imagem`, img.ok, JSON.stringify(img));
+  // As letras do site chegam depois do toque: a imagem espera por elas (senão, sairia com as do aparelho).
+  await set('ok'); await page.evaluate(() => { let ready = false; const write = CanvasRenderingContext2D.prototype.fillText; window.T.early = 0;
+    document.fonts.load = () => new Promise(done => setTimeout(() => { ready = true; done([]); }, 700));
+    CanvasRenderingContext2D.prototype.fillText = function (...a) { if (!ready) window.T.early++; return write.apply(this, a); }; });
+  await tap('image'); await until(() => window.T.shared);
+  ok(`${label} Gerar imagem espera as letras do site`, await page.evaluate(() => !!window.T.shared && window.T.early === 0), await page.evaluate(() => window.T.early));
   await set('ok'); await page.evaluate(() => { document.fonts.load = () => new Promise(() => {}); });
   await tap('image'); await until(() => window.T.shared);
   const weak = await file(); ok(`${label} Gerar imagem sem esperar as letras para sempre (sinal fraco)`, weak.ok, JSON.stringify(weak));
