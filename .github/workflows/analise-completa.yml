@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      max-parallel: 14   # sobra lugar para os robôs do site
+      max-parallel: 12   # sobra lugar para os robôs do site (o GitHub roda 20 de cada vez, contando as outras partes)
       matrix:
         include:
           - {g: codigo, p: 1/1}
