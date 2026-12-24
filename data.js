@@ -8323,7 +8323,11 @@ window.MISSAL_DATA = {
     "officialLeafletApplied": true,
     "ritesPendingOfficial": false,
     "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf",
-    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Versao-celular.pdf"
+    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Versao-celular.pdf",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2026-12-26": {
     "label": "Sábado • 26/12/2026",
@@ -11917,5 +11921,102 @@ window.MISSAL_DATA = {
     ],
     "generated": "calendario-perpetuo",
     "quick": "430 → 386 → 509 → 536 → 585"
+  },
+  "2027-02-02": {
+    "label": "Terça-feira • 02/02/2027",
+    "celebration": "Apresentação do Senhor",
+    "subtitle": "Tempo Comum",
+    "saint": "Apresentação do Senhor",
+    "grade": "Festa",
+    "season": "Tempo Comum",
+    "color": "Branca",
+    "colorHex": "#f7f1df",
+    "note": "Festa celebrada neste dia.",
+    "liturgicalNote": "Festa celebrada neste dia.",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
+    "tapes": [
+      {
+        "n": 1,
+        "page": "430",
+        "title": "Ritos Iniciais",
+        "details": [
+          [
+            "Saudação A • sugestão",
+            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+          ],
+          [
+            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+          ],
+          [
+            "Com a bênção das velas",
+            "O sacerdote saúda o povo e benze as velas antes da procissão (pág. 671); na igreja canta-se o Glória e reza-se a Coleta, sem Ato Penitencial (pág. 673)."
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 2,
+        "page": "671",
+        "title": "Apresentação do Senhor",
+        "details": [
+          [
+            "Bênção e procissão das velas",
+            "pág. 671 a 673"
+          ],
+          [
+            "Missa",
+            "pág. 673"
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "page": "674",
+        "title": "Prefácio próprio — O mistério da Apresentação do Senhor",
+        "details": [
+          [
+            "Uso",
+            "No próprio formulário da celebração"
+          ]
+        ],
+        "fromMissal": true
+      },
+      {
+        "n": 4,
+        "page": "545",
+        "title": "Oração Eucarística III",
+        "suggestion": true,
+        "details": [
+          [
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "page": "585",
+        "title": "Bênção Solene — Tempo Comum VI",
+        "details": [
+          [
+            "Uso",
+            "Sugestão adequada ao tempo ou à celebração"
+          ]
+        ],
+        "suggestion": true
+      }
+    ],
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 671 → 674 → 545 → 585"
   }
 };
