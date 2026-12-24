@@ -921,6 +921,13 @@ def blessing_page(blessing, own):
     return printed if printed and (christmas or printed in of_day) else None
 
 
+def blessing_title(blessing, page, day):
+    """Título da bênção do folheto: o do texto lido, se foi ele que deu a página; senão, o dessa página no dia."""
+    if blessing["text"] and blessing["text"][0] == page:
+        return "Bênção Solene — " + blessing["text"][1]
+    return lc.blessing_title(page, day) if day else "Bênção Solene — conforme o folheto"
+
+
 def missing_blessing_note(text, blessing):
     """Por que a bênção ficou como sugestão, sem dizer mais do que se leu: o folheto pode
     não ter bênção solene, ter uma que não deu para ler, ou ter o fim perdido na leitura."""
@@ -1131,11 +1138,8 @@ def update_entry_verified(entry, text, url):
     if 5 in absent:
         pass
     elif blessing and blessing_page(blessing, own):
-        by_text = blessing["text"]
         page = blessing_page(blessing, own)
-        title = lc.blessing_title(page, entry_day(entry)) if cal else "Bênção Solene — conforme o folheto"
-        if by_text and by_text[0] == page:
-            title = "Bênção Solene — " + by_text[1]
+        title = blessing_title(blessing, page, entry_day(entry) if cal else None)
         what = "Oração sobre o povo" if "sobre o povo" in title else "Bênção Solene"
         t5.update({"page": page, "title": title, "verifiedByFolheto": True,
                    "details": [["Indicação", what + " indicada no folheto oficial."]]})

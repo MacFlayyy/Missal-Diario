@@ -42,9 +42,9 @@ case "$G" in
   toques)       navegador $M; faz 14 node analise/toques.cjs 500 1,2,3 chromium 1; faz 9 node analise/toques.cjs 400 4,5 chromium 0; case "$M" in *firefox*) faz 9 node analise/toques.cjs 400 6,7 firefox 1 ;; esac
                 case "$M" in *webkit*) SEM=voltar,avancar,recarregar NOHIST=1 faz 9 node analise/toques.cjs 400 8,9 webkit 1 ;; esac ;;   # (o WebKit do Linux cai ao voltar e recarregar, até numa página de 10 linhas)
   antigas)      navegador $M; for m in $M; do IMAGENS="$PWD" faz 22 node analise/versoes_antigas.cjs . $m "$P"; done ;;
-  porteiro)     python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 scripts/build_standalone.py >/dev/null; faz 45 python3 analise/porteiro.py . 200 "${P%%/*}" ;;
+  porteiro)     python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 scripts/build_standalone.py >/dev/null; faz 45 python3 analise/porteiro.py . 200 "${P%%/*}"; faz 25 python3 analise/leitor_e_porteiro.py "$P" ;;
   folhetos)     leitor; [ "${P%%/*}" != 1 ] || faz 10 python3 analise/leituras_cortadas.py; faz 50 python3 analise/folhetos_reais.py "$P" "${VERSOES:-220}" ;;
-  futuro)       python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; navegador chromium; read -r I F <<< "$(trimestre)"; faz 30 python3 analise/robo_no_futuro.py "$I" "$F"; faz 20 python3 analise/pagina_no_futuro.py "$I" "$F" 7; faz 6 python3 analise/meia_noite.py "$F" ;;
+  futuro)       python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; navegador chromium; read -r I F <<< "$(trimestre)"; faz 45 python3 analise/robo_no_futuro.py "$I" "$F"; faz 20 python3 analise/pagina_no_futuro.py "$I" "$F" 7; faz 6 python3 analise/meia_noite.py "$F" ;;
   robos)        python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; faz 65 python3 analise/mutantes_robos.py "PARTE=$P" ;;
   mutacao)      # primeiro "mutacao lista" (deixa mudancas.json), depois "mutacao 1/14"…
                 EXTRAS="acorn@8"; navegador chromium; python3 scripts/build_standalone.py >/dev/null

@@ -15,6 +15,8 @@ from pathlib import Path
 import json
 import unicodedata
 
+from ritos_texts import OWN_BLESSINGS
+
 ROOT = Path(__file__).resolve().parents[1]
 _INDEX = json.loads((ROOT / "missal-calendar-index.json").read_text(encoding="utf-8"))
 TEMPORAL = _INDEX["temporal"]
@@ -590,6 +592,8 @@ def blessing_title(page, day):
         return "Bênção Solene — " + by_page[page]
     if page in ("589", "590", "591", "592", "593"):
         return "Bênção: Oração sobre o povo — à escolha"
+    if page in OWN_BLESSINGS:                   # a mesma, no fim do formulário de outra Missa (Natal, p. 131)
+        return "Bênção Solene — " + OWN_BLESSINGS[page]
     return "Bênção Solene — conforme o folheto"
 
 

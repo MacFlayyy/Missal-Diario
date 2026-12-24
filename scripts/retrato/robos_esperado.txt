@@ -158,7 +158,9 @@ fita 1 · – Saudação H | O Senhor esteja convosco.
 fita 1 · – Ato Penitencial — Segunda fórmula, 3ª opção | De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores.
 (34 linhas, 63aaaa96)
 == folheto só o título do ato
-(28 linhas, d389bf17)
+fita 1 · – Saudação E | A vós, irmãos, paz e fé da parte de Deus, o Pai, e do Senhor Jesus Cristo.
+fita 1 · – Ato Penitencial — Primeira fórmula, 2ª opção | O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai.
+(34 linhas, d4b327ab)
 == folheto Kyrie com invocações
 fita 1 · – Ato Penitencial — Terceira fórmula, 1ª opção | Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.
 (34 linhas, c826b341)
@@ -211,20 +213,52 @@ fita 5 · – Atenção | O folheto indica p. 584; no Missal Romano 2023 esta b�
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/06_06-Prova-Final-2.pdf
 saiu: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/06_06-Prova-Final.pdf
 (2 linhas, e0a40617)
+== o mesmo, relido: só a saudação
+(0 linhas, e3b0c442)
+== outro no lugar: só a saudação
+(2 linhas, e0a40617)
+== o mesmo, relido: Missa em outra página
+(0 linhas, e3b0c442)
+== outro no lugar: Missa em outra página
+folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/06_06-Prova-Final-2.pdf
+saiu: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/06_06-Prova-Final.pdf
+(4 linhas, a4d17cb0)
 == o mesmo, relido: Missa com algarismo mal lido
 saiu: fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 392).
 (2 linhas, 0e5cf491)
 == outro no lugar: Missa com algarismo mal lido
-folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/06_06-Prova-Final-2.pdf
-saiu: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/06_06-Prova-Final.pdf
+(6 linhas, 05a142a9)
+== o mesmo, relido: Missa com várias páginas
+(2 linhas, d6ae2f12)
+== outro no lugar: Missa com várias páginas
+(6 linhas, 7a58ca5d)
+== o mesmo, relido: página da Missa no jeito antigo
+(2 linhas, 0e5cf491)
+== outro no lugar: página da Missa no jeito antigo
 (6 linhas, 05a142a9)
 == o mesmo, relido: sem a página da Missa
 (0 linhas, e3b0c442)
 == outro no lugar: sem a página da Missa
 (4 linhas, a4d17cb0)
+== o mesmo, relido: sem saudação reconhecida
+(0 linhas, e3b0c442)
+== outro no lugar: sem saudação reconhecida
+(4 linhas, a4d17cb0)
+== o mesmo, relido: sem ato penitencial reconhecido
+(0 linhas, e3b0c442)
+== outro no lugar: sem ato penitencial reconhecido
+(4 linhas, a4d17cb0)
 == o mesmo, relido: rito da aspersão
 (0 linhas, e3b0c442)
 == outro no lugar: rito da aspersão
+(4 linhas, a4d17cb0)
+== o mesmo, relido: Oração sem prefácio
+(0 linhas, e3b0c442)
+== outro no lugar: Oração sem prefácio
+(4 linhas, a4d17cb0)
+== o mesmo, relido: Oração sem aclamação
+(0 linhas, e3b0c442)
+== outro no lugar: Oração sem aclamação
 (4 linhas, a4d17cb0)
 == o mesmo, relido: Oração II na página 537
 saiu: quick = 430 → 392 → 509 → 545 → 585
@@ -232,37 +266,176 @@ saiu: fita 4 · 545 · Oração Eucarística III [verifiedByFolheto=true]
 (4 linhas, 6523bc9d)
 == outro no lugar: Oração II na página 537
 (8 linhas, 03f09428)
+== o mesmo, relido: Oração com a página errada
+quick = 430 → 392 → 509 → 536 → 585
+(5 linhas, 015502d2)
+== outro no lugar: Oração com a página errada
+(9 linhas, 14490413)
+== o mesmo, relido: Oração só com a página
+(0 linhas, e3b0c442)
+== outro no lugar: Oração só com a página
+(4 linhas, a4d17cb0)
 == o mesmo, relido: Oração só com o número
 (0 linhas, e3b0c442)
 == outro no lugar: Oração só com o número
 (4 linhas, a4d17cb0)
-== o mesmo, relido: Reconciliação I com outro prefácio
+== o mesmo, relido: Oração V
 saiu: fita 3 · 509 · Prefácio Comum I — A restauração universal em Cristo [verifiedByFolheto=true]
 saiu: fita 4 · – Aclamação | Mistério da fé!
+(10 linhas, d248aed1)
+== outro no lugar: Oração V
+(14 linhas, fb28377c)
+== o mesmo, relido: Diversas Circunstâncias III
+(10 linhas, a885946f)
+== outro no lugar: Diversas Circunstâncias III
+(14 linhas, 8537bbc3)
+== o mesmo, relido: Reconciliação I com outro prefácio
 (10 linhas, cbeb9a7e)
 == outro no lugar: Reconciliação I com outro prefácio
 (14 linhas, 1ba3c8c2)
+== o mesmo, relido: Missas com Crianças II
+(6 linhas, 39ca3d4a)
+== outro no lugar: Missas com Crianças II
+(10 linhas, 5fb4c423)
+== o mesmo, relido: prefácio com a página errada
+(5 linhas, bd478418)
+== outro no lugar: prefácio com a página errada
+(9 linhas, 8407e499)
 == o mesmo, relido: prefácio sem página
 (4 linhas, 5356947d)
 == outro no lugar: prefácio sem página
 (8 linhas, 641453cc)
+== o mesmo, relido: prefácio que não existe
+(0 linhas, e3b0c442)
+== outro no lugar: prefácio que não existe
+(4 linhas, a4d17cb0)
+== o mesmo, relido: aclamação do amor
+(4 linhas, 7510c58d)
+== outro no lugar: aclamação do amor
+(8 linhas, 9ca26d04)
 == o mesmo, relido: bênção só com o número
 (0 linhas, e3b0c442)
 == outro no lugar: bênção só com o número
 (4 linhas, a4d17cb0)
-== o mesmo, relido: bênção com o texto de uma e o número de outra
+== o mesmo, relido: bênção com o número de outra estação
+(0 linhas, e3b0c442)
+== outro no lugar: bênção com o número de outra estação
+(4 linhas, a4d17cb0)
+== o mesmo, relido: bênção pelo texto, sem número
 saiu: fita 5 · 585 · Bênção Solene — Tempo Comum VI [verifiedByFolheto=true]
+(5 linhas, 23fee56f)
+== outro no lugar: bênção pelo texto, sem número
+(9 linhas, fbfab447)
+== o mesmo, relido: bênção com o texto de uma e o número de outra
 (5 linhas, 9221382d)
 == outro no lugar: bênção com o texto de uma e o número de outra
 (9 linhas, aefc987f)
+== o mesmo, relido: bênção ilegível
+(0 linhas, e3b0c442)
+== outro no lugar: bênção ilegível
+(4 linhas, a4d17cb0)
+== o mesmo, relido: oração sobre o povo
+(0 linhas, e3b0c442)
+== outro no lugar: oração sobre o povo
+(4 linhas, a4d17cb0)
 == o mesmo, relido: bênção simples
 (0 linhas, e3b0c442)
 == outro no lugar: bênção simples
 (4 linhas, a4d17cb0)
-== o mesmo, relido: só o título do ato
+== o mesmo, relido: sem os títulos dos ritos
 (0 linhas, e3b0c442)
-== outro no lugar: só o título do ato
+== outro no lugar: sem os títulos dos ritos
 (4 linhas, a4d17cb0)
+== o mesmo, relido: sem os títulos e sem o Glória
+saiu: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
+saiu: fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção | Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.
+(4 linhas, b201c86a)
+== outro no lugar: sem os títulos e sem o Glória
+(8 linhas, 919477a3)
+== o mesmo, relido: só o título do ato
+(4 linhas, 1156a509)
+== outro no lugar: só o título do ato
+(8 linhas, 03d2c50e)
+== o mesmo, relido: Kyrie com invocações
+(2 linhas, f956ff93)
+== outro no lugar: Kyrie com invocações
+(6 linhas, ff8b6a2a)
+== o mesmo, relido: Confesso a Deus
+(2 linhas, cae6c879)
+== outro no lugar: Confesso a Deus
+(6 linhas, c6956aca)
+== o mesmo, relido: Tende compaixão
+(2 linhas, 39b1c28a)
+== outro no lugar: Tende compaixão
+(6 linhas, ec9e789e)
+== o mesmo, relido: aspersão permitida
+(1 linhas, fa72ec75)
+== outro no lugar: aspersão permitida
+(5 linhas, b251012f)
+== o mesmo, relido: Oração com "MR" mal lido
+(0 linhas, e3b0c442)
+== outro no lugar: Oração com "MR" mal lido
+(4 linhas, a4d17cb0)
+== o mesmo, relido: Oração com a página de outra
+(1 linhas, 6af8a4d1)
+== outro no lugar: Oração com a página de outra
+(5 linhas, 20af47e1)
+== o mesmo, relido: Oração só pelo texto
+(4 linhas, ca950dd4)
+== outro no lugar: Oração só pelo texto
+(8 linhas, e4286764)
+== o mesmo, relido: duas Orações no mesmo folheto
+(4 linhas, ca950dd4)
+== outro no lugar: duas Orações no mesmo folheto
+(8 linhas, e4286764)
+== o mesmo, relido: Diversas Circunstâncias sem o número
+(6 linhas, 5dc6b777)
+== outro no lugar: Diversas Circunstâncias sem o número
+(10 linhas, e66df40d)
+== o mesmo, relido: Diversas Circunstâncias sem o nome
+(0 linhas, e3b0c442)
+== outro no lugar: Diversas Circunstâncias sem o nome
+(4 linhas, a4d17cb0)
+== o mesmo, relido: prefácio repetido no texto
+(0 linhas, e3b0c442)
+== outro no lugar: prefácio repetido no texto
+(4 linhas, a4d17cb0)
+== o mesmo, relido: resposta de outra aclamação
+(4 linhas, c19885b3)
+== outro no lugar: resposta de outra aclamação
+(8 linhas, 83aa50f7)
+== o mesmo, relido: aclamação só pela resposta
+(4 linhas, 7510c58d)
+== outro no lugar: aclamação só pela resposta
+(8 linhas, 9ca26d04)
+== o mesmo, relido: bênção com página de Diversas
+(1 linhas, 41cd9dc0)
+== outro no lugar: bênção com página de Diversas
+(5 linhas, c6e773ac)
+== o mesmo, relido: bênção com a página ao lado do cabeçalho
+(0 linhas, e3b0c442)
+== outro no lugar: bênção com a página ao lado do cabeçalho
+(4 linhas, a4d17cb0)
+== o mesmo, relido: bênção em intervalo
+(1 linhas, c0af35e1)
+== outro no lugar: bênção em intervalo
+(5 linhas, 6ee2164c)
+== o mesmo, relido: Missa em intervalo ao contrário
+(0 linhas, e3b0c442)
+== outro no lugar: Missa em intervalo ao contrário
+(4 linhas, a4d17cb0)
+== o mesmo, relido: Missa em intervalo enorme
+(0 linhas, e3b0c442)
+== outro no lugar: Missa em intervalo enorme
+(4 linhas, a4d17cb0)
+== a página da Missa estava errada no folheto e veio corrigida
+saiu: officialVerifiedParts = [1, 3, 4]
+saiu: fita 2 · 392 · 10º Domingo do Tempo Comum [folhetoPageMismatch=170 a 171, folhetoPageNotSpecified=true]
+saiu: fita 2 · – Referência do Missal | Página 392 confirmada no índice do Missal Romano CNBB 2023.
+saiu: fita 2 · – Atenção | O folheto imprime a pág. 170 a 171 para esta Missa. Conferir antes da celebração.
+saiu: fita 5 · – Indicação | Nenhuma bênção solene foi encontrada na leitura do folheto.
+saiu: fita 5 · – Sugestão | Bênção sugerida pelo tempo litúrgico ou pela celebração; uso facultativo.
+(16 linhas, 169c5c96)
 == folheto especial 1, de 2027-01-01, p. 138-139
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/01_01-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/01_01-Prova-Final.pdf
@@ -349,7 +522,10 @@ fita 2 · 216 · Domingo de Ramos da Paixão do Senhor [folhetoPageMismatch=223,
 fita 2 · – Referência do Missal | Página 216 confirmada no índice do Missal Romano CNBB 2023.
 fita 2 · – Atenção | O folheto imprime a pág. 223 para esta Missa. Conferir antes da celebração.
 (31 linhas, 6362613e)
-== folheto especial 8, de 2027-03-25, p. 246
+== folheto especial 8, de 2027-03-21, p. 223
+officialVerifiedParts = [4]
+(25 linhas, 2475f155)
+== folheto especial 9, de 2027-03-25, p. 246
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/25_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/25_03-Prova-Final.pdf
 quick = 430 → 246 → 486 → 523
@@ -362,7 +538,7 @@ saiu: fita 2 · 246 · Quinta-feira da Ceia do Senhor
 saiu: fita 2 · – Formulário | Missa vespertina da Ceia do Senhor
 saiu: fita 3 · 486 · Prefácio da Santíssima Eucaristia I [fromMissal=true]
 (28 linhas, 148fac3a)
-== folheto especial 9, de 2027-03-26, p. 257-273
+== folheto especial 10, de 2027-03-26, p. 257-273
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/26_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/26_03-Prova-Final.pdf
 officialVerifiedParts = [2]
@@ -371,7 +547,7 @@ fita 2 · – Formulário | Página da Missa indicada e conferida no folheto ofi
 saiu: note = Não há Missa: Celebração da Paixão do Senhor. Sem ritos iniciais (entrada em silêncio e prostração).
 saiu: fita 2 · 257 · Sexta-feira da Paixão do Senhor
 (12 linhas, 0f24643a)
-== folheto especial 10, de 2027-03-27, p. 275
+== folheto especial 11, de 2027-03-27, p. 275
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/27_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/27_03-Prova-Final.pdf
 officialVerifiedParts = [2, 4, 5]
@@ -387,7 +563,7 @@ saiu: fita 2 · – Formulário | Vigília Pascal na Noite Santa
 saiu: fita 3 · 466 · Prefácio da Páscoa I [fromMissal=true]
 saiu: fita 5 · 312 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
 (26 linhas, c29b2c00)
-== folheto especial 11, de 2027-03-28, p. 313
+== folheto especial 12, de 2027-03-28, p. 313
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/28_03-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/03/28_03-Prova-Final.pdf
 quick = 430 → 313 → 466 → 523 → 314
@@ -401,15 +577,15 @@ saiu: quick = 430 → 313 → 466 → 545 → 314
 saiu: fita 2 · 313 · Domingo da Páscoa na Ressurreição do Senhor
 saiu: fita 3 · – Título | O mistério pascal
 (29 linhas, 634aacc4)
-== folheto especial 12, de 2027-03-28, p. 313
+== folheto especial 13, de 2027-03-28, p. 313
 fita 5 · 314 · Bênção Solene — Páscoa do Senhor [verifiedByFolheto=true]
 saiu: fita 5 · 314 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
 (31 linhas, c8593c97)
-== folheto especial 13, de 2027-03-28, p. 313
+== folheto especial 14, de 2027-03-28, p. 313
 quick = 430 → 313 → 466 → 523 → 581
 fita 5 · 581 · Bênção Solene — Tempo Pascal [verifiedByFolheto=true]
 (31 linhas, 8d721e04)
-== folheto especial 14, de 2027-04-04, p. 321
+== folheto especial 15, de 2027-04-04, p. 321
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/04/04_04-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/04/04_04-Prova-Final.pdf
 quick = 430 → 321 → 466 → 523 → 322
@@ -421,7 +597,7 @@ saiu: quick = 430 → 321 → 466 → 545 → 322
 saiu: fita 2 · 321 · 2º Domingo da Páscoa — Divina Misericórdia
 saiu: fita 5 · 322 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
 (30 linhas, 9a7721e5)
-== folheto especial 15, de 2027-05-09, p. 365
+== folheto especial 16, de 2027-05-09, p. 365
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/09_05-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/09_05-Prova-Final.pdf
 fita 2 · 358 · Ascensão do Senhor [folhetoPageMismatch=365, folhetoPageNotSpecified=true]
@@ -430,7 +606,7 @@ fita 2 · – Atenção | O folheto imprime a pág. 365 para esta Missa. Conferi
 saiu: note = Ascensão do Senhor.
 saiu: fita 2 · 358 · Ascensão do Senhor
 (27 linhas, f39669de)
-== folheto especial 16, de 2027-05-16, p. 378
+== folheto especial 17, de 2027-05-16, p. 378
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/16_05-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/16_05-Prova-Final.pdf
 fita 2 · 378 · Domingo de Pentecostes [verifiedByFolheto=true]
@@ -441,7 +617,7 @@ saiu: note = Domingo de Pentecostes.
 saiu: fita 2 · 378 · Domingo de Pentecostes
 saiu: fita 3 · 379 · Prefácio próprio — O mistério de Pentecostes [fromMissal=true]
 (28 linhas, c1c749f7)
-== folheto especial 17, de 2027-06-29, p. 740
+== folheto especial 18, de 2027-06-29, p. 740
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/29_06-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/29_06-Prova-Final.pdf
 quick = 430 → 395 → 509 → 523 → 585
@@ -453,7 +629,7 @@ saiu: quick = 430 → 395 → 509 → 536 → 585
 saiu: fita 2 · 395 · 13ª Semana do Tempo Comum
 saiu: fita 4 · 536 · Oração Eucarística II [suggestion=true]
 (30 linhas, a1837660)
-== folheto especial 18, de 2027-10-12, p. 827
+== folheto especial 19, de 2027-10-12, p. 827
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/10/12_10-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/10/12_10-Prova-Final.pdf
 fita 2 · 827 · Bem-aventurada Virgem Maria da Conceição Aparecida [verifiedByFolheto=true]
@@ -463,7 +639,7 @@ saiu: note = Solenidade celebrada neste dia.
 saiu: fita 2 · 827 · Bem-aventurada Virgem Maria da Conceição Aparecida
 saiu: fita 3 · 828 · Prefácio próprio — Do mistério de Maria e da Igreja [fromMissal=true]
 (29 linhas, f8c350a0)
-== folheto especial 19, de 2027-11-02, p. 848
+== folheto especial 20, de 2027-11-02, p. 848
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/02_11-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/02_11-Prova-Final.pdf
 quick = 430 → 846 / 847 / 848 → 521 → 536 → 588
@@ -478,7 +654,7 @@ saiu: fita 3 · 521 · Prefácio dos Defuntos IV [suggestion=true]
 saiu: fita 3 · – Título | Da vida terrena à glória do céu
 saiu: fita 5 · 588 · Bênção Solene — Celebração pelos Fiéis Defuntos [fromMissal=true, suggestion=true]
 (34 linhas, 9cf66900)
-== folheto especial 20, de 2027-11-28, p. 96
+== folheto especial 21, de 2027-11-28, p. 96
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/28_11-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/11/28_11-Prova-Final.pdf
 quick = 430 → 96 → 451 → 536 → 578
@@ -493,7 +669,7 @@ saiu: fita 3 · – Título | As duas vindas de Cristo
 saiu: fita 3 · – Outra opção | Prefácio do Advento IA — Cristo, Senhor e Juiz da história — pág. 452
 saiu: fita 5 · 578 · Bênção Solene — Advento [fromMissal=true, suggestion=true]
 (36 linhas, 092c15c1)
-== folheto especial 21, de 2027-12-25, p. 132-133
+== folheto especial 22, de 2027-12-25, p. 132-133
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/25_12-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/25_12-Prova-Final.pdf
 quick = 430 → 128 / 130 / 132 → 457 → 523 → 133
@@ -509,7 +685,7 @@ saiu: fita 3 · – Título | Cristo luz
 saiu: fita 5 · 579 · Bênção Solene — Natal [fromMissal=true, suggestion=true]
 saiu: fita 5 · – No formulário | A mesma bênção está no fim de cada Missa: pág. 129 (Noite), 131 (Aurora) e 133 (Dia).
 (38 linhas, 131e1389)
-== folheto especial 22, de 2027-12-26, p. 134
+== folheto especial 23, de 2027-12-26, p. 134
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/26_12-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/26_12-Prova-Final.pdf
 quick = 430 → 134 → 457 → 536 → 579
@@ -521,15 +697,27 @@ saiu: quick = 430 → 134 → 455 → 545 → 579
 saiu: fita 2 · 134 · Sagrada Família de Jesus, Maria e José
 saiu: fita 5 · 579 · Bênção Solene — Natal [suggestion=true]
 (35 linhas, dee7550f)
-== folheto especial 23, de 2031-02-02, p. 671-675
+== folheto especial 24, de 2027-11-02, p. 
+fita 2 · 846 / 847 / 848 · Comemoração de Todos os Fiéis Defuntos [folhetoPageNotSpecified=true]
+fita 2 · – Referência do Missal | Páginas 846 / 847 / 848 confirmadas no índice do Missal Romano CNBB 2023.
+(28 linhas, 86934ec4)
+== folheto especial 25, de 2031-02-02, p. 673
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2031/02/02_02-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2031/02/02_02-Prova-Final.pdf
 fita 2 · 671 · Apresentação do Senhor [verifiedByFolheto=true]
-fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 671 a 675).
+fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 673).
 fita 3 · 674 · Prefácio próprio — O mistério da Apresentação do Senhor [fromMissal=true, suggestion=true]
 saiu: note = Festa celebrada neste dia.
 saiu: fita 2 · 671 · Apresentação do Senhor
 saiu: fita 3 · 674 · Prefácio próprio — O mistério da Apresentação do Senhor [fromMissal=true]
+(28 linhas, 542b1120)
+== folheto especial 26, de 2031-02-02, p. 672
+fita 2 · 671 · Apresentação do Senhor [folhetoPageMismatch=672, folhetoPageNotSpecified=true]
+fita 2 · – Referência do Missal | Página 671 confirmada no índice do Missal Romano CNBB 2023.
+fita 2 · – Atenção | O folheto imprime a pág. 672 para esta Missa. Conferir antes da celebração.
+(29 linhas, 05453485)
+== folheto especial 27, de 2031-02-02, p. 671-675
+fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 671 a 675).
 (29 linhas, 2fa87fef)
 == 24/12/2027, folheto: Missa da Noite
 celebration = 24 de dezembro — Féria privilegiada do Advento / Noite de Natal
@@ -602,8 +790,24 @@ folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/05-Povo-Deus-
 (34 linhas, 9010f4e4)
 == 24/12/2027, folheto: Missa da Vigília, só "Natal" no nome (relido)
 (0 linhas, e3b0c442)
-== 24/12/2027, folheto: com a página de outro dia
+== 24/12/2027, folheto: Missa da Noite, só com a saudação
 quick = 430 → 124 / 128 → 453 / 455 → 545 → 578 / 129
+(30 linhas, acf4c401)
+== 24/12/2027, folheto: Missa da Noite, só com a saudação (relido)
+(0 linhas, e3b0c442)
+== 24/12/2027, folheto: Missa da Noite, sem "Natal" no nome nem na bênção
+folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/05-Povo-Deus-62-24_12_Quinta-feira-Prova-Final.pdf
+folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/12/05-Povo-Deus-62-24_12_Quinta-feira-Prova-Final.pdf
+(34 linhas, f6c0f46d)
+== 24/12/2027, folheto: Missa da Noite, sem "Natal" no nome nem na bênção (relido)
+(0 linhas, e3b0c442)
+== 24/12/2027, folheto: uma página só, sem "Natal" no nome
+quick = 430 → 124 / 126 → 453 / 455 → 523 → 578 / 579
+fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 126).
+(26 linhas, 64acefdd)
+== 24/12/2027, folheto: uma página só, sem "Natal" no nome (relido)
+(0 linhas, e3b0c442)
+== 24/12/2027, folheto: com a página de outro dia
 (36 linhas, eac841e3)
 == 24/12/2027, folheto: com a página de outro dia (relido)
 (0 linhas, e3b0c442)
@@ -665,6 +869,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (18 linhas, 21155e3f)
 == folheto Oração sem aclamação num dia label errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia label errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia label errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia label errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia label errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem celebration
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem celebration
@@ -681,6 +893,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (18 linhas, 21155e3f)
 == folheto Oração sem aclamação num dia celebration errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia celebration errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia celebration errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia celebration errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia celebration errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem subtitle
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem subtitle
@@ -697,6 +917,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (16 linhas, 6d3c4998)
 == folheto Oração sem aclamação num dia subtitle errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia subtitle errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia subtitle errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia subtitle errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia subtitle errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem grade
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem grade
@@ -713,6 +941,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (16 linhas, 6d3c4998)
 == folheto Oração sem aclamação num dia grade errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia grade errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia grade errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia grade errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia grade errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem season
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem season
@@ -729,6 +965,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (16 linhas, 6d3c4998)
 == folheto Oração sem aclamação num dia season errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia season errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia season errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia season errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia season errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem color
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem color
@@ -745,6 +989,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (16 linhas, 6d3c4998)
 == folheto Oração sem aclamação num dia color errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia color errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia color errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia color errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia color errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem colorHex
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem colorHex
@@ -761,6 +1013,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (16 linhas, 6d3c4998)
 == folheto Oração sem aclamação num dia colorHex errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia colorHex errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia colorHex errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia colorHex errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia colorHex errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem cycle
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem cycle
@@ -777,6 +1037,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (16 linhas, 6d3c4998)
 == folheto Oração sem aclamação num dia cycle errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia cycle errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia cycle errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia cycle errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia cycle errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem saint
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem saint
@@ -793,6 +1061,14 @@ fita 2 · – Página | A página da Missa ainda não foi confirmada nem no índ
 (16 linhas, 6d3c4998)
 == folheto Oração sem aclamação num dia saint errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia saint errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia saint errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia saint errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia saint errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem note
 (34 linhas, 8bf99ec0)
 == folheto vazio num dia sem note
@@ -810,6 +1086,14 @@ saiu: note = Outra  coisa
 (16 linhas, 368b71b9)
 == folheto Oração sem aclamação num dia note errado
 (32 linhas, 13252776)
+== folheto completo num dia note errado, com folheto
+(6 linhas, 0b85f8e2)
+== folheto vazio num dia note errado, com folheto
+(4 linhas, 32326261)
+== folheto só a saudação num dia note errado, com folheto
+(4 linhas, 32326261)
+== folheto Oração sem aclamação num dia note errado, com folheto
+(6 linhas, 0b85f8e2)
 == folheto completo num dia sem liturgicalNote
 (35 linhas, 81cdc3bf)
 == folheto vazio num dia sem liturgicalNote
@@ -826,6 +1110,14 @@ saiu: note = Outra  coisa
 (16 linhas, 6d3c4998)
 == folheto Oração sem aclamação num dia liturgicalNote errado
 (32 linhas, f1e3faf0)
+== folheto completo num dia liturgicalNote errado, com folheto
+(4 linhas, a4d17cb0)
+== folheto vazio num dia liturgicalNote errado, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia liturgicalNote errado, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia liturgicalNote errado, com folheto
+(4 linhas, a4d17cb0)
 == folheto completo num dia sem quick
 (34 linhas, aa028545)
 == folheto vazio num dia sem quick
@@ -844,6 +1136,14 @@ saiu: quick = Outra  coisa
 (18 linhas, 2ef25923)
 == folheto Oração sem aclamação num dia quick errado
 (32 linhas, 95fecc83)
+== folheto completo num dia quick errado, com folheto
+(6 linhas, 16777b1f)
+== folheto vazio num dia quick errado, com folheto
+(4 linhas, 7841c555)
+== folheto só a saudação num dia quick errado, com folheto
+(4 linhas, 7841c555)
+== folheto Oração sem aclamação num dia quick errado, com folheto
+(6 linhas, 16777b1f)
 == folheto completo num dia fita 1 sem title
 fita 1 · 430 · None [verifiedByFolheto=true]
 saiu: fita 1 · 430 · None [suggestion=true]
@@ -1119,8 +1419,6 @@ saiu: fita 1 · 430 · Ritos Iniciais
 == folheto vazio num dia fita 1 que deixou de ser conferida, com folheto
 fita 1 · – Saudação B • sugestão | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
 fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção • sugestão | Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.
-saiu: fita 1 · – Saudação B | A graça e a paz de Deus, nosso Pai, e de Jesus Cristo, nosso Senhor, estejam convosco.
-saiu: fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção | Em Jesus Cristo, o Justo, que intercede por nós e nos reconcilia com o Pai, abramos o nosso espírito ao arrependimento para sermos dignos de nos aproximar da mesa do Senhor.
 (8 linhas, 3f93bef8)
 == folheto só a saudação num dia fita 1 que deixou de ser conferida, com folheto
 (8 linhas, 3f93bef8)
@@ -1387,6 +1685,60 @@ saiu: fita 2 · 392 · 10º Domingo do Tempo Comum [verifiedByFolheto=true]
 (28 linhas, 0e0c2f10)
 == folheto Oração sem aclamação num dia sem a lista do que foi conferido, com folheto
 (12 linhas, 859594c8)
+== folheto completo num dia ato penitencial que não existe
+saiu: fita 1 · – Saudação B | x
+saiu: fita 1 · – Ato Penitencial — palavras soltas | x
+(35 linhas, 95a7d455)
+== folheto vazio num dia ato penitencial que não existe
+fita 1 · – Saudação B • sugestão | x
+fita 1 · – Ato Penitencial — palavras soltas • sugestão | x
+(20 linhas, 44abb21f)
+== folheto só a saudação num dia ato penitencial que não existe
+(20 linhas, 44abb21f)
+== folheto Oração sem aclamação num dia ato penitencial que não existe
+(32 linhas, 31a4d69f)
+== folheto completo num dia ato penitencial que não existe, com folheto
+(8 linhas, 6cf82b9a)
+== folheto vazio num dia ato penitencial que não existe, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia ato penitencial que não existe, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia ato penitencial que não existe, com folheto
+(8 linhas, 6cf82b9a)
+== folheto completo num dia sem o ato penitencial
+(34 linhas, 027c8fe7)
+== folheto vazio num dia sem o ato penitencial
+(19 linhas, 2328afe2)
+== folheto só a saudação num dia sem o ato penitencial
+(19 linhas, 2328afe2)
+== folheto Oração sem aclamação num dia sem o ato penitencial
+(31 linhas, 36ea87fc)
+== folheto completo num dia sem o ato penitencial, com folheto
+(7 linhas, 86e0d6eb)
+== folheto vazio num dia sem o ato penitencial, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia sem o ato penitencial, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia sem o ato penitencial, com folheto
+(7 linhas, 86e0d6eb)
+== folheto completo num dia ato penitencial de outra fórmula
+saiu: fita 1 · – Ato Penitencial — Segunda fórmula, 1ª opção | x
+(35 linhas, 1680897e)
+== folheto vazio num dia ato penitencial de outra fórmula
+fita 1 · – Ato Penitencial — Segunda fórmula, 1ª opção • sugestão | x
+(20 linhas, 387a57f3)
+== folheto só a saudação num dia ato penitencial de outra fórmula
+(20 linhas, 387a57f3)
+== folheto Oração sem aclamação num dia ato penitencial de outra fórmula
+(32 linhas, 2270a585)
+== folheto completo num dia ato penitencial de outra fórmula, com folheto
+(8 linhas, 62d3f9a1)
+== folheto vazio num dia ato penitencial de outra fórmula, com folheto
+(2 linhas, e0a40617)
+== folheto só a saudação num dia ato penitencial de outra fórmula, com folheto
+(2 linhas, e0a40617)
+== folheto Oração sem aclamação num dia ato penitencial de outra fórmula, com folheto
+(8 linhas, 62d3f9a1)
 == folheto completo num dia fitas fora de ordem
 (35 linhas, 9573613f)
 == folheto vazio num dia fitas fora de ordem
@@ -1421,7 +1773,6 @@ saiu: fita 3 · – Uso | No próprio formulário da celebração
 folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/24_01-Prova-Final.pdf
 folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/01/24_01-Prova-Final.pdf
 quick = 430 → 385 → 497 → 545 → 585
-fita 1 · – Ato Penitencial — Primeira fórmula, 2ª opção | O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai.
 fita 2 · 385 · 3º Domingo do Tempo Comum [verifiedByFolheto=true]
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 385).
 fita 3 · 497 · Prefácio da Bem-aventurada Virgem Maria V — Maria, imagem da nova humanidade [verifiedByFolheto=true]
@@ -1473,7 +1824,6 @@ saiu: fita 5 · 197 · Bênção: Oração sobre o povo — própria do dia [fro
 (38 linhas, 0a31f77a)
 == folheto completo de 2027-03-21
 quick = 430 → 216 → 614 → 585
-fita 1 · – Saudação E | A vós, irmãos, paz e fé da parte de Deus, o Pai, e do Senhor Jesus Cristo.
 fita 2 · – Formulário | Página da Missa indicada e conferida no folheto oficial (pág. 216).
 fita 3 · 614 · Prefácio próprio — A Igreja a caminho da unidade [verifiedByFolheto=true]
 fita 4 · 614 · Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade [verifiedByFolheto=true]
@@ -2222,11 +2572,11 @@ título da bênção(593, 2027-10-12) → Bênção: Oração sobre o povo — �
 título da bênção(593, 2027-12-25) → Bênção: Oração sobre o povo — à escolha
 título da bênção(593, 2027-03-21) → Bênção: Oração sobre o povo — à escolha
 título da bênção(593, 2027-05-23) → Bênção: Oração sobre o povo — à escolha
-título da bênção(139, 2027-06-06) → Bênção Solene — conforme o folheto
+título da bênção(139, 2027-06-06) → Bênção Solene — Início do ano
 título da bênção(166, 2027-06-06) → Bênção Solene — conforme o folheto
 título da bênção(273, 2027-06-06) → Bênção Solene — conforme o folheto
-título da bênção(129, 2027-06-06) → Bênção Solene — conforme o folheto
-(308 linhas, 40999b12)
+título da bênção(129, 2027-06-06) → Bênção Solene — Natal
+(308 linhas, 1cdf5189)
 == data do folheto
 data do folheto(https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf) → 2026-12-24
 data do folheto(https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf) → 2026-12-25
@@ -2244,6 +2594,88 @@ data do folheto(https://arqbrasilia.com.br/wp-content/uploads/2027/05/foto-06_06
 data do folheto(https://arqbrasilia.com.br/wp-content/uploads/sem-pasta-06_06.pdf) → 2027-06-06
 data do folheto(https://arqbrasilia.com.br/wp-content/uploads/2027/06/Povo%20de%20Deus%2013_06%20Prova%20Final.pdf) → 2027-06-13
 (15 linhas, d5b53023)
+== data do folheto pelo nome do arquivo, em 15/01/2027
+pasta 2026/01, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 — —
+pasta 2026/02, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 — —
+pasta 2026/03, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/04, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/05, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/06, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/07, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/08, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/09, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/10, dias 15_01 a 15_12: — — — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/11, dias 15_01 a 15_12: 2027-01-15 2027-02-15 — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2026/12, dias 15_01 a 15_12: 2027-01-15 2027-02-15 — — — — — — — 2026-10-15 2026-11-15 2026-12-15
+pasta 2027/01, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — 2026-11-15 2026-12-15
+pasta 2027/02, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — 2026-11-15 2026-12-15
+pasta 2027/03, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — — —
+pasta 2027/04, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — — —
+pasta 2027/05, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — — —
+pasta 2027/06, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — — —
+pasta 2027/07, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — — —
+pasta 2027/08, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — — —
+pasta 2027/09, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — — —
+pasta 2027/10, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 — — — — — — — — —
+pasta 2027/11, dias 15_01 a 15_12: — — 2027-03-15 — — — — — — — — —
+pasta 2027/12, dias 15_01 a 15_12: — — 2027-03-15 — — — — — — — — —
+(24 linhas, e425aafb)
+== data do folheto pelo nome do arquivo, em 02/06/2027
+pasta 2027/01, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — 2026-11-15 2026-12-15
+pasta 2027/02, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — 2026-11-15 2026-12-15
+pasta 2027/03, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/04, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/05, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/06, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/07, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/08, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/09, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/10, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/11, dias 15_01 a 15_12: — — 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+pasta 2027/12, dias 15_01 a 15_12: — — 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 — — — — —
+(24 linhas, 70c1a198)
+== data do folheto pelo nome do arquivo, em 10/12/2027
+pasta 2027/01, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2026-11-15 2026-12-15
+pasta 2027/02, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2026-11-15 2026-12-15
+pasta 2027/03, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/04, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/05, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/06, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/07, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/08, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/09, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/10, dias 15_01 a 15_12: 2027-01-15 2027-02-15 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/11, dias 15_01 a 15_12: 2028-01-15 — 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+pasta 2027/12, dias 15_01 a 15_12: 2028-01-15 — 2027-03-15 2027-04-15 2027-05-15 2027-06-15 2027-07-15 2027-08-15 2027-09-15 2027-10-15 2027-11-15 2027-12-15
+(24 linhas, 1dcdecfe)
+== pastas procuradas em cada mês de 2026
+01/2026: 2025/12 2026/01 2026/02 2026/03 2026/09 2026/10 2026/11 2026/12
+02/2026: 2026/01 2026/02 2026/03 2026/04 2026/09 2026/10 2026/11 2026/12
+03/2026: 2026/02 2026/03 2026/04 2026/05 2026/09 2026/10 2026/11 2026/12
+04/2026: 2026/03 2026/04 2026/05 2026/06 2026/09 2026/10 2026/11 2026/12
+05/2026: 2026/04 2026/05 2026/06 2026/07 2026/09 2026/10 2026/11 2026/12
+06/2026: 2026/05 2026/06 2026/07 2026/08 2026/09 2026/10 2026/11 2026/12
+07/2026: 2026/06 2026/07 2026/08 2026/09 2026/10 2026/11 2026/12
+08/2026: 2026/07 2026/08 2026/09 2026/10 2026/11 2026/12
+09/2026: 2026/08 2026/09 2026/10 2026/11 2026/12
+10/2026: 2026/09 2026/10 2026/11 2026/12
+11/2026: 2026/09 2026/10 2026/11 2026/12 2027/01
+12/2026: 2026/09 2026/10 2026/11 2026/12 2027/01 2027/02
+(12 linhas, b8753397)
+== pastas procuradas em cada mês de 2027
+01/2027: 2026/12 2027/01 2027/02 2027/03
+02/2027: 2027/01 2027/02 2027/03 2027/04
+03/2027: 2027/02 2027/03 2027/04 2027/05
+04/2027: 2027/03 2027/04 2027/05 2027/06
+05/2027: 2027/04 2027/05 2027/06 2027/07
+06/2027: 2027/05 2027/06 2027/07 2027/08
+07/2027: 2027/06 2027/07 2027/08 2027/09
+08/2027: 2027/07 2027/08 2027/09 2027/10
+09/2027: 2027/08 2027/09 2027/10 2027/11
+10/2027: 2027/09 2027/10 2027/11 2027/12
+11/2027: 2027/10 2027/11 2027/12 2028/01
+12/2027: 2027/11 2027/12 2028/01 2028/02
+(12 linhas, 9aeb036c)
 == tipo do arquivo
 tipo do arquivo(https://arqbrasilia.com.br/wp-content/uploads/2026/12/05-Povo-Deus-62-24_12_NATAL-Noite-Prova-Final.pdf) → desktop
 tipo do arquivo(https://arqbrasilia.com.br/wp-content/uploads/2026/12/06-Povo-Deus-62-25_12_NATAL-Dia-Prova-Final-1.pdf) → desktop
@@ -2427,6 +2859,292 @@ prefácio escrito(palavras perdidas, 509) → null
 prefácio escrito(da Páscoa I - O mistério pascal, 464) → ["Prefácio da Páscoa I", "466", "O mistério pascal", false]
 prefácio escrito(da Páscoa V, 468) → null
 (41 linhas, a7278669)
+== cada prefácio cortado, com letra trocada ou com a página do vizinho (escritos: os que ficam na dúvida)
+249 reconhecidos, 159 na dúvida
+de Cristo (p. None) → None
+Prefácio do Advento IA (p. 451) → None
+nova Eva (p. None) → None
+Prefácio do Advento II (p. 454) → None
+Cristo luz (p. None) → None
+Cristo (p. None) → None
+Prefácio do Natal do Senhor I (p. 454) → None
+Prefácio do Natal do Senhor II (p. 457) → None
+Cristo, luz  (p. None) → None
+espiritual (p. None) → None
+Prefácio da Quaresma I (p. 460) → None
+Prefácio da Quaresma III (p. 460) → None
+O poder d (p. None) → None
+Prefácio da Paixão do Senhor I (p. 463) → None
+pascal (p. None) → None
+A vida nova  (p. None) → None
+Prefácio da Páscoa II (p. 466) → None
+Prefácio da Páscoa I (p. 469) → None
+Prefácio da Páscoa V (p. 469) → None
+O mistério do Ascensão (p. None) → None
+O mistério da Ascensão Na verdade é digno e justo (p. None) → None
+da Ascensão (p. None) → None
+Prefácio da Ascensão do Senhor I (p. 472) → None
+da salvação (p. None) → None
+Prefácio dos Domingos do Tempo Comum I (p. 475) → None
+Prefácio dos Domingos do Tempo Comum III (p. 475) → None
+A histório da salvação (p. None) → None
+criação (p. None) → None
+Prefácio dos Domingos do Tempo Comum VI (p. 478) → None
+Prefácio dos Domingos do Tempo Comum VII (p. 481) → None
+O dia do  (p. None) → None
+Prefácio dos Domingos do Tempo Comum IX (p. 481) → None
+Santíssima Eucaristia (p. None) → None
+Prefácio da Santíssima Eucaristia I (p. 487) → None
+A Eucaristia, viático para a Páscoa eterna (p. None) → None
+A Eucaristia, viático par (p. None) → None
+Prefácio da Santíssima Eucaristia III (p. 487) → None
+Bem-aventurada Virgem Maria (p. None) → None
+Prefácio da Bem-aventurada Virgem Maria II (p. 493) → None
+Prefácio da Bem-aventurada Virgem Maria I (p. 496) → None
+Prefácio da Bem-aventurada Virgem Maria V (p. 496) → None
+Prefácio dos Apóstolos I (p. 499) → None
+A glória do (p. None) → None
+Prefácio dos Santos I (p. 499) → None
+Prefácio dos Santos Mártires II (p. 502) → None
+Prefácio dos Santos Pastores I (p. 505) → None
+Prefácio dos Santos Doutores da Igreja I (p. 505) → None
+A restauração unive (p. None) → None
+Prefácio Comum I (p. 508) → None
+Prefácio Comum II (p. 511) → None
+O louvor, do (p. None) → None
+Prefácio Comum IV (p. 511) → None
+Prefácio Comum V (p. 514) → None
+Prefácio Comum VII (p. 514) → None
+Prefácio Comum I (p. 517) → None
+Prefácio dos Defuntos I (p. 517) → None
+e vida (p. None) → None
+Prefácio dos Defuntos II (p. 520) → None
+Prefácio dos Defuntos IV (p. 520) → None
+Prefácio próprio - O Batismo do Senhor (p. None) → None
+do Senhor (p. None) → None
+Prefácio própri (p. 159) → None
+Prefácio próprio - A tentação do Senhor (p. 159) → None
+A tentação do Senhor (p. None) → None
+A tentação d (p. None) → None
+Prefácio próprio (p. 159) → None
+Prefácio próprio - A Transfiguração (p. None) → None
+A Tronsfiguração do Senhor (p. None) → None
+A Transfiguração do Senhor Na verdade é digno e justo (p. None) → None
+Prefácio próprio - A Samaritana (p. None) → None
+Samaritana (p. None) → None
+Prefácio própri (p. 187) → None
+Prefácio próprio - O cego de nascença (p. 187) → None
+O cego de nascença (p. None) → None
+O cego de  (p. None) → None
+Prefácio próprio (p. 187) → None
+Prefácio próprio - Lázaro (p. None) → None
+Lázoro (p. None) → None
+Lázaro Na verdade é digno e justo (p. None) → None
+Prefácio próprio - A Paixão do Senhor (p. None) → None
+Prefácio própri (p. 226) → None
+Prefácio próprio - O sacerdócio de Cristo e o ministério dos sacerdotes (p. 226) → None
+O sacerdócio de Cristo e o ministério dos sacerdotes (p. None) → None
+O sacerdócio de Cristo e o mini (p. None) → None
+Prefácio próprio (p. 226) → None
+Prefácio próprio - O mistério (p. None) → None
+O mistério de Pentecostes (p. None) → None
+O mistério de Pentecostes Na verdade é digno e justo (p. None) → None
+Prefácio próprio - O mistério da Santíssima Trindade (p. None) → None
+Santíssima Trindade (p. None) → None
+Prefácio própri (p. 418) → None
+Prefácio próprio - O imenso amor de Cristo (p. 418) → None
+O imenso amor de Cristo (p. None) → None
+O imenso amor (p. None) → None
+Prefácio próprio (p. 418) → None
+Prefácio próprio - Jesus Cristo, Rei (p. None) → None
+Jesus Cristo, Rei do Universo (p. None) → None
+Jesus Cristo, Rei do Universo Na verdade é digno e justo (p. None) → None
+Prefácio próprio - O mistério da Apresentação do Senhor (p. None) → None
+Apresentação do Senhor (p. None) → None
+Prefácio própri (p. 674) → None
+Prefácio próprio - A missão de São José (p. 674) → None
+A missão de São José (p. None) → None
+A missão de  (p. None) → None
+Prefácio próprio (p. 674) → None
+Prefácio próprio - A missão de (p. None) → None
+A missão de São José Na verdade é digno e justo (p. None) → None
+Prefácio próprio - O mistério da Encarnação (p. None) → None
+da Encarnação (p. None) → None
+Prefácio própri (p. 694) → None
+Prefácio próprio - Maria, imagem e Mãe da Igreja (p. 694) → Prefácio da Bem-aventurada Virgem Maria III 495
+Maria, imagem e Mãe da Igreja (p. None) → Prefácio da Bem-aventurada Virgem Maria III 495
+Maria, imagem e M (p. None) → Prefácio da Bem-aventurada Virgem Maria III 495
+Prefácio próprio (p. 694) → None
+Prefácio próprio - A missão (p. None) → None
+A missão do Precursor (p. None) → None
+A missão do Precursor Na verdade é digno e justo (p. None) → None
+Prefácio próprio - A dupla missão de Pedro e Paulo na Igreja (p. None) → None
+e Paulo na Igreja (p. None) → None
+Prefácio própri (p. 741) → None
+Prefácio próprio - Apóstola dos Apóstolos (p. 741) → None
+Apóstola dos Apóstolos (p. None) → None
+Apóstola dos  (p. None) → None
+Prefácio próprio (p. 741) → None
+O mistério do Transfiguração (p. None) → None
+O mistério da Transfiguração Na verdade é digno e justo (p. None) → None
+Prefácio próprio - A glória da Assunção de Maria (p. None) → None
+Assunção de Maria (p. None) → None
+Prefácio própri (p. 781) → None
+Prefácio próprio - A missão do Precursor (p. 781) → None
+A missão do  (p. None) → None
+Prefácio próprio (p. 781) → None
+Prefácio próprio - A vitória da (p. None) → None
+A vitório da Cruz gloriosa (p. None) → None
+A vitória da Cruz gloriosa Na verdade é digno e justo (p. None) → None
+Prefácio próprio - A glorificação de Deus pela veneração dos Anjos (p. None) → None
+pela veneração dos Anjos (p. None) → None
+Prefácio própri (p. 813) → None
+Prefácio próprio - A glorificação de Deus pela veneração dos Anjos (p. 813) → Prefácio próprio 813
+A glorificação de Deus pela veneração dos Anjos (p. None) → None
+A glorificação de Deus pela  (p. None) → None
+Prefácio próprio (p. 813) → None
+Prefácio próprio - Do mistério de Maria (p. None) → None
+Do mistério de Moria e da Igreja (p. None) → None
+Do mistério de Maria e da Igreja Na verdade é digno e justo (p. None) → None
+Prefácio próprio - A glória de Jerusalém, nossa mãe (p. None) → None
+Jerusalém, nossa mãe (p. None) → None
+Prefácio própri (p. 843) → None
+Prefácio próprio - O mistério da Igreja, esposa de Cristo e templo do Espírito Santo (p. 843) → None
+O mistério da Igreja, esposa de Cristo e templo do Espírito Santo (p. None) → None
+O mistério da Igreja, esposa de Cristo  (p. None) → None
+Prefácio próprio (p. 843) → None
+(408 linhas, 64b7afd1)
+== Oração cortada
+Oração cortada(ORAÇÃO EUCARÍSTICA I) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA I - MR., p.523) → ["Oração Eucarística I", "523"]
+Oração cortada(ORAÇÃO EUCARÍSTICA I - MR., p.632) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.523) → null
+Oração cortada(MR., p.523 navesperadesuapaixaoeletomou) → ["Oração Eucarística I", "523"]
+Oração cortada(navesperadesuapaixaoeletomou) → ["Oração Eucarística I", "523"]
+Oração cortada(ORAÇÃO EUCARÍSTICA I nanoitedaultimaceia) → null
+Oração cortada(ORAÇÃO EUCAR - MR., p.523) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA I - MR., p.523 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística I", "523"]
+Oração cortada(ORAÇÃO EUCARÍSTICA II) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística II", "536"]
+Oração cortada(ORAÇÃO EUCARÍSTICA II - MR., p.523) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.536) → null
+Oração cortada(MR., p.536 estandoparaserentregue) → ["Oração Eucarística II", "536"]
+Oração cortada(estandoparaserentregue) → ["Oração Eucarística II", "536"]
+Oração cortada(ORAÇÃO EUCARÍSTICA II navesperadesuapaixaoeletomou) → ["Oração Eucarística I", "523"]
+Oração cortada(ORAÇÃO EUCAR - MR., p.536) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA II - MR., p.536 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística II", "536"]
+Oração cortada(ORAÇÃO EUCARÍSTICA II - MR., p.537) → ["Oração Eucarística II", "537"]
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.537) → null
+Oração cortada(MR., p.537 ) → null
+Oração cortada() → null
+Oração cortada(ORAÇÃO EUCARÍSTICA II estandoparaserentregue) → ["Oração Eucarística II", "536"]
+Oração cortada(ORAÇÃO EUCAR - MR., p.537) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA II - MR., p.537 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística II", "537"]
+Oração cortada(ORAÇÃO EUCARÍSTICA III) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA III - MR., p.545) → ["Oração Eucarística III", "545"]
+Oração cortada(ORAÇÃO EUCARÍSTICA III - MR., p.537) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.545) → null
+Oração cortada(MR., p.545 nanoiteemqueiaserentreguejesus) → ["Oração Eucarística III", "545"]
+Oração cortada(nanoiteemqueiaserentreguejesus) → ["Oração Eucarística III", "545"]
+Oração cortada(ORAÇÃO EUCARÍSTICA III ) → null
+Oração cortada(ORAÇÃO EUCARÍ - MR., p.545) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA III - MR., p.545 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística III", "545"]
+Oração cortada(ORAÇÃO EUCARÍSTICA IV) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA IV - MR., p.554) → ["Oração Eucarística IV", "554"]
+Oração cortada(ORAÇÃO EUCARÍSTICA IV - MR., p.545) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.554) → null
+Oração cortada(MR., p.554 chegouahoraemqueporvos) → ["Oração Eucarística IV", "554"]
+Oração cortada(chegouahoraemqueporvos) → ["Oração Eucarística IV", "554"]
+Oração cortada(ORAÇÃO EUCARÍSTICA IV nanoiteemqueiaserentreguejesus) → ["Oração Eucarística III", "545"]
+Oração cortada(ORAÇÃO EUCAR - MR., p.554) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA IV - MR., p.554 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística IV", "554"]
+Oração cortada(ORAÇÃO EUCARÍSTICA V) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA V - MR., p.564) → ["Oração Eucarística V", "564"]
+Oração cortada(ORAÇÃO EUCARÍSTICA V - MR., p.554) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.564) → null
+Oração cortada(MR., p.564 ceandocomseusapostolos) → ["Oração Eucarística V", "564"]
+Oração cortada(ceandocomseusapostolos) → ["Oração Eucarística V", "564"]
+Oração cortada(ORAÇÃO EUCARÍSTICA V chegouahoraemqueporvos) → ["Oração Eucarística IV", "554"]
+Oração cortada(ORAÇÃO EUCAR - MR., p.564) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA V - MR., p.564 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística V", "564"]
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação I) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação I - MR., p.602) → ["Oração Eucarística sobre a Reconciliação I", "602"]
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação I - MR., p.564) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.602) → null
+Oração cortada(MR., p.602 quiscelebrarapascoacomseusdiscipulos) → ["Oração Eucarística sobre a Reconciliação I", "602"]
+Oração cortada(quiscelebrarapascoacomseusdiscipulos) → ["Oração Eucarística sobre a Reconciliação I", "602"]
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação I ceandocomseusapostolos) → ["Oração Eucarística V", "564"]
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre  - MR., p.602) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação I - MR., p.602 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística sobre a Reconciliação I", "602", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 602."]
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação II) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação II - MR., p.608) → ["Oração Eucarística sobre a Reconciliação II", "608"]
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação II - MR., p.602) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.608) → null
+Oração cortada(MR., p.608 antesdedaravidaparanoslibertar) → ["Oração Eucarística sobre a Reconciliação II", "608"]
+Oração cortada(antesdedaravidaparanoslibertar) → ["Oração Eucarística sobre a Reconciliação II", "608"]
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação II quiscelebrarapascoacomseusdiscipulos) → ["Oração Eucarística sobre a Reconciliação I", "602"]
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre  - MR., p.608) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA sobre a Reconciliação II - MR., p.608 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística sobre a Reconciliação II", "608", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 608."]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças I) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças I - MR., p.639) → ["Oração Eucarística para Missas com Crianças I", "639"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças I - MR., p.608) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.639) → null
+Oração cortada(MR., p.639 antesdesuamortenacruz) → null
+Oração cortada(antesdesuamortenacruz) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças I antesdedaravidaparanoslibertar) → ["Oração Eucarística sobre a Reconciliação II", "608"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Mis - MR., p.639) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças I - MR., p.639 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística para Missas com Crianças I", "639", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 639."]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças II) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças II - MR., p.645) → ["Oração Eucarística para Missas com Crianças II", "645"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças II - MR., p.639) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.645) → null
+Oração cortada(MR., p.645 antesdesuamortenacruz) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças II antesdesuamortenacruz) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Mis - MR., p.645) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças II - MR., p.645 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística para Missas com Crianças II", "645", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 645."]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças III) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças III - MR., p.651) → ["Oração Eucarística para Missas com Crianças III", "651"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças III - MR., p.645) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.651) → null
+Oração cortada(MR., p.651 antesdemorrerpornos) → ["Oração Eucarística para Missas com Crianças III", "651"]
+Oração cortada(antesdemorrerpornos) → ["Oração Eucarística para Missas com Crianças III", "651"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças III antesdesuamortenacruz) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Miss - MR., p.651) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Missas com Crianças III - MR., p.651 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística para Missas com Crianças III", "651", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 651."]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias I — A Igreja a caminho da unidade) → ["Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade", "614"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias I — A Igreja a caminho da unidade - MR., p.614) → ["Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade", "614"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias I — A Igreja a caminho da unidade - MR., p.651) → ["Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade", "614"]
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.614) → null
+Oração cortada(MR., p.614 nanoitedaultimaceia) → null
+Oração cortada(nanoitedaultimaceia) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias I — A Igreja a caminho da unidade antesdemorrerpornos) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias  - MR., p.614) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias I — A Igreja a caminho da unidade - MR., p.614 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística para Diversas Circunstâncias I — A Igreja a caminho da unidade", "614", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 614."]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação) → ["Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação", "620"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação - MR., p.620) → ["Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação", "620"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação - MR., p.614) → ["Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação", "620"]
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.620) → null
+Oração cortada(MR., p.620 nanoitedaultimaceia) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação nanoitedaultimaceia) → ["Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação", "620"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias II — Deus  - MR., p.620) → ["Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação", "620"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação - MR., p.620 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística para Diversas Circunstâncias II — Deus conduz sua Igreja no caminho da salvação", "620", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 620."]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias III — Jesus, caminho para o Pai) → ["Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai", "626"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias III — Jesus, caminho para o Pai - MR., p.626) → ["Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai", "626"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias III — Jesus, caminho para o Pai - MR., p.620) → ["Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai", "626"]
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.626) → null
+Oração cortada(MR., p.626 nanoitedaultimaceia) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias III — Jesus, caminho para o Pai nanoitedaultimaceia) → ["Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai", "626"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias - MR., p.626) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias III — Jesus, caminho para o Pai - MR., p.626 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística para Diversas Circunstâncias III — Jesus, caminho para o Pai", "626", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 626."]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias IV — Jesus que passa fazendo o bem) → ["Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem", "632"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias IV — Jesus que passa fazendo o bem - MR., p.632) → ["Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem", "632"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias IV — Jesus que passa fazendo o bem - MR., p.626) → ["Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem", "632"]
+Oração cortada(ORAÇÃO EUCARÍSTICA - MR., p.632) → null
+Oração cortada(MR., p.632 nanoitedaultimaceia) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias IV — Jesus que passa fazendo o bem nanoitedaultimaceia) → ["Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem", "632"]
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias I - MR., p.632) → null
+Oração cortada(ORAÇÃO EUCARÍSTICA para Diversas Circunstâncias IV — Jesus que passa fazendo o bem - MR., p.632 ORAÇÃO EUCARÍSTICA II - MR., p.536) → ["Oração Eucarística para Diversas Circunstâncias IV — Jesus que passa fazendo o bem", "632", "O folheto indica p. 536; no Missal Romano 2023 esta Oração está na p. 632."]
+(135 linhas, 58e147a3)
 == Oração e prefácio
 Oração e prefácio(completo) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(vazio) → [null, null]
@@ -2488,23 +3206,27 @@ Oração e prefácio(especial 4, de 2027-02-10, p. 163-166) → [["Prefácio da 
 Oração e prefácio(especial 5, de 2027-02-14, p. 170-171) → [["Prefácio da Quaresma I — O sentido espiritual da Quaresma", "459"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(especial 6, de 2027-03-21, p. 216-223) → [null, ["Oração Eucarística II", "536"]]
 Oração e prefácio(especial 7, de 2027-03-21, p. 223) → [null, ["Oração Eucarística II", "536"]]
-Oração e prefácio(especial 8, de 2027-03-25, p. 246) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(especial 9, de 2027-03-26, p. 257-273) → [null, null]
-Oração e prefácio(especial 10, de 2027-03-27, p. 275) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(especial 11, de 2027-03-28, p. 313) → [["Prefácio da Páscoa I — O mistério pascal", "466", "O folheto indica p. 464; no Missal Romano 2023 este prefácio está na p. 466."], ["Oração Eucarística I", "523"]]
-Oração e prefácio(especial 12, de 2027-03-28, p. 313) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 8, de 2027-03-21, p. 223) → [null, ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 9, de 2027-03-25, p. 246) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 10, de 2027-03-26, p. 257-273) → [null, null]
+Oração e prefácio(especial 11, de 2027-03-27, p. 275) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 12, de 2027-03-28, p. 313) → [["Prefácio da Páscoa I — O mistério pascal", "466", "O folheto indica p. 464; no Missal Romano 2023 este prefácio está na p. 466."], ["Oração Eucarística I", "523"]]
 Oração e prefácio(especial 13, de 2027-03-28, p. 313) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(especial 14, de 2027-04-04, p. 321) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(especial 15, de 2027-05-09, p. 365) → [null, ["Oração Eucarística III", "545"]]
-Oração e prefácio(especial 16, de 2027-05-16, p. 378) → [null, ["Oração Eucarística III", "545"]]
-Oração e prefácio(especial 17, de 2027-06-29, p. 740) → [null, ["Oração Eucarística I", "523"]]
-Oração e prefácio(especial 18, de 2027-10-12, p. 827) → [null, ["Oração Eucarística III", "545"]]
-Oração e prefácio(especial 19, de 2027-11-02, p. 848) → [["Prefácio dos Defuntos IV — Da vida terrena à glória do céu", "521"], ["Oração Eucarística II", "536"]]
-Oração e prefácio(especial 20, de 2027-11-28, p. 96) → [["Prefácio do Advento I — As duas vindas de Cristo", "451"], ["Oração Eucarística II", "536"]]
-Oração e prefácio(especial 21, de 2027-12-25, p. 132-133) → [["Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo", "457"], ["Oração Eucarística I", "523"]]
-Oração e prefácio(especial 22, de 2027-12-26, p. 134) → [["Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo", "457"], ["Oração Eucarística II", "536"]]
-Oração e prefácio(especial 23, de 2031-02-02, p. 671-675) → [null, ["Oração Eucarística III", "545"]]
-(76 linhas, 110f585e)
+Oração e prefácio(especial 14, de 2027-03-28, p. 313) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 15, de 2027-04-04, p. 321) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 16, de 2027-05-09, p. 365) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 17, de 2027-05-16, p. 378) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 18, de 2027-06-29, p. 740) → [null, ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 19, de 2027-10-12, p. 827) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 20, de 2027-11-02, p. 848) → [["Prefácio dos Defuntos IV — Da vida terrena à glória do céu", "521"], ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 21, de 2027-11-28, p. 96) → [["Prefácio do Advento I — As duas vindas de Cristo", "451"], ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 22, de 2027-12-25, p. 132-133) → [["Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo", "457"], ["Oração Eucarística I", "523"]]
+Oração e prefácio(especial 23, de 2027-12-26, p. 134) → [["Prefácio do Natal do Senhor III — Intercâmbio no mistério da Encarnação do Verbo", "457"], ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 24, de 2027-11-02, p. ) → [null, ["Oração Eucarística II", "536"]]
+Oração e prefácio(especial 25, de 2031-02-02, p. 673) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 26, de 2031-02-02, p. 672) → [null, ["Oração Eucarística III", "545"]]
+Oração e prefácio(especial 27, de 2031-02-02, p. 671-675) → [null, ["Oração Eucarística III", "545"]]
+(80 linhas, ed5f40e5)
 == aclamação
 aclamação(completo) → Mistério da fé!
 aclamação(vazio) → null
@@ -2566,23 +3288,27 @@ aclamação(especial 4, de 2027-02-10, p. 163-166) → Mistério da fé!
 aclamação(especial 5, de 2027-02-14, p. 170-171) → Mistério da fé para a salvação do mundo!
 aclamação(especial 6, de 2027-03-21, p. 216-223) → Mistério da fé!
 aclamação(especial 7, de 2027-03-21, p. 223) → Mistério da fé!
-aclamação(especial 8, de 2027-03-25, p. 246) → Mistério da fé!
-aclamação(especial 9, de 2027-03-26, p. 257-273) → null
-aclamação(especial 10, de 2027-03-27, p. 275) → Mistério da fé!
-aclamação(especial 11, de 2027-03-28, p. 313) → Mistério da fé!
-aclamação(especial 12, de 2027-03-28, p. 313) → null
+aclamação(especial 8, de 2027-03-21, p. 223) → Mistério da fé!
+aclamação(especial 9, de 2027-03-25, p. 246) → Mistério da fé!
+aclamação(especial 10, de 2027-03-26, p. 257-273) → null
+aclamação(especial 11, de 2027-03-27, p. 275) → Mistério da fé!
+aclamação(especial 12, de 2027-03-28, p. 313) → Mistério da fé!
 aclamação(especial 13, de 2027-03-28, p. 313) → null
-aclamação(especial 14, de 2027-04-04, p. 321) → null
-aclamação(especial 15, de 2027-05-09, p. 365) → Mistério da fé!
-aclamação(especial 16, de 2027-05-16, p. 378) → Mistério da fé!
-aclamação(especial 17, de 2027-06-29, p. 740) → Mistério da fé!
-aclamação(especial 18, de 2027-10-12, p. 827) → Mistério da fé!
-aclamação(especial 19, de 2027-11-02, p. 848) → Mistério da fé!
-aclamação(especial 20, de 2027-11-28, p. 96) → Mistério da fé!
-aclamação(especial 21, de 2027-12-25, p. 132-133) → Mistério da fé e do amor!
-aclamação(especial 22, de 2027-12-26, p. 134) → Mistério da fé!
-aclamação(especial 23, de 2031-02-02, p. 671-675) → Mistério da fé!
-(76 linhas, 7307d642)
+aclamação(especial 14, de 2027-03-28, p. 313) → null
+aclamação(especial 15, de 2027-04-04, p. 321) → null
+aclamação(especial 16, de 2027-05-09, p. 365) → Mistério da fé!
+aclamação(especial 17, de 2027-05-16, p. 378) → Mistério da fé!
+aclamação(especial 18, de 2027-06-29, p. 740) → Mistério da fé!
+aclamação(especial 19, de 2027-10-12, p. 827) → Mistério da fé!
+aclamação(especial 20, de 2027-11-02, p. 848) → Mistério da fé!
+aclamação(especial 21, de 2027-11-28, p. 96) → Mistério da fé!
+aclamação(especial 22, de 2027-12-25, p. 132-133) → Mistério da fé e do amor!
+aclamação(especial 23, de 2027-12-26, p. 134) → Mistério da fé!
+aclamação(especial 24, de 2027-11-02, p. ) → Mistério da fé!
+aclamação(especial 25, de 2031-02-02, p. 673) → Mistério da fé!
+aclamação(especial 26, de 2031-02-02, p. 672) → Mistério da fé!
+aclamação(especial 27, de 2031-02-02, p. 671-675) → Mistério da fé!
+(80 linhas, 5b3ae0ae)
 == bênção lida
 bênção lida(completo) → {"page": "585", "text": ["585", "Tempo Comum VI"], "wrong": null}
 bênção lida(vazio) → null
@@ -2644,23 +3370,27 @@ bênção lida(especial 4, de 2027-02-10, p. 163-166) → {"page": "166", "text"
 bênção lida(especial 5, de 2027-02-14, p. 170-171) → {"page": "171", "text": null, "wrong": null}
 bênção lida(especial 6, de 2027-03-21, p. 216-223) → {"page": "580", "text": null, "wrong": null}
 bênção lida(especial 7, de 2027-03-21, p. 223) → null
-bênção lida(especial 8, de 2027-03-25, p. 246) → null
-bênção lida(especial 9, de 2027-03-26, p. 257-273) → {"page": null, "text": null, "wrong": "273"}
-bênção lida(especial 10, de 2027-03-27, p. 275) → {"page": "312", "text": null, "wrong": null}
-bênção lida(especial 11, de 2027-03-28, p. 313) → {"page": "581", "text": null, "wrong": null}
-bênção lida(especial 12, de 2027-03-28, p. 313) → {"page": null, "text": ["314", "Páscoa do Senhor"], "wrong": null}
-bênção lida(especial 13, de 2027-03-28, p. 313) → {"page": null, "text": ["581", "Tempo Pascal"], "wrong": null}
-bênção lida(especial 14, de 2027-04-04, p. 321) → {"page": "322", "text": ["314", "Páscoa do Senhor"], "wrong": null}
-bênção lida(especial 15, de 2027-05-09, p. 365) → {"page": "581", "text": null, "wrong": null}
-bênção lida(especial 16, de 2027-05-16, p. 378) → {"page": "582", "text": null, "wrong": null}
-bênção lida(especial 17, de 2027-06-29, p. 740) → {"page": "586", "text": null, "wrong": null}
-bênção lida(especial 18, de 2027-10-12, p. 827) → {"page": "586", "text": null, "wrong": null}
-bênção lida(especial 19, de 2027-11-02, p. 848) → {"page": "588", "text": null, "wrong": null}
-bênção lida(especial 20, de 2027-11-28, p. 96) → {"page": "578", "text": null, "wrong": null}
-bênção lida(especial 21, de 2027-12-25, p. 132-133) → {"page": "133", "text": null, "wrong": null}
-bênção lida(especial 22, de 2027-12-26, p. 134) → {"page": "579", "text": null, "wrong": null}
-bênção lida(especial 23, de 2031-02-02, p. 671-675) → {"page": "585", "text": null, "wrong": null}
-(76 linhas, be4cba98)
+bênção lida(especial 8, de 2027-03-21, p. 223) → null
+bênção lida(especial 9, de 2027-03-25, p. 246) → null
+bênção lida(especial 10, de 2027-03-26, p. 257-273) → {"page": null, "text": null, "wrong": "273"}
+bênção lida(especial 11, de 2027-03-27, p. 275) → {"page": "312", "text": null, "wrong": null}
+bênção lida(especial 12, de 2027-03-28, p. 313) → {"page": "581", "text": null, "wrong": null}
+bênção lida(especial 13, de 2027-03-28, p. 313) → {"page": null, "text": ["314", "Páscoa do Senhor"], "wrong": null}
+bênção lida(especial 14, de 2027-03-28, p. 313) → {"page": null, "text": ["581", "Tempo Pascal"], "wrong": null}
+bênção lida(especial 15, de 2027-04-04, p. 321) → {"page": "322", "text": ["314", "Páscoa do Senhor"], "wrong": null}
+bênção lida(especial 16, de 2027-05-09, p. 365) → {"page": "581", "text": null, "wrong": null}
+bênção lida(especial 17, de 2027-05-16, p. 378) → {"page": "582", "text": null, "wrong": null}
+bênção lida(especial 18, de 2027-06-29, p. 740) → {"page": "586", "text": null, "wrong": null}
+bênção lida(especial 19, de 2027-10-12, p. 827) → {"page": "586", "text": null, "wrong": null}
+bênção lida(especial 20, de 2027-11-02, p. 848) → {"page": "588", "text": null, "wrong": null}
+bênção lida(especial 21, de 2027-11-28, p. 96) → {"page": "578", "text": null, "wrong": null}
+bênção lida(especial 22, de 2027-12-25, p. 132-133) → {"page": "133", "text": null, "wrong": null}
+bênção lida(especial 23, de 2027-12-26, p. 134) → {"page": "579", "text": null, "wrong": null}
+bênção lida(especial 24, de 2027-11-02, p. ) → null
+bênção lida(especial 25, de 2031-02-02, p. 673) → null
+bênção lida(especial 26, de 2031-02-02, p. 672) → null
+bênção lida(especial 27, de 2031-02-02, p. 671-675) → {"page": "585", "text": null, "wrong": null}
+(80 linhas, a3d9ff72)
 == páginas da Missa
 páginas da Missa(completo) → [392, 392]
 páginas da Missa(vazio) → null
@@ -2722,23 +3452,27 @@ páginas da Missa(especial 4, de 2027-02-10, p. 163-166) → [163, 166]
 páginas da Missa(especial 5, de 2027-02-14, p. 170-171) → [170, 171]
 páginas da Missa(especial 6, de 2027-03-21, p. 216-223) → [216, 223]
 páginas da Missa(especial 7, de 2027-03-21, p. 223) → [223, 223]
-páginas da Missa(especial 8, de 2027-03-25, p. 246) → [246, 246]
-páginas da Missa(especial 9, de 2027-03-26, p. 257-273) → [257, 273]
-páginas da Missa(especial 10, de 2027-03-27, p. 275) → [275, 275]
-páginas da Missa(especial 11, de 2027-03-28, p. 313) → [313, 313]
+páginas da Missa(especial 8, de 2027-03-21, p. 223) → [223, 223]
+páginas da Missa(especial 9, de 2027-03-25, p. 246) → [246, 246]
+páginas da Missa(especial 10, de 2027-03-26, p. 257-273) → [257, 273]
+páginas da Missa(especial 11, de 2027-03-27, p. 275) → [275, 275]
 páginas da Missa(especial 12, de 2027-03-28, p. 313) → [313, 313]
 páginas da Missa(especial 13, de 2027-03-28, p. 313) → [313, 313]
-páginas da Missa(especial 14, de 2027-04-04, p. 321) → [321, 321]
-páginas da Missa(especial 15, de 2027-05-09, p. 365) → [365, 365]
-páginas da Missa(especial 16, de 2027-05-16, p. 378) → [378, 378]
-páginas da Missa(especial 17, de 2027-06-29, p. 740) → [740, 740]
-páginas da Missa(especial 18, de 2027-10-12, p. 827) → [827, 827]
-páginas da Missa(especial 19, de 2027-11-02, p. 848) → [848, 848]
-páginas da Missa(especial 20, de 2027-11-28, p. 96) → [96, 96]
-páginas da Missa(especial 21, de 2027-12-25, p. 132-133) → [132, 133]
-páginas da Missa(especial 22, de 2027-12-26, p. 134) → [134, 134]
-páginas da Missa(especial 23, de 2031-02-02, p. 671-675) → [671, 675]
-(76 linhas, f7de56e3)
+páginas da Missa(especial 14, de 2027-03-28, p. 313) → [313, 313]
+páginas da Missa(especial 15, de 2027-04-04, p. 321) → [321, 321]
+páginas da Missa(especial 16, de 2027-05-09, p. 365) → [365, 365]
+páginas da Missa(especial 17, de 2027-05-16, p. 378) → [378, 378]
+páginas da Missa(especial 18, de 2027-06-29, p. 740) → [740, 740]
+páginas da Missa(especial 19, de 2027-10-12, p. 827) → [827, 827]
+páginas da Missa(especial 20, de 2027-11-02, p. 848) → [848, 848]
+páginas da Missa(especial 21, de 2027-11-28, p. 96) → [96, 96]
+páginas da Missa(especial 22, de 2027-12-25, p. 132-133) → [132, 133]
+páginas da Missa(especial 23, de 2027-12-26, p. 134) → [134, 134]
+páginas da Missa(especial 24, de 2027-11-02, p. ) → null
+páginas da Missa(especial 25, de 2031-02-02, p. 673) → [673, 673]
+páginas da Missa(especial 26, de 2031-02-02, p. 672) → [672, 672]
+páginas da Missa(especial 27, de 2031-02-02, p. 671-675) → [671, 675]
+(80 linhas, 3745b164)
 == página no jeito antigo
 página no jeito antigo(completo) → 392
 página no jeito antigo(vazio) → null
@@ -2800,23 +3534,27 @@ página no jeito antigo(especial 4, de 2027-02-10, p. 163-166) → 163-166
 página no jeito antigo(especial 5, de 2027-02-14, p. 170-171) → 170-171
 página no jeito antigo(especial 6, de 2027-03-21, p. 216-223) → 216-223
 página no jeito antigo(especial 7, de 2027-03-21, p. 223) → 223
-página no jeito antigo(especial 8, de 2027-03-25, p. 246) → 246
-página no jeito antigo(especial 9, de 2027-03-26, p. 257-273) → 257-273
-página no jeito antigo(especial 10, de 2027-03-27, p. 275) → 275
-página no jeito antigo(especial 11, de 2027-03-28, p. 313) → 313
+página no jeito antigo(especial 8, de 2027-03-21, p. 223) → 223
+página no jeito antigo(especial 9, de 2027-03-25, p. 246) → 246
+página no jeito antigo(especial 10, de 2027-03-26, p. 257-273) → 257-273
+página no jeito antigo(especial 11, de 2027-03-27, p. 275) → 275
 página no jeito antigo(especial 12, de 2027-03-28, p. 313) → 313
 página no jeito antigo(especial 13, de 2027-03-28, p. 313) → 313
-página no jeito antigo(especial 14, de 2027-04-04, p. 321) → 321
-página no jeito antigo(especial 15, de 2027-05-09, p. 365) → 365
-página no jeito antigo(especial 16, de 2027-05-16, p. 378) → 378
-página no jeito antigo(especial 17, de 2027-06-29, p. 740) → 740
-página no jeito antigo(especial 18, de 2027-10-12, p. 827) → 827
-página no jeito antigo(especial 19, de 2027-11-02, p. 848) → 848
-página no jeito antigo(especial 20, de 2027-11-28, p. 96) → 96
-página no jeito antigo(especial 21, de 2027-12-25, p. 132-133) → 132-133
-página no jeito antigo(especial 22, de 2027-12-26, p. 134) → 134
-página no jeito antigo(especial 23, de 2031-02-02, p. 671-675) → 671-675
-(76 linhas, 92245009)
+página no jeito antigo(especial 14, de 2027-03-28, p. 313) → 313
+página no jeito antigo(especial 15, de 2027-04-04, p. 321) → 321
+página no jeito antigo(especial 16, de 2027-05-09, p. 365) → 365
+página no jeito antigo(especial 17, de 2027-05-16, p. 378) → 378
+página no jeito antigo(especial 18, de 2027-06-29, p. 740) → 740
+página no jeito antigo(especial 19, de 2027-10-12, p. 827) → 827
+página no jeito antigo(especial 20, de 2027-11-02, p. 848) → 848
+página no jeito antigo(especial 21, de 2027-11-28, p. 96) → 96
+página no jeito antigo(especial 22, de 2027-12-25, p. 132-133) → 132-133
+página no jeito antigo(especial 23, de 2027-12-26, p. 134) → 134
+página no jeito antigo(especial 24, de 2027-11-02, p. ) → 536
+página no jeito antigo(especial 25, de 2031-02-02, p. 673) → 673
+página no jeito antigo(especial 26, de 2031-02-02, p. 672) → 672
+página no jeito antigo(especial 27, de 2031-02-02, p. 671-675) → 671-675
+(80 linhas, 5e022130)
 == ritos iniciais
 ritos iniciais(completo) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(vazio) → [null, null]
@@ -2852,7 +3590,7 @@ ritos iniciais(oração sobre o povo) → ["B", "Terceira fórmula, 2ª opção"
 ritos iniciais(bênção simples) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(sem os títulos dos ritos) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(sem os títulos e sem o Glória) → ["H", "Segunda fórmula, 3ª opção"]
-ritos iniciais(só o título do ato) → [null, "Primeira fórmula, 2ª opção"]
+ritos iniciais(só o título do ato) → ["E", "Primeira fórmula, 2ª opção"]
 ritos iniciais(Kyrie com invocações) → ["B", "Terceira fórmula, 1ª opção"]
 ritos iniciais(Confesso a Deus) → ["B", "Primeira fórmula, 1ª opção"]
 ritos iniciais(Tende compaixão) → ["B", "Segunda fórmula, 1ª opção"]
@@ -2878,23 +3616,27 @@ ritos iniciais(especial 4, de 2027-02-10, p. 163-166) → ["B", null]
 ritos iniciais(especial 5, de 2027-02-14, p. 170-171) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(especial 6, de 2027-03-21, p. 216-223) → ["B", null]
 ritos iniciais(especial 7, de 2027-03-21, p. 223) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 8, de 2027-03-25, p. 246) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 9, de 2027-03-26, p. 257-273) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 10, de 2027-03-27, p. 275) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 11, de 2027-03-28, p. 313) → ["B", null]
-ritos iniciais(especial 12, de 2027-03-28, p. 313) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 8, de 2027-03-21, p. 223) → ["B", null]
+ritos iniciais(especial 9, de 2027-03-25, p. 246) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 10, de 2027-03-26, p. 257-273) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 11, de 2027-03-27, p. 275) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 12, de 2027-03-28, p. 313) → ["B", null]
 ritos iniciais(especial 13, de 2027-03-28, p. 313) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 14, de 2027-04-04, p. 321) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 15, de 2027-05-09, p. 365) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 16, de 2027-05-16, p. 378) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 17, de 2027-06-29, p. 740) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 18, de 2027-10-12, p. 827) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 19, de 2027-11-02, p. 848) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 20, de 2027-11-28, p. 96) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 21, de 2027-12-25, p. 132-133) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 22, de 2027-12-26, p. 134) → ["B", "Terceira fórmula, 2ª opção"]
-ritos iniciais(especial 23, de 2031-02-02, p. 671-675) → ["B", "Terceira fórmula, 2ª opção"]
-(76 linhas, b9a6e52f)
+ritos iniciais(especial 14, de 2027-03-28, p. 313) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 15, de 2027-04-04, p. 321) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 16, de 2027-05-09, p. 365) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 17, de 2027-05-16, p. 378) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 18, de 2027-06-29, p. 740) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 19, de 2027-10-12, p. 827) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 20, de 2027-11-02, p. 848) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 21, de 2027-11-28, p. 96) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 22, de 2027-12-25, p. 132-133) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 23, de 2027-12-26, p. 134) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 24, de 2027-11-02, p. ) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 25, de 2031-02-02, p. 673) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 26, de 2031-02-02, p. 672) → ["B", "Terceira fórmula, 2ª opção"]
+ritos iniciais(especial 27, de 2031-02-02, p. 671-675) → ["B", "Terceira fórmula, 2ª opção"]
+(80 linhas, 44e1a9f2)
 == resposta
 resposta(Mistério da fé!) → Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
 resposta(Mistério da fé e do amor!) → Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!
@@ -3479,6 +4221,12 @@ saiu: label = Outra  coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia label errado
 (4 linhas, 6b7974ec)
+== corretor: dia label errado, com folheto
+(3 linhas, a7b347b2)
+== revisor: dia label errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia label errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem celebration
 disse ["2027-06-06: campo vazio 'celebration' preenchido pelo Missal"]
 celebration = 10º Domingo do Tempo Comum
@@ -3497,6 +4245,13 @@ saiu: celebration = Outra  coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia celebration errado
 (4 linhas, 6b7974ec)
+== corretor: dia celebration errado, com folheto
+disse ["2027-06-06: celebration 'Outra  coisa ' → '10º Domingo do Tempo Comum'"]
+(3 linhas, c9a7d611)
+== revisor: dia celebration errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia celebration errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem subtitle
 disse ["2027-06-06: subtitle 'None' → 'Ano B • Tempo Comum'"]
 subtitle = Ano B • Tempo Comum
@@ -3513,6 +4268,12 @@ saiu: subtitle = Outra  coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia subtitle errado
 (4 linhas, 6b7974ec)
+== corretor: dia subtitle errado, com folheto
+(3 linhas, d1d8827b)
+== revisor: dia subtitle errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia subtitle errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem grade
 disse ["2027-06-06: campo vazio 'grade' preenchido pelo Missal"]
 grade = Domingo do Tempo Comum
@@ -3530,6 +4291,13 @@ saiu: grade = Outra  coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia grade errado
 (4 linhas, 6b7974ec)
+== corretor: dia grade errado, com folheto
+disse ["2027-06-06: grade 'Outra  coisa ' → 'Domingo do Tempo Comum'"]
+(3 linhas, 10b43e8a)
+== revisor: dia grade errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia grade errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem season
 disse ["2027-06-06: season 'None' → 'Tempo Comum'"]
 season = Tempo Comum
@@ -3547,38 +4315,57 @@ saiu: season = Outra  coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia season errado
 (4 linhas, 6b7974ec)
+== corretor: dia season errado, com folheto
+(3 linhas, 334fd9ea)
+== revisor: dia season errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia season errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem color
-disse ["2027-06-06: cor 'None' → 'Verde'"]
+disse ["2027-06-06: color 'None' → 'Verde'"]
 color = Verde
-(2 linhas, 58563324)
+(2 linhas, 84389a7c)
 == revisor: dia sem color
 disse ERRO RuntimeError: Cor litúrgica não reconhecida; confirmar celebração.
 (1 linhas, 8629ed8b)
 == lacunas do folheto: dia sem color
 (4 linhas, 6b7974ec)
 == corretor: dia color errado
-disse ["2027-06-06: cor 'Outra  coisa ' → 'Verde'"]
+disse ["2027-06-06: color 'Outra  coisa ' → 'Verde'"]
 saiu: color = Outra  coisa 
-(3 linhas, d817a3d0)
+(3 linhas, 27ed7112)
 == revisor: dia color errado
 (1 linhas, 8629ed8b)
 == lacunas do folheto: dia color errado
 (4 linhas, 6b7974ec)
+== corretor: dia color errado, com folheto
+(3 linhas, 27ed7112)
+== revisor: dia color errado, com folheto
+(1 linhas, 8629ed8b)
+== lacunas do folheto: dia color errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem colorHex
-disse ["2027-06-06: cor 'Verde' → 'Verde'"]
+disse ["2027-06-06: colorHex 'None' → '#3b6f50'"]
 colorHex = #3b6f50
-(2 linhas, 89397523)
+(2 linhas, 28c66625)
 == revisor: dia sem colorHex
 (2 linhas, d7394b01)
 == lacunas do folheto: dia sem colorHex
 (4 linhas, 6b7974ec)
 == corretor: dia colorHex errado
+disse ["2027-06-06: colorHex 'Outra  coisa ' → '#3b6f50'"]
 saiu: colorHex = Outra  coisa 
-(3 linhas, 11d86659)
+(3 linhas, 5074dd7a)
 == revisor: dia colorHex errado
 (2 linhas, d7394b01)
 == lacunas do folheto: dia colorHex errado
 (4 linhas, 6b7974ec)
+== corretor: dia colorHex errado, com folheto
+(3 linhas, 5074dd7a)
+== revisor: dia colorHex errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia colorHex errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem cycle
 disse ["2027-06-06: cycle 'None' → 'Ano B'"]
 cycle = Ano B
@@ -3595,6 +4382,12 @@ saiu: cycle = Outra  coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia cycle errado
 (4 linhas, 6b7974ec)
+== corretor: dia cycle errado, com folheto
+(3 linhas, 68c7896e)
+== revisor: dia cycle errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia cycle errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem saint
 (1 linhas, 5da69fde)
 == revisor: dia sem saint
@@ -3609,6 +4402,14 @@ saiu: saint = Outra  coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia saint errado
 (4 linhas, 6b7974ec)
+== corretor: dia saint errado, com folheto
+disse ["2027-06-06: saint 'Outra  coisa ' → 'São Norberto'"]
+saint = São Norberto
+(3 linhas, 63ccafa9)
+== revisor: dia saint errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia saint errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem note
 (1 linhas, 5da69fde)
 == revisor: dia sem note
@@ -3622,6 +4423,12 @@ note = Outra coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia note errado
 (4 linhas, f71f0c26)
+== corretor: dia note errado, com folheto
+(3 linhas, c0d3bf7a)
+== revisor: dia note errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia note errado, com folheto
+(3 linhas, 07471f4d)
 == corretor: dia sem liturgicalNote
 (1 linhas, 5da69fde)
 == revisor: dia sem liturgicalNote
@@ -3640,6 +4447,14 @@ saiu: liturgicalNote = Outra  coisa
 (2 linhas, d7394b01)
 == lacunas do folheto: dia liturgicalNote errado
 (4 linhas, 6b7974ec)
+== corretor: dia liturgicalNote errado, com folheto
+disse ["2027-06-06: liturgicalNote 'Outra  coisa ' → 'São Norberto — memória facultativa omitida neste dia.'"]
+liturgicalNote = São Norberto — memória facultativa omitida neste dia.
+(3 linhas, f72ebf11)
+== revisor: dia liturgicalNote errado, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia liturgicalNote errado, com folheto
+(1 linhas, 582355bd)
 == corretor: dia sem quick
 disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 477 → 545 → 585"]
 (2 linhas, 2736a55b)
@@ -3654,6 +4469,13 @@ disse ["2027-06-06: espaço sobrando corrigido em “Outra coisa”", "2027-06-0
 (4 linhas, 928e48a1)
 == lacunas do folheto: dia quick errado
 (6 linhas, bdc7fe29)
+== corretor: dia quick errado, com folheto
+disse ["2027-06-06: espaço sobrando corrigido em “Outra coisa”", "2027-06-06: resumo rápido refeito → 430 → 392 → 509 → 545 → 585"]
+(3 linhas, b9faa2ef)
+== revisor: dia quick errado, com folheto
+(4 linhas, ee7607e7)
+== lacunas do folheto: dia quick errado, com folheto
+(3 linhas, 7c4bbd36)
 == corretor: dia fita 1 sem page
 disse ["2027-06-06: resumo rápido refeito → 392 → 477 → 545 → 585"]
 (3 linhas, 6673d4b0)
@@ -4125,6 +4947,43 @@ disse ["2027-06-06: resumo rápido refeito → 430 → 392 → 509 → 545"]
 (2 linhas, d7394b01)
 == lacunas do folheto: dia sem a lista do que foi conferido, com folheto
 (1 linhas, 582355bd)
+== corretor: dia ato penitencial que não existe
+(1 linhas, 5da69fde)
+== revisor: dia ato penitencial que não existe
+disse ERRO RuntimeError: Ato Penitencial não identificado: conferir fórmula ou invocações.
+(1 linhas, 44f8c3b7)
+== lacunas do folheto: dia ato penitencial que não existe
+(8 linhas, 799ceaea)
+== corretor: dia ato penitencial que não existe, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia ato penitencial que não existe, com folheto
+(1 linhas, 44f8c3b7)
+== lacunas do folheto: dia ato penitencial que não existe, com folheto
+(1 linhas, 582355bd)
+== corretor: dia sem o ato penitencial
+(1 linhas, 5da69fde)
+== revisor: dia sem o ato penitencial
+(1 linhas, 44f8c3b7)
+== lacunas do folheto: dia sem o ato penitencial
+(6 linhas, 8a9698ad)
+== corretor: dia sem o ato penitencial, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia sem o ato penitencial, com folheto
+(1 linhas, 44f8c3b7)
+== lacunas do folheto: dia sem o ato penitencial, com folheto
+(1 linhas, 582355bd)
+== corretor: dia ato penitencial de outra fórmula
+(1 linhas, 5da69fde)
+== revisor: dia ato penitencial de outra fórmula
+(2 linhas, d7394b01)
+== lacunas do folheto: dia ato penitencial de outra fórmula
+(8 linhas, 16018378)
+== corretor: dia ato penitencial de outra fórmula, com folheto
+(1 linhas, 5da69fde)
+== revisor: dia ato penitencial de outra fórmula, com folheto
+(2 linhas, d7394b01)
+== lacunas do folheto: dia ato penitencial de outra fórmula, com folheto
+(1 linhas, 582355bd)
 == corretor: dia fitas fora de ordem
 (1 linhas, 2871f499)
 == revisor: dia fitas fora de ordem
@@ -4300,6 +5159,8 @@ ROBÔ CORRETOR — correções feitas:
 2027-06-07: subtitle = Ano I • Tempo Comum
 2027-06-07: saiu: subtitle = Ano A
 (11 linhas, f8a6ded3)
+== corretor, no próprio domingo: quatro dias linha do título antiga
+(8 linhas, 41b1cc57)
 == conferência: quatro dias prefácio com a explicação antiga
 - 2027-06-05: informações do prefácio atualizadas.
 2027-06-05: fita 3 · – Título | A restauração universal em Cristo
@@ -4313,6 +5174,8 @@ ROBÔ CORRETOR — correções feitas:
 2027-06-07: fita 3 · – Uso | Sugestão
 2027-06-07: saiu: fita 3 · – Uso | antigo
 (10 linhas, fdb008df)
+== corretor, no próprio domingo: quatro dias prefácio com a explicação antiga
+(6 linhas, f5faa491)
 == conferência: quatro dias sem o título da Missa
 - 2027-06-05: Título da Fita 2 corrigido.
 - 2027-06-06: Título da Fita 2 corrigido.
@@ -4334,6 +5197,8 @@ ROBÔ CORRETOR — correções feitas:
 2027-06-07: fita 2 · 392 · 10ª Semana do Tempo Comum
 2027-06-07: saiu: fita 2 · 392 · 
 (11 linhas, 1944957e)
+== corretor, no próprio domingo: quatro dias sem o título da Missa
+(8 linhas, b6732f0d)
 == conferência: quatro dias sem a aclamação
 2027-06-05: fita 4 · – Aclamação | Mistério da fé! • sugestão
 2027-06-05: saiu: fita 4 · – Aclamação |  
@@ -4385,6 +5250,8 @@ ROBÔ CORRETOR — correções feitas:
 2027-06-07: fita 4 · – Uso | Sugestão
 2027-06-07: saiu: fita 4 · – Aclamação |  
 (50 linhas, 9f7fae87)
+== corretor, no próprio domingo: quatro dias sem a aclamação
+(45 linhas, a12c4df4)
 == conferência: quatro dias com a página da Missa errada
 2027-06-05: quick = 430 → 999 → 509 → 536 → 585
 2027-06-05: saiu: quick = 430 → 391 → 509 → 536 → 585
@@ -4397,6 +5264,8 @@ ROBÔ CORRETOR — correções feitas:
 2027-06-06: saiu: fita 2 · 999 · 10º Domingo do Tempo Comum [verifiedByFolheto=true]
 2027-06-07: saiu: fita 2 · 999 · 10ª Semana do Tempo Comum
 (15 linhas, bc16a214)
+== corretor, no próprio domingo: quatro dias com a página da Missa errada
+(12 linhas, 1b53b275)
 == conferência: quatro dias com duas fitas 2
 devolveu ERRO RuntimeError: Cinco fitas numeradas de 1 a 5 devem estar cadastradas e revisadas.
 (2 linhas, 4a03e96d)
@@ -4415,6 +5284,29 @@ devolveu ERRO RuntimeError: Cinco fitas numeradas de 1 a 5 devem estar cadastrad
 2027-06-07: saiu: fita 2 · – Título | A restauração universal em Cristo
 2027-06-07: saiu: fita 2 · – Uso | Sugestão
 (32 linhas, 75dbad85)
+== corretor, no próprio domingo: quatro dias com duas fitas 2
+(25 linhas, 89344e22)
+== conferência: quatro dias com a página do prefácio errada
+2027-06-05: quick = 430 → 391 → 999 → 536 → 585
+2027-06-06: quick = 430 → 392 → 999 → 545 → 585
+(11 linhas, 55cafc79)
+== corretor: quatro dias com a página do prefácio errada
+::warning title=Folheto de 2027-06-06 descartado::O dia foi refeito pelo Missal porque: fita 3: p. 999 e «Prefácio Comum I — A restauração universal em Cristo» não combinam no Missal
+- 2027-06-06: resumo rápido refeito → 430 → 392 → 999 → 545 → 585
+- 2027-06-06: refeito pelo Missal por causa de: fita 3: p. 999 e «Prefácio Comum I — A restauração universal em Cristo» não combinam no Missal
+2027-06-05: saiu: fita 3 · 999 · Prefácio Comum I [suggestion=true]
+2027-06-06: saiu: fita 3 · 999 · Prefácio Comum I — A restauração universal em Cristo [verifiedByFolheto=true]
+2027-06-06: saiu: fita 4 · – Aclamação | Mistério da fé!
+2027-06-07: saiu: fita 3 · 999 · Prefácio Comum I [suggestion=true]
+(45 linhas, 9f9a1c42)
+== corretor, no próprio domingo: quatro dias com a página do prefácio errada
+(42 linhas, c375a13a)
+== corretor: Sexta-feira Santa com os Ritos Iniciais de outro dia
+disse ["2027-03-26: fita 1 p. 430 (Ritos Iniciais) → p. — (Ritos Iniciais — não há neste dia) (Missal)"]
+fita 1 · — · Ritos Iniciais — não há neste dia [notIndicated=true]
+fita 1 · – Indicação | Entrada em silêncio e prostração; não há saudação nem ato penitencial.
+ficou como era: True
+(7 linhas, 934f2700)
 == robô dos folhetos: semana comum, pastas abertas
 [folheto] não é o da Missa do dia (esplanada); ignorado: https://arqbrasilia.com.br/wp-content/uploads/2027/05/39-Povo-Deus-62-27_05_CORPUS-CHRISTI-Esplanada-Prova-Final.pdf
 [folheto] não é o da Missa do dia (vigilia); ignorado: https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Vigilia-Prova-Final.pdf
@@ -4668,6 +5560,12 @@ status {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "https://a
 2027-06-24: saiu: ritesPendingOfficial = true
 status {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf", "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf", "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final-2.pdf"}
 (130 linhas, a03e2e28)
+== robô dos folhetos: dias pela metade na semana de São João, fora do ar
+[folheto-semanal] Folheto da semana ainda indisponível; mantendo 2027-06-13.
+status {"sundayLeafletDate": "2027-06-13", "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/41-Povo-Deus-62-13_06_11o-Domingo-TC-Versao-Celular.pdf", "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/41-Povo-Deus-62-13_06_11o-Domingo-TC-Versao-Celular.pdf", "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/41-Povo-Deus-62-13_06_11o-Domingo-TC-Versao-Celular.pdf"}
+(94 linhas, a8e76f9b)
+== robô dos folhetos: dias pela metade, só uma data
+(50 linhas, c666f9b8)
 == robô dos folhetos: dias pela metade, com arquivo novo
 2027-06-06: saiu: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/05/40-Povo-Deus-62-06_06_10o-Domingo-TC-Prova-Final.pdf
 (139 linhas, 72e9bd8c)
@@ -4714,6 +5612,49 @@ status {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "https://a
 2027-07-18: saiu: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
 status {"sundayLeafletDate": "2027-06-20", "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/OPD-42-20_06_12o-Domingo-TC.pdf", "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/OPD-42-20_06_12o-Domingo-TC.pdf", "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2027/06/OPD-42-20_06_12o-Domingo-TC.pdf"}
 (57 linhas, d7dee4fb)
+== robô dos folhetos: solenidade na quinta-feira, com versão de celular, e o domingo ainda não saiu
+[folheto] versão de celular só como link; o PDF de impressão já confirmou o dia: 2027-06-24
+[pdf-extracao] paginas=2 bytes=96 texto=52 layout=1 pontuacao=4 saudacao=True ato=False
+[folheto] 2027-06-25 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-25_06_Sexta-feira-Prova-Final.pdf
+2027-06-24: folhetoMobileUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Versao-Celular.pdf
+2027-06-25: folhetoDesktopUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-25_06_Sexta-feira-Prova-Final.pdf
+2027-06-25: folhetoUrl = https://arqbrasilia.com.br/wp-content/uploads/2027/06/43-Povo-Deus-62-25_06_Sexta-feira-Prova-Final.pdf
+2027-06-25: note = Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.
+2027-06-25: officialLeafletApplied = false
+2027-06-25: officialVerifiedParts = []
+2027-06-25: ritesPendingOfficial = true
+2027-06-25: source = Folheto oficial O Povo de Deus • Arquidiocese de Brasília
+2027-06-25: fita 2 · 394 · 12ª Semana do Tempo Comum [folhetoPageNotSpecified=true]
+2027-06-25: fita 2 · – Referência do Missal | Página 394 confirmada no índice do Missal Romano CNBB 2023.
+2027-06-25: fita 5 · – Indicação | Nenhuma bênção solene foi encontrada na leitura do folheto.
+2027-06-25: fita 5 · – Sugestão | Bênção sugerida pelo tempo litúrgico ou pela celebração; uso facultativo.
+2027-06-25: saiu: note = Dia de semana — Tempo Comum: Missa do dia.
+2027-06-25: saiu: source = Separação pelo Missal Romano • sugestões onde não houver folheto
+2027-06-25: saiu: fita 2 · 394 · 12ª Semana do Tempo Comum
+2027-06-25: saiu: fita 2 · – Formulário | Missa do dia
+2027-06-25: saiu: fita 5 · – Uso | Sugestão adequada ao tempo ou à celebração
+status {}
+(67 linhas, fff8c990)
+== arquivo do status que não existe
+{}
+{"desktop": "a", "mobile": "b"} → {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "a", "sundayLeafletMobileUrl": "b", "sundayLeafletUrl": "b"}
+{"desktop": "a"} → {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "a", "sundayLeafletMobileUrl": "a", "sundayLeafletUrl": "a"}
+{"mobile": "b"} → {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "b", "sundayLeafletMobileUrl": "b", "sundayLeafletUrl": "b"}
+{"generic": "c"} → {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "c", "sundayLeafletMobileUrl": "c", "sundayLeafletUrl": "c"}
+{} → {"sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "c", "sundayLeafletMobileUrl": "c", "sundayLeafletUrl": "c"}
+(6 linhas, 4a207f31)
+== arquivo do status estragado
+(6 linhas, 4a207f31)
+== arquivo do status cortado no meio
+(6 linhas, 4a207f31)
+== arquivo do status inteiro
+{"a": 1}
+{"desktop": "a", "mobile": "b"} → {"a": 1, "sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "a", "sundayLeafletMobileUrl": "b", "sundayLeafletUrl": "b"}
+{"desktop": "a"} → {"a": 1, "sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "a", "sundayLeafletMobileUrl": "a", "sundayLeafletUrl": "a"}
+{"mobile": "b"} → {"a": 1, "sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "b", "sundayLeafletMobileUrl": "b", "sundayLeafletUrl": "b"}
+{"generic": "c"} → {"a": 1, "sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "c", "sundayLeafletMobileUrl": "c", "sundayLeafletUrl": "c"}
+{} → {"a": 1, "sundayLeafletDate": "2027-06-06", "sundayLeafletDesktopUrl": "c", "sundayLeafletMobileUrl": "c", "sundayLeafletUrl": "c"}
+(6 linhas, 80581aff)
 == robô dos folhetos: Natal
 [pdf-extracao] paginas=2 bytes=398 texto=299 layout=1 pontuacao=10 saudacao=True ato=True
 [folheto] 2027-12-24 (desktop): https://arqbrasilia.com.br/wp-content/uploads/2027/12/04-Povo-Deus-63-24_12_NATAL-Noite-Prova-Final.pdf
@@ -4831,7 +5772,6 @@ status {"sundayLeafletDate": "2027-06-20", "sundayLeafletDesktopUrl": "https://a
 2028-01-01: saiu: fita 4 · – Uso | Sugestão
 2028-01-01: saiu: fita 5 · 139 · Bênção Solene — própria desta celebração [fromMissal=true, suggestion=true]
 2028-01-01: saiu: fita 5 · – Uso | Indicada no próprio formulário do Missal (facultativa)
-status {}
 (121 linhas, e3249828)
 == robô dos folhetos: Natal na segunda-feira
 [folheto] não é o da Missa do dia (natal); ignorado: https://arqbrasilia.com.br/wp-content/uploads/2028/12/05-Povo-Deus-64-24_12_NATAL-Noite-Prova-Final.pdf

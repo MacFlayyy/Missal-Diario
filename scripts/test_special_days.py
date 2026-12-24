@@ -688,6 +688,26 @@ def check_leaflet_day_gate():
     print(f"PASSOU porteiro nos dias com folheto: {len(days)} dias, nome, grau, santo, observação, Missa, pares de página e título, e o link do próprio dia")
 
 
+def check_reader_and_gate():
+    """Tudo o que o leitor pode aceitar num folheto, em qualquer dia, o porteiro aceita: senão, o folheto inteiro ficaria de fora.
+    (A bênção do Natal pela página da Missa da Aurora, p. 131, no folheto de 25/12.)"""
+    import check_quality as cq
+    texts = [None] + [(page, name) for page, name, _ in rt.BLESSING_OPENINGS]
+    pages = [None, *map(str, range(578, 594)), *rt.OWN_BLESSINGS]
+    first, tried = date(2027, 12, 1), 0
+    for day in (first + timedelta(days=n) for n in range(366)):
+        own = tapes_of(lc.build_entry(day))
+        readings = [{"page": page, "text": text, "wrong": None} for page in pages for text in texts]
+        pairs = {(5, page, uf.blessing_title(b, page, day)) for b in readings for page in [uf.blessing_page(b, own[5])] if page}
+        if day == first:
+            pairs |= {(4, page, title) for page, title in rt.OE_BY_PAGE.items()}
+            pairs |= {(3, page, f"{title} — {subtitle}" if subtitle else title) for title, page, subtitle, *_ in uf._preface_rows()}
+        refused = sorted(x for x in pairs if not cq.known_pair(x[0], x[1], x[2], day, own[x[0]]))
+        assert not refused, f"{day}: o leitor aceita e o porteiro recusa {refused[:4]}"
+        tried += len(pairs)
+    print(f"PASSOU leitor e porteiro de acordo: {tried} pares de página e título que um folheto pode trazer, em cada dia de um ano")
+
+
 def check_robot_portrait():
     """Tudo o que os robôs escrevem em situações sempre iguais, palavra por palavra (o que ninguém pensou em testar)."""
     import retrato_robos
@@ -1088,6 +1108,7 @@ def run():
     check_leaflet_on_special_days()
     check_safety_nets()
     check_leaflet_day_gate()
+    check_reader_and_gate()
     check_robot_portrait()
     check_saved_copy()
     check_prayer_pages()
