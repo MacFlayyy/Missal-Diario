@@ -15,6 +15,7 @@ permissions:
 concurrency:
   group: missal-diario-pages-deployment
   cancel-in-progress: false
+  queue: max   # quem chega espera a vez; sem isto, o GitHub cancela quem já esperava, e isso também avisa o celular do dono
 
 jobs:
   deploy:

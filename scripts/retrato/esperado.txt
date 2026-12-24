@@ -1187,6 +1187,10 @@ foco em button Calendário
 (foto inteira: 163 linhas, código 153njwl; theme-dark data-theme-pref=auto)
 == mais
 (foto inteira: 186 linhas, código 1h9nymy; theme-dark data-theme-pref=auto)
+== Tab dentro da janela
+Copiar | Gerar imagem | Calendário | Missas votivas | Compartilhar | Instalar app | Claro | Escuro | Automático | Fechar mais opções | Copiar | Gerar imagem | Calendário | Missas votivas | Compartilhar | Instalar app | Claro | Escuro | Automático | Fechar mais opções
+== Shift+Tab dentro da janela
+Automático | Escuro | Claro | Instalar app | Compartilhar | Missas votivas | Calendário | Gerar imagem | Copiar | Fechar mais opções | Automático | Escuro | Claro | Instalar app | Compartilhar | Missas votivas | Calendário | Gerar imagem | Copiar | Fechar mais opções
 == toque fora fecha
 rola para [0,0]
 foco em button Mais
@@ -4082,6 +4086,47 @@ button {data-v3-act=install hidden} “Instalar app” › svg 1slsi3f
 rola para [0,6]
 abre blob | target= rel= download=missal-diario-2027-01-17.png
 (foto inteira: 2 linhas, código 1cuw8jk)
+
+#### App instalado no Android
+== abre
+(foto inteira: 164 linhas, código 18mr7o8; data-theme-pref=claro)
+== rolando
+(foto inteira: 164 linhas, código 18mr7o8; data-theme-pref=claro)
+== mais, sem Instalar
+body is-ready v3 v3-ready data-liturgical-color=outro position: fixed; top: -6px; left: 0px; right: 0px; width: 100%;
+(foto inteira: 187 linhas, código 13eemsn; data-theme-pref=claro)
+== imagem: baixa, sem mandar abrir o navegador
+rola para [0,6]
+abre blob | target= rel= download=missal-diario-2026-12-23.png
+(foto inteira: 2 linhas, código 1cuw8jk)
+
+#### Folheto de daqui a sete dias, sim; de oito, não
+== abre
+span › small “seg” › b “14”
+span › small “ter” › b “15”
+span › small “qua” › b “16”
+span › small “qui” › b “17”
+span › small “sex” › b “18”
+span › small “sáb” › b “19”
+span › small “dom” › b “20”
+button {data-date=2026-12-14 aria-pressed=true} › small “seg” › b “14” › span.v3-sr “, segunda-feira, 14 de dezembro”
+button {data-date=2026-12-15 disabled aria-pressed=false} › small “ter” › b “15” › span.v3-sr “, terça-feira, 15 de dezembro (ainda não disponível)”
+button {data-date=2026-12-16 disabled aria-pressed=false} › small “qua” › b “16” › span.v3-sr “, quarta-feira, 16 de dezembro (ainda não disponível)”
+button {data-date=2026-12-17 disabled aria-pressed=false} › small “qui” › b “17” › span.v3-sr “, quinta-feira, 17 de dezembro (ainda não disponível)”
+button {data-date=2026-12-18 disabled aria-pressed=false} › small “sex” › b “18” › span.v3-sr “, sexta-feira, 18 de dezembro (ainda não disponível)”
+button {data-date=2026-12-19 disabled aria-pressed=false} › small “sáb” › b “19” › span.v3-sr “, sábado, 19 de dezembro (ainda não disponível)”
+button {data-date=2026-12-20 disabled aria-pressed=false} › small “dom” › b “20” › span.v3-sr “, domingo, 20 de dezembro (ainda não disponível)”
+#v3Title.v3-title “São João da Cruz, presbítero e doutor da Igreja”
+#v3Grade “Memória”
+button {data-tape=2} › b “877” › small “Missa” › span.v3-sr “: página da fita 2, Missa do dia. Mostra a fita na lista”
+#v3TodayPending.v3-pill.v3-pending › p “A Missa de hoje (17/12) ainda não foi conferida pelo robô. Você está vendo 14/12/2026. Atualize a página mais tarde.”
+div › h3 “Missa do dia” › p “São João da Cruz, presbítero e doutor da Igreja” › em.ok “Própria do dia”
+span.v3-num “877” › small “PÁGINA”
+#v3NoteHome.v3-note “Memória celebrada neste dia.” › b “Observação litúrgica”
+(foto inteira: 163 linhas, código a9dqes; data-theme-pref=claro)
+== no calendário
+button.on {data-date=2026-12-14 aria-label=segunda-feira, 14 de dezembro — São João da Cruz, presbítero e doutor da Igreja aria-current=date} “14” › i {background: desenho(#f4f1ea M0 0h100v100h-100z) 0px 0px / 100% 100% no-repeat #f4f1ea;}
+(foto inteira: 76 linhas, código gz7uf8)
 
 #### Domingo ainda sem folheto: só no sábado
 == abre

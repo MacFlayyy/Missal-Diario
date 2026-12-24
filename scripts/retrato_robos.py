@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import auto_fix  # noqa: E402
 import build_devotions  # noqa: E402
+import check_quality as cq  # noqa: E402
 import generate_daily  # noqa: E402
 import liturgical_calendar as lc  # noqa: E402
 import ritos_texts as rt  # noqa: E402
@@ -136,7 +137,8 @@ def leaflets_of_a_plain_sunday() -> list[tuple[str, str]]:
         # Títulos perdidos na leitura: vale o trecho entre o sinal da cruz e o Glória.
         ("sem os títulos dos ritos", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nA graça e a paz de Deus, nosso Pai\nEm Jesus Cristo, o justo, que intercede por nós\nGLÓRIA A DEUS NAS ALTURAS\nDe coração contrito e humilde\n{OE3}"),
         ("sem os títulos e sem o Glória", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nO Senhor esteja convosco.\nDe coração contrito e humilde, aproximemo-nos\n" + "palavras " * 400 + f"A graça e a paz de Deus, nosso Pai\n{OE3}"),
-        ("só o título do ato", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nIrmãos e irmãs, paz e fé da parte de Deus, o Pai\nATO PENITENCIAL\nO Senhor Jesus, que nos convida à mesa da Palavra\nCOLETA\n{OE3}"),
+        ("só o título do ato", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nA vós, irmãos e irmãs, paz e fé da parte de Deus, o Pai\nATO PENITENCIAL\nO Senhor Jesus, que nos convida à mesa da Palavra\nCOLETA\n{OE3}"),
+        ("palavras de outra saudação e de outro ato, fora do lugar", leaflet(MASS + "392", ato="Em Jesus Cristo, o justo, que intercede por nós\nA graça de nosso Senhor Jesus Cristo, o amor do Pai", body="O Senhor disse: Quem dentre vós estiver sem pecado\n" + OE3)),
         ("Kyrie com invocações", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.\nSenhor, que viestes salvar os corações arrependidos, tende piedade de nós.")),
         ("Confesso a Deus", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados.\nConfesso a Deus todo-poderoso\nSenhor, que viestes salvar os arrependidos, tende piedade de nós.")),
         ("Tende compaixão", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados.\nTende compaixão de nós, Senhor.\nPorque somos pecadores.\nSenhor, que viestes salvar os arrependidos, tende piedade de nós.")),
@@ -163,6 +165,7 @@ SPECIAL_DAYS = [  # (dia, página impressa da Missa, ato, corpo, bênção)
     (date(2027, 2, 14), "170-171", "", "ORAÇÃO EUCARÍSTICA III - MR., p.545 - Prefácio da Quaresma I - A tentação do Senhor - MR., p.459\nMistério da fé para a salvação do mundo!", "ORAÇÃO SOBRE O POVO - MR., p.171"),
     (date(2027, 3, 21), "216-223", "BÊNÇÃO DOS RAMOS", "ORAÇÃO EUCARÍSTICA II - MR., p.536\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.580"),
     (date(2027, 3, 21), "223", "", "ORAÇÃO EUCARÍSTICA II - MR., p.536\nMistério da fé!", ""),
+    (date(2027, 3, 21), "223", "Palavras que o Missal não tem", "ORAÇÃO EUCARÍSTICA II - MR., p.536\nMistério da fé!", ""),
     (date(2027, 3, 25), "246", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523\nMistério da fé!", ""),
     (date(2027, 3, 26), "257-273", "", "Não há Oração Eucarística.", "ORAÇÃO SOBRE O POVO - MR., p.273"),
     (date(2027, 3, 27), "275", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523 - Prefácio da Páscoa I - MR., p.464\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.312"),
@@ -178,6 +181,8 @@ SPECIAL_DAYS = [  # (dia, página impressa da Missa, ato, corpo, bênção)
     (date(2027, 11, 28), "96", "", "ORAÇÃO EUCARÍSTICA II - MR., p.536 - Prefácio do Advento I - MR., p.451\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.578"),
     (date(2027, 12, 25), "132-133", "", "ORAÇÃO EUCARÍSTICA I - MR., p.523 - Prefácio do Natal do Senhor III - MR., p.457\nMistério da fé e do amor!", "BÊNÇÃO FINAL - MR., p.133"),
     (date(2027, 12, 26), "134", "", "ORAÇÃO EUCARÍSTICA II - MR., p.536 - Prefácio do Natal do Senhor III - MR., p.457\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.579"),
+    (date(2027, 11, 2), "", "", "ORAÇÃO EUCARÍSTICA II - MR., p.536\nMistério da fé!", ""),
+    (date(2031, 2, 2), "673", "", "ORAÇÃO EUCARÍSTICA III - MR., p.545\nMistério da fé!", ""), (date(2031, 2, 2), "672", "", "ORAÇÃO EUCARÍSTICA III - MR., p.545\nMistério da fé!", ""),
     (date(2031, 2, 2), "671-675", "", "ORAÇÃO EUCARÍSTICA III - MR., p.545\nMistério da fé!", "BÊNÇÃO FINAL - MR., p.585"),
 ]
 
@@ -189,6 +194,9 @@ CHRISTMAS_EVES = [  # (título, dia, nome do arquivo, folheto)
     ("Missa da manhã", date(2027, 12, 24), "24_12_ADVENTO", leaflet(MASS + "124", body="ORAÇÃO EUCARÍSTICA II - MR., p.536 - Prefácio do Advento II - MR., p.453\nMistério da fé!", blessing="BÊNÇÃO FINAL - MR., p.578")),
     ("Missa da Noite, sem \"Natal\" no nome", date(2027, 12, 24), "24_12_Missa-da-Noite", leaflet(MASS + "128-129", body="ORAÇÃO EUCARÍSTICA I - MR., p.523" + NATAL1, blessing="BÊNÇÃO FINAL - MR., p.129")),
     ("Missa da Vigília, só \"Natal\" no nome", date(2027, 12, 24), "24_12_NATAL", leaflet(MASS + "126-127", body="ORAÇÃO EUCARÍSTICA II - MR., p.536" + NATAL1, blessing="BÊNÇÃO FINAL - MR., p.127")),
+    ("Missa da Noite, só com a saudação", date(2027, 12, 24), "24_12_NATAL-Noite", leaflet(MASS + "128", body="ilegível")),
+    ("Missa da Noite, sem \"Natal\" no nome nem na bênção", date(2027, 12, 24), "24_12_Quinta-feira", leaflet(MASS + "128", body="ORAÇÃO EUCARÍSTICA I - MR., p.523", blessing="BÊNÇÃO FINAL - MR., p.129")),
+    ("uma página só, sem \"Natal\" no nome", date(2027, 12, 24), "24_12_Quinta-feira", leaflet(MASS + "126", body="ORAÇÃO EUCARÍSTICA I - MR., p.523")),
     ("com a página de outro dia", date(2027, 12, 24), "24_12_NATAL", leaflet(MASS + "400", body="ORAÇÃO EUCARÍSTICA III - MR., p.545\nMistério da fé!")),
     ("4º Domingo do Advento", date(2028, 12, 24), "24_12_4o-Domingo-ADVENTO", leaflet(MASS + "116", body="ORAÇÃO EUCARÍSTICA III - MR., p.545 - Prefácio do Advento II - MR., p.453\nMistério da fé!", blessing="BÊNÇÃO FINAL - MR., p.578")),
     ("Missa da Noite num domingo", date(2028, 12, 24), "24_12_NATAL-Noite", leaflet(MASS + "128-129", body="ORAÇÃO EUCARÍSTICA I - MR., p.523" + NATAL1, blessing="BÊNÇÃO FINAL - MR., p.129")),
@@ -211,9 +219,11 @@ def leaflet_photos(p: Portrait) -> None:
         whole = whole or copy.deepcopy(entry)
         p.photo(f"folheto {title}", changed_lines(new_entry(sunday), entry))
     # Relido: o que já estava conferido no mesmo folheto não se perde numa leitura pior; folheto trocado começa de novo.
-    for title, text in leaflets_of_a_plain_sunday()[1:36:3]:
+    for title, text in leaflets_of_a_plain_sunday()[1:]:
         for name, where in (("2027/05/06_06-Prova-Final.pdf", "o mesmo, relido"), ("2027/05/06_06-Prova-Final-2.pdf", "outro no lugar")):
             p.photo(f"{where}: {title}", changed_lines(whole, with_leaflet(sunday, text, name, copy.deepcopy(whole))))
+    other = with_leaflet(sunday, dict(leaflets_of_a_plain_sunday())["Missa em outra página"], "2027/05/06_06-Prova-Final.pdf")
+    p.photo("a página da Missa estava errada no folheto e veio corrigida", changed_lines(other, with_leaflet(sunday, dict(leaflets_of_a_plain_sunday())["completo"], "2027/05/06_06-Prova-Final-2.pdf", copy.deepcopy(other))))
     for n, (day, page, ato, body, blessing) in enumerate(SPECIAL_DAYS, 1):
         p.photo(f"folheto especial {n}, de {day}, p. {page}", changed_lines(new_entry(day), with_leaflet(day, leaflet(MASS + page, ato=ato, body=body, blessing=blessing), f"{day:%Y/%m}/{day:%d_%m}-Prova-Final.pdf")))
     for title, day, name, text in CHRISTMAS_EVES:
@@ -254,14 +264,15 @@ JUNE = {  # arquivo → (texto comum, texto em colunas, texto lido da imagem) ou
     "2027/06/46-Povo-Deus-62-05_07_Segunda-feira-Prova-Final.pdf": ("curto demais", "", "também curto"),
     "2027/06/50-Povo-Deus-62-18_07_16o-Domingo-TC-Prova-Final.pdf": (sheet(date(2027, 7, 18), 12), "", ""),                  # longe demais
 }
+EVE = {title: text for title, _, _, text in CHRISTMAS_EVES}
 CHRISTMAS = {
-    "2027/12/04-Povo-Deus-63-24_12_NATAL-Noite-Prova-Final.pdf": (CHRISTMAS_EVES[0][3], "", ""),
+    "2027/12/04-Povo-Deus-63-24_12_NATAL-Noite-Prova-Final.pdf": (EVE["Missa da Noite"], "", ""),
     "2027/12/05-Povo-Deus-63-25_12_NATAL-Dia-Prova-Final.pdf": (sheet(date(2027, 12, 25), 13), "", ""),
     "2027/12/07-Povo-Deus-63-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf": (sheet(date(2028, 1, 1), 14), "", ""),
 }
 CHRISTMAS_ON_MONDAY = {
-    "2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf": (CHRISTMAS_EVES[7][3], "", ""),
-    "2028/12/05-Povo-Deus-64-24_12_NATAL-Noite-Prova-Final.pdf": (CHRISTMAS_EVES[8][3], "", ""),
+    "2028/12/04-Povo-Deus-64-24_12_4o-Domingo-ADVENTO-Prova-Final.pdf": (EVE["4º Domingo do Advento"], "", ""),
+    "2028/12/05-Povo-Deus-64-24_12_NATAL-Noite-Prova-Final.pdf": (EVE["Missa da Noite num domingo"], "", ""),
 }
 
 
@@ -363,10 +374,24 @@ def robot_photos(p: Portrait) -> None:
                 fresh = new_entry(date.fromisoformat(key))
                 half[key] = {**fresh, **{f: v for f, v in done[key].items() if f.startswith("folheto")}, "ritesPendingOfficial": True}
             scene("dias pela metade, fora do ar", now, fake_internet(JUNE, "fora do ar", "fora do ar"), half)
+            scene("dias pela metade na semana de São João, fora do ar", datetime(2027, 6, 22, 10, 0), fake_internet(JUNE, "fora do ar", "fora do ar"), {k: v for k, v in half.items() if k != "2027-06-27"}, status={})
+            scene("dias pela metade, só uma data", now, fake_internet(JUNE, "fora do ar", "fora do ar"), half, only="2027-06-13")
             half["2027-06-06"]["folhetoDesktopUrl"] = next(UPLOADS + n for n in JUNE if n.endswith("TC-Prova-Final.pdf"))
             scene("dias pela metade, com arquivo novo", now, fake_internet(JUNE), half)
             scene("domingo à noite", datetime(2027, 6, 6, 23, 50), fake_internet(JUNE), done)
             scene("segunda-feira, sem o próximo", datetime(2027, 6, 28, 0, 10), fake_internet(JUNE), done)
+            weekday = {n: v for n, v in JUNE.items() if "24_06" in n} | {"2027/06/43-Povo-Deus-62-24_06_SAO-JOAO-BATISTA-Versao-Celular.pdf": (sheet(date(2027, 6, 24), 15), "", ""),
+                       "2027/06/43-Povo-Deus-62-25_06_Sexta-feira-Prova-Final.pdf": ("SAUDAÇÃO INICIAL\nA graça e a paz de Deus, nosso Pai", "", "também curto")}
+            scene("solenidade na quinta-feira, com versão de celular, e o domingo ainda não saiu", datetime(2027, 6, 22, 10, 0), fake_internet(weekday), june, status={})
+            for title, body in (("que não existe", None), ("estragado", "estragado"), ("cortado no meio", "window.MISSAL_STATUS = {\"a\": 1, };\n"), ("inteiro", "window.MISSAL_STATUS = {\"a\": 1};\n")):
+                uf.STATUS_FILE.unlink(missing_ok=True)
+                if body is not None:
+                    uf.STATUS_FILE.write_text(body, encoding="utf-8")
+                got = [show(silent(uf.load_status)[0])]
+                for urls in ({"desktop": "a", "mobile": "b"}, {"desktop": "a"}, {"mobile": "b"}, {"generic": "c"}, {}):
+                    silent(uf.save_leaflet_status, "2027-06-06", urls)
+                    got.append(f"{show(urls)} → {show(uf.load_status())}")
+                p.photo(f"arquivo do status {title}", got)
             scene("Natal", datetime(2027, 12, 19, 12, 0), fake_internet(CHRISTMAS), days(date(2027, 12, 15), 25), status={})
             scene("Natal na segunda-feira", datetime(2028, 12, 19, 12, 0), fake_internet(CHRISTMAS_ON_MONDAY), days(date(2028, 12, 15), 12), status={})
             for title, moment in (("catálogo antigo", datetime(2027, 1, 15)),):
@@ -405,6 +430,19 @@ def decision_photos(p: Portrait) -> None:
              "2025/11/Povo-Deus-30_11.pdf", "2027/05/sem-data.pdf", "2027/05/foto-06_06.jpg", "sem-pasta-06_06.pdf", "2027/06/Povo%20de%20Deus%2013_06%20Prova%20Final.pdf"]
     urls = [UPLOADS + n for n in names]
     table(p, "data do folheto", uf.leaflet_date_from_filename, urls)
+    before = uf.datetime
+    for moment in (datetime(2027, 1, 15), datetime(2027, 6, 2), datetime(2027, 12, 10)):       # pasta de cada mês × data de cada mês
+        uf.datetime = fake_clock(moment)
+        p.photo(f"data do folheto pelo nome do arquivo, em {moment:%d/%m/%Y}", [
+            f"pasta {year}/{sent:02d}, dias 15_01 a 15_12: " + " ".join(uf.leaflet_date_from_filename(f"{UPLOADS}{year}/{sent:02d}/Povo-de-Deus-15_{month:02d}.pdf") or "—" for month in range(1, 13))
+            for year in (moment.year - 1, moment.year) for sent in range(1, 13)])
+    for year in (2026, 2027):
+        lines = []
+        for month in range(1, 13):
+            uf.datetime = fake_clock(datetime(year, month, 15))
+            lines.append(f"{month:02d}/{year}: " + " ".join(f"{y}/{m:02d}" for y, m in uf.candidate_months()))
+        p.photo(f"pastas procuradas em cada mês de {year}", lines)
+    uf.datetime = before
     table(p, "tipo do arquivo", uf.leaflet_variant, urls)
     table(p, "versão do arquivo", uf.leaflet_version, urls)
     table(p, "Missa do arquivo", uf.leaflet_kind, [(u, d) for u in urls[:7] + urls[9:10] for d in (date(2027, 12, 24), date(2028, 12, 24), plain)])
@@ -430,6 +468,24 @@ def decision_photos(p: Portrait) -> None:
         ("dos Defuntos IV", "521"), ("do Advento I - As duas vindas de Cristo", None), ("do Advento", "451"), ("Paixão", "464"), ("da Paixão do Senhor II - A vitória da Paixão", "465"), ("dos Santos Pastores", "504"), ("dos Santos Pastores I", "505"),
         ("próprio - A Samaritana", "187"), ("próprio - A Samaritana", None), ("próprio", "187", ("Prefácio próprio — A Samaritana", "187")), ("A Transfiguração do Senhor", None, ("Prefácio próprio — A Transfiguração do Senhor", "178")), ("próprio - Lázaro", "187"),
         ("dos Domingos do Tempo Comum I", "476"), ("dos Domingos do Tempo Comum", None), ("O mistério pascal e o povo de Deus", None), ("O mistério", None), ("de Nossa Senhora - A maternidade da Bem-aventurada Virgem Maria", None), ("próprio", "138"), ("próprio", "138", ("Prefácio próprio — X", "138")), ("", "509"), ("palavras perdidas", None), ("palavras perdidas", "509"), ("da Páscoa I - O mistério pascal", "464"), ("da Páscoa V", "468")])
+    # Cada prefácio do Missal escrito pela metade, com uma letra trocada, com a página do vizinho…
+    rows, lines, doubts = uf._preface_rows(), [], []
+    for at, (title, page, subtitle, _) in enumerate(rows):
+        words, near = subtitle.split(), rows[at - 1][1]
+        half = max(1, (len(words) + 1) // 2)
+        forms = ((f"{title} - {subtitle}", None), (f"{title} - {subtitle}", near), (f"{title} - {' '.join(words[:half])}", None), (f"{title} - {' '.join(words[half:])}", page), (subtitle, None), (" ".join(words[:half]), page),
+                (" ".join(words[half:]), None), (subtitle[: len(subtitle) * 3 // 5], None), (subtitle.replace("a", "o", 1), None), (title[:-1], page), (title, near), (f"{subtitle} Na verdade é digno e justo", None))
+        for name, printed in forms[at % 3::3]:            # (quatro das doze formas em cada um, para não demorar)
+            got = uf._choose_preface(name, printed)
+            lines.append(f"{name} (p. {printed}) → {got and ' '.join(got[:2])}")
+            if not got or got[1] != page:
+                doubts.append(lines[-1])
+    p.photo("cada prefácio cortado, com letra trocada ou com a página do vizinho (escritos: os que ficam na dúvida)", lines, [f"{len(lines) - len(doubts)} reconhecidos, {len(doubts)} na dúvida", *doubts])
+    prayers = [(page, title.replace("Oração Eucarística", "ORAÇÃO EUCARÍSTICA")) for page, title in rt.OE_BY_PAGE.items()]
+    phrases = {page: words[0] for pages, words in uf.OE_PHRASES for page in pages}
+    table(p, "Oração cortada", lambda text: uf._read_oe(uf._plain(text), uf.leaflet_compact(text)), [text for at, (page, title) in enumerate(prayers) for text in (
+        title, f"{title} - MR., p.{page}", f"{title} - MR., p.{prayers[at - 1][0]}", f"ORAÇÃO EUCARÍSTICA - MR., p.{page}", f"MR., p.{page} {phrases.get(page, '')}", phrases.get(page, ""), f"{title} {phrases.get(prayers[at - 1][0], '')}",
+        f"{title[: len(title) * 3 // 5]} - MR., p.{page}", f"{title} - MR., p.{page} ORAÇÃO EUCARÍSTICA II - MR., p.536")])
     texts = dict(leaflets_of_a_plain_sunday(), **{f"especial {n}, de {x[0]}, p. {x[1]}": leaflet(MASS + x[1], ato=x[2], body=x[3], blessing=x[4]) for n, x in enumerate(SPECIAL_DAYS, 1)})
     for title, work in (("Oração e prefácio", uf.leaflet_oe_prefacio), ("aclamação", uf.detect_acclamation), ("bênção lida", uf.read_blessing), ("páginas da Missa", uf.leaflet_mass_pages),
                         ("página no jeito antigo", uf.detect_missal_page), ("ritos iniciais", uf.leaflet_initial_choices)):
@@ -490,6 +546,7 @@ def damaged(key: str) -> list[tuple[str, dict]]:
     for field in ("label", "celebration", "subtitle", "grade", "season", "color", "colorHex", "cycle", "saint", "note", "liturgicalNote", "quick"):
         damage(f"sem {field}", lambda e, f=field: e.pop(f, None))
         damage(f"{field} errado", lambda e, f=field: e.update({f: "Outra  coisa "}))
+        damage(f"{field} errado, com folheto", lambda e, f=field: e.update({f: "Outra  coisa "}))
     for n in range(5):
         for field in ("page", "title", "details"):
             damage(f"fita {n + 1} sem {field}", lambda e, n=n, f=field: e["tapes"][n].pop(f, None))
@@ -505,6 +562,9 @@ def damaged(key: str) -> list[tuple[str, dict]]:
         damage(f"fita {n + 1} a conferir no folheto", lambda e, n=n: e["tapes"][n].update(page="—", title=e["tapes"][n]["title"].split(" — ")[0] + " — a conferir no folheto"))
         damage(f"fita {n + 1} sem a marca de sugestão", lambda e, n=n: (e["tapes"][n].pop("suggestion", None), e["tapes"][n].update(details=[[a.replace(" • sugestão", ""), b.replace(" • sugestão", "")] for a, b in e["tapes"][n]["details"]])))
     damage("sem a lista do que foi conferido, com folheto", lambda e: e.pop("officialVerifiedParts"))
+    for title, rows in (("ato penitencial que não existe", [["Ato Penitencial — palavras soltas", "x"]]), ("sem o ato penitencial", []), ("ato penitencial de outra fórmula", [["Ato Penitencial — Segunda fórmula, 1ª opção", "x"]])):
+        for where in ("", ", com folheto"):
+            damage(title + where, lambda e, rows=rows: e["tapes"][0].update(details=[["Saudação B", "x"], *copy.deepcopy(rows)]))
     damage("fitas fora de ordem", lambda e: e["tapes"].reverse())
     damage("sem fitas", lambda e: e.update(tapes=[]))
     damage("fita a conferir, com folheto", lambda e: e["tapes"][1].update(pageUnverified=True))
@@ -526,7 +586,7 @@ def machine_photos(p: Portrait) -> None:
             data["2027-05-27"] = new_entry(date(2027, 5, 27))
             vd.save_data(data)
             for moment in MOMENTS:
-                generate_daily.datetime = auto_fix.datetime = vd.datetime = fake_clock(moment)
+                generate_daily.datetime = auto_fix.datetime = vd.datetime = cq.datetime = fake_clock(moment)
                 title = f"{moment:%d/%m/%Y %Hh%M}"
                 for name, work in (("gerar", generate_daily.main), ("corrigir", auto_fix.main), ("validar", vd.main), ("validar de novo", vd.main)):
                     got, said = silent(work)
@@ -536,7 +596,7 @@ def machine_photos(p: Portrait) -> None:
                 status = vd.load_js_object(status_file, "window.MISSAL_STATUS")
                 p.photo(f"status em {title}", [f"{k} = {show(v)}" for k, v in sorted(status.items()) if k != "contentVersion"] + [f"versão {status.get('contentVersion')}"])
             # Cada defeito, um por vez, nos dois consertos.
-            auto_fix.datetime = vd.datetime = fake_clock(datetime(2027, 6, 5, 6, 0))
+            auto_fix.datetime = vd.datetime = cq.datetime = fake_clock(datetime(2027, 6, 5, 6, 0))
             for title, entry in damaged("2027-06-06"):
                 fixed = copy.deepcopy(entry)
                 got, said = silent(auto_fix.fix_entry, "2027-06-06", fixed)
@@ -582,9 +642,11 @@ def machine_photos(p: Portrait) -> None:
             days[sunday] = copy.deepcopy(whole)
             for title, change in (("linha do título antiga", lambda e: e.update(subtitle="Ano A")), ("prefácio com a explicação antiga", lambda e: e["tapes"][2].update(details=[["Uso", "antigo"]])),
                                   ("sem o título da Missa", lambda e: e["tapes"][1].update(title="")), ("sem a aclamação", lambda e: e["tapes"][3].update(details=[["Aclamação", " "]])),
-                                  ("com a página da Missa errada", lambda e: e["tapes"][1].update(page="999")), ("com duas fitas 2", lambda e: e["tapes"][2].update(n=2))):
-                for name, module, work in (("conferência", vd, vd.main), ("corretor", auto_fix, auto_fix.main)):
-                    module.datetime = fake_clock(datetime(2027, 6, 5, 6, 0))
+                                  ("com a página da Missa errada", lambda e: e["tapes"][1].update(page="999")), ("com duas fitas 2", lambda e: e["tapes"][2].update(n=2)),
+                                  ("com a página do prefácio errada", lambda e: e["tapes"][2].update(page="999"))):
+                for name, module, work, moment in (("conferência", vd, vd.main, datetime(2027, 6, 5, 6, 0)), ("corretor", auto_fix, auto_fix.main, datetime(2027, 6, 5, 6, 0)),
+                                                   ("corretor, no próprio domingo", auto_fix, auto_fix.main, datetime(2027, 6, 6, 0, 20))):
+                    module.datetime = cq.datetime = fake_clock(moment)
                     old = copy.deepcopy(days)
                     for entry in old.values():
                         change(entry)
@@ -593,22 +655,35 @@ def machine_photos(p: Portrait) -> None:
                     got, said = silent(work)
                     now = vd.load_js_object(data_file, "window.MISSAL_DATA")
                     p.photo(f"{name}: quatro dias {title}", [f"devolveu {show(got)}", *said, *(f"{k}: {x}" for k in now for x in changed_lines(old[k], now[k]))])
+            # Sexta-feira Santa: a fita dos Ritos Iniciais não existe nesse dia, com folheto ou sem.
+            friday = with_leaflet(date(2027, 3, 26), leaflet(MASS + str(new_entry(date(2027, 3, 26))["tapes"][1]["page"])), "2027/03/26_03-Prova-Final.pdf")
+            wrong = copy.deepcopy(friday)
+            wrong["tapes"][0] = copy.deepcopy(new_entry(date(2027, 3, 25))["tapes"][0])
+            fixed = copy.deepcopy(wrong)
+            got, said = silent(auto_fix.fix_entry, "2027-03-26", fixed)
+            p.photo("corretor: Sexta-feira Santa com os Ritos Iniciais de outro dia", [f"disse {show(got)}", *said, *changed_lines(wrong, fixed), f"ficou como era: {fixed == friday}"])
         finally:
             for module, name, value in keep:
                 setattr(module, name, value)
 
 
 def current() -> list[str]:
-    p, before = Portrait(), uf.datetime
+    """O retrato é o mesmo em qualquer dia em que rodar: nenhum robô vê o relógio de verdade. (Em 23/12/2026, uma cena nova usava o
+    do porteiro, e as publicações parariam em 7/6/2027; quem percebeu foi analise/robo_no_futuro.py.)"""
+    p, here = Portrait(), Path(__file__).resolve().parent
+    clocks = [(m, m.datetime) for m in list(sys.modules.values()) if Path(getattr(m, "__file__", None) or "/").parent == here and m.__name__ != __name__ and hasattr(m, "datetime")]
+    assert {m.__name__ for m, _ in clocks} >= {"update_folheto", "validate_daily", "check_quality", "auto_fix", "generate_daily", "build_devotions"}
     try:
-        uf.datetime = fake_clock(datetime(2027, 5, 30, 10, 0))      # (o retrato é o mesmo em qualquer dia em que rodar)
+        for m, _ in clocks:
+            m.datetime = fake_clock(datetime(2027, 5, 30, 10, 0))
         leaflet_photos(p)
         decision_photos(p)
+        devotion_photos(p)
+        machine_photos(p)
+        robot_photos(p)
     finally:
-        uf.datetime = before
-    devotion_photos(p)
-    machine_photos(p)
-    robot_photos(p)
+        for m, clock in clocks:
+            m.datetime = clock
     return p.lines
 
 

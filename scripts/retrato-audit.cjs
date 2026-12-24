@@ -228,7 +228,12 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.abre(); await t.foto('abre'); await t.toca('#v3DeskCel'); await t.foto('Modo Celebração'); await t.toca('#v3DeskCel'); await t.foto('volta');
     for (const a of ['leaflet', 'copy', 'calendar']) { await t.toca(`.v3-hb [data-v3-act="${a}"]`); await t.foto('botão ' + a); }
     for (let i = 0; i < 4; i++) await t.tecla('Shift+Tab', 20); await t.foto('Shift+Tab dá a volta'); await t.tecla('Tab', 20); await t.foto('Tab segue'); await t.tecla('Escape'); await t.foto('Esc');
-    await t.toca('.v3-hb [data-v3-act="more"]'); await t.foto('mais'); await t.toca('#v3Dim'); await t.foto('toque fora fecha');
+    await t.toca('.v3-hb [data-v3-act="more"]'); await t.foto('mais');
+    for (const tecla of ['Tab', 'Shift+Tab']) {   // o teclado dá a volta dentro da janela, nos dois sentidos, e nunca sai dela
+      const nomes = []; for (let i = 0; i < 20; i++) { await t.tecla(tecla, 5); nomes.push(await t.p.evaluate(() => { const a = document.activeElement; return (a.closest('.v3-sheet.open') ? '' : 'FORA DA JANELA: ') + (a.getAttribute('aria-label') || a.textContent || a.id).trim().replace(/\s+/g, ' ').slice(0, 24); })); }
+      relato.push(`== ${tecla} dentro da janela`, nomes.join(' | '));
+    }
+    await t.toca('#v3Dim'); await t.foto('toque fora fecha');
     await t.p.emulateMedia({colorScheme: 'light'}); await t.espera(50); await t.foto('o aparelho passa para o claro'); await t.p.emulateMedia({colorScheme: 'dark'}); await t.espera(50); await t.foto('e volta para o escuro');
     for (const e of ['beforeprint', 'afterprint']) { await t.p.evaluate(e => dispatchEvent(new Event(e)), e); await t.foto(e === 'beforeprint' ? 'imprimindo: cores do papel' : 'depois de imprimir'); }
     await t.toca('[data-theme-choice="claro"]'); await t.abre(); await t.foto('tema claro continua ao abrir de novo');
@@ -384,8 +389,11 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     ['Véspera do Natal, com um aviso do calendário', {hoje: '2026-12-24T08:00:00', status: {calendarWarning: 'Aviso de exemplo sobre o calendário.'}}],
     ['Folhetos adiantados: só os aplicados, e só da semana', {hoje: '2026-12-23T10:00:00', status: {leafletPreviews: ['2026-12-20', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2027-01-01', 20261225], sundayPreview: '2027-01-03'}}],
     ['App instalado, no ano seguinte', {hoje: '2027-01-17T10:00:00', opcoes: {userAgent: IPHONE + 'Mobile/15E148'}, antes: () => { window.__semCompartilhar = true; Object.defineProperty(navigator, 'standalone', {value: true}); }, status: {sundayPreview: '2027-01-17'}}],
+    ['App instalado no Android', {hoje: '2026-12-23T10:00:00', antes: () => { window.__semCompartilhar = true; const m = window.matchMedia; window.matchMedia = q => /display-mode/.test(q) ? {matches: /standalone/.test(q), media: q, addEventListener() {}, addListener() {}} : m.call(window, q); }}],
+    ['Folheto de daqui a sete dias, sim; de oito, não', {hoje: '2026-12-17T10:00:00', status: {sundayPreview: '', leafletPreviews: ['2026-12-24', '2026-12-25']}, calendario: true}],
     ['Domingo ainda sem folheto: só no sábado', {hoje: '2027-01-15T10:00:00', status: {sundayPreview: '2027-01-17', leafletPreviews: []}}],
   ]) await sessao(b, nome, op, async t => { await t.abre(); await t.foto('abre'); if (op.so) { await t.dia('2026-12-25'); await t.foto('vê outro dia: o aviso acompanha'); } if (op.folheto) { await t.p.evaluate(() => openDominicalLeaflet()); relato.push('== o folheto é o de hoje', ...await t.feito()); }
+    if (op.calendario) { await t.toca('.v3-gt[data-v3-tab="cal"]'); await t.foto('no calendário', '#v3CalSheet'); }
     if (op.antes) { await t.p.evaluate(() => { document.documentElement.scrollTop = 6; dispatchEvent(new Event('scroll')); }); await t.espera(50); await t.foto('rolando'); await t.toca('.v3-gt[data-v3-tab="more"]'); await t.foto('mais, sem Instalar'); await t.acao('image'); await t.foto('imagem: baixa, sem mandar abrir o navegador', '#v3Toast'); } });
 
   await sessao(b, 'As marcações não baixaram', {hoje: '2026-12-23T10:00:00', falta: ['data'], status: {contentVersion: 'a', lastSuccessfulUpdateAt: '1'}, antes: servidor}, async t => {

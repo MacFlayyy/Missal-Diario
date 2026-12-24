@@ -763,7 +763,7 @@ def check_rite_texts():
     wrong = {key: copy.deepcopy(stored[key])}
     wrong[key]["tapes"][2]["details"] = []
     assert problems_with(wrong), "fita sem explicação"
-    for n, row in ((0, 0), (0, 1), (3, 0)):                 # Saudação, Ato Penitencial e aclamação não podem sumir da explicação
+    for n, row in ((0, 0), (0, 1), (3, 0), (3, 1)):         # Saudação, Ato Penitencial, aclamação e resposta não podem sumir da explicação
         wrong = {key: copy.deepcopy(stored[key])}
         del wrong[key]["tapes"][n]["details"][row]
         assert problems_with(wrong), (key, n, row, "linha perdida")

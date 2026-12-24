@@ -100,7 +100,6 @@ def fix_entry(key: str, d: dict) -> list[str]:
     day = date.fromisoformat(key)
     e = lc.build_entry(day)
     fixes: list[str] = []
-    leaflet = bool(d.get("officialLeafletApplied"))
     verified = leaflet_verified_parts(d)
 
     label = f"{WEEKDAYS[day.weekday()]} • {day:%d/%m/%Y}"
@@ -108,16 +107,10 @@ def fix_entry(key: str, d: dict) -> list[str]:
         fixes.append(f"{key}: rótulo '{d.get('label')}' → '{label}'")
         d["label"] = label
 
-    for field in ("subtitle", "cycle", "season"):
+    for field in ("subtitle", "cycle", "season", "color", "colorHex"):      # também com folheto: ele não muda nenhum
         if d.get(field) != e.get(field):
             fixes.append(f"{key}: {field} '{d.get(field)}' → '{e.get(field)}'")
             d[field] = e[field]
-    if not leaflet and (d.get("color"), d.get("colorHex")) != (e.get("color"), e.get("colorHex")):
-        fixes.append(f"{key}: cor '{d.get('color')}' → '{e.get('color')}'")
-        d["color"], d["colorHex"] = e["color"], e["colorHex"]
-    if d.get("color") in lc.COLOR_HEX and str(d.get("colorHex", "")).lower() != lc.COLOR_HEX[d["color"]]:
-        fixes.append(f"{key}: código da cor corrigido para {d['color']}")
-        d["colorHex"] = lc.COLOR_HEX[d["color"]]
     for field in ("celebration", "grade"):
         if not str(d.get(field, "")).strip():
             fixes.append(f"{key}: campo vazio '{field}' preenchido pelo Missal")
