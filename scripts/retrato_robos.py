@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import auto_fix  # noqa: E402
 import build_devotions  # noqa: E402
+import check_quality as cq  # noqa: E402
 import generate_daily  # noqa: E402
 import liturgical_calendar as lc  # noqa: E402
 import ritos_texts as rt  # noqa: E402
@@ -137,6 +138,7 @@ def leaflets_of_a_plain_sunday() -> list[tuple[str, str]]:
         ("sem os títulos dos ritos", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nA graça e a paz de Deus, nosso Pai\nEm Jesus Cristo, o justo, que intercede por nós\nGLÓRIA A DEUS NAS ALTURAS\nDe coração contrito e humilde\n{OE3}"),
         ("sem os títulos e sem o Glória", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nO Senhor esteja convosco.\nDe coração contrito e humilde, aproximemo-nos\n" + "palavras " * 400 + f"A graça e a paz de Deus, nosso Pai\n{OE3}"),
         ("só o título do ato", f"{MASS}392\nEm nome do Pai e do Filho e do Espírito Santo. Amém.\nA vós, irmãos e irmãs, paz e fé da parte de Deus, o Pai\nATO PENITENCIAL\nO Senhor Jesus, que nos convida à mesa da Palavra\nCOLETA\n{OE3}"),
+        ("palavras de outra saudação e de outro ato, fora do lugar", leaflet(MASS + "392", ato="Em Jesus Cristo, o justo, que intercede por nós\nA graça de nosso Senhor Jesus Cristo, o amor do Pai", body="O Senhor disse: Quem dentre vós estiver sem pecado\n" + OE3)),
         ("Kyrie com invocações", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.\nSenhor, que viestes salvar os corações arrependidos, tende piedade de nós.")),
         ("Confesso a Deus", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados.\nConfesso a Deus todo-poderoso\nSenhor, que viestes salvar os arrependidos, tende piedade de nós.")),
         ("Tende compaixão", leaflet(MASS + "392", ato="Irmãos e irmãs, reconheçamos os nossos pecados.\nTende compaixão de nós, Senhor.\nPorque somos pecadores.\nSenhor, que viestes salvar os arrependidos, tende piedade de nós.")),
@@ -584,7 +586,7 @@ def machine_photos(p: Portrait) -> None:
             data["2027-05-27"] = new_entry(date(2027, 5, 27))
             vd.save_data(data)
             for moment in MOMENTS:
-                generate_daily.datetime = auto_fix.datetime = vd.datetime = fake_clock(moment)
+                generate_daily.datetime = auto_fix.datetime = vd.datetime = cq.datetime = fake_clock(moment)
                 title = f"{moment:%d/%m/%Y %Hh%M}"
                 for name, work in (("gerar", generate_daily.main), ("corrigir", auto_fix.main), ("validar", vd.main), ("validar de novo", vd.main)):
                     got, said = silent(work)
@@ -594,7 +596,7 @@ def machine_photos(p: Portrait) -> None:
                 status = vd.load_js_object(status_file, "window.MISSAL_STATUS")
                 p.photo(f"status em {title}", [f"{k} = {show(v)}" for k, v in sorted(status.items()) if k != "contentVersion"] + [f"versão {status.get('contentVersion')}"])
             # Cada defeito, um por vez, nos dois consertos.
-            auto_fix.datetime = vd.datetime = fake_clock(datetime(2027, 6, 5, 6, 0))
+            auto_fix.datetime = vd.datetime = cq.datetime = fake_clock(datetime(2027, 6, 5, 6, 0))
             for title, entry in damaged("2027-06-06"):
                 fixed = copy.deepcopy(entry)
                 got, said = silent(auto_fix.fix_entry, "2027-06-06", fixed)
@@ -644,7 +646,7 @@ def machine_photos(p: Portrait) -> None:
                                   ("com a página do prefácio errada", lambda e: e["tapes"][2].update(page="999"))):
                 for name, module, work, moment in (("conferência", vd, vd.main, datetime(2027, 6, 5, 6, 0)), ("corretor", auto_fix, auto_fix.main, datetime(2027, 6, 5, 6, 0)),
                                                    ("corretor, no próprio domingo", auto_fix, auto_fix.main, datetime(2027, 6, 6, 0, 20))):
-                    module.datetime = fake_clock(moment)
+                    module.datetime = cq.datetime = fake_clock(moment)
                     old = copy.deepcopy(days)
                     for entry in old.values():
                         change(entry)
@@ -666,16 +668,22 @@ def machine_photos(p: Portrait) -> None:
 
 
 def current() -> list[str]:
-    p, before = Portrait(), uf.datetime
+    """O retrato é o mesmo em qualquer dia em que rodar: nenhum robô vê o relógio de verdade. (Em 23/12/2026, uma cena nova usava o
+    do porteiro, e as publicações parariam em 7/6/2027; quem percebeu foi analise/robo_no_futuro.py.)"""
+    p, here = Portrait(), Path(__file__).resolve().parent
+    clocks = [(m, m.datetime) for m in list(sys.modules.values()) if Path(getattr(m, "__file__", None) or "/").parent == here and m.__name__ != __name__ and hasattr(m, "datetime")]
+    assert {m.__name__ for m, _ in clocks} >= {"update_folheto", "validate_daily", "check_quality", "auto_fix", "generate_daily", "build_devotions"}
     try:
-        uf.datetime = fake_clock(datetime(2027, 5, 30, 10, 0))      # (o retrato é o mesmo em qualquer dia em que rodar)
+        for m, _ in clocks:
+            m.datetime = fake_clock(datetime(2027, 5, 30, 10, 0))
         leaflet_photos(p)
         decision_photos(p)
+        devotion_photos(p)
+        machine_photos(p)
+        robot_photos(p)
     finally:
-        uf.datetime = before
-    devotion_photos(p)
-    machine_photos(p)
-    robot_photos(p)
+        for m, clock in clocks:
+            m.datetime = clock
     return p.lines
 
 

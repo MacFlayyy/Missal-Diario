@@ -76,9 +76,10 @@ for off in range(-14,36):
     u,t,e=folheto(d); textos[u]=t; esperado[d.isoformat()]=(u,e)
     if corr and hoje>=cs: u,t,e=folheto(d,2); textos[u]=t; esperado[d.isoformat()]=(u,e)
     m=u.replace('Prova-Final','Versao-Celular').replace('-2.pdf','.pdf'); textos[m]="SAUDAÇÃO INICIAL\nilegível"
-    # outros folhetos da mesma data, que não podem entrar
-    if r.random()<.2: textos[u.replace('DOMINGO','VIGILIA-de-Festa').replace('NATAL-Dia','VIGILIA-Festa')]=folheto(d,9)[1]
-    if r.random()<.1: textos[u.replace('DOMINGO','Esplanada').replace('NATAL-Dia','NATAL-Esplanada')]=folheto(d,8)[1]   # (antes, no Natal, o falso cobria o verdadeiro)
+    # outros folhetos da mesma data, que não podem entrar (na noite de 24/12 não há: com o nome igual, o falso cobriria o verdadeiro)
+    for chance,domingo,natal,versao in ((.2,'VIGILIA-de-Festa','VIGILIA-Festa',9),(.1,'Esplanada','NATAL-Esplanada',8)):
+        nome=u.replace('DOMINGO',domingo).replace('NATAL-Dia',natal)
+        if r.random()<chance and nome!=u: textos[nome]=folheto(d,versao)[1]
 uf.list_pdfs=lambda y,m:[u for u in textos if f"/{y}/{m:02d}/" in u]
 uf.discover_recent_media=lambda:list(textos)
 uf.pdf_text=lambda url,allow_ocr=False:textos[url]

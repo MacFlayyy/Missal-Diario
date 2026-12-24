@@ -1187,6 +1187,10 @@ foco em button Calendário
 (foto inteira: 163 linhas, código 153njwl; theme-dark data-theme-pref=auto)
 == mais
 (foto inteira: 186 linhas, código 1h9nymy; theme-dark data-theme-pref=auto)
+== Tab dentro da janela
+Copiar | Gerar imagem | Calendário | Missas votivas | Compartilhar | Instalar app | Claro | Escuro | Automático | Fechar mais opções | Copiar | Gerar imagem | Calendário | Missas votivas | Compartilhar | Instalar app | Claro | Escuro | Automático | Fechar mais opções
+== Shift+Tab dentro da janela
+Automático | Escuro | Claro | Instalar app | Compartilhar | Missas votivas | Calendário | Gerar imagem | Copiar | Fechar mais opções | Automático | Escuro | Claro | Instalar app | Compartilhar | Missas votivas | Calendário | Gerar imagem | Copiar | Fechar mais opções
 == toque fora fecha
 rola para [0,0]
 foco em button Mais

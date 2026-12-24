@@ -33,7 +33,7 @@ Cada análise escreve linhas `PROBLEMA: …` ou `PONTO CEGO: …` e termina com 
 | `antigas` | Quem tem salva qualquer versão já publicada recebe a de hoje? |
 | `porteiro` | Dado estragado de propósito consegue ser publicado? E o contrário: tudo o que o leitor pode aceitar num folheto passa, ou algum folheto certo ficaria de fora? |
 | `folhetos` | Todos os folhetos reais do último ano, lidos de novo; milhares de leituras ruins ao acaso; e cada nome, subtítulo, aclamação e saudação do Missal cortado em cada palavra: alguma parte errada sai como "Conferido no folheto"? |
-| `futuro` | O robô e a página, um dia depois do outro, nos próximos doze meses, com folhetos inventados; e a meia-noite no meio da execução |
+| `futuro` | O robô e a página, um dia depois do outro, nos próximos doze meses, com folhetos inventados; a meia-noite no meio da execução; e alguns dias de anos distantes (2028 a 2100). **Rodar sempre que mudar um teste dos robôs:** teste que depende do dia para as publicações quando o dia chega (aconteceu em 23/12/2026, antes de publicar) |
 | `robos` | Estragar o código dos robôs, um ponto de cada vez (mais de 3 mil): os testes percebem? |
 | `mutacao` | Estragar o JavaScript da página, um ponto de cada vez (mais de 5 mil): o retrato e as auditorias percebem? |
 

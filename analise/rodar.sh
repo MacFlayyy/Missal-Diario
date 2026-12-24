@@ -44,7 +44,8 @@ case "$G" in
   antigas)      navegador $M; for m in $M; do IMAGENS="$PWD" faz 22 node analise/versoes_antigas.cjs . $m "$P"; done ;;
   porteiro)     python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 scripts/build_standalone.py >/dev/null; faz 45 python3 analise/porteiro.py . 200 "${P%%/*}"; faz 25 python3 analise/leitor_e_porteiro.py "$P" ;;
   folhetos)     leitor; [ "${P%%/*}" != 1 ] || faz 10 python3 analise/leituras_cortadas.py; faz 50 python3 analise/folhetos_reais.py "$P" "${VERSOES:-220}" ;;
-  futuro)       python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; navegador chromium; read -r I F <<< "$(trimestre)"; faz 45 python3 analise/robo_no_futuro.py "$I" "$F"; faz 20 python3 analise/pagina_no_futuro.py "$I" "$F" 7; faz 6 python3 analise/meia_noite.py "$F" ;;
+  futuro)       python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; navegador chromium; read -r I F <<< "$(trimestre)"; faz 45 python3 analise/robo_no_futuro.py "$I" "$F"; faz 20 python3 analise/pagina_no_futuro.py "$I" "$F" 7; faz 6 python3 analise/meia_noite.py "$F"
+                [ "${P%%/*}" != 1 ] || for d in "2028-02-27 2028-03-02" "2033-12-23 2033-12-27" "2038-06-22 2038-06-26" "2044-02-28 2044-03-01" "2099-12-30 2100-01-02"; do faz 4 python3 analise/robo_no_futuro.py $d; done ;;   # anos distantes
   robos)        python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; faz 65 python3 analise/mutantes_robos.py "PARTE=$P" ;;
   mutacao)      # primeiro "mutacao lista" (deixa mudancas.json), depois "mutacao 1/14"…
                 EXTRAS="acorn@8"; navegador chromium; python3 scripts/build_standalone.py >/dev/null

@@ -92,7 +92,7 @@ def check_fixed_texts(key: str, tapes: list) -> None:
             if text != known.get(label, text):
                 fail(key, f"fita {t.get('n')}: {label} com texto diferente do Missal: {text[:70]}")
         said = rows.get("Aclamação")
-        if said is not None and (said not in ACLAMACOES or rows.get("Resposta", ACLAMACOES[said]) != ACLAMACOES[said]):
+        if said is not None and (said not in ACLAMACOES or rows.get("Resposta") != ACLAMACOES[said]):      # (sem a resposta também não)
             fail(key, f"fita {t.get('n')}: aclamação e resposta não combinam com o Missal: {said[:50]} / {rows.get('Resposta', '')[:50]}")
 
 

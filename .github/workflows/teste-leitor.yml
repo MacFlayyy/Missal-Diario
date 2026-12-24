@@ -9,21 +9,6 @@ concurrency:
   cancel-in-progress: false
   queue: max
 jobs:
-  testes:
-    name: testes no Python do robô
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: {node-version: "22"}
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
-      - run: |
-          python3 -m pip install -q -r requirements.txt >/dev/null 2>&1; python3 --version
-          (time python3 scripts/test_regressions.py 2>&1 | tail -6) || true
-          python3 scripts/retrato_robos.py | tail -5 || true
   outros:
     name: ${{ matrix.g }}
     runs-on: ubuntu-24.04
@@ -31,8 +16,8 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      max-parallel: 3
-      matrix: {g: ["porteiro 1/2", "porteiro 2/2", "futuro 3/4"]}
+      max-parallel: 8
+      matrix: {g: ["futuro 1/4", "futuro 2/4", "futuro 3/4", "futuro 4/4", "porteiro 1/2", "folhetos 1/4", "folhetos 2/4"]}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -40,23 +25,3 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: bash analise/rodar.sh ${{ matrix.g }} || true
-  robos:
-    name: robos de novo ${{ matrix.p }}
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      max-parallel: 6
-      matrix: {p: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: {node-version: "22"}
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
-      - run: |
-          python3 -m pip install -q -r requirements.txt >/dev/null 2>&1
-          echo "===== RESULTADO robos ${{ matrix.p }}"
-          python3 analise/mutantes_robos.py "PARTE=${{ matrix.p }}" SO=teste_leitor/robos_so.txt || true
-          echo "Post job"

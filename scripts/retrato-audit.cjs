@@ -228,7 +228,12 @@ async function sessao(b, nome, {tela = CELULAR, hoje, status = {}, falta = [], a
     await t.abre(); await t.foto('abre'); await t.toca('#v3DeskCel'); await t.foto('Modo Celebração'); await t.toca('#v3DeskCel'); await t.foto('volta');
     for (const a of ['leaflet', 'copy', 'calendar']) { await t.toca(`.v3-hb [data-v3-act="${a}"]`); await t.foto('botão ' + a); }
     for (let i = 0; i < 4; i++) await t.tecla('Shift+Tab', 20); await t.foto('Shift+Tab dá a volta'); await t.tecla('Tab', 20); await t.foto('Tab segue'); await t.tecla('Escape'); await t.foto('Esc');
-    await t.toca('.v3-hb [data-v3-act="more"]'); await t.foto('mais'); await t.toca('#v3Dim'); await t.foto('toque fora fecha');
+    await t.toca('.v3-hb [data-v3-act="more"]'); await t.foto('mais');
+    for (const tecla of ['Tab', 'Shift+Tab']) {   // o teclado dá a volta dentro da janela, nos dois sentidos, e nunca sai dela
+      const nomes = []; for (let i = 0; i < 20; i++) { await t.tecla(tecla, 5); nomes.push(await t.p.evaluate(() => { const a = document.activeElement; return (a.closest('.v3-sheet.open') ? '' : 'FORA DA JANELA: ') + (a.getAttribute('aria-label') || a.textContent || a.id).trim().replace(/\s+/g, ' ').slice(0, 24); })); }
+      relato.push(`== ${tecla} dentro da janela`, nomes.join(' | '));
+    }
+    await t.toca('#v3Dim'); await t.foto('toque fora fecha');
     await t.p.emulateMedia({colorScheme: 'light'}); await t.espera(50); await t.foto('o aparelho passa para o claro'); await t.p.emulateMedia({colorScheme: 'dark'}); await t.espera(50); await t.foto('e volta para o escuro');
     for (const e of ['beforeprint', 'afterprint']) { await t.p.evaluate(e => dispatchEvent(new Event(e)), e); await t.foto(e === 'beforeprint' ? 'imprimindo: cores do papel' : 'depois de imprimir'); }
     await t.toca('[data-theme-choice="claro"]'); await t.abre(); await t.foto('tema claro continua ao abrir de novo');

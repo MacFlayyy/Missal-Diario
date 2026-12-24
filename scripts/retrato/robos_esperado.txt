@@ -161,6 +161,8 @@ fita 1 · – Ato Penitencial — Segunda fórmula, 3ª opção | De coração c
 fita 1 · – Saudação E | A vós, irmãos, paz e fé da parte de Deus, o Pai, e do Senhor Jesus Cristo.
 fita 1 · – Ato Penitencial — Primeira fórmula, 2ª opção | O Senhor Jesus, que nos convida à mesa da Palavra e da Eucaristia, nos chama a segui-lo fielmente. Reconheçamos ser pecadores e invoquemos com confiança a misericórdia do Pai.
 (34 linhas, d4b327ab)
+== folheto palavras de outra saudação e de outro ato, fora do lugar
+(34 linhas, bd32c717)
 == folheto Kyrie com invocações
 fita 1 · – Ato Penitencial — Terceira fórmula, 1ª opção | Irmãos e irmãs, reconheçamos os nossos pecados, para celebrarmos dignamente os santos mistérios.
 (34 linhas, c826b341)
@@ -356,6 +358,10 @@ saiu: fita 1 · – Ato Penitencial — Terceira fórmula, 2ª opção | Em Jesu
 (4 linhas, 1156a509)
 == outro no lugar: só o título do ato
 (8 linhas, 03d2c50e)
+== o mesmo, relido: palavras de outra saudação e de outro ato, fora do lugar
+(0 linhas, e3b0c442)
+== outro no lugar: palavras de outra saudação e de outro ato, fora do lugar
+(4 linhas, a4d17cb0)
 == o mesmo, relido: Kyrie com invocações
 (2 linhas, f956ff93)
 == outro no lugar: Kyrie com invocações
@@ -3181,6 +3187,7 @@ Oração e prefácio(bênção simples) → [["Prefácio Comum I — A restaura�
 Oração e prefácio(sem os títulos dos ritos) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(sem os títulos e sem o Glória) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(só o título do ato) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
+Oração e prefácio(palavras de outra saudação e de outro ato, fora do lugar) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(Kyrie com invocações) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(Confesso a Deus) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
 Oração e prefácio(Tende compaixão) → [["Prefácio Comum I — A restauração universal em Cristo", "509"], ["Oração Eucarística III", "545"]]
@@ -3226,7 +3233,7 @@ Oração e prefácio(especial 24, de 2027-11-02, p. ) → [null, ["Oração Euca
 Oração e prefácio(especial 25, de 2031-02-02, p. 673) → [null, ["Oração Eucarística III", "545"]]
 Oração e prefácio(especial 26, de 2031-02-02, p. 672) → [null, ["Oração Eucarística III", "545"]]
 Oração e prefácio(especial 27, de 2031-02-02, p. 671-675) → [null, ["Oração Eucarística III", "545"]]
-(80 linhas, ed5f40e5)
+(81 linhas, 06ac5902)
 == aclamação
 aclamação(completo) → Mistério da fé!
 aclamação(vazio) → null
@@ -3263,6 +3270,7 @@ aclamação(bênção simples) → Mistério da fé!
 aclamação(sem os títulos dos ritos) → Mistério da fé!
 aclamação(sem os títulos e sem o Glória) → Mistério da fé!
 aclamação(só o título do ato) → Mistério da fé!
+aclamação(palavras de outra saudação e de outro ato, fora do lugar) → Mistério da fé!
 aclamação(Kyrie com invocações) → Mistério da fé!
 aclamação(Confesso a Deus) → Mistério da fé!
 aclamação(Tende compaixão) → Mistério da fé!
@@ -3308,7 +3316,7 @@ aclamação(especial 24, de 2027-11-02, p. ) → Mistério da fé!
 aclamação(especial 25, de 2031-02-02, p. 673) → Mistério da fé!
 aclamação(especial 26, de 2031-02-02, p. 672) → Mistério da fé!
 aclamação(especial 27, de 2031-02-02, p. 671-675) → Mistério da fé!
-(80 linhas, 5b3ae0ae)
+(81 linhas, 2309fdc5)
 == bênção lida
 bênção lida(completo) → {"page": "585", "text": ["585", "Tempo Comum VI"], "wrong": null}
 bênção lida(vazio) → null
@@ -3345,6 +3353,7 @@ bênção lida(bênção simples) → null
 bênção lida(sem os títulos dos ritos) → null
 bênção lida(sem os títulos e sem o Glória) → null
 bênção lida(só o título do ato) → null
+bênção lida(palavras de outra saudação e de outro ato, fora do lugar) → null
 bênção lida(Kyrie com invocações) → null
 bênção lida(Confesso a Deus) → null
 bênção lida(Tende compaixão) → null
@@ -3390,7 +3399,7 @@ bênção lida(especial 24, de 2027-11-02, p. ) → null
 bênção lida(especial 25, de 2031-02-02, p. 673) → null
 bênção lida(especial 26, de 2031-02-02, p. 672) → null
 bênção lida(especial 27, de 2031-02-02, p. 671-675) → {"page": "585", "text": null, "wrong": null}
-(80 linhas, a3d9ff72)
+(81 linhas, aa66d859)
 == páginas da Missa
 páginas da Missa(completo) → [392, 392]
 páginas da Missa(vazio) → null
@@ -3427,6 +3436,7 @@ páginas da Missa(bênção simples) → [392, 392]
 páginas da Missa(sem os títulos dos ritos) → [392, 392]
 páginas da Missa(sem os títulos e sem o Glória) → [392, 392]
 páginas da Missa(só o título do ato) → [392, 392]
+páginas da Missa(palavras de outra saudação e de outro ato, fora do lugar) → [392, 392]
 páginas da Missa(Kyrie com invocações) → [392, 392]
 páginas da Missa(Confesso a Deus) → [392, 392]
 páginas da Missa(Tende compaixão) → [392, 392]
@@ -3472,7 +3482,7 @@ páginas da Missa(especial 24, de 2027-11-02, p. ) → null
 páginas da Missa(especial 25, de 2031-02-02, p. 673) → [673, 673]
 páginas da Missa(especial 26, de 2031-02-02, p. 672) → [672, 672]
 páginas da Missa(especial 27, de 2031-02-02, p. 671-675) → [671, 675]
-(80 linhas, 3745b164)
+(81 linhas, 261a3872)
 == página no jeito antigo
 página no jeito antigo(completo) → 392
 página no jeito antigo(vazio) → null
@@ -3509,6 +3519,7 @@ página no jeito antigo(bênção simples) → 392
 página no jeito antigo(sem os títulos dos ritos) → 392
 página no jeito antigo(sem os títulos e sem o Glória) → 392
 página no jeito antigo(só o título do ato) → 392
+página no jeito antigo(palavras de outra saudação e de outro ato, fora do lugar) → 392
 página no jeito antigo(Kyrie com invocações) → 392
 página no jeito antigo(Confesso a Deus) → 392
 página no jeito antigo(Tende compaixão) → 392
@@ -3554,7 +3565,7 @@ página no jeito antigo(especial 24, de 2027-11-02, p. ) → 536
 página no jeito antigo(especial 25, de 2031-02-02, p. 673) → 673
 página no jeito antigo(especial 26, de 2031-02-02, p. 672) → 672
 página no jeito antigo(especial 27, de 2031-02-02, p. 671-675) → 671-675
-(80 linhas, 5e022130)
+(81 linhas, 09a10e66)
 == ritos iniciais
 ritos iniciais(completo) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(vazio) → [null, null]
@@ -3591,6 +3602,7 @@ ritos iniciais(bênção simples) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(sem os títulos dos ritos) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(sem os títulos e sem o Glória) → ["H", "Segunda fórmula, 3ª opção"]
 ritos iniciais(só o título do ato) → ["E", "Primeira fórmula, 2ª opção"]
+ritos iniciais(palavras de outra saudação e de outro ato, fora do lugar) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(Kyrie com invocações) → ["B", "Terceira fórmula, 1ª opção"]
 ritos iniciais(Confesso a Deus) → ["B", "Primeira fórmula, 1ª opção"]
 ritos iniciais(Tende compaixão) → ["B", "Segunda fórmula, 1ª opção"]
@@ -3636,7 +3648,7 @@ ritos iniciais(especial 24, de 2027-11-02, p. ) → ["B", "Terceira fórmula, 2�
 ritos iniciais(especial 25, de 2031-02-02, p. 673) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(especial 26, de 2031-02-02, p. 672) → ["B", "Terceira fórmula, 2ª opção"]
 ritos iniciais(especial 27, de 2031-02-02, p. 671-675) → ["B", "Terceira fórmula, 2ª opção"]
-(80 linhas, 44e1a9f2)
+(81 linhas, d9415d2f)
 == resposta
 resposta(Mistério da fé!) → Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!
 resposta(Mistério da fé e do amor!) → Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!
