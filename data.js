@@ -8521,7 +8521,11 @@ window.MISSAL_DATA = {
     ],
     "officialLeafletApplied": true,
     "ritesPendingOfficial": false,
-    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf"
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2026-12-28": {
     "label": "Segunda-feira • 28/12/2026",
@@ -12034,6 +12038,99 @@ window.MISSAL_DATA = {
     "colorHex": "#3b6f50",
     "note": "São Brás; Santo Oscar — memórias facultativas",
     "liturgicalNote": "São Brás; Santo Oscar — memórias facultativas",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "Ano I",
+    "tapes": [
+      {
+        "n": 1,
+        "page": "430",
+        "title": "Ritos Iniciais",
+        "details": [
+          [
+            "Saudação A • sugestão",
+            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+          ],
+          [
+            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
+            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 2,
+        "page": "386",
+        "title": "4ª Semana do Tempo Comum",
+        "details": [
+          [
+            "Formulário",
+            "Missa do dia"
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "page": "509",
+        "title": "Prefácio Comum I",
+        "details": [
+          [
+            "Título",
+            "A restauração universal em Cristo"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 4,
+        "page": "536",
+        "title": "Oração Eucarística II",
+        "suggestion": true,
+        "details": [
+          [
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "page": "585",
+        "title": "Bênção Solene — Tempo Comum VI",
+        "details": [
+          [
+            "Uso",
+            "Sugestão adequada ao tempo ou à celebração"
+          ]
+        ],
+        "suggestion": true
+      }
+    ],
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 386 → 509 → 536 → 585"
+  },
+  "2027-02-04": {
+    "label": "Quinta-feira • 04/02/2027",
+    "celebration": "4ª Semana do Tempo Comum",
+    "subtitle": "Ano I • Tempo Comum",
+    "saint": "—",
+    "grade": "Dia de semana",
+    "season": "Tempo Comum",
+    "color": "Verde",
+    "colorHex": "#3b6f50",
+    "note": "Dia de semana — Tempo Comum: Missa do dia.",
+    "liturgicalNote": "Dia de semana — Tempo Comum: Missa do dia.",
     "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
     "cycle": "Ano I",
     "tapes": [
