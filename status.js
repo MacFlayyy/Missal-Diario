@@ -8,7 +8,6 @@ window.MISSAL_STATUS = {
     "dailyOfficialLeafletApplied": false,
     "unverifiedMissalPages": []
   },
-  "sundayPreview": "2026-12-27",
   "leafletPreviews": [
     "2027-01-01"
   ],
@@ -17,6 +16,6 @@ window.MISSAL_STATUS = {
   "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
   "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
   "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
-  "contentVersion": "fa61e69ebb440e8fcb03",
-  "lastSuccessfulUpdateAt": "2026-12-27T02:26:45.502021-03:00"
+  "contentVersion": "000a75a6668ad681473f",
+  "lastSuccessfulUpdateAt": "2026-12-27T05:30:18.215724-03:00"
 };

@@ -17317,7 +17317,6 @@ window.MISSAL_STATUS = {
     "dailyOfficialLeafletApplied": false,
     "unverifiedMissalPages": []
   },
-  "sundayPreview": "2026-12-27",
   "leafletPreviews": [
     "2027-01-01"
   ],
@@ -17326,8 +17325,8 @@ window.MISSAL_STATUS = {
   "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
   "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
   "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
-  "contentVersion": "fa61e69ebb440e8fcb03",
-  "lastSuccessfulUpdateAt": "2026-12-27T02:26:45.502021-03:00"
+  "contentVersion": "000a75a6668ad681473f",
+  "lastSuccessfulUpdateAt": "2026-12-27T05:30:18.215724-03:00"
 };
 </script>
 <script>
@@ -19777,7 +19776,7 @@ if(false && "serviceWorker" in navigator){
   });
   window.addEventListener("load",async()=>{
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261227-b2dcf92f4136",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261227-d6ab10216d82",{updateViaCache:"none"});
       const again=()=>{ reg.update().catch(()=>{}); };   // sem internet, tenta na próxima vez
       again();
       window.addEventListener("focus",again);
