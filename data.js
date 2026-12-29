@@ -8525,7 +8525,8 @@ window.MISSAL_DATA = {
     "autoReview": {
       "reviewed": true,
       "corrections": []
-    }
+    },
+    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Versao-celular.pdf"
   },
   "2026-12-28": {
     "label": "Segunda-feira • 28/12/2026",
@@ -9007,7 +9008,8 @@ window.MISSAL_DATA = {
     ],
     "officialLeafletApplied": true,
     "ritesPendingOfficial": false,
-    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/08-Povo-Deus-62-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf"
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/08-Povo-Deus-62-01_01_MARIA-MAE-DE-DEUS-Prova-Final.pdf",
+    "folhetoMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/08-Povo-Deus-62-01_01_MARIA-MAE-DE-DEUS-Versao-celular.pdf"
   },
   "2027-01-02": {
     "label": "Sábado • 02/01/2027",
@@ -9111,9 +9113,9 @@ window.MISSAL_DATA = {
     "season": "Natal",
     "color": "Branca",
     "colorHex": "#f7f1df",
-    "note": "Santíssimo Nome de Jesus — memória facultativa omitida neste dia.",
+    "note": "Folheto oficial vinculado. Partes conferidas no folheto seguem o folheto; partes que o folheto não indica aparecem como sugestão.",
     "liturgicalNote": "Santíssimo Nome de Jesus — memória facultativa omitida neste dia.",
-    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "source": "Folheto oficial O Povo de Deus • Arquidiocese de Brasília",
     "cycle": "Ano B",
     "tapes": [
       {
@@ -9122,15 +9124,15 @@ window.MISSAL_DATA = {
         "title": "Ritos Iniciais",
         "details": [
           [
-            "Saudação A • sugestão",
-            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+            "Saudação C",
+            "O Senhor, que encaminha os nossos corações para o amor de Deus e a constância de Cristo, esteja convosco."
           ],
           [
-            "Ato Penitencial — Segunda fórmula, 2ª opção • sugestão",
-            "No início desta celebração eucarística, peçamos a conversão do coração, fonte de reconciliação e comunhão com Deus e com os irmãos e irmãs."
+            "Ato Penitencial — Segunda fórmula, 3ª opção",
+            "De coração contrito e humilde, aproximemo-nos do Deus justo e santo, para que tenha piedade de nós, pecadores."
           ]
         ],
-        "suggestion": true
+        "verifiedByFolheto": true
       },
       {
         "n": 2,
@@ -9144,44 +9146,41 @@ window.MISSAL_DATA = {
           [
             "Missa da Vigília",
             "pág. 142 — na tarde/noite da véspera"
+          ],
+          [
+            "Formulário",
+            "Página da Missa indicada e conferida no folheto oficial (pág. 144 a 145)."
           ]
-        ]
+        ],
+        "verifiedByFolheto": true
       },
       {
         "n": 3,
         "page": "458",
-        "title": "Prefácio da Epifania do Senhor",
+        "title": "Prefácio da Epifania do Senhor — Cristo, luz dos povos",
         "details": [
           [
-            "Título",
-            "Cristo, luz dos povos"
-          ],
-          [
-            "Uso",
-            "Indicado no próprio formulário da Missa"
+            "Indicação",
+            "Prefácio indicado no folheto oficial"
           ]
         ],
-        "fromMissal": true
+        "verifiedByFolheto": true
       },
       {
         "n": 4,
-        "page": "545",
-        "title": "Oração Eucarística III",
-        "suggestion": true,
+        "page": "523",
+        "title": "Oração Eucarística I",
         "details": [
           [
             "Aclamação",
-            "Mistério da fé! • sugestão"
+            "Mistério da fé!"
           ],
           [
             "Resposta",
             "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
-          ],
-          [
-            "Uso",
-            "Sugestão enquanto não houver indicação do folheto"
           ]
-        ]
+        ],
+        "verifiedByFolheto": true
       },
       {
         "n": 5,
@@ -9189,16 +9188,26 @@ window.MISSAL_DATA = {
         "title": "Bênção Solene — própria desta celebração",
         "details": [
           [
-            "Uso",
-            "Indicada no próprio formulário do Missal (facultativa)"
+            "Indicação",
+            "Bênção Solene indicada no folheto oficial."
           ]
         ],
-        "suggestion": true,
-        "fromMissal": true
+        "verifiedByFolheto": true
       }
     ],
     "generated": "calendario-perpetuo",
-    "quick": "430 → 144 → 458 → 545 → 145"
+    "quick": "430 → 144 → 458 → 523 → 145",
+    "folhetoDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/09-Povo-Deus-62-03_01_EPIFANIA-DO-SENHOR-Prova-Final.pdf",
+    "officialVerifiedParts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "officialLeafletApplied": true,
+    "ritesPendingOfficial": false,
+    "folhetoUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/09-Povo-Deus-62-03_01_EPIFANIA-DO-SENHOR-Prova-Final.pdf"
   },
   "2027-01-04": {
     "label": "Segunda-feira • 04/01/2027",

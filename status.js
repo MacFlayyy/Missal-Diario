@@ -8,14 +8,15 @@ window.MISSAL_STATUS = {
     "dailyOfficialLeafletApplied": false,
     "unverifiedMissalPages": []
   },
+  "sundayPreview": "2027-01-03",
   "leafletPreviews": [
     "2027-01-01"
   ],
   "calendarDataThrough": "2027-02-07",
-  "sundayLeafletDate": "2026-12-27",
-  "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
-  "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
-  "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/07-Povo-Deus-62-27_12_SAGRADA-FAMILIA-Prova-Final.pdf",
-  "contentVersion": "c61d73119ce5e9420d06",
-  "lastSuccessfulUpdateAt": "2026-12-29T00:32:09.791812-03:00"
+  "sundayLeafletDate": "2027-01-03",
+  "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/09-Povo-Deus-62-03_01_EPIFANIA-DO-SENHOR-Prova-Final.pdf",
+  "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/09-Povo-Deus-62-03_01_EPIFANIA-DO-SENHOR-Prova-Final.pdf",
+  "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/09-Povo-Deus-62-03_01_EPIFANIA-DO-SENHOR-Prova-Final.pdf",
+  "contentVersion": "65d8ae425d22767e1da1",
+  "lastSuccessfulUpdateAt": "2026-12-29T12:34:27.355415-03:00"
 };
