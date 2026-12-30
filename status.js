@@ -1,5 +1,5 @@
 window.MISSAL_STATUS = {
-  "availableThrough": "2026-12-30",
+  "availableThrough": "2026-12-31",
   "timezone": "America/Sao_Paulo",
   "validation": "technical-checks-passed",
   "validationDetails": {
@@ -12,11 +12,11 @@ window.MISSAL_STATUS = {
   "leafletPreviews": [
     "2027-01-01"
   ],
-  "calendarDataThrough": "2027-02-07",
+  "calendarDataThrough": "2027-02-08",
   "sundayLeafletDate": "2027-01-03",
   "sundayLeafletDesktopUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/09-Povo-Deus-62-03_01_EPIFANIA-DO-SENHOR-Prova-Final.pdf",
   "sundayLeafletMobileUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/09-Povo-Deus-62-03_01_EPIFANIA-DO-SENHOR-Prova-Final.pdf",
   "sundayLeafletUrl": "https://arqbrasilia.com.br/wp-content/uploads/2026/12/09-Povo-Deus-62-03_01_EPIFANIA-DO-SENHOR-Prova-Final.pdf",
-  "contentVersion": "65d8ae425d22767e1da1",
-  "lastSuccessfulUpdateAt": "2026-12-29T12:34:27.355415-03:00"
+  "contentVersion": "1b1ccf44e0838b6b331c",
+  "lastSuccessfulUpdateAt": "2026-12-30T00:17:01.455034-03:00"
 };
