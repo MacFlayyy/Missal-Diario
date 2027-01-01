@@ -9110,7 +9110,11 @@ window.MISSAL_DATA = {
       }
     ],
     "generated": "calendario-perpetuo",
-    "quick": "430 → 659 → 455 → 536 → 579"
+    "quick": "430 → 659 → 455 → 536 → 579",
+    "autoReview": {
+      "reviewed": true,
+      "corrections": []
+    }
   },
   "2027-01-03": {
     "label": "Domingo • 03/01/2027",
@@ -12706,5 +12710,103 @@ window.MISSAL_DATA = {
     ],
     "generated": "calendario-perpetuo",
     "quick": "430 → 387 → 509 → 536 → 585"
+  },
+  "2027-02-10": {
+    "label": "Quarta-feira • 10/02/2027",
+    "celebration": "Quarta-feira de Cinzas",
+    "subtitle": "Quaresma",
+    "saint": "Santa Escolástica — memória omitida",
+    "grade": "Quarta-feira de Cinzas",
+    "season": "Quaresma",
+    "color": "Roxa",
+    "colorHex": "#6b4f7b",
+    "note": "Santa Escolástica — memória omitida neste ano.",
+    "liturgicalNote": "Santa Escolástica — memória omitida neste ano.",
+    "source": "Separação pelo Missal Romano • sugestões onde não houver folheto",
+    "cycle": "—",
+    "tapes": [
+      {
+        "n": 1,
+        "page": "430",
+        "title": "Ritos Iniciais",
+        "details": [
+          [
+            "Saudação A • sugestão",
+            "A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."
+          ],
+          [
+            "Ato Penitencial — omitido neste dia",
+            "Não se faz: é substituído pela imposição das cinzas, depois da homilia (pág. 163)."
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 2,
+        "page": "163",
+        "title": "Quarta-feira de Cinzas",
+        "details": [
+          [
+            "Formulário",
+            "Missa do dia"
+          ],
+          [
+            "Cinzas",
+            "Bênção e imposição depois da homilia — pág. 163 a 165"
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "page": "461",
+        "title": "Prefácio da Quaresma III",
+        "details": [
+          [
+            "Título",
+            "Os frutos da abstinência"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ],
+        "suggestion": true
+      },
+      {
+        "n": 4,
+        "page": "545",
+        "title": "Oração Eucarística III",
+        "suggestion": true,
+        "details": [
+          [
+            "Aclamação",
+            "Mistério da fé! • sugestão"
+          ],
+          [
+            "Resposta",
+            "Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"
+          ],
+          [
+            "Uso",
+            "Sugestão"
+          ]
+        ]
+      },
+      {
+        "n": 5,
+        "page": "166",
+        "title": "Bênção: Oração sobre o povo — própria do dia",
+        "details": [
+          [
+            "Uso",
+            "Indicada no próprio formulário do Missal (facultativa)"
+          ]
+        ],
+        "suggestion": true,
+        "fromMissal": true
+      }
+    ],
+    "generated": "calendario-perpetuo",
+    "quick": "430 → 163 → 461 → 545 → 166"
   }
 };
